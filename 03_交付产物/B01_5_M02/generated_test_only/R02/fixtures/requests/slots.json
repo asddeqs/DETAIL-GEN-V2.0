@@ -1,0 +1,10 @@
+{
+  "STYLE": "GENERATED_TEST_ONLY: STYLE machine-test-only; no production instructions",
+  "VISUAL": "GENERATED_TEST_ONLY: VISUAL machine-test-only; no production instructions",
+  "PRODUCT": "GENERATED_TEST_ONLY_B015_M02_R02",
+  "CHARACTER": "GENERATED_TEST_ONLY: CHARACTER machine-test-only; no production instructions",
+  "COPY": "TEST_ONLY layout metadata; no photographed commercial copy",
+  "IMAGE": "GENERATED_TEST_ONLY: IMAGE machine-test-only; no production instructions",
+  "TEXT": "TEST_ONLY text layer; no rendering requested",
+  "FINAL": "TEST_ONLY output condition metadata; do not generate or release"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "BLOCKED",
+  "draft_rules_implemented": 10,
+  "pending": [
+    "P02",
+    "S02"
+  ],
+  "R02_created": true,
+  "seven_files_created": true,
+  "generated_file_count": 22,
+  "referenced_edges_verified": 29,
+  "TaskPlan": "CONSTRUCTED_ONE_STEP_STATUS_BLOCKED",
+  "native_contract_status": "BLOCKED_UNVERIFIED",
+  "approval_status": "NOT_AUTHORIZED",
+  "production_authorized": false,
+  "native_PRE": "NOT_EXECUTED",
+  "native_POST": "NOT_EXECUTED",
+  "SVG_output": null,
+  "PNG_output": null,
+  "model_calls": 0,
+  "complete_three_slot_acceptance": false,
+  "original_fixtures_restored": 0
+}

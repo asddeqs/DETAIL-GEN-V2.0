@@ -1,0 +1,9 @@
+{
+  "check": "image_geometry",
+  "machine_test": true,
+  "decision": "BLOCKED_PENDING_S02",
+  "structural_observation": true,
+  "observations": [
+    "Exact native SVG coordinates captured; no tolerance decision"
+  ]
+}

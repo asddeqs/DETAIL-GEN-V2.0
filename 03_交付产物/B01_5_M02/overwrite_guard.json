@@ -1,0 +1,6 @@
+{
+  "actual_returncode": 1,
+  "expected_reason": "NEW_BATCH_DIRECTORY_REQUIRED",
+  "existing_file_count": 443,
+  "all_existing_bytes_unchanged": true
+}

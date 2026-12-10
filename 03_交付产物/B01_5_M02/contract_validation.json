@@ -1,0 +1,169 @@
+{
+  "entry": "PowerShell Test-Json -SchemaFile",
+  "powershell": "7.7.0",
+  "cases": [
+    {
+      "case": "positive_single_slot_draft",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case": "missing_required",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Required properties [\"group_id\"] are not present at '/task'",
+        "The JSON is not valid with the schema: Required properties [\"group_id\"] are not present at '/input/task'"
+      ]
+    },
+    {
+      "case": "null_is_not_missing_or_string",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Value is \"null\" but should be \"string\" at '/task/task_id'",
+        "The JSON is not valid with the schema: Value is \"null\" but should be \"string\" at '/input/task/task_id'"
+      ]
+    },
+    {
+      "case": "root_unknown",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: All values fail against the false schema at '/extra'"
+      ]
+    },
+    {
+      "case": "nested_unknown",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: All values fail against the false schema at '/binding/request_refs/M02_T01/scene-photo-1/projection/extra'"
+      ]
+    },
+    {
+      "case": "task_wrong_type",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Expected \"true\" at '/task/is_mock'",
+        "The JSON is not valid with the schema: Expected \"true\" at '/input/task/is_mock'"
+      ]
+    },
+    {
+      "case": "slot_missing",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Required properties [\"TEXT\"] are not present at '/slots'"
+      ]
+    },
+    {
+      "case": "slot_wrong_type",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Value is \"array\" but should be \"string\" at '/projection/photography_slots/COPY'"
+      ]
+    },
+    {
+      "case": "manifest_extension",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: All values fail against the false schema at '/manifest/calls'"
+      ]
+    },
+    {
+      "case": "absolute_reference",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: The string value is not a match for the indicated regular expression at '/manifest/binding_ref/path'"
+      ]
+    },
+    {
+      "case": "parent_reference",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: The string value is not a match for the indicated regular expression at '/manifest/binding_ref/path'"
+      ]
+    },
+    {
+      "case": "unauthorized_request",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Value should have at most 0 items at '/input/approval_instructions'"
+      ]
+    },
+    {
+      "case": "synthetic_review_cannot_pass",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Expected \"\\u0022BLOCKED_PENDING_S02\\u0022\" at '/semantic_review/checks/facts'"
+      ]
+    },
+    {
+      "case": "machine_evidence_unknown",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: All values fail against the false schema at '/machine_evidence/facts/production_approved'"
+      ]
+    },
+    {
+      "case": "machine_evidence_cannot_approve",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Expected \"\\u0022BLOCKED_PENDING_S02\\u0022\" at '/machine_evidence/image_geometry/decision'"
+      ]
+    },
+    {
+      "case": "machine_evidence_missing",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Required properties [\"facts\"] are not present at '/machine_evidence'"
+      ]
+    },
+    {
+      "case": "duplicate_review_evidence_category",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Value should contain no more than 1 matching items at '/semantic_review/evidence'",
+        "The JSON is not valid with the schema: Expected \"\\u0022facts\\u0022\" at '/semantic_review/evidence/2/check'",
+        "The JSON is not valid with the schema: Expected \"\\u0022facts\\u0022\" at '/semantic_review/evidence/3/check'",
+        "The JSON is not valid with the schema: Value should contain at least 1 matching items at '/semantic_review/evidence'",
+        "The JSON is not valid with the schema: Expected \"\\u0022reference_roles\\u0022\" at '/semantic_review/evidence/0/check'",
+        "The JSON is not valid with the schema: Expected \"\\u0022reference_roles\\u0022\" at '/semantic_review/evidence/1/check'",
+        "The JSON is not valid with the schema: Expected \"\\u0022reference_roles\\u0022\" at '/semantic_review/evidence/2/check'",
+        "The JSON is not valid with the schema: Expected \"\\u0022reference_roles\\u0022\" at '/semantic_review/evidence/3/check'"
+      ]
+    }
+  ],
+  "passed": 17,
+  "total": 17
+}

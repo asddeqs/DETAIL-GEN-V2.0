@@ -1,0 +1,33 @@
+{
+  "photography_slots": {
+    "STYLE": "GENERATED_TEST_ONLY: STYLE machine-test-only; no production instructions",
+    "VISUAL": "GENERATED_TEST_ONLY: VISUAL machine-test-only; no production instructions",
+    "PRODUCT": "GENERATED_TEST_ONLY_B015_M02_R02",
+    "CHARACTER": "GENERATED_TEST_ONLY: CHARACTER machine-test-only; no production instructions",
+    "COPY": "TEST_ONLY layout metadata; no photographed commercial copy",
+    "IMAGE": "GENERATED_TEST_ONLY: IMAGE machine-test-only; no production instructions",
+    "TEXT": "TEST_ONLY text layer; no rendering requested",
+    "FINAL": "TEST_ONLY output condition metadata; do not generate or release"
+  },
+  "full_slots_ref": {
+    "path": "fixtures/requests/slots.json",
+    "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+  },
+  "task_data_ref": {
+    "path": "fixtures/task_data.json",
+    "sha256": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095"
+  },
+  "text_mapping_ref": {
+    "path": "fixtures/text_mapping.json",
+    "sha256": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde"
+  },
+  "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+  "photo_object_id": "scene-photo-1",
+  "image_box": [
+    0.0,
+    555.0,
+    556.0,
+    810.0
+  ],
+  "reference_roles": []
+}

@@ -1,0 +1,260 @@
+{
+  "data_origin": "GENERATED_TEST_ONLY",
+  "version": "B01.5_R02",
+  "scope": "SINGLE_SLOT_STRUCTURAL_PREPARATION_ONLY",
+  "production_authorized": false,
+  "approval_inherited": false,
+  "original_fixtures_recovered": 0,
+  "full_three_slot_acceptance": false,
+  "pending": [
+    "P02",
+    "S02"
+  ],
+  "PRE": "NOT_EXECUTED",
+  "POST": "NOT_EXECUTED",
+  "model_calls": 0,
+  "files": [
+    {
+      "path": "fixtures/product_master.json",
+      "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8",
+      "bytes": 157
+    },
+    {
+      "path": "fixtures/selector.json",
+      "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6",
+      "bytes": 73
+    },
+    {
+      "path": "fixtures/task.json",
+      "sha256": "8e7b56770dffc688f5d31563184d1c94158c0d4448a5a0957235d92ce6ed90c6",
+      "bytes": 345
+    },
+    {
+      "path": "fixtures/task_data.json",
+      "sha256": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095",
+      "bytes": 665
+    },
+    {
+      "path": "fixtures/text_mapping.json",
+      "sha256": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde",
+      "bytes": 650
+    },
+    {
+      "path": "fixtures/requests/slots.json",
+      "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+      "bytes": 618
+    },
+    {
+      "path": "fixtures/request.json",
+      "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+      "bytes": 1980
+    },
+    {
+      "path": "fixtures/requests/scene_input.json",
+      "sha256": "22cf6a99a1bd8acaee61890b76ffba941a223a1a9faf0980fbe20ce0f0530965",
+      "bytes": 1675
+    },
+    {
+      "path": "fixtures/requests/scene_snapshot.json",
+      "sha256": "901a38ba9d450fb7eddd273b709cf9a48eff3849f71a049903f1a98bf419795e",
+      "bytes": 5377
+    },
+    {
+      "path": "fixtures/requests/projection.json",
+      "sha256": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5",
+      "bytes": 1291
+    },
+    {
+      "path": "fixtures/reviews/evidence/facts.json",
+      "sha256": "6cbafc89117dde89d97aeca68607c27b7952ffbe5f4a01907cda0171d16e7989",
+      "bytes": 214
+    },
+    {
+      "path": "fixtures/reviews/evidence/reference_roles.json",
+      "sha256": "213c03ed0ab513a33c013364afad0d91d9d131ede4bf0059d5561f5520e5ca7a",
+      "bytes": 222
+    },
+    {
+      "path": "fixtures/reviews/evidence/copy_separation.json",
+      "sha256": "fa8d157dd2c76cd0d1d7229e6b0d2c2e29039ab54e3e3e0868625f254a8f5e60",
+      "bytes": 203
+    },
+    {
+      "path": "fixtures/reviews/evidence/image_geometry.json",
+      "sha256": "9b8604652240fb4e9c76eca8f8b4e03a91e71ea487b8b6cd17f0e5b8a5d47634",
+      "bytes": 219
+    },
+    {
+      "path": "fixtures/reviews/semantic_review.json",
+      "sha256": "839a618531f60ebf8d6b0c1f6059fcab28e4a5a782bcbc4a4b07aed86a431fc7",
+      "bytes": 1473
+    },
+    {
+      "path": "registry/asset_hash_index.B015.json",
+      "sha256": "1901bf3cd5ff7f2d97fc8ce13c7729b3769cba05074859bb06c26c84ef0e5898",
+      "bytes": 98
+    },
+    {
+      "path": "registry/test_registry.v1.json",
+      "sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d",
+      "bytes": 238
+    },
+    {
+      "path": "registry/test_registry.v2.json",
+      "sha256": "f76a8070177202df25d1405f45206bc63a220023dd5a0f6a0f238caceefdda53",
+      "bytes": 163
+    },
+    {
+      "path": "sources/test_source_refs.B015.json",
+      "sha256": "5453a8fe787c70b1846a7396e0f22cbfb7b2d8110f41e9401705f3df35ca414c",
+      "bytes": 103
+    },
+    {
+      "path": "fixtures/binding.json",
+      "sha256": "3d048c3d6255ecc5970407acaf4f89aa96199fc9ce2700d57c7f117a192fedae",
+      "bytes": 2591
+    },
+    {
+      "path": "fixtures/manifest.json",
+      "sha256": "8bb0f6c883042aa95c77de4c3adb8c42bc8a0072fbfb74af17a5fda3a2226c0b",
+      "bytes": 640
+    },
+    {
+      "path": "fixtures/input.json",
+      "sha256": "e370575afab607e15052b89f63b9067e3ec1877ab3126dc724d3da7f58e4d3be",
+      "bytes": 2475
+    }
+  ],
+  "external_dependencies": [
+    {
+      "path": "engine/compile_task.py",
+      "sha256": "34da061b281e874e0007818ee108d9fcad880777e7a4f6e0055465ab19ad6897",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/compile_task.py"
+    },
+    {
+      "path": "engine/m02_m04_prepare.py",
+      "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m02_m04_prepare.py"
+    },
+    {
+      "path": "engine/m01_data_R02.py",
+      "sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_data_R02.py"
+    },
+    {
+      "path": "engine/m01_handoff.py",
+      "sha256": "f9ce480a603a3579565fe70d96d30965acf8bd3df4c543a4ff1b08c13b8d9292",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_handoff.py"
+    },
+    {
+      "path": "engine/m01_photography.py",
+      "sha256": "95212a12b1d1c063c1a622b4d237b34b6abed66907d3d5f22828383aac5b5a03",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_photography.py"
+    },
+    {
+      "path": "engine/m01_photography_R02.py",
+      "sha256": "f1ca218beaa7598133c7d0977a24d1491c1a92065ec4cf843d83d3b36a760d6e",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_photography_R02.py"
+    },
+    {
+      "path": "engine/approval_store.py",
+      "sha256": "9ca1e24eda88a9753f4ce0c0847863b068a5a270d7eb0c089b85845cf6d071e6",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/approval_store.py"
+    },
+    {
+      "path": "engine/approval_crypto.py",
+      "sha256": "0d46c0fb1de5637a4453b26eba66379e62b4844baa6ab92bd9cf46bc276f9528",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/approval_crypto.py"
+    },
+    {
+      "path": "engine/product_field_approval.py",
+      "sha256": "6819c9b7bdb2db651fb08dd36bb7bc9dd22f7ad23dd1d411653a54ccd3ebb54a",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/product_field_approval.py"
+    },
+    {
+      "path": "engine/module_image_approval.py",
+      "sha256": "ead4e97ece282609dfeb55536f5cfe3132c4abfb1156d423236d92deba5ccd8c",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/module_image_approval.py"
+    },
+    {
+      "path": "engine/registry_schema_check.ps1",
+      "sha256": "9394bd9b0c67259e782ea8ff71fa4f831517fd63dc81d181ef79e7ef4026cc61",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/registry_schema_check.ps1"
+    },
+    {
+      "path": "engine/prd_field_reader.ps1",
+      "sha256": "54dcd15e6f06bc6cc784a6fcb01575fe6cc3374ef0ee15449e5f802d3852cdf9",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/prd_field_reader.ps1"
+    },
+    {
+      "path": "engine/素材职责与摄影审核来源.json",
+      "sha256": "32db4b1572d1e41f8a039e61dcc9410f6093b543aaf72c95fbf0e2a4468718ab",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/素材职责与摄影审核来源.json"
+    },
+    {
+      "path": "engine/审批管理合同实施说明.md",
+      "sha256": "f37fde136d0ad9b4c5f7067b86beeb5a569255bc9cf5a1a9656dfd2561646220",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/审批管理合同实施说明.md"
+    },
+    {
+      "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+      "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/templates/M02_T01_TEST_TEMPLATE.svg"
+    },
+    {
+      "path": "schema/registry.v2.schema.json",
+      "sha256": "d0f64ec17e4e910eebcd4207b2ce2343f559ddba3d0037b04f357c7c2d240bc7",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/schema/registry.v2.schema.json"
+    },
+    {
+      "path": "registry/test_asset_registry.json",
+      "sha256": "072bea9e7e57074f75e40c7e5a8c3e43cf0f371abd566e2cdb609793e2d746d4",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/registry/test_asset_registry.json"
+    },
+    {
+      "path": "sources/test_source_refs.json",
+      "sha256": "5d834df4440895c4379b40030cb77bf2bdbad5947385bd86ce0ae2b696084e0d",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/sources/test_source_refs.json"
+    },
+    {
+      "path": "engine/审批权限策略.json",
+      "sha256": "78e0a9ec6c20a8bf203178fd2a26b26f5e382f545316f7a19cedc36ebc2de815",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/审批权限策略.json"
+    },
+    {
+      "path": "engine/审批当前状态.json",
+      "sha256": "8d5d51c11dc0d93df61ee0827798461a66b72e4358d0fb32bd9359824e3d784c",
+      "source": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/审批当前状态.json"
+    },
+    {
+      "path": "engine/scene_gate.py",
+      "sha256": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4",
+      "source": "03_交付产物/B01_3_M02/local/sources_R01/scene_gate.py"
+    },
+    {
+      "path": "engine/PrdPrefill.Common.ps1",
+      "sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+      "source": "03_交付产物/B01_4_M02/local/sources_R01/3/PrdPrefill.Common.ps1"
+    },
+    {
+      "path": "schema/asset_registry_schema.v1.json",
+      "sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+      "source": "03_交付产物/B01_1_M02/local/authority_V1/asset_registry_schema.json"
+    },
+    {
+      "path": "schema/scene_binding.schema.json",
+      "sha256": "f1b161ae4dc3d0f0c66d4aac44a6e2261c0fef8035c7236eded0ccc025810f6b",
+      "source": "03_交付产物/B01_3_M02/local/sources_R01/scene_binding.schema.json"
+    },
+    {
+      "path": "11-全局前置约束/11_全局场景约束.json",
+      "sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+      "source": "03_交付产物/B01_3_M02/local/sources_R01/scene_root/11-全局前置约束/11_全局场景约束.json"
+    },
+    {
+      "path": "11-全局前置约束/模块索引.json",
+      "sha256": "402b2342f5633274d890001623fe399dd5ea86004d52f97ec3c051fbaf707f6f",
+      "source": "03_交付产物/B01_3_M02/local/sources_R01/scene_root/11-全局前置约束/模块索引.json"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "base": "f5202df4afda8d4db1b516031994f6e1bfb67856",
+  "protected_tracked_diff_empty": true,
+  "protected_paths": [
+    "01_项目骨架",
+    "02_代码骨架/src",
+    "03_交付产物/B01_M02",
+    "03_交付产物/B01_1_M02",
+    "03_交付产物/B01_2_M02",
+    "03_交付产物/B01_3_M02",
+    "03_交付产物/B01_4_M02"
+  ],
+  "old_ledger_raw_sha_checks": [
+    {
+      "file": "03_交付产物/B01_M02/recovery.inventory.json",
+      "sha256": "388d41883707568bfe0666ccddb0d9de0a3108fc8f50b4a49b4a5475467e0cb1",
+      "matches_B014_raw_sha": true
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/exact_dependency_ledger.json",
+      "sha256": "f3cca9534692ed659e3caf3448fa25e7f2cb1e50691aae674f1685f0ece5dda7",
+      "matches_B014_raw_sha": true
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/fixture_ledger.json",
+      "sha256": "b69df96e3038148f109c2f39893561767b021423cb92ea24499811b4b254ab48",
+      "matches_B014_raw_sha": true
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/fixture_design.R01.json",
+      "sha256": "a3647ecdd826c988f4bea319ca67e1a2eeae0440cf63b2c9b1165ff41dd08b2b",
+      "matches_B014_raw_sha": true
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/dataset_manifest.json",
+      "sha256": "442cdd9ae5488b589ec4497c1e2c2b0a838761a7d1d93ca02bde34e1fa252ae8",
+      "matches_B014_raw_sha": true
+    }
+  ],
+  "original_dependencies_unchanged": true,
+  "M09_source_modified": false,
+  "M09_business_executed": false,
+  "existing_unrelated_test_path_resolver_change": "NOT_STAGED_NOT_MODIFIED_BY_B015"
+}

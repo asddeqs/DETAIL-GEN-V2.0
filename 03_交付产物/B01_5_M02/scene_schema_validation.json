@@ -1,0 +1,9 @@
+{
+  "returncode": 0,
+  "native_result": {
+    "valid": true,
+    "entry": "PowerShell Test-Json -SchemaFile",
+    "errors": [],
+    "powershell": "7.7.0"
+  }
+}

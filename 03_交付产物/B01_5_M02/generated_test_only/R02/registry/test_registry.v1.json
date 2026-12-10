@@ -1,0 +1,8 @@
+{
+  "schema_version": "B01.3_R01",
+  "registry_id": "GENERATED_TEST_ONLY_B015_R02",
+  "created_at": "2026-12-10T00:00:00+08:00",
+  "root_relative_path": ".",
+  "hash_manifest_path": "registry/asset_hash_index.B015.json",
+  "assets": []
+}

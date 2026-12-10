@@ -6,3 +6,7 @@
 03_交付产物/B01_3_M02/generated_test_only/R01/*.json text eol=lf
 03_交付产物/B01_3_M02/generated_test_only/R01/**/*.json text eol=lf
 03_交付产物/B01_3_M02/generated_test_only/R01/assets/*.png -text
+# Preserve new B01.5 test identities without changing historical pins.
+02_代码骨架/tools/b015_* text eol=lf
+03_交付产物/B01_5_M02/generated_test_only/R02/**/*.json text eol=lf
+03_交付产物/B01_5_M02/generated_test_only/R02/*.json text eol=lf

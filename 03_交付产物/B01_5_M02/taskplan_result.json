@@ -1,0 +1,44 @@
+{
+  "entry": "existing build_task_plan",
+  "structure_valid": true,
+  "steps": 1,
+  "plan_sha256": "453ae86961528613e157ba7c434eb26492c7933254f00f56547eccfda4fd0bab",
+  "profile_sha256": "e6e329ae5a39412fe9a6355a8e318fe314b5628bdd6693e5dd422d1329c2c54e",
+  "status": "BLOCKED",
+  "native_contract_status": "BLOCKED_UNVERIFIED",
+  "approval_status": "NOT_AUTHORIZED",
+  "production_authorized": false,
+  "blockers": [
+    {
+      "code": "PRDPREFILL_UNVERIFIED",
+      "location": "prdprefill",
+      "message": "Authoritative dependency not validated; test stubs are not authority"
+    },
+    {
+      "code": "SCENE_GATE_UNVERIFIED",
+      "location": "scene_gate",
+      "message": "Authoritative dependency not validated; test stubs are not authority"
+    },
+    {
+      "code": "V1_REGISTRY_CONTRACT_UNVERIFIED",
+      "location": "<B015_RUN>\\local\\run_R02\\runtime_v1\\registry\\test_registry.v2.json",
+      "message": "V2 Schema is not the missing V1 contract; no native validator executed"
+    },
+    {
+      "code": "OUTPUT_WRITABILITY_UNVERIFIED",
+      "location": "<B015_RUN>\\local\\run_R02\\runtime_v1\\work",
+      "message": "Directory checked without writing; production write ability not proven"
+    },
+    {
+      "code": "TASKPLAN_NATIVE_CONTRACT_UNVERIFIED",
+      "location": "Task/Binding/Manifest",
+      "message": "No authoritative native TaskPlan Schema/Validator supplied or executed"
+    }
+  ],
+  "native_overlay": {
+    "plan_sha256": "33e9d38a1f8401fe3e60ce164cf5f3ed819bba2efd4ba69ddd3e34305a76fcc5",
+    "status": "BLOCKED",
+    "approval_status": "NOT_AUTHORIZED",
+    "steps": 1
+  }
+}

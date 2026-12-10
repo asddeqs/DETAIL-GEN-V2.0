@@ -1,0 +1,80 @@
+{
+  "mode": "MOCK_TEST",
+  "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+  "sku_id": null,
+  "project_root": ".",
+  "scene_root": ".",
+  "test_only": true,
+  "product_master": {
+    "path": "fixtures/product_master.json",
+    "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+  },
+  "selector": {
+    "path": "fixtures/selector.json",
+    "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+  },
+  "source_refs": [
+    {
+      "path": "sources/test_source_refs.B015.json",
+      "sha256": "5453a8fe787c70b1846a7396e0f22cbfb7b2d8110f41e9401705f3df35ca414c"
+    }
+  ],
+  "registry": {
+    "path": "registry/test_registry.v1.json",
+    "sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d"
+  },
+  "registry_metadata": {
+    "schema_version": "B01.3_R01",
+    "registry_id": "GENERATED_TEST_ONLY_B015_R02",
+    "created_at": "2026-12-10T00:00:00+08:00",
+    "root_relative_path": ".",
+    "hash_manifest_path": "registry/asset_hash_index.B015.json"
+  },
+  "asset_records": [],
+  "asset_uses": [],
+  "photo_uses": {
+    "M02_T01": {}
+  },
+  "task_refs": {
+    "M02_T01": {
+      "scene-photo-1": {
+        "path": "fixtures/task.json",
+        "sha256": "8e7b56770dffc688f5d31563184d1c94158c0d4448a5a0957235d92ce6ed90c6"
+      }
+    }
+  },
+  "request_refs": {
+    "M02_T01": {
+      "scene-photo-1": {
+        "slots": {
+          "path": "fixtures/requests/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        "projection": {
+          "path": "fixtures/requests/projection.json",
+          "sha256": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5"
+        },
+        "scene_input": {
+          "path": "fixtures/requests/scene_input.json",
+          "sha256": "22cf6a99a1bd8acaee61890b76ffba941a223a1a9faf0980fbe20ce0f0530965"
+        },
+        "scene_snapshot": {
+          "path": "fixtures/requests/scene_snapshot.json",
+          "sha256": "901a38ba9d450fb7eddd273b709cf9a48eff3849f71a049903f1a98bf419795e"
+        },
+        "request": {
+          "path": "fixtures/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        "semantic_review": {
+          "path": "fixtures/reviews/semantic_review.json",
+          "sha256": "839a618531f60ebf8d6b0c1f6059fcab28e4a5a782bcbc4a4b07aed86a431fc7"
+        }
+      }
+    }
+  },
+  "scene_gate": {
+    "path": "engine/scene_gate.py",
+    "sha256": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4"
+  }
+}

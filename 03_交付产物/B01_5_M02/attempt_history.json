@@ -1,0 +1,34 @@
+{
+  "final_attempt": "local/attempt_R05",
+  "attempts": [
+    {
+      "attempt": "R01",
+      "result": "FAILED",
+      "reason": "Native checked_ref requires legacy absolute paths; portable path not accepted",
+      "disposition": "Preserved; fixed with independent local overlay, no native-source edits"
+    },
+    {
+      "attempt": "R02",
+      "result": "TARGETED_CHECKS_PASSED",
+      "limit": "Before independent evidence field validation refinements"
+    },
+    {
+      "attempt": "R03",
+      "result": "TARGETED_CHECKS_PASSED",
+      "limit": "Before Registry hash index and mapping/metadata checks"
+    },
+    {
+      "attempt": "R04",
+      "result": "TARGETED_CHECKS_PASSED",
+      "limit": "Before duplicate/missing independent evidence negative cases"
+    },
+    {
+      "attempt": "R05",
+      "result": "FINAL_RESTRICTED_CHECKS_PASSED",
+      "schema_cases": 17,
+      "taskplan_native_negative_cases": 6
+    }
+  ],
+  "full_native_integration": "NOT_ACCEPTED",
+  "original_failures_deleted": false
+}
