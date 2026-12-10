@@ -1,0 +1,20 @@
+[
+  {
+    "path": "03_交付产物/MCS_P03_G0_1_R01/G1-G3修改文件范围裁决.json",
+    "before": "ABSENT",
+    "sha256": "e0713c4e0e558f1850b4f312ba61fcdc8f0e500e93af94ddb3639c1f480627ff",
+    "bytes": 1404
+  },
+  {
+    "path": "03_交付产物/MCS_P03_G0_1_R01/R03交接状态与正式开发授权申请.md",
+    "before": "ABSENT",
+    "sha256": "a15fe98123c44ad51f0e227ec5c766671b48c305a72abf730bafc7f4c804cc47",
+    "bytes": 6689
+  },
+  {
+    "path": "03_交付产物/MCS_P03_G0_1_R01/R03资料收件与缺口台账.json",
+    "before": "ABSENT",
+    "sha256": "b5ddda26d244ddc411bf072dd72c9525e75bab86625fab593bd5268f89a40610",
+    "bytes": 5718
+  }
+]

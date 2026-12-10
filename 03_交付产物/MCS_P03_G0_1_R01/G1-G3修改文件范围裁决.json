@@ -1,0 +1,44 @@
+{
+  "status": "DEFERRED_PENDING_R03",
+  "approved_production_code_files": [],
+  "implementation_started": false,
+  "selection_rule": "Confirm actual R03 before choosing r03_bridge or a smaller existing adapter; do not create empty modules.",
+  "G1": {
+    "scope": [
+      "four independent identities and approved frozen inputs",
+      "same product and exactly CAR-01..04",
+      "stage/exception mapping and failure isolation"
+    ],
+    "conditional_files": [
+      "adapters/legacy/carousel/r03_bridge.py",
+      "tests/adapter/test_carousel_r03_bridge.py"
+    ],
+    "not_approved": [
+      "production/candidates/carousel_runner.py"
+    ]
+  },
+  "G2": {
+    "scope": [
+      "checkpoint read/write mapping",
+      "recovery and ambiguous execution reconciliation",
+      "concurrency and stale-lock policy"
+    ],
+    "conditional_change": "existing selected thin adapter only if R03 supports the capability",
+    "not_approved": [
+      "production/candidates/carousel_checkpoint.py"
+    ]
+  },
+  "G3": {
+    "scope": [
+      "ordered delivery",
+      "photography/final output duplicate detection",
+      "identity and QA binding"
+    ],
+    "conditional_files": [
+      "production/candidates/carousel_delivery.py",
+      "tests/service/test_carousel_delivery.py"
+    ]
+  },
+  "path_base": "02_代码骨架",
+  "new_full_scheduler_authorized": false
+}
