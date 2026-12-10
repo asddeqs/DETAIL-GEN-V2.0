@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "6679b278e5bd656d62353737c97c18d83665fa8a3f20d2a9466cf09bfba00e8c",
+  "bytes": 182682410,
+  "ZIP_members": 5395,
+  "files": 5395,
+  "CRC": "PASS",
+  "manifest_entries": 5392,
+  "control_entries": 2,
+  "provenance_entries": 5391,
+  "uncovered": [],
+  "core_pass": 8,
+  "font_and_license_pass": 3,
+  "same_provenance_original_root": true,
+  "home_source_filesystem_independently_accessed": false,
+  "candidate_root": "<LOCAL_RECEIPT>/READ_ONLY_CANDIDATE",
+  "candidate_engine_root": "<LOCAL_RECEIPT>/READ_ONLY_CANDIDATE/01_原始源码/MAIN-GEN",
+  "extracted_disk_hashes_rechecked": 5395,
+  "all_files_readonly_attribute": true,
+  "ACL_modified": false,
+  "note": "File read-only attributes, not an immutable OS sandbox; original received bytes unchanged."
+}
