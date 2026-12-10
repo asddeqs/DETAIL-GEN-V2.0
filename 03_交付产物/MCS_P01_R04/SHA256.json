@@ -1,0 +1,32 @@
+[
+  {
+    "path": "03_交付产物/MCS_P01_R04/R03_证据封存.zip",
+    "before": "ABSENT",
+    "bytes": 12862,
+    "sha256": "7375f40a68ee7f0da8aeedc2994fd861730d9c0345931def1b7b9ee2e7c746cd"
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R04/R03封存回执.json",
+    "before": "ABSENT",
+    "bytes": 1543,
+    "sha256": "9ee60ad3d20ccd24e772c03fb4fa25fcaf7ad81dd5ebf1c09dc96f15942ff7bd"
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R04/原始引擎资料交接填写表.json",
+    "before": "ABSENT",
+    "bytes": 10182,
+    "sha256": "a67c9f03b4126cdfa0cccdc29d322d2030a28a5a583d6b613a28e0d21cd49284"
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R04/原始引擎资料交接清单_R04.md",
+    "before": "ABSENT",
+    "bytes": 6460,
+    "sha256": "f8b1d776097c18e5f4b6e1007716d744002479f91149ac6ec282d551337c304f"
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R04/收件核验台账.json",
+    "before": "ABSENT",
+    "bytes": 333,
+    "sha256": "0dfcc9c2c4287eebe04e1b88403d482991caaa7bd5566580a19d203754160c22"
+  }
+]

@@ -1,0 +1,394 @@
+{
+  "document_kind": "HANDOFF_CHECKLIST_NOT_PRODUCTION_SCHEMA",
+  "status": "AWAITING_PROVIDER",
+  "new_received_files": [],
+  "runtime_root": null,
+  "provider": null,
+  "handoff_version": null,
+  "source_commit_or_backup_record": null,
+  "whole_root_manifest_sha256": null,
+  "source_files": [
+    {
+      "relative_path": "api.py",
+      "expected_reference_sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "known_status": "EXACT_ARCHIVE_COPY_AVAILABLE_BUT_RUNTIME_UNBOUND",
+      "provided_path": null,
+      "provided_version": null,
+      "provided_sha256": null,
+      "provenance": null,
+      "approval_or_owner_reference": null,
+      "receipt_verification": "NOT_RECEIVED_THIS_ROUND"
+    },
+    {
+      "relative_path": "functions.py",
+      "expected_reference_sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "known_status": "EXACT_ARCHIVE_COPY_AVAILABLE_BUT_RUNTIME_UNBOUND",
+      "provided_path": null,
+      "provided_version": null,
+      "provided_sha256": null,
+      "provenance": null,
+      "approval_or_owner_reference": null,
+      "receipt_verification": "NOT_RECEIVED_THIS_ROUND"
+    },
+    {
+      "relative_path": "modules/template_io.py",
+      "expected_reference_sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "known_status": "EXACT_ARCHIVE_COPY_AVAILABLE_BUT_RUNTIME_UNBOUND",
+      "provided_path": null,
+      "provided_version": null,
+      "provided_sha256": null,
+      "provenance": null,
+      "approval_or_owner_reference": null,
+      "receipt_verification": "NOT_RECEIVED_THIS_ROUND"
+    },
+    {
+      "relative_path": "modules/image_fill.py",
+      "expected_reference_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "known_status": "EXACT_ARCHIVE_COPY_AVAILABLE_BUT_RUNTIME_UNBOUND",
+      "provided_path": null,
+      "provided_version": null,
+      "provided_sha256": null,
+      "provenance": null,
+      "approval_or_owner_reference": null,
+      "receipt_verification": "NOT_RECEIVED_THIS_ROUND"
+    },
+    {
+      "relative_path": "modules/text_fill.py",
+      "expected_reference_sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "known_status": "EXACT_ARCHIVE_COPY_AVAILABLE_BUT_RUNTIME_UNBOUND",
+      "provided_path": null,
+      "provided_version": null,
+      "provided_sha256": null,
+      "provenance": null,
+      "approval_or_owner_reference": null,
+      "receipt_verification": "NOT_RECEIVED_THIS_ROUND"
+    },
+    {
+      "relative_path": "modules/composition.py",
+      "expected_reference_sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "known_status": "EXACT_ARCHIVE_COPY_AVAILABLE_BUT_RUNTIME_UNBOUND",
+      "provided_path": null,
+      "provided_version": null,
+      "provided_sha256": null,
+      "provenance": null,
+      "approval_or_owner_reference": null,
+      "receipt_verification": "NOT_RECEIVED_THIS_ROUND"
+    },
+    {
+      "relative_path": "modules/browser_render.py",
+      "expected_reference_sha256": "2b0aaf75314c808bea812790aba0723e020ba380021d14a4c047497a2d77dc1d",
+      "known_status": "ORIGINAL_MISSING",
+      "provided_path": null,
+      "provided_version": null,
+      "provided_sha256": null,
+      "provenance": null,
+      "approval_or_owner_reference": null,
+      "receipt_verification": "NOT_RECEIVED_THIS_ROUND"
+    },
+    {
+      "relative_path": "modules/png_output.py",
+      "expected_reference_sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "known_status": "ORIGINAL_MISSING",
+      "provided_path": null,
+      "provided_version": null,
+      "provided_sha256": null,
+      "provenance": null,
+      "approval_or_owner_reference": null,
+      "receipt_verification": "NOT_RECEIVED_THIS_ROUND"
+    }
+  ],
+  "api_fields_reference": {
+    "TemplateIdentity": [
+      {
+        "name": "logical_root",
+        "type": "str"
+      },
+      {
+        "name": "relative_path",
+        "type": "str"
+      },
+      {
+        "name": "template_version",
+        "type": "str"
+      },
+      {
+        "name": "template_sha256",
+        "type": "str"
+      },
+      {
+        "name": "object_id",
+        "type": "str"
+      }
+    ],
+    "FontSourceRef": [
+      {
+        "name": "logical_root",
+        "type": "str"
+      },
+      {
+        "name": "relative_path",
+        "type": "str"
+      }
+    ],
+    "FontBindingSource": [
+      {
+        "name": "asset_basis_ref",
+        "type": "str"
+      },
+      {
+        "name": "object_binding_basis_ref",
+        "type": "str"
+      }
+    ],
+    "FontBinding": [
+      {
+        "name": "font_object_id",
+        "type": "str"
+      },
+      {
+        "name": "font_source_ref",
+        "type": "FontSourceRef"
+      },
+      {
+        "name": "font_sha256",
+        "type": "str"
+      },
+      {
+        "name": "family",
+        "type": "str"
+      },
+      {
+        "name": "weight",
+        "type": "int"
+      },
+      {
+        "name": "face",
+        "type": "str"
+      },
+      {
+        "name": "face_index",
+        "type": "int"
+      },
+      {
+        "name": "version",
+        "type": "str"
+      },
+      {
+        "name": "trusted_source",
+        "type": "FontBindingSource"
+      }
+    ],
+    "RenderProfile": [
+      {
+        "name": "profile_id",
+        "type": "str"
+      },
+      {
+        "name": "driver_name",
+        "type": "str"
+      },
+      {
+        "name": "driver_version",
+        "type": "str"
+      },
+      {
+        "name": "browser_channel",
+        "type": "str"
+      },
+      {
+        "name": "browser_executable",
+        "type": "str"
+      },
+      {
+        "name": "browser_version",
+        "type": "str"
+      },
+      {
+        "name": "browser_sha256",
+        "type": "str"
+      },
+      {
+        "name": "width",
+        "type": "int"
+      },
+      {
+        "name": "height",
+        "type": "int"
+      },
+      {
+        "name": "device_scale_factor",
+        "type": "float"
+      },
+      {
+        "name": "zoom",
+        "type": "float"
+      },
+      {
+        "name": "locale",
+        "type": "str"
+      },
+      {
+        "name": "timezone_id",
+        "type": "str"
+      },
+      {
+        "name": "color_scheme",
+        "type": "str"
+      },
+      {
+        "name": "reduced_motion",
+        "type": "str"
+      },
+      {
+        "name": "headless",
+        "type": "bool"
+      },
+      {
+        "name": "sandbox",
+        "type": "bool"
+      },
+      {
+        "name": "network_policy",
+        "type": "str"
+      },
+      {
+        "name": "resource_policy",
+        "type": "str"
+      },
+      {
+        "name": "background_policy",
+        "type": "str"
+      },
+      {
+        "name": "pixel_format",
+        "type": "str"
+      },
+      {
+        "name": "boundary_policy",
+        "type": "str"
+      },
+      {
+        "name": "collision_policy",
+        "type": "str"
+      },
+      {
+        "name": "uncertainty_policy",
+        "type": "str"
+      },
+      {
+        "name": "stable_epsilon_svg",
+        "type": "float"
+      },
+      {
+        "name": "stable_consecutive_frames",
+        "type": "int"
+      },
+      {
+        "name": "pre_post_epsilon_svg",
+        "type": "float"
+      },
+      {
+        "name": "launch_timeout_ms",
+        "type": "int"
+      },
+      {
+        "name": "document_timeout_ms",
+        "type": "int"
+      },
+      {
+        "name": "resource_timeout_ms",
+        "type": "int"
+      },
+      {
+        "name": "stability_timeout_ms",
+        "type": "int"
+      },
+      {
+        "name": "screenshot_timeout_ms",
+        "type": "int"
+      },
+      {
+        "name": "postcheck_timeout_ms",
+        "type": "int"
+      },
+      {
+        "name": "total_timeout_ms",
+        "type": "int"
+      },
+      {
+        "name": "cleanup_timeout_ms",
+        "type": "int"
+      },
+      {
+        "name": "retry_count",
+        "type": "int"
+      }
+    ]
+  },
+  "reference_api_source": "08_迁移包_R01.zip!/assets/MAIN_V1/MAIN-GEN/api.py (read only, SHA checked)",
+  "fonts": [
+    {
+      "filename": "HarmonyOS_Sans_SC_Regular.ttf",
+      "reference_sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1"
+    },
+    {
+      "filename": "HarmonyOS_Sans_SC_Bold.ttf",
+      "reference_sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+    },
+    {
+      "filename": "LICENSE.txt",
+      "reference_sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+    }
+  ],
+  "configuration_receipts": {
+    "RenderProfile": {
+      "file": null,
+      "version": null,
+      "sha256": null,
+      "provenance": null,
+      "status": "NOT_RECEIVED_THIS_ROUND"
+    },
+    "font_bindings": {
+      "file": null,
+      "version": null,
+      "sha256": null,
+      "provenance": null,
+      "status": "NOT_RECEIVED_THIS_ROUND"
+    },
+    "root_bindings": {
+      "file": null,
+      "version": null,
+      "sha256": null,
+      "provenance": null,
+      "status": "NOT_RECEIVED_THIS_ROUND"
+    },
+    "registered_identities": {
+      "file": null,
+      "version": null,
+      "sha256": null,
+      "provenance": null,
+      "status": "NOT_RECEIVED_THIS_ROUND"
+    },
+    "approved_text_by_identity": {
+      "file": null,
+      "version": null,
+      "sha256": null,
+      "provenance": null,
+      "status": "NOT_RECEIVED_THIS_ROUND"
+    },
+    "playwright_dependency_lock": {
+      "file": null,
+      "version": null,
+      "sha256": null,
+      "provenance": null,
+      "status": "NOT_RECEIVED_THIS_ROUND"
+    },
+    "browser_and_driver_record": {
+      "file": null,
+      "version": null,
+      "sha256": null,
+      "provenance": null,
+      "status": "NOT_RECEIVED_THIS_ROUND"
+    }
+  }
+}
