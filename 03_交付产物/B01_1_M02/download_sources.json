@@ -1,0 +1,18 @@
+{
+  "python_release": "https://www.python.org/downloads/release/python-3147/",
+  "python_archive": "https://www.python.org/ftp/python/3.14.7/python-3.14.7-embed-amd64.zip",
+  "pillow_metadata": "https://pypi.org/pypi/Pillow/12.3.0/json",
+  "files": [
+    {
+      "file": "pillow-12.3.0-cp314-cp314-win_amd64.whl",
+      "bytes": 7237707,
+      "sha256": "fdafc9cce40277e0f7a0feabce0ee50dd2fa1800f3b38015e51296b5e814048d"
+    },
+    {
+      "file": "python-3.14.7-embed-amd64.zip",
+      "bytes": 12673227,
+      "sha256": "d297e5ff019966817ad8502465176139f2d3d840fa4ed84b13bed399a6ab1f15"
+    }
+  ],
+  "scope": "Independent local M02 environment; no global installation"
+}
