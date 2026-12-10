@@ -1,0 +1,138 @@
+{
+  "batch": "B01-M02",
+  "scope": "recovery and blocked readiness only; not PRE/POST acceptance",
+  "files": [
+    {
+      "file": ".gitattributes",
+      "index_sha256": "d81eaaa9543ae785fd1d9e39955c8fd983c8c5f97e4b46360e36ee3ebf578d27",
+      "bytes": 170
+    },
+    {
+      "file": ".gitignore",
+      "index_sha256": "2b249d01cb291ea85df08075985b23f5f15d44be5b8d858a9c765de1683aeca6",
+      "bytes": 541
+    },
+    {
+      "file": "02_代码骨架/src/ecommerce_visual/production/detail/m02_test_gate.py",
+      "index_sha256": "f9460db35b726b276928d59fe2d2b48daace7b6be40ef54a25ae3618043731f1",
+      "bytes": 5271
+    },
+    {
+      "file": "02_代码骨架/tests/service/test_m02_recovery.py",
+      "index_sha256": "be314b796a3f0fc33d0033d36f95bbfa8d5a08e0ccfaabd0c8bdea72ecf651b2",
+      "bytes": 2247
+    },
+    {
+      "file": "02_代码骨架/tests/service/test_m02_test_gate.py",
+      "index_sha256": "9265260a4bf2fd15b5c76db6abf36dac390f2a5b2d77531419843e86912d787c",
+      "bytes": 4319
+    },
+    {
+      "file": "02_代码骨架/tools/b01_m02_recover.py",
+      "index_sha256": "9602e392773d8230ab4e402a7c1e3894a2cf456e00b34d404df7cbf03f802a2f",
+      "bytes": 7516
+    },
+    {
+      "file": "03_交付产物/B01_M02/DETAIL-GEN_V2.0_M02集成开发报告_B01.md",
+      "index_sha256": "dfaaea7ae9c8d5121c6fbd3388a87edc07e775266fe0f3f36b2bba35880056fa",
+      "bytes": 7609
+    },
+    {
+      "file": "03_交付产物/B01_M02/environment.json",
+      "index_sha256": "df2364e380213cef2714e7e979cf089b5d71cee7aa70fadeb8b38bcf672f6f7b",
+      "bytes": 219
+    },
+    {
+      "file": "03_交付产物/B01_M02/gate.actual.json",
+      "index_sha256": "bc3ce9aed4eb900efd5e9175d05b6554ec0f787d096b5858a609d1cb8e5fc140",
+      "bytes": 15019
+    },
+    {
+      "file": "03_交付产物/B01_M02/recovery.inventory.json",
+      "index_sha256": "0ea87eb83d6fd648d8c1545c4c388868d4e2cc7d66bb8b793dc64681bb4b1004",
+      "bytes": 15931
+    },
+    {
+      "file": "03_交付产物/B01_M02/source_integrity.json",
+      "index_sha256": "b97888c99df4d426b38c6767d9e3b8e9b01eea3ba10a2d6e3c2a34bad8d7160f",
+      "bytes": 632
+    },
+    {
+      "file": "03_交付产物/B01_M02/supplemental_inventory.json",
+      "index_sha256": "a62cfb940ecf82cb7290972d28871dc00f08bcae85d219fcd5829b1088b9ea4e",
+      "bytes": 2594
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_detail_adapter.normal.txt",
+      "index_sha256": "d72470bd2827733d5c435124ee4ffab004be7e7980f9bb60ef548499fccffe79",
+      "bytes": 6773
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_detail_adapter.optimized.txt",
+      "index_sha256": "6a3d071e0080b653090cbcc5e877bb125edeb85673c9e9f5192750fe58dd8711",
+      "bytes": 6773
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_detail_api.normal.txt",
+      "index_sha256": "a26b247d86fd326795a80a5cc84c37ae215c8e1692547aecb17523b5360e003b",
+      "bytes": 8969
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_detail_api.optimized.txt",
+      "index_sha256": "62160902d8e82d31084fdc11288f2b7fe4dd2f9e63007efcd9f4ec2fa86f54fc",
+      "bytes": 8969
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_detail_functions.normal.txt",
+      "index_sha256": "4786467b45748547ac2b9dc5e5af22734b458d7d2745e8bdb787124096dd5f4b",
+      "bytes": 6883
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_detail_functions.optimized.txt",
+      "index_sha256": "a6982b039eb6653e1ccafb8a9fe609caa1ab42dcacc424651ff9dbdd6e1e9e2f",
+      "bytes": 6883
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_detail_read_model.normal.txt",
+      "index_sha256": "b9849b0bd8a25f45937774414086c8ce440ba317dd67ffc8fd1edabf1a206cf0",
+      "bytes": 3536
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_detail_read_model.optimized.txt",
+      "index_sha256": "c88fd52ccd07ddf6f96f186f14d6a53c7dc10bf81e4dfee0c482557a4ff515be",
+      "bytes": 3536
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_m02_recovery.normal.txt",
+      "index_sha256": "6f2c07adb9de3356ae0cd5c54ec6dd5db63b49f2c958c681c45c8ce0d98e380d",
+      "bytes": 578
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_m02_recovery.optimized.txt",
+      "index_sha256": "ba7c169a33a2eb1dbd448eba99050bfa6a67abf59afcf74ab90b9985e24f2f7e",
+      "bytes": 578
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_m02_test_gate.normal.txt",
+      "index_sha256": "6323e13a5ed2c9fafae148a8200babdfea54dd2d042a30d2f18fc416f3e27ccf",
+      "bytes": 1052
+    },
+    {
+      "file": "03_交付产物/B01_M02/test_m02_test_gate.optimized.txt",
+      "index_sha256": "43ce2feadfe376c4b5fd2860c5ffd6a4c00ba6ab4788696e28e3c151b46e6b55",
+      "bytes": 1052
+    },
+    {
+      "file": "03_交付产物/B01_M02/tests.normal.json",
+      "index_sha256": "8b5f86663e4bc14b6c62e62b18a867aa1dc529eba1eff826a6ee2da4d4b2eaed",
+      "bytes": 640
+    },
+    {
+      "file": "03_交付产物/B01_M02/tests.optimized.json",
+      "index_sha256": "8b5f86663e4bc14b6c62e62b18a867aa1dc529eba1eff826a6ee2da4d4b2eaed",
+      "bytes": 640
+    }
+  ],
+  "sensitive_pattern_findings": [],
+  "review": "self-reviewed; no formal production approval"
+}

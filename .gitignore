@@ -29,3 +29,6 @@ env/
 # Temporary files
 *.tmp
 *.log.tmp
+
+# B01: machine-local recovery copies, original-byte backups and device paths.
+03_交付产物/B01_M02/local/

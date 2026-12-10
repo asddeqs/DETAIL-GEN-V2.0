@@ -1,0 +1,8 @@
+{
+  "python": "3.12.10",
+  "python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+  "pillow": "13.0.0",
+  "platform": "Windows",
+  "bytecode_disabled": true,
+  "generation_enabled": false
+}

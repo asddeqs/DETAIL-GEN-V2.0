@@ -1,0 +1,50 @@
+[
+  {
+    "member": "portable_review/V1_DATA/02-全局资产与数据/02-统一资产索引/asset_registry_schema.json",
+    "source_sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+    "package_sha256": "4034fbcf37b0ed34c88360185e04d6b00f390721640ab7c545eee3081afdfeee",
+    "copy_status": "SANITIZED_DERIVATIVE",
+    "runtime_authorized": false,
+    "local_copy": "local/supplemental/0/asset_registry_schema.json"
+  },
+  {
+    "member": "assets/V1_DATA/05-Prompt引擎/执行检查/scene_gate.py",
+    "source_sha256": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4",
+    "package_sha256": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4",
+    "copy_status": "EXACT_COPY",
+    "runtime_authorized": false,
+    "local_copy": "local/supplemental/1/scene_gate.py"
+  },
+  {
+    "member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/docs/PRD_PREFILL_VALIDATION.md",
+    "source_sha256": "f7aec4f3bff11554699c4650b74544f4ea54f565d1696777a56fc1ed01e0e691",
+    "package_sha256": "f7aec4f3bff11554699c4650b74544f4ea54f565d1696777a56fc1ed01e0e691",
+    "copy_status": "EXACT_COPY",
+    "runtime_authorized": false,
+    "local_copy": "local/supplemental/2/PRD_PREFILL_VALIDATION.md"
+  },
+  {
+    "member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/scripts/PrdPrefill.Common.ps1",
+    "source_sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+    "package_sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+    "copy_status": "EXACT_COPY",
+    "runtime_authorized": false,
+    "local_copy": "local/supplemental/3/PrdPrefill.Common.ps1"
+  },
+  {
+    "member": "portable_review/V2/03_交付产物/20261209_DETAIL_02D-3B前置环境准备_R01/05_测试Fixtures清单_R01.json",
+    "source_sha256": "d6cf67b226c21662bb0f2c40b66391fd819a5e71037903ea66fead3a693e877f",
+    "package_sha256": "301f0054391621e25789096c989fbc64f50024313e787f5730962dc54694845f",
+    "copy_status": "SANITIZED_DERIVATIVE",
+    "runtime_authorized": false,
+    "local_copy": "local/supplemental/4/05_测试Fixtures清单_R01.json"
+  },
+  {
+    "member": "portable_review/V2/03_交付产物/20261209_DETAIL_02D-3B前置环境准备_R03/06_运行副本SHA核验_R02.json",
+    "source_sha256": "c8f1633a41e1ca4daf92a59c0b1f651908d02da92bbe444efed56e0db2a9ae7c",
+    "package_sha256": "a9410fe86443d0824ff4f467acff38b023fe01282e0bf440b93d541919bf3b27",
+    "copy_status": "SANITIZED_DERIVATIVE",
+    "runtime_authorized": false,
+    "local_copy": "local/supplemental/5/06_运行副本SHA核验_R02.json"
+  }
+]
