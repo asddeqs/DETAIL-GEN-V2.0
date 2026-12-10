@@ -1,0 +1,310 @@
+{
+  "source_commit": "2deb8837385c5b244d0f83bcc973f3859c5e4552",
+  "prep_branch_base": "743ee2de4b60c8e02166c43a5780905e7f2bf6bf",
+  "identity_source": "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py",
+  "actual_functions": [
+    {
+      "name": "_required",
+      "line": 19,
+      "signature": "def _required(value, name):"
+    },
+    {
+      "name": "validate_batch",
+      "line": 54,
+      "signature": "def validate_batch(identities):"
+    },
+    {
+      "name": "_encode",
+      "line": 68,
+      "signature": "def _encode(value):"
+    },
+    {
+      "name": "freeze_candidate",
+      "line": 92,
+      "signature": "def freeze_candidate(identity, inputs):"
+    },
+    {
+      "name": "verify_return_identity",
+      "line": 106,
+      "signature": "def verify_return_identity(frozen, returned):"
+    }
+  ],
+  "r03_scheduler": {
+    "status": "INTERFACE_UNRESOLVED",
+    "signature": null,
+    "scope": "current V2 related production/adapters code and indexed migration entry names; no working scheduler entry bound",
+    "do_not_infer_absent_everywhere": true
+  },
+  "carousel": [
+    {
+      "slot": "CAR-01",
+      "historical_alias": "CAROUSEL-01",
+      "template": {
+        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-01.svg",
+        "sha256": "1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2",
+        "version": "G1-03-R01",
+        "status": "READY_FOR_REVIEW",
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "objects": [
+          "mg-car-01-photo",
+          "mg-car-01-headline",
+          "mg-car-01-subline",
+          "mg-car-01-canvas-logo"
+        ]
+      },
+      "business_brief": {
+        "source": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-01/BUSINESS_BRIEF.md",
+        "rows": [
+          "| 图片业务目标 | 材质与内里暖护的视觉表达，显示自然穿戴及真实可见织物 | [PRD] L672–692；[CAR-01_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
+          "| 场景要求 | 暖米色客厅/窗边；与CAR-04区别机位、道具和动作。 | [PRD] L672–692；[CAR-01_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
+        ]
+      },
+      "historical_inputs": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/scene_input.json",
+        "product_id": "HX57",
+        "task_id": "HX57_GLOBAL_VISUAL_R01_TECH",
+        "run_id": null,
+        "page_id": "CAROUSEL-01",
+        "scene_binding": {
+          "policy_path": "11-全局前置约束/11_全局场景约束.json",
+          "policy_version": "1.0.0",
+          "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+          "applicable": true,
+          "scene_kind": "LIFESTYLE",
+          "scene_id": "HX57_HOME",
+          "audience_id": "ADULT_HOME",
+          "audience_description": "成年女性居家穿戴",
+          "place": "米白沙发旁窗光客厅",
+          "activity": "轮播：同样成年女性居家穿搭，沙发坐姿侧面近景，从大腿至脚踝取景，一膝佩戴本品，自然弯膝约110度，完整表现侧前方织纹和上下收口。产品高度约画面55%。",
+          "objects": [
+            {
+              "object_id": "sofa",
+              "name": "米白沙发",
+              "category": "FURNITURE",
+              "quantity": 1,
+              "purpose": "居家休息",
+              "placement": "人物身后"
+            }
+          ],
+          "marker_ids": [
+            "sofa"
+          ],
+          "identity_explanation": "沙发体现居家休息使用情境"
+        },
+        "prompt_sha256": "24fd3de3606835ff46bda94ac741c5c909d2868724d1f4d6f71fa95c08b554ba"
+      },
+      "request": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/actual_request.json",
+        "fields": [
+          "prompt",
+          "referenced_image_paths",
+          "transparent_background"
+        ],
+        "reference_count": 5
+      },
+      "qa_expected": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/visual_QA_expected.json",
+        "plan_state": "待确认",
+        "generation_authorized": false,
+        "formal_release": false
+      }
+    },
+    {
+      "slot": "CAR-02",
+      "historical_alias": "CAROUSEL-02",
+      "template": {
+        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-02.svg",
+        "sha256": "2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b",
+        "version": "G1-03-R01",
+        "status": "READY_FOR_REVIEW",
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "objects": [
+          "mg-car-02-photo",
+          "mg-car-02-headline",
+          "mg-car-02-subline",
+          "mg-car-02-canvas-logo"
+        ]
+      },
+      "business_brief": {
+        "source": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-02/BUSINESS_BRIEF.md",
+        "rows": [
+          "| 图片业务目标 | PRD候选为床边双膝覆盖范围；旧SPEC候选为局部结构展示，目标待裁决 | [PRD] L694–714；[CAR-02_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
+          "| 场景要求 | PRD：卧室床边、米白织物、浅木床头；旧SPEC为未定商品展示背景，二者不自动合并。 | [PRD] L694–714；[CAR-02_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
+        ]
+      },
+      "historical_inputs": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/scene_input.json",
+        "product_id": "HX57",
+        "task_id": "HX57_GLOBAL_VISUAL_R01_TECH",
+        "run_id": null,
+        "page_id": "CAROUSEL-02",
+        "scene_binding": {
+          "policy_path": "11-全局前置约束/11_全局场景约束.json",
+          "policy_version": "1.0.0",
+          "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+          "applicable": false,
+          "scene_kind": "STRUCTURE",
+          "non_applicable_reason": "独立商品摄影，无生活场景",
+          "objects": [],
+          "marker_ids": []
+        },
+        "prompt_sha256": "90f5c3bb54458b07d37694b0f68dade6a4cd74da338e3e4292b8bb077d680120"
+      },
+      "request": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/actual_request.json",
+        "fields": [
+          "prompt",
+          "referenced_image_paths",
+          "transparent_background"
+        ],
+        "reference_count": 5
+      },
+      "qa_expected": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/visual_QA_expected.json",
+        "plan_state": "待确认",
+        "generation_authorized": false,
+        "formal_release": false
+      }
+    },
+    {
+      "slot": "CAR-03",
+      "historical_alias": "CAROUSEL-03",
+      "template": {
+        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-03.svg",
+        "sha256": "a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf",
+        "version": "G1-03-R01",
+        "status": "READY_FOR_REVIEW",
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "objects": [
+          "mg-car-03-photo",
+          "mg-car-03-headline",
+          "mg-car-03-subline",
+          "mg-car-03-canvas-logo"
+        ]
+      },
+      "business_brief": {
+        "source": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-03/BUSINESS_BRIEF.md",
+        "rows": [
+          "| 图片业务目标 | 自然活动中的视觉贴合关系，与静态坐姿图形成动作差异 | [PRD] L716–736；[CAR-03_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
+          "| 场景要求 | 居家活动区，浅木、暖灰褐；边几/收纳篮少量可选。 | [PRD] L716–736；[CAR-03_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
+        ]
+      },
+      "historical_inputs": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/scene_input.json",
+        "product_id": "HX57",
+        "task_id": "HX57_GLOBAL_VISUAL_R01_TECH",
+        "run_id": null,
+        "page_id": "CAROUSEL-03",
+        "scene_binding": {
+          "policy_path": "11-全局前置约束/11_全局场景约束.json",
+          "policy_version": "1.0.0",
+          "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+          "applicable": true,
+          "scene_kind": "LIFESTYLE",
+          "scene_id": "HX57_HOME",
+          "audience_id": "ADULT_HOME",
+          "audience_description": "成年女性居家穿戴",
+          "place": "米白沙发旁窗光客厅",
+          "activity": "轮播：成年女性肩下局部在米白沙发上阅读一本打开的书，奶油白长袖和浅灰短裤，腿自然弯曲，一膝佩戴本品，光线柔和。借主图构图参考的阅读关系，但不要俯拍使产品缩短，不要复制被褥、绿沙发、杯子或其他杂物。商品是焦点，完整可见。",
+          "objects": [
+            {
+              "object_id": "sofa",
+              "name": "米白沙发",
+              "category": "FURNITURE",
+              "quantity": 1,
+              "purpose": "居家休息",
+              "placement": "人物身后"
+            },
+            {
+              "object_id": "book",
+              "name": "打开的书",
+              "category": "PROP",
+              "quantity": 1,
+              "purpose": "阅读",
+              "placement": "人物手中"
+            }
+          ],
+          "marker_ids": [
+            "sofa"
+          ],
+          "identity_explanation": "沙发体现居家休息使用情境"
+        },
+        "prompt_sha256": "f7e9a9b2989f9ad217b678f858432ec39909c414e5b28ea829452b982fbfd08b"
+      },
+      "request": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/actual_request.json",
+        "fields": [
+          "prompt",
+          "referenced_image_paths",
+          "transparent_background"
+        ],
+        "reference_count": 5
+      },
+      "qa_expected": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/visual_QA_expected.json",
+        "plan_state": "待确认",
+        "generation_authorized": false,
+        "formal_release": false
+      }
+    },
+    {
+      "slot": "CAR-04",
+      "historical_alias": "CAROUSEL-04",
+      "template": {
+        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-04.svg",
+        "sha256": "bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203",
+        "version": "G1-03-R01",
+        "status": "READY_FOR_REVIEW",
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "objects": [
+          "mg-car-04-photo",
+          "mg-car-04-headline",
+          "mg-car-04-subline",
+          "mg-car-04-canvas-logo"
+        ]
+      },
+      "business_brief": {
+        "source": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-04/BUSINESS_BRIEF.md",
+        "rows": [
+          "| 图片业务目标 | 阅读休息情境下的自然穿着与舒适视觉感受 | [PRD] L738–758；[CAR-04_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
+          "| 场景要求 | 客厅窗边，暖灰褐家具、浅木柔影；书、茶杯、披毯可选，区别CAR-01。 | [PRD] L738–758；[CAR-04_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
+        ]
+      },
+      "historical_inputs": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/scene_input.json",
+        "product_id": "HX57",
+        "task_id": "HX57_GLOBAL_VISUAL_R01_TECH",
+        "run_id": null,
+        "page_id": "CAROUSEL-04",
+        "scene_binding": {
+          "policy_path": "11-全局前置约束/11_全局场景约束.json",
+          "policy_version": "1.0.0",
+          "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+          "applicable": false,
+          "scene_kind": "STRUCTURE",
+          "non_applicable_reason": "独立商品摄影，无生活场景",
+          "objects": [],
+          "marker_ids": []
+        },
+        "prompt_sha256": "b00fa3d22705f1b97fab3eb23692a476d805d76c9a9e41b4fd24c4645548f561"
+      },
+      "request": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/actual_request.json",
+        "fields": [
+          "prompt",
+          "referenced_image_paths",
+          "transparent_background"
+        ],
+        "reference_count": 5
+      },
+      "qa_expected": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/visual_QA_expected.json",
+        "plan_state": "待确认",
+        "generation_authorized": false,
+        "formal_release": false
+      }
+    }
+  ],
+  "tests_run": false,
+  "generation_run": false
+}
