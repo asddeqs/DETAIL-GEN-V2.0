@@ -1,0 +1,270 @@
+[
+  {
+    "product": "HX28",
+    "target_concept": "product_id",
+    "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/product.json",
+    "source_sha256": "a616c8610ab76807bd31dfb3a7602077bd4d88011ca06945fa0a325f86fc67ef",
+    "field_pointer_example": "/product_id",
+    "version": {
+      "status": "SCOPED_USER_CONFIRMED_FIELDS",
+      "formal_release": false
+    },
+    "recorded_example": "HX28",
+    "validation_rule": "SCOPED_PRODUCT_ID; join via reviewed source binding, not SKU prefix",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "sku_id",
+    "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/SKU规格矩阵.json",
+    "source_sha256": "6aaccbd6931f0c95913522b77b97edd17d30737361aa3c1f1223b2763998b760",
+    "field_pointer_example": "/0/sku_id",
+    "version": {},
+    "recorded_example": "HX28-BLUE-S-1PC",
+    "validation_rule": "LOCAL_PLANNING_ID_NOT_MERCHANT_CODE",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "sku_name",
+    "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/SKU规格矩阵.json",
+    "source_sha256": "6aaccbd6931f0c95913522b77b97edd17d30737361aa3c1f1223b2763998b760",
+    "field_pointer_example": "/0/label",
+    "version": {},
+    "recorded_example": "蓝色｜S码｜单只装",
+    "validation_rule": "DISPLAY_LABEL_NOT_FORMAL_NAME",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "color",
+    "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/SKU规格矩阵.json",
+    "source_sha256": "6aaccbd6931f0c95913522b77b97edd17d30737361aa3c1f1223b2763998b760",
+    "field_pointer_example": "/0/color",
+    "version": {},
+    "recorded_example": "蓝色",
+    "validation_rule": "CROSS_CHECK master /sales_color and authority /prior_confirmations/color",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "size",
+    "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/SKU规格矩阵.json",
+    "source_sha256": "6aaccbd6931f0c95913522b77b97edd17d30737361aa3c1f1223b2763998b760",
+    "field_pointer_example": "/0/size",
+    "version": {},
+    "recorded_example": "S",
+    "validation_rule": "SIZE_LABEL_ONLY; cross-check master /sizes",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "package_type",
+    "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/SKU规格矩阵.json",
+    "source_sha256": "6aaccbd6931f0c95913522b77b97edd17d30737361aa3c1f1223b2763998b760",
+    "field_pointer_example": "/0/pack",
+    "version": {},
+    "recorded_example": "单只装",
+    "validation_rule": "CROSS_CHECK master /packs/0/name and authority packs",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "package_quantity",
+    "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/SKU规格矩阵.json",
+    "source_sha256": "6aaccbd6931f0c95913522b77b97edd17d30737361aa3c1f1223b2763998b760",
+    "field_pointer_example": "/0/quantity",
+    "version": {},
+    "recorded_example": 1,
+    "validation_rule": "CROSS_CHECK master /packs/0/quantity; no inference from image",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "unit",
+    "Ref": null,
+    "source_sha256": null,
+    "field_pointer_example": null,
+    "version": null,
+    "recorded_example": null,
+    "validation_rule": "NO_STANDALONE_UNIT_FIELD; semantic mapping requires approved source label interpretation",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "specification",
+    "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/SKU规格矩阵.json",
+    "source_sha256": "6aaccbd6931f0c95913522b77b97edd17d30737361aa3c1f1223b2763998b760",
+    "field_pointer_example": "/0/label",
+    "version": {},
+    "recorded_example": "蓝色｜S码｜单只装",
+    "validation_rule": "REUSE_EXISTING_LABEL; not new sales status",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "sale_status",
+    "Ref": null,
+    "source_sha256": null,
+    "field_pointer_example": null,
+    "version": null,
+    "recorded_example": null,
+    "validation_rule": "ABSENT; formal_release is not sale_status",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX28",
+    "target_concept": "source_ref",
+    "mapping": "Read-time provenance wrapper from exact Ref/SHA/version/pointer; do not add fields to authoritative Schema",
+    "authoritative_value": null
+  },
+  {
+    "product": "HX28",
+    "target_concept": "source_sha256",
+    "mapping": "Read-time provenance wrapper from exact Ref/SHA/version/pointer; do not add fields to authoritative Schema",
+    "authoritative_value": null
+  },
+  {
+    "product": "HX57",
+    "target_concept": "product_id",
+    "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/01_商品主档/product.json",
+    "source_sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65",
+    "field_pointer_example": "/product_id",
+    "version": {
+      "registered_at": "2026-12-03T10:59:39+08:00",
+      "formal_release": false
+    },
+    "recorded_example": "HX57",
+    "validation_rule": "NESTED_SKUS_UNDER_SAME_MASTER",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "sku_id",
+    "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/01_商品主档/product.json",
+    "source_sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65",
+    "field_pointer_example": "/skus/0/sku_id",
+    "version": {
+      "registered_at": "2026-12-03T10:59:39+08:00",
+      "formal_release": false
+    },
+    "recorded_example": "HX57-S-1PC",
+    "validation_rule": "EXPLICIT_FIELD; do not parse suffix for facts",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "sku_name",
+    "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/01_商品主档/product.json",
+    "source_sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65",
+    "field_pointer_example": "/skus/0/display_name",
+    "version": {
+      "registered_at": "2026-12-03T10:59:39+08:00",
+      "formal_release": false
+    },
+    "recorded_example": "S码｜单只装",
+    "validation_rule": "DISPLAY_LABEL",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "color",
+    "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/01_商品主档/product.json",
+    "source_sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65",
+    "field_pointer_example": "/skus/0/color",
+    "version": {
+      "registered_at": "2026-12-03T10:59:39+08:00",
+      "formal_release": false
+    },
+    "recorded_example": "实拍深色主体＋浅粉双条纹；正式色名待定",
+    "validation_rule": "VISUAL_DESCRIPTION_ONLY; /color_label_status forbids treating as new sales color",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "size",
+    "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/01_商品主档/product.json",
+    "source_sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65",
+    "field_pointer_example": "/skus/0/size",
+    "version": {
+      "registered_at": "2026-12-03T10:59:39+08:00",
+      "formal_release": false
+    },
+    "recorded_example": "S",
+    "validation_rule": "SIZE_LABEL_ONLY",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "package_type",
+    "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/00_来源与登记/本次用户要求.json",
+    "source_sha256": "b5c302b8202d1d54efaee4853d5ec78025981e3f3334277a5cbe38b5c0fd123e",
+    "field_pointer_example": "/follow_up",
+    "version": {},
+    "recorded_example": "单只装和一对装都有",
+    "validation_rule": "USER_SOURCE_TEXT; per-row mapping via approved display_name interpretation, not filename",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "package_quantity",
+    "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/01_商品主档/product.json",
+    "source_sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65",
+    "field_pointer_example": "/skus/0/piece_count",
+    "version": {
+      "registered_at": "2026-12-03T10:59:39+08:00",
+      "formal_release": false
+    },
+    "recorded_example": 1,
+    "validation_rule": "EXPLICIT_COUNT; do not parse sku_id",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "unit",
+    "Ref": null,
+    "source_sha256": null,
+    "field_pointer_example": null,
+    "version": null,
+    "recorded_example": null,
+    "validation_rule": "NO_UNIT_FIELD; display_name/confirmed pack wording only",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "specification",
+    "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/01_商品主档/product.json",
+    "source_sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65",
+    "field_pointer_example": "/skus/0/display_name",
+    "version": {
+      "registered_at": "2026-12-03T10:59:39+08:00",
+      "formal_release": false
+    },
+    "recorded_example": "S码｜单只装",
+    "validation_rule": "EXISTING_LABEL",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "sale_status",
+    "Ref": null,
+    "source_sha256": null,
+    "field_pointer_example": null,
+    "version": null,
+    "recorded_example": null,
+    "validation_rule": "ABSENT; generation_status/formal_release do not supply it",
+    "note": "Example index 0 only; applies by exact row lookup to the six source records, not an operational duplicate master"
+  },
+  {
+    "product": "HX57",
+    "target_concept": "source_ref",
+    "mapping": "Read-time provenance wrapper from exact Ref/SHA/version/pointer; do not add fields to authoritative Schema",
+    "authoritative_value": null
+  },
+  {
+    "product": "HX57",
+    "target_concept": "source_sha256",
+    "mapping": "Read-time provenance wrapper from exact Ref/SHA/version/pointer; do not add fields to authoritative Schema",
+    "authoritative_value": null
+  }
+]

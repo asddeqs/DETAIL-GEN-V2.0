@@ -1,0 +1,26 @@
+[
+  {
+    "path": "03_交付产物/MCS_P04_R01/SKU事实字段映射表.json",
+    "before": "ABSENT",
+    "sha256": "f2920f4ed452b9fbf10c6e54a0e2075b6c37ad0a657d70fa6d68775d02173539",
+    "bytes": 12967
+  },
+  {
+    "path": "03_交付产物/MCS_P04_R01/SKU事实读取与规格绑定开发准备.md",
+    "before": "ABSENT",
+    "sha256": "1bc71260b4adfc26d14113d0af628329cd55e87f0791716a0ad711e4171d4532",
+    "bytes": 15683
+  },
+  {
+    "path": "03_交付产物/MCS_P04_R01/SKU错误拦截矩阵.json",
+    "before": "ABSENT",
+    "sha256": "009eaf393466e8131e717556943727f4c070cfc0721fe3c64170ab56e73086e8",
+    "bytes": 3793
+  },
+  {
+    "path": "03_交付产物/MCS_P04_R01/真实来源与读取接口证据.json",
+    "before": "ABSENT",
+    "sha256": "25ca394461ebe4b117bd41678b8f2982f77576433e15998f1f1ccb86db8cc101",
+    "bytes": 12686
+  }
+]

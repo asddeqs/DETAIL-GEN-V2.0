@@ -1,0 +1,101 @@
+{
+  "status": "CANDIDATE_DESIGN_NOT_IMPLEMENTED",
+  "existing_narrow_codes": [
+    "IDENTITY_MISSING",
+    "SKU_BINDING_INVALID",
+    "PRODUCT_ID_REQUIRED",
+    "PRODUCT_ID_CONFLICT",
+    "PRODUCT_SKU_TYPE",
+    "FIELD_APPROVAL_SKU",
+    "FIELD_SOURCE_SKU",
+    "FIELD_SOURCE_PRODUCT",
+    "FIELD_SOURCE_UNIT",
+    "FIELD_SOURCE_VALUE"
+  ],
+  "rules": [
+    {
+      "code": "SKU_ID_MISSING",
+      "existing_comparison": "TaskIdentity/TaskError已有IDENTITY_MISSING语义；领域包装保留原code，是否增加别名待批",
+      "trigger": "sku_id absent/blank",
+      "action": "阻断该SKU，不生成身份"
+    },
+    {
+      "code": "SKU_NOT_FOUND",
+      "existing_comparison": "新增候选；当前无完整SKU lookup",
+      "trigger": "exact authorized lookup absent",
+      "action": "不按SKU前缀猜商品"
+    },
+    {
+      "code": "SKU_PRODUCT_MISMATCH",
+      "existing_comparison": "新增候选；与FIELD_SOURCE_PRODUCT语义对照，不改DETAIL错误",
+      "trigger": "known SKU owner differs",
+      "action": "拒绝任务绑定"
+    },
+    {
+      "code": "SKU_DUPLICATE",
+      "existing_comparison": "新增候选；validate_batch只管任务批次，不覆盖SKU主档唯一性",
+      "trigger": "same exact SKU identity repeated/conflicting",
+      "action": "拒绝主档歧义"
+    },
+    {
+      "code": "SKU_COLOR_UNVERIFIED",
+      "existing_comparison": "新增候选",
+      "trigger": "missing/unconfirmed/visual-only color for required sales-color use",
+      "action": "保留视觉描述但不填正式色名"
+    },
+    {
+      "code": "SKU_SIZE_UNVERIFIED",
+      "existing_comparison": "新增候选",
+      "trigger": "size label absent/unconfirmed",
+      "action": "不能补实测长宽或腿围"
+    },
+    {
+      "code": "SKU_PACKAGE_TYPE_UNVERIFIED",
+      "existing_comparison": "新增候选",
+      "trigger": "pack type absent or unspecified",
+      "action": "不能由数量或图片自动推类型"
+    },
+    {
+      "code": "SKU_PACKAGE_QUANTITY_UNVERIFIED",
+      "existing_comparison": "新增候选",
+      "trigger": "count absent/nonpositive/noninteger/bool",
+      "action": "只接受来源明确且类型有效的数量"
+    },
+    {
+      "code": "SKU_FACT_CONFLICT",
+      "existing_comparison": "新增候选；已有FIELD_SOURCE_VALUE应保留原错误依据",
+      "trigger": "different authoritative facts disagree",
+      "action": "保留双方Ref/SHA/指针，不自动选最新"
+    },
+    {
+      "code": "SKU_SOURCE_UNAUTHORIZED",
+      "existing_comparison": "新增候选；保留审批机制原拒绝原因",
+      "trigger": "scope disallows present usage",
+      "action": "SHA匹配不替代授权"
+    },
+    {
+      "code": "SKU_SOURCE_SHA_MISMATCH",
+      "existing_comparison": "新增候选；底层校验错保留原code",
+      "trigger": "source bytes mismatch pinned SHA",
+      "action": "解析或冻结前阻断"
+    },
+    {
+      "code": "SKU_UNIT_UNVERIFIED",
+      "existing_comparison": "附加候选，是否启用随用途合同裁决",
+      "trigger": "source unit/approved textual semantics absent",
+      "action": "不静默填只/对"
+    },
+    {
+      "code": "SKU_PACKAGE_FACT_CONFLICT",
+      "existing_comparison": "可并入SKU_FACT_CONFLICT，避免多建码",
+      "trigger": "pack type/count/unit tuple contradicts",
+      "action": "不能全局用2推一对"
+    },
+    {
+      "code": "SOURCE_UNRESOLVED",
+      "existing_comparison": "来源准入状态，非伪造现有运行返回",
+      "trigger": "company authoritative master/ID namespace/source binding not accepted",
+      "action": "只允许准备证据，不进入正式SKU生产"
+    }
+  ]
+}

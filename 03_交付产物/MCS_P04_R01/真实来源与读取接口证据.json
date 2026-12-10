@@ -1,0 +1,263 @@
+{
+  "company_base_commit": "bec8634e179864cb09b2ce0c6ec3a7ebacd0cee7",
+  "status": "SCOPED_FACT_SOURCES_TRACED; CURRENT_PRODUCTION_SOURCE_UNRESOLVED",
+  "sources": {
+    "HX28_MASTER": {
+      "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/product.json",
+      "source_sha256": "a616c8610ab76807bd31dfb3a7602077bd4d88011ca06945fa0a325f86fc67ef",
+      "version_fields": {
+        "status": "SCOPED_USER_CONFIRMED_FIELDS",
+        "formal_release": false
+      },
+      "version_note": "Version not invented where absent; R01/R02 in path are provenance, not production approval.",
+      "copy_kind": "EXACT_COPY_AS_PACKAGED"
+    },
+    "HX28_SKUS": {
+      "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/SKU规格矩阵.json",
+      "source_sha256": "6aaccbd6931f0c95913522b77b97edd17d30737361aa3c1f1223b2763998b760",
+      "version_fields": {},
+      "version_note": "Version not invented where absent; R01/R02 in path are provenance, not production approval.",
+      "copy_kind": "EXACT_COPY_AS_PACKAGED"
+    },
+    "HX28_AUTH": {
+      "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json",
+      "source_sha256": "ac87f5d339032db2a6f262842b25d705945b11c5d2538df0b670d99e4c5854fa",
+      "version_fields": {
+        "date": "2026-12-03",
+        "formal_release": false
+      },
+      "version_note": "Version not invented where absent; R01/R02 in path are provenance, not production approval.",
+      "copy_kind": "EXACT_COPY_AS_PACKAGED"
+    },
+    "K66_MASTER": {
+      "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/03-商品资料/K66/01_商品主档/用户需求与SKU登记_R01.json",
+      "source_sha256": "9c7b16e89d7c35c4b4103d7cc68ed21798f1e5b833e473787c5fbdb60bfbe337",
+      "version_fields": {},
+      "version_note": "Version not invented where absent; R01/R02 in path are provenance, not production approval.",
+      "copy_kind": "EXACT_COPY_AS_PACKAGED"
+    },
+    "HX57_MASTER": {
+      "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/01_商品主档/product.json",
+      "source_sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65",
+      "version_fields": {
+        "registered_at": "2026-12-03T10:59:39+08:00",
+        "formal_release": false
+      },
+      "version_note": "Version not invented where absent; R01/R02 in path are provenance, not production approval.",
+      "copy_kind": "EXACT_COPY_AS_PACKAGED"
+    },
+    "HX57_AUTH": {
+      "Ref": "08_迁移包_R01.zip!/assets/F_PRODUCT_LIBRARY/商品资料/HX57/00_来源与登记/本次用户要求.json",
+      "source_sha256": "b5c302b8202d1d54efaee4853d5ec78025981e3f3334277a5cbe38b5c0fd123e",
+      "version_fields": {},
+      "version_note": "Version not invented where absent; R01/R02 in path are provenance, not production approval.",
+      "copy_kind": "EXACT_COPY_AS_PACKAGED"
+    },
+    "TMT_MASTER": {
+      "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/03-商品资料/TMT保暖护膝/01_商品主档/product.json",
+      "source_sha256": "ab317d187b5346a0f662f7126914676149a068cc9ffc58836553ca13adcf12c3",
+      "version_fields": {
+        "product_status": "DRAFT"
+      },
+      "version_note": "Version not invented where absent; R01/R02 in path are provenance, not production approval.",
+      "copy_kind": "EXACT_COPY_AS_PACKAGED"
+    },
+    "RECO_MASTER": {
+      "Ref": "08_迁移包_R01.zip!/assets/V1_DATA/03-商品资料/TMT_RECO/01_商品主档/product.json",
+      "source_sha256": "37b2213c5db07954d01ccb26546998b6c5fd7d64bd59991778b0ea22c6eeb8e9",
+      "version_fields": {
+        "product_status": "PENDING_CONFIRMATION"
+      },
+      "version_note": "Version not invented where absent; R01/R02 in path are provenance, not production approval.",
+      "copy_kind": "EXACT_COPY_AS_PACKAGED"
+    },
+    "REGISTRY_REVIEW": {
+      "Ref": "08_迁移包_R01.zip!/portable_review/V1_DATA/02-全局资产与数据/02-统一资产索引/asset_registry.json",
+      "source_sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca",
+      "version_fields": {
+        "schema_version": "1.0"
+      },
+      "version_note": "Version not invented where absent; R01/R02 in path are provenance, not production approval.",
+      "copy_kind": "SANITIZED_DERIVATIVE_REVIEW_ONLY"
+    }
+  },
+  "registry_observation": {
+    "assets": 577,
+    "nonempty_sku_id_count": 0,
+    "review_only": true,
+    "HX28_related_scope_and_sha": [
+      {
+        "asset_id": "AST-168c62b3-7636-4b9d-8742-598788bfba94",
+        "product_id": "HX28",
+        "sku_id": null,
+        "relative_path": "02-全局资产与数据/05-全局素材库/04-产品约束/HX28/02_产品约束/current/HX28_CONSTRAINT_R02.json",
+        "registry_sha256": "753111cce43086f1bc65ca3b7f48072473ae380f6b814cbf86a725a2f5111529",
+        "actual_bytes_match": true,
+        "status": "APPROVED_SCOPE",
+        "usage_permission": "ALLOW_SCOPE",
+        "version": "GLOBAL_LIBRARY_R02",
+        "approval_source": "02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json",
+        "usage_scope": [
+          "仅HX28主图1张、轮播4张、SKU2张的原始参考及产品约束"
+        ],
+        "usage_restrictions": [
+          "只在本次HX28资料和七图策划范围内使用；不作为新成图验收或商品性能证据",
+          "六个销售组合不增加图片总数；不得输入已生成图片作参考"
+        ]
+      },
+      {
+        "asset_id": "AST-f060f8ff-03ef-465e-8b3b-34bfa3d161f4",
+        "product_id": "HX28",
+        "sku_id": null,
+        "relative_path": "02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/product.json",
+        "registry_sha256": "a616c8610ab76807bd31dfb3a7602077bd4d88011ca06945fa0a325f86fc67ef",
+        "actual_bytes_match": true,
+        "status": "APPROVED_SCOPE",
+        "usage_permission": "ALLOW_SCOPE",
+        "version": "GLOBAL_LIBRARY_R02",
+        "approval_source": "02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json",
+        "usage_scope": [
+          "仅HX28主图1张、轮播4张、SKU2张的原始参考及产品约束"
+        ],
+        "usage_restrictions": [
+          "只在本次HX28资料和七图策划范围内使用；不作为新成图验收或商品性能证据",
+          "六个销售组合不增加图片总数；不得输入已生成图片作参考"
+        ]
+      },
+      {
+        "asset_id": "AST-c09d89e3-7715-40dd-ac2c-3adc5ac85a3b",
+        "product_id": "HX28",
+        "sku_id": null,
+        "relative_path": "02-全局资产与数据/05-全局素材库/04-产品约束/HX28/01_商品主档/SKU规格矩阵.json",
+        "registry_sha256": "6aaccbd6931f0c95913522b77b97edd17d30737361aa3c1f1223b2763998b760",
+        "actual_bytes_match": true,
+        "status": "APPROVED_SCOPE",
+        "usage_permission": "ALLOW_SCOPE",
+        "version": "GLOBAL_LIBRARY_R02",
+        "approval_source": "02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json",
+        "usage_scope": [
+          "仅HX28主图1张、轮播4张、SKU2张的原始参考及产品约束"
+        ],
+        "usage_restrictions": [
+          "只在本次HX28资料和七图策划范围内使用；不作为新成图验收或商品性能证据",
+          "六个销售组合不增加图片总数；不得输入已生成图片作参考"
+        ]
+      }
+    ]
+  },
+  "actual_code_interfaces": [
+    {
+      "Ref": "08_迁移包_R01.zip!/assets/DETAIL_V1/05-Codex生成执行文档/04-数据交接/product_field_approval.py",
+      "sha256": "6819c9b7bdb2db651fb08dd36bb7bc9dd22f7ad23dd1d411653a54ccd3ebb54a",
+      "scope": "DETAIL facts/limited copy consumer; no automatic cross-line reuse",
+      "signatures": [
+        "master_identity(raw)",
+        "source_product_id(record)",
+        "load_master(task)",
+        "consume_fact(field, task, key, display)",
+        "photographic_color(task)",
+        "color_consistency(task, product, color)",
+        "text_hash(text)",
+        "reject_image_credential(record)",
+        "normalized(ref)",
+        "json_source(ref)",
+        "prd_source(grant, here, technical=False)",
+        "check_grant(grant, technical=False, here=None)",
+        "consume(f, task, envelope, key, labels_ref)"
+      ]
+    },
+    {
+      "Ref": "02_代码骨架/src/ecommerce_visual/models/asset/asset_model.py",
+      "sha256_worktree_bytes": "48c4d492eee9a54f05358d64b8df51746d4447f59d9c7bca115a063a506852cf",
+      "signatures": [
+        "_shape(cls, data)",
+        "_text(obj, names, *, nullable=False, optional=False)",
+        "_list(obj, name, item_type, *, optional=False)",
+        "_serialize(obj)",
+        "__post_init__(self)",
+        "from_dict(cls, data)",
+        "to_dict(self)",
+        "__post_init__(self)",
+        "from_dict(cls, data)",
+        "to_dict(self)",
+        "__post_init__(self)",
+        "from_dict(cls, data)",
+        "to_dict(self)"
+      ]
+    },
+    {
+      "Ref": "02_代码骨架/src/ecommerce_visual/validators/asset/registry_validator.py",
+      "sha256_worktree_bytes": "cde0d0d85d7270062dbf1a9de2ae93aceba62f36edfc8d9e75506e26333e2236",
+      "signatures": [
+        "_child(path, key)",
+        "_error(path, keyword, message)",
+        "_same(a, b)",
+        "_is_type(value, kind)",
+        "_date_time(value)",
+        "_evaluate(value, spec, root, path)",
+        "validate_registry(data)"
+      ]
+    },
+    {
+      "Ref": "02_代码骨架/src/ecommerce_visual/infrastructure/paths/path_resolver.py",
+      "sha256_worktree_bytes": "3cdb742de4971a8aca617f4fa2db17f411c2e85454d9c32e0ea8162a9263ca35",
+      "signatures": [
+        "_rules()",
+        "_remote_drive(anchor)",
+        "_local_directory(value, code, location)",
+        "_pairs(items)",
+        "load_device_config(config_path)",
+        "_io_error(exc, location, *, root=False)",
+        "_check_links(root, relative_path)",
+        "resolve_path(logical_root, relative_path, roots)",
+        "__init__(self, code, location, message)"
+      ]
+    },
+    {
+      "Ref": "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py",
+      "sha256_worktree_bytes": "ed09bf36058b3e4fd9294cafe8ca81d214c058794a1b9061c3e03278b330fac9",
+      "signatures": [
+        "_required(value, name)",
+        "validate_batch(identities)",
+        "_encode(value)",
+        "freeze_candidate(identity, inputs)",
+        "verify_return_identity(frozen, returned)",
+        "__init__(self, code, reason)",
+        "__post_init__(self)",
+        "to_dict(self)",
+        "read(self)"
+      ]
+    }
+  ],
+  "schema": {
+    "Ref": "02_代码骨架/src/ecommerce_visual/schemas/asset/registry.v2.schema.json",
+    "sha256": "d0f64ec17e4e910eebcd4207b2ce2343f559ddba3d0037b04f357c7c2d240bc7",
+    "dialect": "v2.asset-registry/1.0.0",
+    "purpose": "asset shape only, not authoritative SKU sales facts"
+  },
+  "historical_sku_qa": [
+    {
+      "Ref": "08_迁移包_R01.zip!/portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/SKU-01/visual_QA_expected.json",
+      "sha256": "c669531b61d9d7dd69c884f29526b7bac45d44ccc4e37a03929231887d0213c2",
+      "product_id": "HX57",
+      "sku_id": null,
+      "page_id": "SKU-01",
+      "plan_state": "待确认",
+      "generation_authorized": false,
+      "formal_release": false
+    },
+    {
+      "Ref": "08_迁移包_R01.zip!/portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/SKU-02/visual_QA_expected.json",
+      "sha256": "d4634672ceb567e163ce5c3884f1131cf437fb045e58984071ae3349316b8df1",
+      "product_id": "HX57",
+      "sku_id": null,
+      "page_id": "SKU-02",
+      "plan_state": "待确认",
+      "generation_authorized": false,
+      "formal_release": false
+    }
+  ],
+  "repository_status": "current product Repository/model/SKU service directories are placeholders, no full generic SKU reader bound",
+  "existing_error_code_scan": "No requested SKU_* domain codes found in current src; TaskError.IDENTITY_MISSING/SKU_BINDING_INVALID and DETAIL PRODUCT_* errors exist with narrower scope",
+  "production_authorized": false
+}
