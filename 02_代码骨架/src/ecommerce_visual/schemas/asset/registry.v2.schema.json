@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ecommerce-visual:schema:asset-registry:v2:1.0.0",
+  "title": "V2 Asset Registry 1.0.0 - review candidate",
+  "description": "V2独立字段合同候选，不是丢失的V1 Schema。结构有效不表示素材已获授权、商品事实已确认或生产通过；不包含商品事实值。",
+  "$comment": "READY_FOR_REVIEW / NOT_FROZEN. V1_HISTORY表示01A历史审计字段依据；V2_NEW表示新增字段；V2_RULE表示V2新约束。任何测试结果均不构成字段冻结批准。",
+  "x-runtime-checks": [
+    "assets[].asset_id必须库内唯一；uniqueItems只拒绝整条完全相同的记录",
+    "商品/SKU归属、素材ID稳定性及来源链需经已确认外部上下文校验；不建立第二商品事实库",
+    "逻辑根配置、真实路径/链接越界、文件存在性及SHA256由后续只读Repository检查",
+    "实际授权、用途适用范围及批准证据独立检查；SHA匹配不等于使用授权",
+    "图片来源及真实商品事实不能由Schema自动鉴定；生成图不产生商品事实批准",
+    "date-time需启用format断言；格式之外的历史版本迁移另行审核"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "created_at",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "v2.asset-registry/1.0.0",
+      "$comment": "V1_HISTORY字段名；V2_RULE独立版本，禁止冒充V1"
+    },
+    "registry_id": {
+      "$ref": "#/$defs/identity",
+      "$comment": "V1_HISTORY；身份不包含设备路径"
+    },
+    "created_at": {
+      "$ref": "#/$defs/timestamp",
+      "$comment": "V1_HISTORY；V2_RULE明确时区"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/timestamp",
+      "$comment": "V1_HISTORY可选字段，不允许null"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      },
+      "uniqueItems": true,
+      "$comment": "V1_HISTORY；V2_RULE允许空库，禁止伪造历史条目。属性级ID唯一另行检查"
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "identity": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*[\\\\/:\\s])\\S+(?![\\s\\S])",
+      "description": "V2_RULE：非空、无空白/盘符分隔符/路径分隔符的稳定标识；不根据本机绝对路径生成"
+    },
+    "nullableIdentity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/identity"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "description": "字节完整性摘要，不是签名、身份认证、许可或商品事实证明"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])",
+      "description": "V2_RULE：真实公历日期（含世纪闰年）、00–23时、00–59分秒及明确时区；不接收闰秒，不为旧date-only推断时区。format仍保留，日历与时分秒亦由pattern明确约束。"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*[\\\\:<>\"|?*\\u0000-\\u001f\\u007f-\\u009f])(?!.*//)(?!.*(?:^|/)[^/]*[. ](?:/|$))(?!.*(?:^|/)(?:[cC][oO][nN]|[pP][rR][nN]|[aA][uU][xX]|[nN][uU][lL]|[cC][oO][mM][1-9¹²³]|[lL][pP][tT][1-9¹²³]|[cC][lL][oO][cC][kK]\\$|[cC][oO][nN][iI][nN]\\$|[cC][oO][nN][oO][uU][tT]\\$)(?:\\.|/|$))[^/]+(?:/[^/]+)*(?![\\s\\S])",
+      "description": "V2_RULE：/分隔的文件相对路径；禁止盘符、UNC、空段、点段、控制符、Windows保留名及段尾点/空格。真实文件及符号链接边界不由Schema判定"
+    },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root",
+        "relative_path",
+        "sha256"
+      ],
+      "properties": {
+        "root": {
+          "enum": [
+            "PROJECT_ROOT",
+            "RESOURCE_ROOT",
+            "PRODUCT_ROOT",
+            "TEMPLATE_ROOT",
+            "RULE_ROOT",
+            "WORKSPACE_ROOT",
+            "OUTPUT_ROOT",
+            "LOG_ROOT",
+            "CACHE_ROOT"
+          ]
+        },
+        "relative_path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "field": {
+          "$ref": "#/$defs/text",
+          "description": "原资料定位字符串，不声明自动解析任意表达式"
+        }
+      },
+      "$comment": "V2_NEW：结构化来源，仅描述文件引用；不赋予读取/写入/使用授权"
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "asset_name",
+        "asset_type",
+        "category",
+        "resource_root",
+        "relative_path",
+        "sha256",
+        "product_id",
+        "sku_id",
+        "version",
+        "source",
+        "provenance",
+        "source_refs",
+        "status",
+        "evidence_level",
+        "usage_permission",
+        "usage_scope",
+        "usage_restrictions",
+        "created_at"
+      ],
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/identity",
+          "$comment": "V1_HISTORY；库内ID唯一是后续运行校验"
+        },
+        "asset_name": {
+          "$ref": "#/$defs/text",
+          "$comment": "V1_HISTORY"
+        },
+        "asset_type": {
+          "enum": [
+            "REAL_PRODUCT_PHOTO",
+            "PRODUCT_STRUCTURE_REFERENCE",
+            "COMPETITOR_PRODUCT_PHOTO",
+            "SKU_PRODUCT_IMAGE",
+            "STYLE_REFERENCE",
+            "STYLE_PROFILE",
+            "LIGHTING_REFERENCE",
+            "COLOR_REFERENCE",
+            "CAMERA_REFERENCE",
+            "COMPOSITION_REFERENCE",
+            "ACTION_REFERENCE",
+            "VISUAL_ONLY",
+            "PRODUCT_CONSTRAINT",
+            "CHARACTER_CONSTRAINT",
+            "LAYOUT_CONSTRAINT",
+            "TEXT_CONSTRAINT",
+            "PROMPT_TEMPLATE",
+            "PROMPT_PROFILE",
+            "PROMPT_CONFIG",
+            "GENERATED_IMAGE",
+            "GENERATED_IMAGE_REVISION",
+            "VISUAL_REFERENCE",
+            "MATERIAL_PRESENTATION_REFERENCE",
+            "PRODUCT_PRESENTATION_REFERENCE",
+            "AI_GENERATED_PRODUCT_DETAIL"
+          ],
+          "$comment": "V1_HISTORY枚举参考；不是实物素材登记或使用批准"
+        },
+        "category": {
+          "$ref": "#/$defs/text",
+          "$comment": "V2_NEW分类；不猜测旧素材分类"
+        },
+        "resource_root": {
+          "const": "RESOURCE_ROOT",
+          "$comment": "V2_NEW：物理位置由设备配置解析，不写入资源身份"
+        },
+        "relative_path": {
+          "$ref": "#/$defs/relativePath",
+          "$comment": "V1_HISTORY字段，V2_RULE相对路径限制"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256",
+          "$comment": "V1_HISTORY；SHA不授用途"
+        },
+        "product_id": {
+          "$ref": "#/$defs/nullableIdentity",
+          "$comment": "V1_HISTORY：null仅表示没有商品关联，不意味着全商品通用"
+        },
+        "sku_id": {
+          "$ref": "#/$defs/nullableIdentity",
+          "$comment": "V1_HISTORY：null不表示自动选择SKU"
+        },
+        "version": {
+          "$ref": "#/$defs/identity",
+          "$comment": "V1_HISTORY字段；V2_RULE要求非空版本，不接受旧null，禁止推断补值"
+        },
+        "source": {
+          "$ref": "#/$defs/text",
+          "$comment": "V1_HISTORY来源描述，不自动变为已确认商品事实"
+        },
+        "provenance": {
+          "$ref": "#/$defs/text",
+          "$comment": "V1_HISTORY来源过程"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceRef"
+          },
+          "uniqueItems": true,
+          "$comment": "V2_NEW：允许待审条目显式空数组；商品事实用途另要求非空，且仍需实际校验"
+        },
+        "status": {
+          "enum": [
+            "APPROVED_SCOPE",
+            "CANDIDATE",
+            "HISTORICAL",
+            "DEFERRED",
+            "UNKNOWN",
+            "REFERENCE_ONLY",
+            "APPROVED_FOR_STYLE_REFERENCE",
+            "APPROVED_FOR_PRESENTATION_REFERENCE",
+            "APPROVED",
+            "APPROVED_FOR_M04_T01_USE"
+          ],
+          "$comment": "V1_HISTORY枚举参考；无default，不自动升级批准"
+        },
+        "evidence_level": {
+          "enum": [
+            "USER_CONFIRMED_SCOPE",
+            "DOCUMENTED_VISUAL",
+            "HISTORICAL_RECORD",
+            "UNVERIFIED",
+            "USER_PROVIDED_REFERENCE",
+            "VISUAL_STYLE_REFERENCE",
+            "AI_GENERATED_NOT_PRODUCT_FACT"
+          ],
+          "$comment": "V1_HISTORY枚举参考"
+        },
+        "usage_permission": {
+          "enum": [
+            "ALLOW_SCOPE",
+            "REVIEW_REQUIRED",
+            "DENY",
+            "USER_DESIGNATED_REFERENCE",
+            "APPROVED_REFERENCE_USE",
+            "APPROVED",
+            "USER_APPROVED_M04_T01_USE"
+          ],
+          "$comment": "V1_HISTORY枚举参考；SHA和结构验证均不产生许可，专用许可不得升级成通用许可"
+        },
+        "usage_scope": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "PRODUCT_FACT",
+              "PRODUCT_REFERENCE",
+              "STYLE_REFERENCE",
+              "COMPOSITION_REFERENCE",
+              "LAYOUT_REFERENCE",
+              "TASK_GENERATION",
+              "TECHNICAL_PREVIEW"
+            ]
+          },
+          "uniqueItems": true,
+          "$comment": "V1_HISTORY字段；V2_RULE新受控用途枚举，旧字符串必须显式审核映射，不能原样假定兼容"
+        },
+        "usage_restrictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true,
+          "$comment": "V1_HISTORY；业务使用方必须单独执行限制"
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp",
+          "$comment": "V1_HISTORY必填；V2_RULE只接收时区明确的时间，旧date-only不得猜补"
+        },
+        "approval_source": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/relativePath"
+            },
+            {
+              "pattern": "\\.[jJ][sS][oO][nN](?![\\s\\S])"
+            }
+          ],
+          "$comment": "V1_HISTORY可选字段；V2_RULE解释为PROJECT_ROOT相对批准证据JSON，记录该路径不证明批准有效"
+        },
+        "source_asset_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/identity"
+          },
+          "uniqueItems": true,
+          "$comment": "V1_HISTORY可选；来源ID指向与循环待运行校验"
+        },
+        "source_asset_sha256": {
+          "$ref": "#/$defs/sha256",
+          "$comment": "V1_HISTORY可选单个摘要，不能自行解释成多来源逐项绑定"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sku_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sku_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "product_id": {
+                "$ref": "#/$defs/identity"
+              }
+            }
+          },
+          "$comment": "V2_RULE：有SKU必须有商品；实际SKU归属需外部上下文"
+        },
+        {
+          "if": {
+            "properties": {
+              "usage_permission": {
+                "enum": [
+                  "ALLOW_SCOPE",
+                  "USER_DESIGNATED_REFERENCE",
+                  "APPROVED_REFERENCE_USE",
+                  "APPROVED",
+                  "USER_APPROVED_M04_T01_USE"
+                ]
+              }
+            },
+            "required": [
+              "usage_permission"
+            ]
+          },
+          "then": {
+            "required": [
+              "approval_source"
+            ],
+            "properties": {
+              "usage_scope": {
+                "minItems": 1
+              }
+            }
+          },
+          "$comment": "V2_RULE：正向许可至少有范围及明确证据引用，引用存在不等于已获授权"
+        },
+        {
+          "if": {
+            "properties": {
+              "asset_type": {
+                "enum": [
+                  "GENERATED_IMAGE",
+                  "GENERATED_IMAGE_REVISION",
+                  "AI_GENERATED_PRODUCT_DETAIL"
+                ]
+              }
+            },
+            "required": [
+              "asset_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_level": {
+                "const": "AI_GENERATED_NOT_PRODUCT_FACT"
+              }
+            }
+          },
+          "$comment": "V2_RULE：生成图片必须明确标记不是商品事实"
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_level": {
+                "const": "AI_GENERATED_NOT_PRODUCT_FACT"
+              }
+            },
+            "required": [
+              "evidence_level"
+            ]
+          },
+          "then": {
+            "properties": {
+              "asset_type": {
+                "enum": [
+                  "GENERATED_IMAGE",
+                  "GENERATED_IMAGE_REVISION",
+                  "AI_GENERATED_PRODUCT_DETAIL"
+                ]
+              },
+              "usage_scope": {
+                "not": {
+                  "contains": {
+                    "const": "PRODUCT_FACT"
+                  }
+                }
+              }
+            }
+          },
+          "$comment": "V2_RULE：AI证据不能登记为真实照片或事实用途"
+        },
+        {
+          "if": {
+            "properties": {
+              "usage_scope": {
+                "contains": {
+                  "const": "PRODUCT_FACT"
+                }
+              }
+            },
+            "required": [
+              "usage_scope"
+            ]
+          },
+          "then": {
+            "properties": {
+              "product_id": {
+                "$ref": "#/$defs/identity"
+              },
+              "source_refs": {
+                "minItems": 1
+              },
+              "evidence_level": {
+                "enum": [
+                  "USER_CONFIRMED_SCOPE",
+                  "DOCUMENTED_VISUAL"
+                ]
+              }
+            }
+          },
+          "$comment": "V2_RULE：这只是事实用途声明的最低结构条件，仍需商品事实权威与批准核验"
+        }
+      ]
+    }
+  }
+}

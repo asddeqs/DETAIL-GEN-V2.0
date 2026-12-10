@@ -1,0 +1,31 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local device configuration
+**/device.home.json
+**/device.company.json
+
+# Browser runtime
+**/runtime_v1/render_check/profile/
+
+# Large local evidence snapshot
+03_交付产物/20261209_DETAIL阻断解除专项_R01/前后快照_F.json
+
+# Temporary files
+*.tmp
+*.log.tmp
