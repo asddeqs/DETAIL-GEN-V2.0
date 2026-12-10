@@ -1,0 +1,72 @@
+{
+  "archive": "<USER_HOME>/Desktop/08_迁移包_R01.zip",
+  "archive_bytes": 5574871695,
+  "manifest": "manifests/07_完整SHA清单_R01.csv",
+  "selected_sources": "source_evidence.json S01-S12; package_sha256 is actual inspected bytes; SANITIZED_DERIVATIVE is not historical original",
+  "selected_copy_checks": [
+    {
+      "id": "S01",
+      "sha_matches_package_manifest": true,
+      "bytes": 2548
+    },
+    {
+      "id": "S02",
+      "sha_matches_package_manifest": true,
+      "bytes": 8681
+    },
+    {
+      "id": "S03",
+      "sha_matches_package_manifest": true,
+      "bytes": 1321
+    },
+    {
+      "id": "S04",
+      "sha_matches_package_manifest": true,
+      "bytes": 4639
+    },
+    {
+      "id": "S05",
+      "sha_matches_package_manifest": true,
+      "bytes": 9166
+    },
+    {
+      "id": "S06",
+      "sha_matches_package_manifest": true,
+      "bytes": 9970
+    },
+    {
+      "id": "S07",
+      "sha_matches_package_manifest": true,
+      "bytes": 2435
+    },
+    {
+      "id": "S08",
+      "sha_matches_package_manifest": true,
+      "bytes": 797
+    },
+    {
+      "id": "S09",
+      "sha_matches_package_manifest": true,
+      "bytes": 15784
+    },
+    {
+      "id": "S10",
+      "sha_matches_package_manifest": true,
+      "bytes": 25032
+    },
+    {
+      "id": "S11",
+      "sha_matches_package_manifest": true,
+      "bytes": 2601
+    },
+    {
+      "id": "S12",
+      "sha_matches_package_manifest": true,
+      "bytes": 917
+    }
+  ],
+  "limited_schema_index_query": "DETAIL_V1/03- prefix; schema/合同/字段字典; excluding M09; filenames only",
+  "limited_schema_index_matches": [],
+  "known_historical_route": "<USER_HOME>/Documents/Codex/2026-12-05/files-pasted-by-the-user-detail/work/R09_extract_173218791314/GLOBAL_PRODUCTION_ORCHESTRATOR_R09/runs/optimized/native/当前显式任务执行入口_GLOBAL_R01.json",
+  "search_limit": "Targeted archive source lookup and known historical route, no full disk scan; no assertion of global nonexistence"
+}

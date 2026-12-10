@@ -1,0 +1,61 @@
+{
+  "base": "eea2b5bcbb019f45d089ae96464ff5f80d9d78c2",
+  "tracked_protected_diff_empty": true,
+  "protected_paths": [
+    "03_交付产物/B01_M02",
+    "03_交付产物/B01_1_M02",
+    "03_交付产物/B01_2_M02",
+    "03_交付产物/B01_3_M02",
+    "02_代码骨架/src",
+    ".gitattributes",
+    "01_项目骨架"
+  ],
+  "ledger_checks": [
+    {
+      "file": "03_交付产物/B01_M02/recovery.inventory.json",
+      "sha256": "388d41883707568bfe0666ccddb0d9de0a3108fc8f50b4a49b4a5475467e0cb1",
+      "identical_to_B013_bytes": false,
+      "git_blob_sha256": "0ea87eb83d6fd648d8c1545c4c388868d4e2cc7d66bb8b793dc64681bb4b1004",
+      "only_checkout_CRLF_difference": true,
+      "git_filtered_blob_equals_base": true
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/exact_dependency_ledger.json",
+      "sha256": "f3cca9534692ed659e3caf3448fa25e7f2cb1e50691aae674f1685f0ece5dda7",
+      "identical_to_B013_bytes": false,
+      "git_blob_sha256": "fece66e2a9fa92517a5c1d31317ffd75a05e027e0896c20fe665e58ef6cd80ee",
+      "only_checkout_CRLF_difference": true,
+      "git_filtered_blob_equals_base": true
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/fixture_ledger.json",
+      "sha256": "b69df96e3038148f109c2f39893561767b021423cb92ea24499811b4b254ab48",
+      "identical_to_B013_bytes": false,
+      "git_blob_sha256": "42984a9dae18749475ce88fee1c1f0ac9eb2edca69949efc66d9941d4d636469",
+      "only_checkout_CRLF_difference": true,
+      "git_filtered_blob_equals_base": true
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/fixture_design.R01.json",
+      "sha256": "a3647ecdd826c988f4bea319ca67e1a2eeae0440cf63b2c9b1165ff41dd08b2b",
+      "identical_to_B013_bytes": false,
+      "git_blob_sha256": "0fc1492c080023894f085d1b88b4e323f86914c3804f39e85bd92a91b1df19f6",
+      "only_checkout_CRLF_difference": true,
+      "git_filtered_blob_equals_base": true
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/dataset_manifest.json",
+      "sha256": "442cdd9ae5488b589ec4497c1e2c2b0a838761a7d1d93ca02bde34e1fa252ae8",
+      "identical_to_B013_bytes": false,
+      "git_blob_sha256": "0ee140cb0dd792a2174e907d3bbbcc261ce222e249068266a82fedc8d6f5eb95",
+      "only_checkout_CRLF_difference": true,
+      "git_filtered_blob_equals_base": true
+    }
+  ],
+  "historical_fixture_search": false,
+  "M09_execution": false,
+  "M09_modification": false,
+  "unrelated_existing_work_not_staged": "02_代码骨架/tests/unit/test_path_resolver.py and unrelated untracked directories",
+  "byte_comparison_note": "Working-tree CRLF differs from Git LF blobs; raw SHA mismatch is recorded, not corrected. Existing clean filters match base blobs. No original fixture SHA changed.",
+  "initial_check_diagnostic": "Raw working-tree vs Git blob equality assertion failed; follow-up isolated line-ending storage difference. No historical file rewritten."
+}

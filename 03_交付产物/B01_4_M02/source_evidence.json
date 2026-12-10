@@ -1,0 +1,110 @@
+[
+  {
+    "id": "S01",
+    "member": "assets/DETAIL_V1/05-Codex生成执行文档/04-数据交接/新商品任务编制与审核登记工作流说明.md",
+    "original_sha256": "eaac37cd356db83865b3706aefde61bd84802db25a3557deb7e3979c014e644b",
+    "package_sha256": "eaac37cd356db83865b3706aefde61bd84802db25a3557deb7e3979c014e644b",
+    "copy_status": "EXACT_COPY",
+    "bytes": 2548,
+    "local_copy": "local/sources_R01/0/新商品任务编制与审核登记工作流说明.md"
+  },
+  {
+    "id": "S02",
+    "member": "assets/DETAIL_V1/05-Codex生成执行文档/04-数据交接/审批管理合同实施说明.md",
+    "original_sha256": "f37fde136d0ad9b4c5f7067b86beeb5a569255bc9cf5a1a9656dfd2561646220",
+    "package_sha256": "f37fde136d0ad9b4c5f7067b86beeb5a569255bc9cf5a1a9656dfd2561646220",
+    "copy_status": "EXACT_COPY",
+    "bytes": 8681,
+    "local_copy": "local/sources_R01/1/审批管理合同实施说明.md"
+  },
+  {
+    "id": "S03",
+    "member": "assets/DETAIL_V1/05-Codex生成执行文档/04-数据交接/prd_field_reader.ps1",
+    "original_sha256": "54dcd15e6f06bc6cc784a6fcb01575fe6cc3374ef0ee15449e5f802d3852cdf9",
+    "package_sha256": "54dcd15e6f06bc6cc784a6fcb01575fe6cc3374ef0ee15449e5f802d3852cdf9",
+    "copy_status": "EXACT_COPY",
+    "bytes": 1321,
+    "local_copy": "local/sources_R01/2/prd_field_reader.ps1"
+  },
+  {
+    "id": "S04",
+    "member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/scripts/PrdPrefill.Common.ps1",
+    "original_sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+    "package_sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+    "copy_status": "EXACT_COPY",
+    "bytes": 4639,
+    "local_copy": "local/sources_R01/3/PrdPrefill.Common.ps1"
+  },
+  {
+    "id": "S05",
+    "member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/scripts/New-PRDTask.ps1",
+    "original_sha256": "3ec44d08641738132623483956035aeedcb933ed7de83d87cc999b49147a9f79",
+    "package_sha256": "3ec44d08641738132623483956035aeedcb933ed7de83d87cc999b49147a9f79",
+    "copy_status": "EXACT_COPY",
+    "bytes": 9166,
+    "local_copy": "local/sources_R01/4/New-PRDTask.ps1"
+  },
+  {
+    "id": "S06",
+    "member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/scripts/Update-PRDTaskReport.ps1",
+    "original_sha256": "d035fbe9650808e97eb5f9c5dc7b9d4150529bdd0af1e72c2f6e9fd82f07b074",
+    "package_sha256": "d035fbe9650808e97eb5f9c5dc7b9d4150529bdd0af1e72c2f6e9fd82f07b074",
+    "copy_status": "EXACT_COPY",
+    "bytes": 9970,
+    "local_copy": "local/sources_R01/5/Update-PRDTaskReport.ps1"
+  },
+  {
+    "id": "S07",
+    "member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/docs/PRD_PREFILL_VALIDATION.md",
+    "original_sha256": "f7aec4f3bff11554699c4650b74544f4ea54f565d1696777a56fc1ed01e0e691",
+    "package_sha256": "f7aec4f3bff11554699c4650b74544f4ea54f565d1696777a56fc1ed01e0e691",
+    "copy_status": "EXACT_COPY",
+    "bytes": 2435,
+    "local_copy": "local/sources_R01/6/PRD_PREFILL_VALIDATION.md"
+  },
+  {
+    "id": "S08",
+    "member": "portable_review/DETAIL_V1/05-Codex生成执行文档/04-数据交接/M01数据合同_R02_DATA01.json",
+    "original_sha256": "cb7608a9583d36fac87cbcc6247531b1c7504ba1865fb7fa3df41e8f6888f7c5",
+    "package_sha256": "4f49082347d7a0e55bce8d76468938955117be8f6420bb7838b721dffa60cab6",
+    "copy_status": "SANITIZED_DERIVATIVE",
+    "bytes": 797,
+    "local_copy": "local/sources_R01/7/M01数据合同_R02_DATA01.json"
+  },
+  {
+    "id": "S09",
+    "member": "portable_review/DETAIL_V1/05-Codex生成执行文档/04-数据交接/README.md",
+    "original_sha256": "fb76d32fbe018a816a547c094c16fcc79e7da71264aaad29f4aefd6911c4c271",
+    "package_sha256": "629b38e00f0c13a6f74fd16c969ee469e823936d8381af62e5f24c0944c45d7e",
+    "copy_status": "SANITIZED_DERIVATIVE",
+    "bytes": 15784,
+    "local_copy": "local/sources_R01/8/README.md"
+  },
+  {
+    "id": "S10",
+    "member": "portable_review/DETAIL_V1/05-Codex生成执行文档/04-数据交接/当前显式任务执行入口_GLOBAL_R01.json",
+    "original_sha256": "4c64633d56ce337cb635e815e0d459778adbdaf8818cc45d0b95683608aa72fc",
+    "package_sha256": "00096e7c6dba3ac74801052abdebe138e8a74956c2971f47cca5b34acadaac6f",
+    "copy_status": "SANITIZED_DERIVATIVE",
+    "bytes": 25032,
+    "local_copy": "local/sources_R01/9/当前显式任务执行入口_GLOBAL_R01.json"
+  },
+  {
+    "id": "S11",
+    "member": "assets/V2/03_交付产物/20261209_DETAIL原生Reader上层接入_R01/02D-3B/IMPLEMENT_R01/02_TaskPlan接口合同.md",
+    "original_sha256": "dd52377cf4ed226f840fe1bca2dcb80c50aae49cd25ac74350fe30a0c40750c0",
+    "package_sha256": "dd52377cf4ed226f840fe1bca2dcb80c50aae49cd25ac74350fe30a0c40750c0",
+    "copy_status": "EXACT_COPY",
+    "bytes": 2601,
+    "local_copy": "local/sources_R01/10/02_TaskPlan接口合同.md"
+  },
+  {
+    "id": "S12",
+    "member": "assets/V2/03_交付产物/20261209_DETAIL原生Reader上层接入_R01/02D-3B/IMPLEMENT_R01/负责人正式批准记录_R01.md",
+    "original_sha256": "0c396120f4ef8347346ccc2025dbb20ecdd441f0fdf7e98b9d7f9a353e73338b",
+    "package_sha256": "0c396120f4ef8347346ccc2025dbb20ecdd441f0fdf7e98b9d7f9a353e73338b",
+    "copy_status": "EXACT_COPY",
+    "bytes": 917,
+    "local_copy": "local/sources_R01/11/负责人正式批准记录_R01.md"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "batch": "B01.4-M02",
+  "scope": "Artifact consistency and targeted secret-pattern review; not native contract validation",
+  "scanned_files": 19,
+  "sensitive_findings": [],
+  "json_readable": true,
+  "native_helper_cases": 6,
+  "tool_guard_cases": 2,
+  "native_task_contract_pass": false,
+  "production_pass": false,
+  "contract_decisions_pending": 12,
+  "protected_git_blobs_match_base": true
+}

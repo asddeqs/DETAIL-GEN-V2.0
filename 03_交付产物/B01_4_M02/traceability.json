@@ -1,0 +1,118 @@
+[
+  {
+    "file": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+    "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+    "lines": [
+      [
+        147,
+        193
+      ],
+      [
+        205,
+        228
+      ],
+      [
+        612,
+        645
+      ],
+      [
+        699,
+        794
+      ]
+    ]
+  },
+  {
+    "file": "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py",
+    "sha256": "d6bb191667f9b942c909e3efd858469e5da0e127c10e4c895ec7b37285446fe3",
+    "lines": [
+      [
+        323,
+        334
+      ],
+      [
+        360,
+        382
+      ],
+      [
+        378,
+        510
+      ]
+    ]
+  },
+  {
+    "file": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/compile_task.py",
+    "sha256": "34da061b281e874e0007818ee108d9fcad880777e7a4f6e0055465ab19ad6897",
+    "lines": [
+      [
+        91,
+        192
+      ]
+    ]
+  },
+  {
+    "file": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/product_field_approval.py",
+    "sha256": "6819c9b7bdb2db651fb08dd36bb7bc9dd22f7ad23dd1d411653a54ccd3ebb54a",
+    "lines": [
+      [
+        126,
+        159
+      ],
+      [
+        161,
+        166
+      ]
+    ]
+  },
+  {
+    "file": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_data_R02.py",
+    "sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+    "lines": [
+      [
+        13,
+        28
+      ]
+    ]
+  },
+  {
+    "file": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/approval_store.py",
+    "sha256": "9ca1e24eda88a9753f4ce0c0847863b068a5a270d7eb0c089b85845cf6d071e6",
+    "lines": [
+      [
+        10,
+        10
+      ],
+      [
+        33,
+        55
+      ]
+    ]
+  },
+  {
+    "file": "03_交付产物/B01_4_M02/local/sources_R01/3/PrdPrefill.Common.ps1",
+    "sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+    "lines": [
+      [
+        3,
+        15
+      ],
+      [
+        18,
+        62
+      ],
+      [
+        64,
+        78
+      ]
+    ]
+  },
+  {
+    "file": "03_交付产物/B01_4_M02/local/sources_R01/2/prd_field_reader.ps1",
+    "sha256": "54dcd15e6f06bc6cc784a6fcb01575fe6cc3374ef0ee15449e5f802d3852cdf9",
+    "lines": [
+      [
+        1,
+        25
+      ]
+    ]
+  }
+]
