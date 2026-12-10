@@ -1,0 +1,7 @@
+{
+  "powershell": "7.7.0",
+  "json_schema_assembly": "JsonSchema.Net, Version=7.0.0.0, Culture=neutral, PublicKeyToken=17ed63f672b0e278",
+  "json_schema_assembly_sha256": "86fdeafcfb8489e83575a5bd03586266915496e4b5666da3605e0ad9b7bd3c87",
+  "powershell_exe_sha256": "f2833e07a5a7d59153ffc63db83bd6b62f6c63ffd8b5b5099a2feadf6b605336",
+  "scope": "B01.3 independent native dependency probes"
+}

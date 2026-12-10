@@ -2,3 +2,7 @@
 02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py text eol=lf
 # Preserve the B01.2 reviewed read-helper bytes across Windows checkouts.
 02_代码骨架/tools/b012_read_fixtures.ps1 text eol=lf
+# B01.3 generated fixture identities must survive Windows checkout unchanged.
+03_交付产物/B01_3_M02/generated_test_only/R01/*.json text eol=lf
+03_交付产物/B01_3_M02/generated_test_only/R01/**/*.json text eol=lf
+03_交付产物/B01_3_M02/generated_test_only/R01/assets/*.png -text

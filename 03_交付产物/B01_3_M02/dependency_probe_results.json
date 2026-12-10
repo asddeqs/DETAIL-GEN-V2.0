@@ -1,0 +1,71 @@
+{
+  "data_origin": "GENERATED_TEST_ONLY",
+  "dataset_version": "B01.3_R01",
+  "cases": [
+    {
+      "case": "valid_denied_registry",
+      "expected_valid": true,
+      "observed_valid": true,
+      "strict_flags": true,
+      "passed": true
+    },
+    {
+      "case": "invalid_permission_enum",
+      "expected_valid": false,
+      "observed_valid": false,
+      "strict_flags": true,
+      "passed": true
+    },
+    {
+      "case": "invalid_real_calendar",
+      "expected_valid": false,
+      "observed_valid": false,
+      "strict_flags": true,
+      "passed": true
+    },
+    {
+      "case": "unknown_root_field",
+      "expected_valid": false,
+      "observed_valid": false,
+      "strict_flags": true,
+      "passed": true
+    },
+    {
+      "case": "native_scene_expand_verify",
+      "passed": true
+    },
+    {
+      "case": "scene_policy_sha_mismatch",
+      "passed": true,
+      "native_rejection": "任务场景规则版本或SHA过期"
+    },
+    {
+      "case": "scene_inventory_overflow",
+      "passed": true,
+      "native_rejection": "场景物品超过4件"
+    },
+    {
+      "case": "scene_marker_missing",
+      "passed": true,
+      "native_rejection": "标志物必须存在于4件物品清单内"
+    },
+    {
+      "case": "scene_snapshot_tamper",
+      "passed": true,
+      "native_rejection": "输入快照变化、漏传或规则版本变化；重新核对"
+    },
+    {
+      "case": "scene_binding_schema",
+      "passed": true
+    },
+    {
+      "case": "authority_sources_unchanged",
+      "passed": true
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "scope": "Native Registry Schema and scene-only probes, not complete M02 integration",
+  "native_task_contract": "BLOCKED_UNVERIFIED",
+  "model_calls": 0
+}

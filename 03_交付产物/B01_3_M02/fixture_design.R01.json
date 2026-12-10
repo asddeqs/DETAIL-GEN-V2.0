@@ -1,0 +1,257 @@
+{
+  "data_origin": "GENERATED_TEST_ONLY",
+  "design_version": "B01.3_R01",
+  "status": "BLOCKED_PARTIAL_CONSUMER_INVENTORY_NOT_A_SCHEMA",
+  "historical_sha_changed": false,
+  "native_seven_fixture_files_created": false,
+  "taskplan_source_doc": {
+    "archive_member": "assets/V2/03_交付产物/20261209_DETAIL原生Reader上层接入_R01/02D-3B/IMPLEMENT_R01/02_TaskPlan接口合同.md",
+    "sha256": "dd52377cf4ed226f840fe1bca2dcb80c50aae49cd25ac74350fe30a0c40750c0",
+    "finding": "Explicitly states complete native Task/Binding/Manifest contract/validator not delivered; local checks are not native validation"
+  },
+  "files": [
+    {
+      "file": "binding.json",
+      "status": "BLOCKED_NO_COMPLETE_AUTHORITATIVE_NATIVE_TASK_CONTRACT",
+      "native_fixture_created": false,
+      "observed_field_names_not_complete_schema": [
+        "mode",
+        "product_id",
+        "sku_id",
+        "project_root",
+        "product_master",
+        "selector",
+        "source_refs",
+        "registry",
+        "registry_metadata",
+        "asset_records",
+        "asset_uses",
+        "photo_uses",
+        "task_refs",
+        "request_refs",
+        "scene_gate",
+        "scene_root",
+        "test_only"
+      ],
+      "evidence": [
+        {
+          "source": "native_prepare",
+          "source_path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+          "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+          "function": "task_context",
+          "line": 147,
+          "end_line": 193
+        },
+        {
+          "source": "native_prepare",
+          "source_path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+          "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+          "function": "check_request",
+          "line": 205,
+          "end_line": 228
+        },
+        {
+          "source": "runtime_profile",
+          "source_path": "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py",
+          "sha256": "d6bb191667f9b942c909e3efd858469e5da0e127c10e4c895ec7b37285446fe3",
+          "function": "build_task_plan",
+          "line": 378,
+          "end_line": 510
+        }
+      ],
+      "missing_definition": [
+        "Complete native Task/Binding/Manifest Schema or authoritative validation contract",
+        "Unknown-field, optional-field and cross-file semantic requirements not defined by a complete authoritative contract"
+      ]
+    },
+    {
+      "file": "input.json",
+      "status": "BLOCKED_NO_COMPLETE_AUTHORITATIVE_NATIVE_TASK_CONTRACT",
+      "native_fixture_created": false,
+      "observed_field_names_not_complete_schema": [
+        "task",
+        "manifest_path",
+        "request",
+        "photos",
+        "approval_instructions"
+      ],
+      "evidence": [
+        {
+          "source": "native_compile",
+          "source_path": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/compile_task.py",
+          "sha256": "34da061b281e874e0007818ee108d9fcad880777e7a4f6e0055465ab19ad6897",
+          "function": "compile_task",
+          "line": 91,
+          "end_line": 192
+        },
+        {
+          "source": "runtime_profile",
+          "source_path": "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py",
+          "sha256": "d6bb191667f9b942c909e3efd858469e5da0e127c10e4c895ec7b37285446fe3",
+          "function": "build_task_plan",
+          "line": 378,
+          "end_line": 510
+        }
+      ],
+      "missing_definition": [
+        "Complete native Task/Binding/Manifest Schema or authoritative validation contract",
+        "Unknown-field, optional-field and cross-file semantic requirements not defined by a complete authoritative contract"
+      ]
+    },
+    {
+      "file": "manifest.json",
+      "status": "BLOCKED_NO_COMPLETE_AUTHORITATIVE_NATIVE_TASK_CONTRACT",
+      "native_fixture_created": false,
+      "observed_field_names_not_complete_schema": [
+        "binding_ref",
+        "templates",
+        "task_data",
+        "text_mapping"
+      ],
+      "evidence": [
+        {
+          "source": "native_prepare",
+          "source_path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+          "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+          "function": "task_context",
+          "line": 147,
+          "end_line": 193
+        },
+        {
+          "source": "native_prepare",
+          "source_path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+          "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+          "function": "prepare",
+          "line": 699,
+          "end_line": 794
+        },
+        {
+          "source": "runtime_profile",
+          "source_path": "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py",
+          "sha256": "d6bb191667f9b942c909e3efd858469e5da0e127c10e4c895ec7b37285446fe3",
+          "function": "build_task_plan",
+          "line": 378,
+          "end_line": 510
+        }
+      ],
+      "missing_definition": [
+        "Complete native Task/Binding/Manifest Schema or authoritative validation contract",
+        "Unknown-field, optional-field and cross-file semantic requirements not defined by a complete authoritative contract"
+      ]
+    },
+    {
+      "file": "requests/projection.json",
+      "status": "BLOCKED_NO_COMPLETE_AUTHORITATIVE_NATIVE_TASK_CONTRACT",
+      "native_fixture_created": false,
+      "observed_field_names_not_complete_schema": [
+        "photography_slots",
+        "full_slots_ref",
+        "task_data_ref",
+        "text_mapping_ref",
+        "product_id",
+        "photo_object_id",
+        "image_box",
+        "reference_roles"
+      ],
+      "evidence": [
+        {
+          "source": "native_prepare",
+          "source_path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+          "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+          "function": "check_request",
+          "line": 205,
+          "end_line": 228
+        }
+      ],
+      "missing_definition": [
+        "Complete native Task/Binding/Manifest Schema or authoritative validation contract",
+        "Unknown-field, optional-field and cross-file semantic requirements not defined by a complete authoritative contract"
+      ]
+    },
+    {
+      "file": "reviews/semantic_review.json",
+      "status": "BLOCKED_NO_COMPLETE_AUTHORITATIVE_NATIVE_TASK_CONTRACT",
+      "native_fixture_created": false,
+      "observed_field_names_not_complete_schema": [
+        "product_source",
+        "selector_source",
+        "reviewer",
+        "evidence",
+        "projection_ref",
+        "checks"
+      ],
+      "evidence": [
+        {
+          "source": "native_prepare",
+          "source_path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+          "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+          "function": "check_request",
+          "line": 205,
+          "end_line": 228
+        }
+      ],
+      "missing_definition": [
+        "Complete native Task/Binding/Manifest Schema or authoritative validation contract",
+        "Unknown-field, optional-field and cross-file semantic requirements not defined by a complete authoritative contract",
+        "Authority of semantic reviewer/evidence and actual PASS scope must be established; no fabricated semantic PASS"
+      ]
+    },
+    {
+      "file": "task_data.json",
+      "status": "BLOCKED_NO_COMPLETE_AUTHORITATIVE_NATIVE_TASK_CONTRACT",
+      "native_fixture_created": false,
+      "observed_field_names_not_complete_schema": [
+        "photo_tasks"
+      ],
+      "evidence": [
+        {
+          "source": "native_prepare",
+          "source_path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+          "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+          "function": "prepare",
+          "line": 699,
+          "end_line": 794
+        },
+        {
+          "source": "runtime_profile",
+          "source_path": "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py",
+          "sha256": "d6bb191667f9b942c909e3efd858469e5da0e127c10e4c895ec7b37285446fe3",
+          "function": "build_task_plan",
+          "line": 378,
+          "end_line": 510
+        }
+      ],
+      "missing_definition": [
+        "Complete native Task/Binding/Manifest Schema or authoritative validation contract",
+        "Unknown-field, optional-field and cross-file semantic requirements not defined by a complete authoritative contract"
+      ]
+    },
+    {
+      "file": "text_mapping.json",
+      "status": "BLOCKED_NO_COMPLETE_AUTHORITATIVE_NATIVE_TASK_CONTRACT",
+      "native_fixture_created": false,
+      "observed_field_names_not_complete_schema": [
+        "business_objects",
+        "template_ref",
+        "source",
+        "target_node_id",
+        "value",
+        "content_required"
+      ],
+      "evidence": [
+        {
+          "source": "native_prepare",
+          "source_path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+          "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+          "function": "prepare",
+          "line": 699,
+          "end_line": 794
+        }
+      ],
+      "missing_definition": [
+        "Complete native Task/Binding/Manifest Schema or authoritative validation contract",
+        "Unknown-field, optional-field and cross-file semantic requirements not defined by a complete authoritative contract"
+      ]
+    }
+  ]
+}

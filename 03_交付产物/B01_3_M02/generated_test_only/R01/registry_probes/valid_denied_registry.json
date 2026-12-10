@@ -1,0 +1,31 @@
+{
+  "schema_version": "B01.3_R01",
+  "registry_id": "GENERATED_TEST_ONLY_M02_REGISTRY_R01",
+  "created_at": "2026-12-10T00:00:00+08:00",
+  "root_relative_path": ".",
+  "hash_manifest_path": "dataset_manifest.json",
+  "assets": [
+    {
+      "asset_id": "GENERATED_TEST_ONLY_IMAGE_R01",
+      "asset_name": "GENERATED_TEST_ONLY synthetic pixels",
+      "asset_type": "GENERATED_IMAGE",
+      "product_id": "GENERATED_TEST_ONLY_M02_R01",
+      "sku_id": null,
+      "relative_path": "assets/test_product.png",
+      "sha256": "429a4a72692f37201bc9a0be4056a7f4e8bef757b6ea506a6fb170f49ac3d863",
+      "source": "GENERATED_TEST_ONLY: byte copy of existing TEST_ONLY synthetic pixels",
+      "provenance": "B01.3_R01; not a real product photo or fact; no inherited approvals",
+      "evidence_level": "UNVERIFIED",
+      "usage_scope": [],
+      "usage_restrictions": [
+        "GENERATED_TEST_ONLY",
+        "NO_PRODUCTION",
+        "NO_APPROVAL_INHERITANCE"
+      ],
+      "usage_permission": "DENY",
+      "version": "B01.3_R01",
+      "status": "CANDIDATE",
+      "created_at": "2026-12-10T00:00:00+08:00"
+    }
+  ]
+}
