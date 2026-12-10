@@ -1,0 +1,9 @@
+[
+  "-I",
+  "-B",
+  "<R07_WORKTREE>\\02_代码骨架\\tools\\mcs_p01_probe_environment.py",
+  "--config",
+  "<USER_HOME>/.codex/visualizations/2026/12/10/01a25ee5-f4a9-7b70-905e-a52482096e53/P01_R07/OWNER_REVIEW/已批准技术业务配置_R07.local.json",
+  "--output",
+  "<USER_HOME>/.codex/visualizations/2026/12/10/01a25ee5-f4a9-7b70-905e-a52482096e53/P01_R07/approved_environment_probe.local.json"
+]

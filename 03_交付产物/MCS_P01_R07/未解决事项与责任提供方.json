@@ -1,0 +1,32 @@
+{
+  "browser_installation": {
+    "status": "AWAITING_SEPARATE_AUTHORIZATION",
+    "responsible": "owner and company device administrator",
+    "reason": "current .61 cannot satisfy original fixed .45 path/SHA; user authorized plan only",
+    "plan": "浏览器受控恢复与回退方案_待安装另审.md"
+  },
+  "system_backup_and_window": {
+    "status": "NOT_EXECUTED",
+    "responsible": "device administrator after deployment scope approval",
+    "reason": "No system/browser changes performed; preserve other work"
+  },
+  "profile_activation": {
+    "status": "BLOCKED_UNTIL_BROWSER_RECOVERY_REVIEW",
+    "responsible": "owner/device administrator",
+    "reason": "Do not promote static source extraction JSON into a runtime-approved instance"
+  },
+  "technical_business_binding": {
+    "status": "OWNER_APPROVED_STATIC_READY",
+    "responsible": "executor preserves explicit scope",
+    "production_authorization": false
+  },
+  "original_dependency_lock": {
+    "status": "NOT_RECOVERED; documented candidate lock available",
+    "responsible": "original source provider if original artifact later available",
+    "blocking_candidate_environment_build": false
+  },
+  "browser_driver_compatibility": {
+    "status": "NOT_EXECUTED_BROWSER_NOT_INSTALLED",
+    "responsible": "executor after authorized browser restoration"
+  }
+}

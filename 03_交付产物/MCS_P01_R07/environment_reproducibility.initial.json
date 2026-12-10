@@ -1,0 +1,36 @@
+{
+  "candidate_lock_rebuild": "FAIL",
+  "wheel_payload_entries": 450,
+  "environment_count": 2,
+  "each_runtime_payload_matches_original_wheel": false,
+  "failures": [
+    {
+      "env": "MAIN_ENV_R01",
+      "file": "greenlet-3.5.6.dist-info/RECORD"
+    },
+    {
+      "env": "MAIN_ENV_REBUILD_R01",
+      "file": "greenlet-3.5.6.dist-info/RECORD"
+    },
+    {
+      "env": "MAIN_ENV_R01",
+      "file": "pillow-12.3.0.dist-info/RECORD"
+    },
+    {
+      "env": "MAIN_ENV_REBUILD_R01",
+      "file": "pillow-12.3.0.dist-info/RECORD"
+    },
+    {
+      "env": "MAIN_ENV_R01",
+      "file": "playwright-1.65.3.dist-info/RECORD"
+    },
+    {
+      "env": "MAIN_ENV_REBUILD_R01",
+      "file": "playwright-1.65.3.dist-info/RECORD"
+    }
+  ],
+  "skipped_nonruntime_header_records": [
+    "greenlet-3.5.6-cp314-cp314-win_amd64.whl!/greenlet-3.5.6.data/headers/greenlet.h"
+  ],
+  "original_lock_recovered": false
+}

@@ -1,0 +1,129 @@
+{
+  "version": "MCS-P01-R07-OWNER-GRANT-R01",
+  "source": "Explicit user reply in current chat to request_user_input_async call_e66e7180ab6745b981e82a4e1a7c764c",
+  "verbatim_technical_answer": "批准，仅限所列技术联调用途",
+  "verbatim_browser_answer": "批准准备受控恢复方案，安装另审",
+  "scope": "Only reviewed MAIN-01 template, Regular/Bold object bindings, three literal technical texts and existing HX57 photography as independent postprocess input",
+  "grants": {
+    "font_assets": {
+      "approved": true,
+      "purpose": "R07 technical postprocess only",
+      "license_preserved": true
+    },
+    "template_font_objects": {
+      "approved": true,
+      "records": [
+        {
+          "identity": {
+            "logical_root": "MAIN_PROJECT_ROOT",
+            "relative_path": "templates/main/MAIN-01.svg",
+            "template_version": "G1-03-R01",
+            "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+            "object_id": "mg-main-01-category"
+          },
+          "weight": 400,
+          "font_sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1"
+        },
+        {
+          "identity": {
+            "logical_root": "MAIN_PROJECT_ROOT",
+            "relative_path": "templates/main/MAIN-01.svg",
+            "template_version": "G1-03-R01",
+            "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+            "object_id": "mg-main-01-headline"
+          },
+          "weight": 700,
+          "font_sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+        },
+        {
+          "identity": {
+            "logical_root": "MAIN_PROJECT_ROOT",
+            "relative_path": "templates/main/MAIN-01.svg",
+            "template_version": "G1-03-R01",
+            "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+            "object_id": "mg-main-01-subline"
+          },
+          "weight": 400,
+          "font_sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1"
+        }
+      ]
+    },
+    "template_registration": {
+      "approved": true,
+      "identities": [
+        {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-photo"
+        },
+        {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-category"
+        },
+        {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-headline"
+        },
+        {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-subline"
+        }
+      ]
+    },
+    "exact_texts": {
+      "approved": true,
+      "records": [
+        {
+          "identity": {
+            "logical_root": "MAIN_PROJECT_ROOT",
+            "relative_path": "templates/main/MAIN-01.svg",
+            "template_version": "G1-03-R01",
+            "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+            "object_id": "mg-main-01-category"
+          },
+          "text": "技术验证"
+        },
+        {
+          "identity": {
+            "logical_root": "MAIN_PROJECT_ROOT",
+            "relative_path": "templates/main/MAIN-01.svg",
+            "template_version": "G1-03-R01",
+            "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+            "object_id": "mg-main-01-headline"
+          },
+          "text": "主图渲染验证"
+        },
+        {
+          "identity": {
+            "logical_root": "MAIN_PROJECT_ROOT",
+            "relative_path": "templates/main/MAIN-01.svg",
+            "template_version": "G1-03-R01",
+            "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+            "object_id": "mg-main-01-subline"
+          },
+          "text": "仅用于后处理联调"
+        }
+      ]
+    },
+    "photo_input": {
+      "approved": true,
+      "sha256": "e226abf2635e963cd15bba0605d83baa61e207c9395c88c9e87e5f673b157a6f",
+      "purpose": "existing image postprocess input, not a new generation reference"
+    }
+  },
+  "browser_installation_authorized": false,
+  "browser_plan_authorized": true,
+  "production_or_listing_authorized": false,
+  "cryptographic_ApprovalStore_record_created": false
+}

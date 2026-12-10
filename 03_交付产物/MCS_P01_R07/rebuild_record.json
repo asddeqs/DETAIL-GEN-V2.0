@@ -1,0 +1,44 @@
+{
+  "candidate_only": true,
+  "original_lock_found": false,
+  "python_archive_sha256": "d297e5ff019966817ad8502465176139f2d3d840fa4ed84b13bed399a6ab1f15",
+  "wheel_pins": {
+    "pillow-12.3.0-cp314-cp314-win_amd64.whl": [
+      "pillow==12.3.0",
+      "fdafc9cce40277e0f7a0feabce0ee50dd2fa1800f3b38015e51296b5e814048d"
+    ],
+    "greenlet-3.5.6-cp314-cp314-win_amd64.whl": [
+      "greenlet==3.5.6",
+      "f8f0bd690e1a41294ac87905e8121c81a3761ec2583c768f13467428606c8c7a"
+    ],
+    "playwright-1.65.3-py3-none-win_amd64.whl": [
+      "playwright==1.65.3",
+      "679ef01e2b5af0d46338945614abb1d9243bba6c89a541ea1683140f25582cb4"
+    ]
+  },
+  "command": [
+    "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "-m",
+    "pip",
+    "--python",
+    "<R07_LOCAL>\\MAIN_ENV_REBUILD_R01\\python.exe",
+    "--isolated",
+    "--disable-pip-version-check",
+    "--no-input",
+    "install",
+    "--no-index",
+    "--no-cache-dir",
+    "--only-binary=:all:",
+    "--no-deps",
+    "--require-hashes",
+    "--find-links",
+    "<R06_LOCAL>\\READ_ONLY_CANDIDATE\\02_\u73af\u5883\u4e0e\u4f9d\u8d56\\\u539f\u59cbWHEELS_R02",
+    "-r",
+    "<R07_LOCAL>\\environment_rebuild\\candidate_requirements.lock"
+  ],
+  "exit_code": 0,
+  "target": "<R07_LOCAL>\\MAIN_ENV_REBUILD_R01",
+  "existing_environment_modified": false,
+  "pyee_decision": "NOT_REQUIRED_BY_PINNED_OFFICIAL_METADATA; no guessed version"
+}

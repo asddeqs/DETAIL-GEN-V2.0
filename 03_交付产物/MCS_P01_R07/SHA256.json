@@ -1,0 +1,266 @@
+[
+  {
+    "path": "02_代码骨架/tools/mcs_p01_main_env.py",
+    "before": "ABSENT",
+    "sha256": "82fe599615541bf7d2850da6089ad22bd777eab31193a44401bff95f570453e4",
+    "bytes": 3832
+  },
+  {
+    "path": "02_代码骨架/tools/mcs_p01_probe_environment.py",
+    "before": "ABSENT",
+    "sha256": "bb561f267464c5317d8319e61b1ae31b4f9e203ba6c921f3ec7701bf7334de19",
+    "bytes": 4402
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/approved_environment_probe.json",
+    "before": "ABSENT",
+    "sha256": "9d354dcbfc8d869ba7bba12da7ade101aecc8b93035e7e680742f08c371e697b",
+    "bytes": 1853
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/approved_probe.raw.log",
+    "before": "ABSENT",
+    "sha256": "fd7e1e496ec2133050ede1d8c43711f092870b51ed495f29aaa98bfcc4dd7726",
+    "bytes": 1455
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/approved_probe_command.json",
+    "before": "ABSENT",
+    "sha256": "df62e846eead2c86f554b93f9bf35aff236d062fd35e50486d1c1c26de309f0f",
+    "bytes": 414
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/approved_text_by_identity技术用途记录.json",
+    "before": "ABSENT",
+    "sha256": "546e1f1cbfd1da0c7f3b862f7bec8aa6c8e3b3554aa6cf6e50b82dd2474e0d51",
+    "bytes": 2543
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/browser_rollback_official_source.json",
+    "before": "ABSENT",
+    "sha256": "9a2bc17c1c7994d63f2d5204cca865126850914a7a5b39df3635dae746d73964",
+    "bytes": 6377
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/candidate_requirements.lock",
+    "before": "ABSENT",
+    "sha256": "18afcafa72c1124e457c81b567db1cb9437367722dbdf3c48c526c9254c3daf1",
+    "bytes": 368
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/CONFIGURATION核验报告.json",
+    "before": "ABSENT",
+    "sha256": "e15b243c384370b05aaa25ffd5f27395d3d5b268a53d38ee145364fd2a83e696",
+    "bytes": 226
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/driver_cleanup_observation.json",
+    "before": "ABSENT",
+    "sha256": "b1dd29e260bc9d2ef48c106663e46059341b298c5372e9ce6c27760222a43446",
+    "bytes": 144
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/edge_authenticode.json",
+    "before": "ABSENT",
+    "sha256": "0131f96210f2d24a2a89bdaa688f808276b9154c01db532fc0f801cd8c26cfee",
+    "bytes": 217
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/edge_download_verification.json",
+    "before": "ABSENT",
+    "sha256": "9f0d0f0bbc4e43c7d98deb488486ac88fd03313d2e76aa6120753ddd282d7c32",
+    "bytes": 460
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/edge_original_version_availability.json",
+    "before": "ABSENT",
+    "sha256": "26aed6da1250348eac207232806124bd2095801d8f69830fb257406e75c9abc6",
+    "bytes": 6075
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/environment_probe.stderr.txt",
+    "before": "ABSENT",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/environment_probe.stdout.txt",
+    "before": "ABSENT",
+    "sha256": "2e3ce5ae1b4bfbcd6dca8e74da11fa2d49f97674ea3677938206135bc18ccb45",
+    "bytes": 821
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/environment_rebuild_probe.json",
+    "before": "ABSENT",
+    "sha256": "81960ae503009edf1ada8c288c15a9eea0e0e3ef34c0426887d6080bad732128",
+    "bytes": 124
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/environment_reproducibility.initial.json",
+    "before": "ABSENT",
+    "sha256": "a459c4a4a75a70c708fe84651e6bed257023f80fec388dddbe5a9e4684ca50fd",
+    "bytes": 944
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/environment_reproducibility.json",
+    "before": "ABSENT",
+    "sha256": "124470877ad4bd0d69cd6aa1e1e8610a82f285ecc4d153f3a13a8d98caa07909",
+    "bytes": 814
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/ENVIRONMENT核验报告.json",
+    "before": "ABSENT",
+    "sha256": "6b2be8d08222b9c34e357d327fc6673978749a3e24ecb6d7f050edba357da72c",
+    "bytes": 232
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/FontBinding技术用途绑定记录.json",
+    "before": "ABSENT",
+    "sha256": "ae23c61fa4f1bba5ed367254ece9e46e129628ee383df128236c75d7d8d41d2a",
+    "bytes": 5993
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/install.stderr.txt",
+    "before": "ABSENT",
+    "sha256": "2ab5ebce73aceb4c6b24d3b934d8de34c2c93190f226c7ed143794756046f069",
+    "bytes": 228
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/install.stdout.txt",
+    "before": "ABSENT",
+    "sha256": "2d37da9b4485c21f28e2a6e44364f535103a92ee60dd4417b496ffcecb2a3337",
+    "bytes": 1136
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/install_record.json",
+    "before": "ABSENT",
+    "sha256": "084943416304cdc3f2c8b6634c9726691db2b20dbf270bfc11435970bf1ad1e1",
+    "bytes": 1447
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/interpreter_identity_and_isolation.json",
+    "before": "ABSENT",
+    "sha256": "edc731d8a437d566cd6407082147e5a9c71824e559a6d6b7fa745b65a0bbf165",
+    "bytes": 536
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/negative_approval_boundary.json",
+    "before": "ABSENT",
+    "sha256": "0678e5fa7e4e33a7ca1375ea266a75e206de39664cc9e1515b1f337c27553f46",
+    "bytes": 1320
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/official_dependency_metadata.json",
+    "before": "ABSENT",
+    "sha256": "46249f2adf96ac7590f711251351732d12ca8ba0489733e71566a44e01a7be98",
+    "bytes": 2727
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/photo_identity与texts技术用途记录.json",
+    "before": "ABSENT",
+    "sha256": "b2529aee74192460d6a48b95f4352a917567bc30403bbbde3fb7ecfa307ee567",
+    "bytes": 4449
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/pip_check.txt",
+    "before": "ABSENT",
+    "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+    "bytes": 31
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/PNG输出及SHA核验.json",
+    "before": "ABSENT",
+    "sha256": "faada7d5489e96f71265e79a5d7a49ed4c57dc968720dc5661743fedc9b9e19c",
+    "bytes": 189
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/R07环境配置与真实集成状态报告.md",
+    "before": "ABSENT",
+    "sha256": "939ff3ade53c4877a91557ee669ec46d7300af98fd10a7cd827ba8757a3af7ac",
+    "bytes": 8709
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/rebuild.stderr.txt",
+    "before": "ABSENT",
+    "sha256": "fba06adc13b82d4b6a59fc4b9abbaade99c21a1440d8ab4da4fab711cc0b0e7a",
+    "bytes": 236
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/rebuild.stdout.txt",
+    "before": "ABSENT",
+    "sha256": "c075a362c3b8b7c7d3e517373abdbb63ce6bd65772d1fff12cc9f5c5b5c61381",
+    "bytes": 1142
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/rebuild_record.json",
+    "before": "ABSENT",
+    "sha256": "3b0d5418cc8ca125f844e38077597b0d9c4332a61e6d228aef650f6358b4cb33",
+    "bytes": 1465
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/registered_identities技术用途记录.json",
+    "before": "ABSENT",
+    "sha256": "18bc02eeb992726d677eb009ed6a646d1bb18f70cc8707072d3c94aba7137331",
+    "bytes": 2644
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/rollback_package_authenticode.json",
+    "before": "ABSENT",
+    "sha256": "0131f96210f2d24a2a89bdaa688f808276b9154c01db532fc0f801cd8c26cfee",
+    "bytes": 217
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/rollback_package_verification.json",
+    "before": "ABSENT",
+    "sha256": "663ffad839478f989852f9372fff346ee5e3effb5e15ecba49eea53151917143",
+    "bytes": 477
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/root_bindings技术用途记录.json",
+    "before": "ABSENT",
+    "sha256": "cad5946616a0e7b0680690f09b9bba6c3828a3206d5c1e55662e49c6669ef507",
+    "bytes": 700
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/SOURCE_BINDING核验报告.json",
+    "before": "ABSENT",
+    "sha256": "c14a25b0be66625c0647753a5297a223510361254dc16fb46df7fba12fa88ad9",
+    "bytes": 222
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/分项验收状态.json",
+    "before": "ABSENT",
+    "sha256": "809622ed5bde14f3806486c534b6e35ff9a5916ffb3ae1ffa1cd5c9411ec0a65",
+    "bytes": 1168
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/未解决事项与责任提供方.json",
+    "before": "ABSENT",
+    "sha256": "d2dc6bbbfc843970da50f581a3feae395a1891c298d35db6eca6b469822410f1",
+    "bytes": 1366
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/浏览器受控恢复与回退方案_待安装另审.md",
+    "before": "ABSENT",
+    "sha256": "cd4712946fcb6fd4a8a277f60b08334ec83a03d44524a45042202c0cac75128c",
+    "bytes": 3889
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/环境实际探测.json",
+    "before": "ABSENT",
+    "sha256": "64249af457340a9d8a8f11a2e20703e1c55f9245f237db4b73e312887d259882",
+    "bytes": 1102
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/真实引擎集成测试状态.json",
+    "before": "ABSENT",
+    "sha256": "da3cc94bd857799e6467c3d39f7f222d014f6482e6e66ea7beeef7551687f1a9",
+    "bytes": 2307
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R07/负责人技术联调批准记录_R07.json",
+    "before": "ABSENT",
+    "sha256": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4",
+    "bytes": 5265
+  }
+]

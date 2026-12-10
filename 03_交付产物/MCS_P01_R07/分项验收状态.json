@@ -1,0 +1,20 @@
+{
+  "SOURCE_RECEIPT_PASS": "R06 PASS retained; no bulk recheck",
+  "CORE_SOURCE_IDENTITY_CHECK": "R06 PASS retained",
+  "PYTHON_DEPENDENCIES_PASS": "PASS (new independent MAIN environment, actual probes)",
+  "ENV_REBUILD_RUNTIME_PAYLOAD_PASS": "PASS (447 entries each environment, 1378 installed RECORD entries checked)",
+  "PLAYWRIGHT_DRIVER_CONNECT_PASS": "PASS (driver only; no browser)",
+  "FONT_LOAD_PASS": "PASS (Pillow, Regular and Bold; no browser font render)",
+  "BUSINESS_CONFIG_STATIC_PASS": "PASS_TECH_SCOPE_OWNER_APPROVED",
+  "FONT_BINDING_STATIC_PASS": "PASS_TECH_SCOPE_OWNER_APPROVED",
+  "ENVIRONMENT_PASS": "BLOCKED_BROWSER_RUNTIME_COMPATIBILITY",
+  "CONFIGURATION_PASS": "BLOCKED_BROWSER_ACTIVATION; approved business subset prepared",
+  "SOURCE_BINDING_PASS": "NOT_EXECUTED_BROWSER_PREREQUISITES_BLOCKED",
+  "COMPONENT_PASS": "Historical R01 16+16 retained, not rerun; new env build/probes passed separately",
+  "INTEGRATION_PASS": "NOT_EXECUTED",
+  "P01_FINAL": "BLOCKED",
+  "PNG_output_sha256": null,
+  "browser_install_authorized": false,
+  "browser_restore_plan_authorized": true,
+  "production_generation_authorized": false
+}
