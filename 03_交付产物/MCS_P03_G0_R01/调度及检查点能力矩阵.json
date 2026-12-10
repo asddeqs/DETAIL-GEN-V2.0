@@ -1,0 +1,77 @@
+[
+  {
+    "capability": "任务身份",
+    "decision": "EXISTING_REUSABLE",
+    "evidence": "TaskIdentity; candidate identity, no new identity class"
+  },
+  {
+    "capability": "批次重复校验",
+    "decision": "EXISTING_NEEDS_ADAPTER",
+    "evidence": "validate_batch; add same product and exactly four slots at CAROUSEL boundary"
+  },
+  {
+    "capability": "内容冻结与SHA读取",
+    "decision": "EXISTING_NEEDS_ADAPTER",
+    "evidence": "freeze_candidate/FrozenTask.read; no business READY or scheduler persistence"
+  },
+  {
+    "capability": "回传身份关联",
+    "decision": "EXISTING_NEEDS_ADAPTER",
+    "evidence": "verify_return_identity; host_authenticated remains false"
+  },
+  {
+    "capability": "候选身份异常",
+    "decision": "EXISTING_REUSABLE",
+    "evidence": "TaskError.code and message; not scheduler error envelope"
+  },
+  {
+    "capability": "R03任务提交",
+    "decision": "INTERFACE_UNRESOLVED",
+    "evidence": "No bound callable/owner/version"
+  },
+  {
+    "capability": "R03阶段执行",
+    "decision": "INTERFACE_UNRESOLVED",
+    "evidence": "No verified stage contract"
+  },
+  {
+    "capability": "R03正式任务冻结",
+    "decision": "INTERFACE_UNRESOLVED",
+    "evidence": "Do not substitute DETAIL compile_task"
+  },
+  {
+    "capability": "R03检查点保存",
+    "decision": "INTERFACE_UNRESOLVED",
+    "evidence": "No verified persistent checkpoint format/API"
+  },
+  {
+    "capability": "R03失败恢复",
+    "decision": "INTERFACE_UNRESOLVED",
+    "evidence": "No verified retry/recovery API"
+  },
+  {
+    "capability": "R03 UNKNOWN_EXECUTION处理",
+    "decision": "INTERFACE_UNRESOLVED",
+    "evidence": "M01 scoped states not public scheduler contract"
+  },
+  {
+    "capability": "R03任务锁及并发",
+    "decision": "INTERFACE_UNRESOLVED",
+    "evidence": "M01 operation.lock and ApprovalStore lock not cross-line scheduler contracts"
+  },
+  {
+    "capability": "R03异常返回格式",
+    "decision": "INTERFACE_UNRESOLVED",
+    "evidence": "No public return/exception contract verified"
+  },
+  {
+    "capability": "CAROUSEL四图提交门面",
+    "decision": "MISSING",
+    "evidence": "Current checked CAROUSEL service code not implemented; this does not prove global scheduler absent"
+  },
+  {
+    "capability": "CAROUSEL断点映射/有序交付适配",
+    "decision": "MISSING",
+    "evidence": "No executable CAROUSEL mapping in checked code; underlying R03 capabilities unresolved"
+  }
+]

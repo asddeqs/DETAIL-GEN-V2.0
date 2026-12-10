@@ -1,0 +1,26 @@
+[
+  {
+    "path": "03_交付产物/MCS_P03_G0_R01/R03接口定位与复用裁决.md",
+    "before": "ABSENT",
+    "sha256": "e33e821758daad2979d284af45b50d596b9c2b72b032c93f7b6efb46ffd2fca2",
+    "bytes": 8749
+  },
+  {
+    "path": "03_交付产物/MCS_P03_G0_R01/R03提供方交接与授权清单.json",
+    "before": "ABSENT",
+    "sha256": "3e69a1103c2c145330d8184e3318a65eaff525230b6c336cbb0ccc78aad0ed54",
+    "bytes": 1047
+  },
+  {
+    "path": "03_交付产物/MCS_P03_G0_R01/实际源码签名与SHA证据.json",
+    "before": "ABSENT",
+    "sha256": "f05a8fcfdb5bb640683ade9bfcb10cb9c6b6d05ca53ce814a2bd555b7cb7eeab",
+    "bytes": 11621
+  },
+  {
+    "path": "03_交付产物/MCS_P03_G0_R01/调度及检查点能力矩阵.json",
+    "before": "ABSENT",
+    "sha256": "2e1610e273bdf61de57b09940e6a03a2230a10f160093d0d3d5bde48a75014c8",
+    "bytes": 2548
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "status": "AWAITING_R03_PROVIDER",
+  "runtime_source_path": null,
+  "provider_owner": null,
+  "source_version": null,
+  "git_repository": null,
+  "git_commit": null,
+  "sha256_manifest": null,
+  "required_interfaces": [
+    "submit task",
+    "execute stage",
+    "freeze task",
+    "save/read checkpoint",
+    "recover failed stage",
+    "reconcile UNKNOWN_EXECUTION",
+    "acquire/release task lock",
+    "exception/result mapping"
+  ],
+  "required_evidence": [
+    "actual callable signatures including keyword/defaults and sync/async behavior",
+    "source/ref/version/SHA and allowed cross-line usage",
+    "task/run/slot/frozen identity mapping",
+    "checkpoint format version and atomic persistence/recovery rules",
+    "external request idempotency/query and ambiguous execution reconciliation",
+    "lock scope, concurrency, stale lock policy",
+    "unit/integration records with limits, no production claims inferred"
+  ],
+  "unknown_is_not_missing": true,
+  "new_scheduler_creation_authorized": false
+}
