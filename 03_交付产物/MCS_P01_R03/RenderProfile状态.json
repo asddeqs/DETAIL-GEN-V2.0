@@ -1,0 +1,5 @@
+{
+  "status": "UNAVAILABLE",
+  "RenderProfile": null,
+  "reason": "No original complete trusted configuration located. Test fixtures and derivative files were not promoted to runtime config."
+}
