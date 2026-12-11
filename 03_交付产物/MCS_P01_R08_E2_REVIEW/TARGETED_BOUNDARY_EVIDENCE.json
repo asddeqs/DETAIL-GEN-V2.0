@@ -1,0 +1,18 @@
+{
+  "captured_at": "2026-12-11T12:03:44.047845+08:00",
+  "scope": "TARGETED_BOUNDARY_REVIEW_ONLY_NO_REAL_ENGINE_NO_BROWSER_NO_PNG",
+  "request_reentry": {
+    "same_task_run_preflight_accepted_twice": true,
+    "new_filename_same_task_run_accepted": true,
+    "persistent_files_created_by_validation": 0,
+    "scope_limit": "No prior real UNKNOWN_EXECUTION was induced. Acceptance and missing persisted Run-state are a static/preflight finding, not a replayed real engine run."
+  },
+  "non_utf8_worker_stdout": {
+    "error_type": "UnicodeDecodeError",
+    "message": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+    "code": null,
+    "has_supervision_evidence": false,
+    "scope_limit": "Harmless Python only. No observed claim of process leak; this probes lost cleanup evidence on exceptional return."
+  },
+  "original_engine_top_level_imported": false
+}
