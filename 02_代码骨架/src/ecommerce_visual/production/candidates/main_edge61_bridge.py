@@ -15,6 +15,7 @@ from ecommerce_visual.production.candidates.mcs_identity import TaskIdentity
 from .main_edge61_contract import (Edge61Error, require, pinned_json, digest,
     runtime_authorization, browser_identity, sha, decode)
 from .main_edge61_supervisor import run_worker
+from .main_edge61_state import RunStateStore
 
 
 def canonical(value):
@@ -227,13 +228,73 @@ def verify_png(target, result, profile):
     return h
 
 
+
+def require_worker_success(execution,target):
+    audit=dict(execution.supervision)
+    if execution.reason!='NORMAL' or not execution.job_empty_verified or execution.returncode:
+        audit['manual_reconciliation_required']=True
+        raise Edge61Error('UNKNOWN_EXECUTION','Do not retry; persisted Run reconciliation required',
+            {'supervision':audit,'stdout':execution.stdout,'stderr':execution.stderr,
+             'target_path':str(target),'target_exists':target.exists()})
+    return audit
+
+
+def _with_job_evidence(execution,target,operation):
+    """Retain owned-Job audit for every reply/postcondition failure."""
+    audit=require_worker_success(execution,target)
+    try:return operation(audit)
+    except BaseException as primary:
+        audit['manual_reconciliation_required']=True
+        audit['postcondition_status']=getattr(primary,'code',type(primary).__name__)
+        raise Edge61Error(getattr(primary,'code',None) or 'WORKER_REPLY_INVALID',str(primary),
+            {'supervision':audit,'original_error_type':type(primary).__name__,
+             'original_evidence':getattr(primary,'evidence',None),
+             'target_path':str(target),'target_exists':target.exists()}) from primary
+
+
+def _with_run_gate(store,identity,request_sha256,target,operation):
+    """Shared execution transaction boundary. reserve commits BEFORE operation."""
+    ticket=store.reserve(identity,request_sha256,target)
+    try:
+        result=operation(ticket)
+    except BaseException as primary:
+        original=getattr(primary,'evidence',None)
+        receipt={'identity':identity.to_dict(),'request_sha256':request_sha256,'attempt':ticket['attempt'],
+            'target_path':str(target),'original_error_type':type(primary).__name__,
+            'original_error_code':getattr(primary,'code',None),'original_error_message':str(primary),
+            'original_evidence':original,'manual_reconciliation_required':True}
+        state_error=None
+        try:store.finish(ticket,state='UNKNOWN_EXECUTION',receipt=receipt)
+        except BaseException as failed_state:state_error={'type':type(failed_state).__name__,'code':getattr(failed_state,'code',None),'message':str(failed_state)}
+        # If this write fails, the already committed RUNNING record still blocks.
+        raise Edge61Error(getattr(primary,'code',None) or 'UNKNOWN_EXECUTION',str(primary),
+            {'execution_state':'UNKNOWN_EXECUTION' if state_error is None else 'RUNNING_UNRESOLVED',
+             'state_store_id':store.store_id,'ticket':ticket,'primary_error':receipt,
+             'state_write_error':state_error,'supervision':original.get('supervision') if isinstance(original,dict) else None}) from primary
+    receipt={'identity':identity.to_dict(),'request_sha256':request_sha256,'attempt':ticket['attempt'],
+             'target_path':str(target),'result':result,'manual_reconciliation_required':False}
+    try:store.finish(ticket,state='COMPLETED',receipt=receipt)
+    except BaseException as storage:
+        # Artifact may be published. Never return success or remove it if state cannot commit.
+        raise Edge61Error('STATE_FINALIZATION_FAILED','Result exists but durable completion not committed',
+            {'ticket':ticket,'state':'RUNNING_UNRESOLVED','result':result,'state_error':str(storage),
+             'manual_reconciliation_required':True}) from storage
+    return dict(result,execution_state='COMPLETED',execution_receipt={
+        'identity':identity.to_dict(),'request_sha256':request_sha256,'attempt':ticket['attempt'],
+        'state_store_id':store.store_id,'state_anchor_sha256':store.expected_anchor_sha256})
+
+
 def process_edge61(contract, *, python, dependency_lock_path, technical_approval_path,
                    runtime_approval_path=None, runtime_approval_sha256=None, timeout=90,
-                   cleanup_timeout=5, **inputs):
+                   cleanup_timeout=5, state_store=None, **inputs):
     """Fail closed without future runtime grant. NEVER authorizes production release."""
     identity = inputs.get('identity')
     require(type(identity) is TaskIdentity, 'TASK_SLOT_INVALID', 'TaskIdentity required')
     data = runtime_authorization(contract, runtime_approval_path, runtime_approval_sha256, identity)
+    require(type(state_store) is RunStateStore, 'STATE_STORE_REQUIRED', 'Approved persistent RunStateStore required')
+    grant = pinned_json(runtime_approval_path, runtime_approval_sha256)
+    state_store.bind_runtime_grant(grant)
+    state_store.check_available(identity)
     config, target = validate_request(**inputs)
     verify_technical_assets(data['manifest'], technical_approval_path, config,
                             inputs['photo_identity'], inputs['texts'], inputs['image_sha256'])
@@ -245,39 +306,37 @@ def process_edge61(contract, *, python, dependency_lock_path, technical_approval
                    texts=inputs['texts'], filename=inputs['filename'],
                    image=base64.b64encode(inputs['image_bytes']).decode('ascii'), image_sha256=inputs['image_sha256'],
                    pins=data['manifest']['source_pins'], profile=profile, environment=data['manifest']['environment'])
-    request['request_sha256'] = digest(canonical(request))
-    try:
-        execution = run_worker([binding.python, '-I', '-B', '-c', WORKER, str(contract.root)], request,
-                               cwd=contract.root, timeout=timeout, cleanup_timeout=cleanup_timeout)
-    except Exception as exc:
-        raise Edge61Error('UNKNOWN_EXECUTION', 'Supervision failed; reconcile possible output before retry',
-                          {'error_type': type(exc).__name__, 'code': getattr(exc, 'code', None),
-                           'reason': str(exc), 'target_path': str(target), 'target_exists': target.exists()}) from exc
-    audit = dict(reason=execution.reason, returncode=execution.returncode,
-                 job_empty_verified=execution.job_empty_verified, owned_processes=execution.owned_processes,
-                 forced_cleanup=execution.forced_cleanup, elapsed_seconds=execution.elapsed_seconds)
-    if execution.reason != 'NORMAL' or not execution.job_empty_verified or execution.returncode:
-        raise Edge61Error('UNKNOWN_EXECUTION', 'Do not retry/delete possible output; reconcile first',
-                          dict(supervision=audit, stdout=execution.stdout, stderr=execution.stderr,
-                               target_exists=target.exists(), target_path=str(target)))
-    try:
-        result = read_worker_reply(execution.stdout, identity=identity, request_sha256=request['request_sha256'])
-    except Edge61Error as exc:
-        raise Edge61Error(exc.code, str(exc), dict(engine=exc.evidence, supervision=audit,
-                          stderr=execution.stderr, target_exists=target.exists())) from exc
-    require(Path(result.get('target_path', '')).resolve() == target.resolve(),
-            'RETURN_PATH_MISMATCH', 'Publication target differs')
-    require(result.get('source_pins') == data['manifest']['source_pins'],
-            'SOURCE_SHA_MISMATCH', 'Child source evidence differs')
-    evidence = check_render_evidence(result, profile)
-    png_sha256 = verify_png(target, result, profile)
-    contract.verify()  # Source, Profile, manifest and development approval unchanged.
-    runtime_authorization(contract, runtime_approval_path, runtime_approval_sha256, identity)
-    require(sha(python) == data['manifest']['environment']['interpreter_sha256'] and
-            sha(dependency_lock_path) == data['manifest']['dependency_lock']['sha256'],
-            'ENVIRONMENT_CHANGED', 'Interpreter/lock drift')
-    browser_after = browser_identity(profile)
-    require(browser_before == browser_after, 'BROWSER_CHANGED', 'Browser signature/file identity drift')
-    return dict(result, supervision=audit, manifest_sha256=contract.manifest_sha256,
-                verified_png_sha256=png_sha256, render_evidence=evidence,
-                production_status='NOT_ASSESSED', visual_approved=False)
+    state_request_sha256=digest(canonical(request))
+    def operation(ticket):
+        request['state_attempt_id'] = ticket['attempt']
+        request['request_sha256'] = digest(canonical(request))
+        try:
+            execution = run_worker([binding.python, '-I', '-B', '-c', WORKER, str(contract.root)], request,
+                                   cwd=contract.root, timeout=timeout, cleanup_timeout=cleanup_timeout,
+                                   audit_sink=lambda audit:state_store.record_job_audit(ticket,audit))
+        except Exception as exc:
+            raise Edge61Error('UNKNOWN_EXECUTION', 'Supervision failed; reconcile possible output before retry',
+                              {'error_type': type(exc).__name__, 'code': getattr(exc, 'code', None),
+                               'reason': str(exc), 'target_path': str(target), 'target_exists': target.exists(),
+                               'supervision':getattr(exc,'evidence',{}).get('supervision') if isinstance(getattr(exc,'evidence',None),dict) else None,
+                               'original_supervisor_evidence':getattr(exc,'evidence',None)}) from exc
+        def validate_reply(audit):
+            result = read_worker_reply(execution.stdout, identity=identity, request_sha256=request['request_sha256'])
+            require(Path(result.get('target_path', '')).resolve() == target.resolve(),
+                    'RETURN_PATH_MISMATCH', 'Publication target differs')
+            require(result.get('source_pins') == data['manifest']['source_pins'],
+                    'SOURCE_SHA_MISMATCH', 'Child source evidence differs')
+            evidence = check_render_evidence(result, profile)
+            png_sha256 = verify_png(target, result, profile)
+            contract.verify()  # Source, Profile, manifest and development approval unchanged.
+            runtime_authorization(contract, runtime_approval_path, runtime_approval_sha256, identity)
+            require(sha(python) == data['manifest']['environment']['interpreter_sha256'] and
+                    sha(dependency_lock_path) == data['manifest']['dependency_lock']['sha256'],
+                    'ENVIRONMENT_CHANGED', 'Interpreter/lock drift')
+            browser_after = browser_identity(profile)
+            require(browser_before == browser_after, 'BROWSER_CHANGED', 'Browser signature/file identity drift')
+            return dict(result, supervision=audit, manifest_sha256=contract.manifest_sha256,
+                        verified_png_sha256=png_sha256, render_evidence=evidence,
+                        production_status='NOT_ASSESSED', visual_approved=False)
+        return _with_job_evidence(execution,target,validate_reply)
+    return _with_run_gate(state_store,identity,state_request_sha256,target,operation)

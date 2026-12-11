@@ -1,0 +1,16 @@
+{
+  "id": "MCS-P01-R08-E3-OWNER-REPAIR-R01",
+  "source": "当前负责人R08-E3修复授权",
+  "recorded_at": "2026-12-11T13:33:32.173135+08:00",
+  "engine_id": "MAIN-GEN-EDGE61-C01",
+  "contract_id": "MAIN-EDGE61-CONTRACT-C01",
+  "fixes": [
+    "E2-F01",
+    "E2-F02"
+  ],
+  "scope": "P1_P2_CODE_AND_BOUNDARY_TESTS_ONLY",
+  "allow_browser": false,
+  "allow_real_engine": false,
+  "allow_png": false,
+  "allow_production": false
+}

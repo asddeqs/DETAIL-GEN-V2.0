@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-12-11T14:06:26.822566+08:00",
+  "parent_commit": "429a13ac862dcb8cae73104fb417b02290ad95d7",
+  "files": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py",
+      "before_sha256": "1fea2450453617794651462b20efbd3420267fa828186b25709837bd67174546",
+      "after_sha256": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+      "reason": "新增state模块SHA、修复授权及revision门禁",
+      "module": "MAIN-EDGE61-C01"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+      "before_sha256": "dd1cb75d59804c98dd0ac718724403c36e463ced5d99a1a66fa1bd86a51bfa61",
+      "after_sha256": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+      "reason": "持久化reserve先于执行；所有回执/后置错误保留Job审计",
+      "module": "MAIN-EDGE61-C01"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+      "before_sha256": "ee8244528ee01a535c6f8a08c8ef2ccecf114a48f3f1f84e0637a7504109442e",
+      "after_sha256": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+      "reason": "原生Job清理返回值和异常审计；不扩大进程归属",
+      "module": "MAIN-EDGE61-C01"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_state.py",
+      "before_sha256": null,
+      "after_sha256": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389",
+      "reason": "复用TaskIdentity的本机SQLite执行日志，不是R03调度器",
+      "module": "MAIN-EDGE61-C01"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/compatibility_manifest.json",
+      "before_sha256": "a00ea250769bf62a3c521e9c576284ddb1a456a476de356756f998645854eefa",
+      "after_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+      "reason": "固定本修复版本和四模块SHA",
+      "module": "MAIN-EDGE61-C01"
+    },
+    {
+      "path": ".gitattributes",
+      "before_sha256": "2f076f5f78e88c16d500ea558595c3abb4602c99e17ef2399baf3326e7a2ebbb",
+      "after_sha256": "72ed765ab9d986df4e9f7f828c10c7c508ec8b2a87c63bd982296e63524b569d",
+      "reason": "追加本批三条精确字节保留规则",
+      "module": "MAIN-EDGE61-C01"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_edge61_p1p2.py",
+      "before_sha256": null,
+      "after_sha256": "c111b1e3f6ef41c4fd91ba29b600c78853fd9bd8579097d4b1b0adfd055ae210",
+      "reason": "P1/P2定向边界47项",
+      "module": "MAIN-EDGE61-C01"
+    }
+  ]
+}

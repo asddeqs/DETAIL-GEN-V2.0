@@ -1,0 +1,16 @@
+{
+  "mode": "normal_p1p2_final",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "suites": {
+    "p1p2_targeted": {
+      "tests_run": 47,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "success": true,
+      "elapsed_seconds": 8.479921599999216
+    }
+  },
+  "success": true,
+  "scope": "BOUNDARY_ONLY_NO_BROWSER_NO_ENGINE_NO_PNG"
+}

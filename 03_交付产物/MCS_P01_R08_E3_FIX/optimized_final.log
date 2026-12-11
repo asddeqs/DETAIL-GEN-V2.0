@@ -1,0 +1,108 @@
+test_completion_write_failure_never_returns_success (test_main_edge61_p1p2.DurableRunGateTests.test_completion_write_failure_never_returns_success) ... ok
+test_concurrent_submit_only_one_running (test_main_edge61_p1p2.DurableRunGateTests.test_concurrent_submit_only_one_running) ... ok
+test_database_replacement_is_blocked (test_main_edge61_p1p2.DurableRunGateTests.test_database_replacement_is_blocked) ... ok
+test_enrollment_never_overwrites_existing_store (test_main_edge61_p1p2.DurableRunGateTests.test_enrollment_never_overwrites_existing_store) ... ok
+test_existing_artifact_blocks_first_execution (test_main_edge61_p1p2.DurableRunGateTests.test_existing_artifact_blocks_first_execution) ... ok
+test_existing_artifact_forbids_human_retry (test_main_edge61_p1p2.DurableRunGateTests.test_existing_artifact_forbids_human_retry) ... ok
+test_human_reconciliation_allows_same_payload_retry (test_main_edge61_p1p2.DurableRunGateTests.test_human_reconciliation_allows_same_payload_retry) ... ok
+test_job_audit_survives_reopen (test_main_edge61_p1p2.DurableRunGateTests.test_job_audit_survives_reopen) ... ok
+test_new_run_cannot_bypass_unresolved_task (test_main_edge61_p1p2.DurableRunGateTests.test_new_run_cannot_bypass_unresolved_task) ... ok
+test_reconciled_retry_cannot_change_request (test_main_edge61_p1p2.DurableRunGateTests.test_reconciled_retry_cannot_change_request) ... ok
+test_reconciliation_record_must_match_fixed_sha (test_main_edge61_p1p2.DurableRunGateTests.test_reconciliation_record_must_match_fixed_sha) ... ok
+test_renamed_output_cannot_bypass_unknown (test_main_edge61_p1p2.DurableRunGateTests.test_renamed_output_cannot_bypass_unknown) ... ok
+test_run_cannot_move_to_another_task (test_main_edge61_p1p2.DurableRunGateTests.test_run_cannot_move_to_another_task) ... ok
+test_running_from_crash_is_not_auto_reset (test_main_edge61_p1p2.DurableRunGateTests.test_running_from_crash_is_not_auto_reset) ... ok
+test_running_is_committed_before_operation (test_main_edge61_p1p2.DurableRunGateTests.test_running_is_committed_before_operation) ... ok
+test_runtime_grant_must_pin_store_anchor (test_main_edge61_p1p2.DurableRunGateTests.test_runtime_grant_must_pin_store_anchor) ... ok
+test_same_run_cannot_retry (test_main_edge61_p1p2.DurableRunGateTests.test_same_run_cannot_retry) ... ok
+test_sql_delete_does_not_clear_history (test_main_edge61_p1p2.DurableRunGateTests.test_sql_delete_does_not_clear_history) ... ok
+test_state_database_deletion_is_not_reinitialized (test_main_edge61_p1p2.DurableRunGateTests.test_state_database_deletion_is_not_reinitialized) ... ok
+test_task_cannot_move_to_another_product (test_main_edge61_p1p2.DurableRunGateTests.test_task_cannot_move_to_another_product) ... ok
+test_unknown_is_persistent (test_main_edge61_p1p2.DurableRunGateTests.test_unknown_is_persistent) ... ok
+test_unknown_survives_a_fresh_python_process (test_main_edge61_p1p2.DurableRunGateTests.test_unknown_survives_a_fresh_python_process) ... ok
+test_unknown_write_failure_keeps_running_and_original_error (test_main_edge61_p1p2.DurableRunGateTests.test_unknown_write_failure_keeps_running_and_original_error) ... ok
+test_unverified_cleanup_blocks_reconciliation (test_main_edge61_p1p2.DurableRunGateTests.test_unverified_cleanup_blocks_reconciliation) ... ok
+test_write_failure_blocks_operation (test_main_edge61_p1p2.DurableRunGateTests.test_write_failure_blocks_operation) ... ok
+test_wrong_artifact_sha_blocks_reconciliation (test_main_edge61_p1p2.DurableRunGateTests.test_wrong_artifact_sha_blocks_reconciliation) ... ok
+test_wrong_receipt_identity_blocks_reconciliation (test_main_edge61_p1p2.DurableRunGateTests.test_wrong_receipt_identity_blocks_reconciliation) ... ok
+test_audit_write_failure_before_resume_blocks_worker (test_main_edge61_p1p2.StructuredJobAuditTests.test_audit_write_failure_before_resume_blocks_worker) ... ok
+test_browser_launch_error_envelope_keeps_audit_without_browser (test_main_edge61_p1p2.StructuredJobAuditTests.test_browser_launch_error_envelope_keeps_audit_without_browser) ... ok
+test_cleanup_error_never_returns_success (test_main_edge61_p1p2.StructuredJobAuditTests.test_cleanup_error_never_returns_success) ... ok
+test_cleanup_exception_does_not_mask_primary_failure (test_main_edge61_p1p2.StructuredJobAuditTests.test_cleanup_exception_does_not_mask_primary_failure) ... ok
+test_final_audit_persistence_failure_returns_failed_evidence (test_main_edge61_p1p2.StructuredJobAuditTests.test_final_audit_persistence_failure_returns_failed_evidence) ... ok
+test_hard_timeout_cleans_only_owned_descendants (test_main_edge61_p1p2.StructuredJobAuditTests.test_hard_timeout_cleans_only_owned_descendants) ... ok
+test_job_assignment_failure_blocks_resume_and_preserves_identity (test_main_edge61_p1p2.StructuredJobAuditTests.test_job_assignment_failure_blocks_resume_and_preserves_identity) ... ok
+test_job_creation_failure_has_not_started_audit (test_main_edge61_p1p2.StructuredJobAuditTests.test_job_creation_failure_has_not_started_audit) ... ok
+test_missing_worker_receipt_keeps_audit (test_main_edge61_p1p2.StructuredJobAuditTests.test_missing_worker_receipt_keeps_audit) ... ok
+test_normal_exit_has_complete_audit (test_main_edge61_p1p2.StructuredJobAuditTests.test_normal_exit_has_complete_audit) ... ok
+test_owned_child_abnormal_exit_is_recorded (test_main_edge61_p1p2.StructuredJobAuditTests.test_owned_child_abnormal_exit_is_recorded) ... ok
+test_postcondition_error_keeps_audit_and_primary (test_main_edge61_p1p2.StructuredJobAuditTests.test_postcondition_error_keeps_audit_and_primary) ... ok
+test_protocol_encoding_error_retains_job_audit_and_raw_bytes (test_main_edge61_p1p2.StructuredJobAuditTests.test_protocol_encoding_error_retains_job_audit_and_raw_bytes) ... ok
+test_protocol_json_error_keeps_audit (test_main_edge61_p1p2.StructuredJobAuditTests.test_protocol_json_error_keeps_audit) ... ok
+test_soft_timeout_has_structured_receipt (test_main_edge61_p1p2.StructuredJobAuditTests.test_soft_timeout_has_structured_receipt) ... ok
+test_unknown_receipt_is_persisted_with_job_evidence (test_main_edge61_p1p2.StructuredJobAuditTests.test_unknown_receipt_is_persisted_with_job_evidence) ... ok
+test_worker_error_preserves_exit_status_and_cleanup (test_main_edge61_p1p2.StructuredJobAuditTests.test_worker_error_preserves_exit_status_and_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 8.166s
+
+OK
+test_allowed_diff_scope_cannot_expand (test_main_edge61_contract.ContractBoundaryTests.test_allowed_diff_scope_cannot_expand) ... ok
+test_browser_sha_cannot_change_with_same_version (test_main_edge61_contract.ContractBoundaryTests.test_browser_sha_cannot_change_with_same_version) ... ok
+test_changed_review_bytes_rejected (test_main_edge61_contract.ContractBoundaryTests.test_changed_review_bytes_rejected) ... ok
+test_dependency_lock_mismatch_before_environment_execution (test_main_edge61_contract.ContractBoundaryTests.test_dependency_lock_mismatch_before_environment_execution) ... ok
+test_development_record_does_not_authorize_browser (test_main_edge61_contract.ContractBoundaryTests.test_development_record_does_not_authorize_browser) ... ok
+test_duplicate_json_keys_rejected (test_main_edge61_contract.ContractBoundaryTests.test_duplicate_json_keys_rejected) ... ok
+test_expired_runtime_grant (test_main_edge61_contract.ContractBoundaryTests.test_expired_runtime_grant) ... ok
+test_extra_native_module_cannot_shadow_pinned_source (test_main_edge61_contract.ContractBoundaryTests.test_extra_native_module_cannot_shadow_pinned_source) ... ok
+test_fake_contract_object_cannot_skip_verification (test_main_edge61_contract.ContractBoundaryTests.test_fake_contract_object_cannot_skip_verification) ... ok
+test_integer_one_is_not_true_authorization (test_main_edge61_contract.ContractBoundaryTests.test_integer_one_is_not_true_authorization) ... ok
+test_interpreter_sha_mismatch_before_environment_execution (test_main_edge61_contract.ContractBoundaryTests.test_interpreter_sha_mismatch_before_environment_execution) ... ok
+test_manifest_array_is_not_contract (test_main_edge61_contract.ContractBoundaryTests.test_manifest_array_is_not_contract) ... ok
+test_manifest_content_change_after_freeze_rejected (test_main_edge61_contract.ContractBoundaryTests.test_manifest_content_change_after_freeze_rejected) ... ok
+test_missing_approval (test_main_edge61_contract.ContractBoundaryTests.test_missing_approval) ... ok
+test_missing_independent_review_blocks_future_grant (test_main_edge61_contract.ContractBoundaryTests.test_missing_independent_review_blocks_future_grant) ... ok
+test_nan_rejected (test_main_edge61_contract.ContractBoundaryTests.test_nan_rejected) ... ok
+test_no_runtime_grant (test_main_edge61_contract.ContractBoundaryTests.test_no_runtime_grant) ... ok
+test_old_profile_not_auto_upgraded (test_main_edge61_contract.ContractBoundaryTests.test_old_profile_not_auto_upgraded) ... ok
+test_original_source_pin_cannot_be_rebased (test_main_edge61_contract.ContractBoundaryTests.test_original_source_pin_cannot_be_rebased) ... ok
+test_portable_review_rejected (test_main_edge61_contract.ContractBoundaryTests.test_portable_review_rejected) ... ok
+test_profile_byte_sha (test_main_edge61_contract.ContractBoundaryTests.test_profile_byte_sha) ... ok
+test_profile_extra_field (test_main_edge61_contract.ContractBoundaryTests.test_profile_extra_field) ... ok
+test_profile_missing_field (test_main_edge61_contract.ContractBoundaryTests.test_profile_missing_field) ... ok
+test_profile_wrong_type (test_main_edge61_contract.ContractBoundaryTests.test_profile_wrong_type) ... ok
+test_rehash_does_not_allow_changes_to_seven_original_files (test_main_edge61_contract.ContractBoundaryTests.test_rehash_does_not_allow_changes_to_seven_original_files) ... ok
+test_rehash_does_not_allow_removed_renderer_guard (test_main_edge61_contract.ContractBoundaryTests.test_rehash_does_not_allow_removed_renderer_guard) ... ok
+test_sandbox_cannot_disable (test_main_edge61_contract.ContractBoundaryTests.test_sandbox_cannot_disable) ... ok
+test_source_set_missing (test_main_edge61_contract.ContractBoundaryTests.test_source_set_missing) ... ok
+test_source_set_path_traversal (test_main_edge61_contract.ContractBoundaryTests.test_source_set_path_traversal) ... ok
+test_source_sha_tamper (test_main_edge61_contract.ContractBoundaryTests.test_source_sha_tamper) ... ok
+test_unexpected_bytecode (test_main_edge61_contract.ContractBoundaryTests.test_unexpected_bytecode) ... ok
+test_unexpected_executable_file (test_main_edge61_contract.ContractBoundaryTests.test_unexpected_executable_file) ... ok
+test_untrusted_manifest_digest_rejected (test_main_edge61_contract.ContractBoundaryTests.test_untrusted_manifest_digest_rejected) ... ok
+test_valid_review_reference_is_schema_only_no_execution (test_main_edge61_contract.ContractBoundaryTests.test_valid_review_reference_is_schema_only_no_execution) ... ok
+test_valid_snapshot_manifest_and_36_field_profile (test_main_edge61_contract.ContractBoundaryTests.test_valid_snapshot_manifest_and_36_field_profile) ... ok
+test_wrong_contract_id (test_main_edge61_contract.ContractBoundaryTests.test_wrong_contract_id) ... ok
+test_wrong_development_approval_digest (test_main_edge61_contract.ContractBoundaryTests.test_wrong_development_approval_digest) ... ok
+test_wrong_engine_id (test_main_edge61_contract.ContractBoundaryTests.test_wrong_engine_id) ... ok
+test_wrong_runtime_root (test_main_edge61_contract.ContractBoundaryTests.test_wrong_runtime_root) ... ok
+test_wrong_runtime_task (test_main_edge61_contract.ContractBoundaryTests.test_wrong_runtime_task) ... ok
+test_wrong_version (test_main_edge61_contract.ContractBoundaryTests.test_wrong_version) ... ok
+test_caller_cannot_supply_cancellation_path (test_main_edge61_contract.NativeJobBoundaryTests.test_caller_cannot_supply_cancellation_path) ... ok
+test_cooperative_timeout (test_main_edge61_contract.NativeJobBoundaryTests.test_cooperative_timeout) ... ok
+test_hard_timeout_reaps_descendants_without_touching_unrelated_process (test_main_edge61_contract.NativeJobBoundaryTests.test_hard_timeout_reaps_descendants_without_touching_unrelated_process) ... ok
+test_invalid_timeout_has_no_worker (test_main_edge61_contract.NativeJobBoundaryTests.test_invalid_timeout_has_no_worker) ... ok
+test_job_operation_errors_do_not_fallback_to_global_kill (test_main_edge61_contract.NativeJobBoundaryTests.test_job_operation_errors_do_not_fallback_to_global_kill) ... ok
+test_nonexistent_executable_fails_closed (test_main_edge61_contract.NativeJobBoundaryTests.test_nonexistent_executable_fails_closed) ... ok
+test_normal_job_assignment_and_empty_cleanup (test_main_edge61_contract.NativeJobBoundaryTests.test_normal_job_assignment_and_empty_cleanup) ... ok
+test_orphaned_descendant_is_owned_and_reaped (test_main_edge61_contract.NativeJobBoundaryTests.test_orphaned_descendant_is_owned_and_reaped) ... ok
+test_output_bound_failure (test_main_edge61_contract.NativeJobBoundaryTests.test_output_bound_failure) ... ok
+test_worker_failure_reaped (test_main_edge61_contract.NativeJobBoundaryTests.test_worker_failure_reaped) ... ok
+test_default_call_cannot_launch_engine_under_development_grant (test_main_edge61_pipeline.CurrentDevelopmentGrantDenialTests.test_default_call_cannot_launch_engine_under_development_grant) ... ok
+test_development_record_cannot_be_promoted_by_reusing_its_sha (test_main_edge61_pipeline.CurrentDevelopmentGrantDenialTests.test_development_record_cannot_be_promoted_by_reusing_its_sha) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 7.668s
+
+OK
+{"mode": "optimized_final", "suites": {"p1p2_targeted": {"tests_run": 44, "failures": 0, "errors": 0, "skipped": 0, "success": true, "elapsed_seconds": 8.16575439999906}, "e1_dependency_regression": {"tests_run": 53, "failures": 0, "errors": 0, "skipped": 0, "success": true, "elapsed_seconds": 7.667649600000004}}, "success": true}

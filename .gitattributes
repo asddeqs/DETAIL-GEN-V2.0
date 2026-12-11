@@ -11,3 +11,8 @@
 "02_代码骨架/tests/integration/test_main_edge61_pipeline.py" -text
 "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/**" -text
 /.gitattributes -text
+
+# R08-E3 P1/P2 repair byte pins (existing rules above remain unchanged).
+"02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_state.py" -text
+"02_代码骨架/tests/adapter/test_main_edge61_p1p2.py" -text
+"03_交付产物/MCS_P01_R08_E3_FIX/**" -text

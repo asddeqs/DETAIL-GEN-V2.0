@@ -144,7 +144,8 @@ def load_contract(root, *, manifest_sha256, approval_path):
     required_keys = {'schema','engine_id','version','contract_id','profile_id','source_origin',
                      'original_source_pins','source_pins','adapter_pins','profile_sha256',
                      'allowed_profile_changes','development_approval','dependency_lock',
-                     'environment','technical_asset_approval','runtime_authorization','status'}
+                     'environment','technical_asset_approval','runtime_authorization','status',
+                     'candidate_revision','repair_approval','execution_state_policy'}
     require(set(manifest) == required_keys, 'MANIFEST_INVALID', 'Exact candidate manifest fields required')
     for name in ('source_origin','environment','dependency_lock','development_approval','technical_asset_approval'):
         require(type(manifest[name]) is dict, 'MANIFEST_INVALID', name)
@@ -155,9 +156,9 @@ def load_contract(root, *, manifest_sha256, approval_path):
     require(manifest['runtime_authorization'] == 'SEPARATE_INDEPENDENT_REVIEW_AND_OWNER_GRANT_REQUIRED' and
             manifest['status'] == 'CANDIDATE_NOT_INTEGRATION_APPROVED',
             'MANIFEST_INVALID', 'No implicit runtime/release admission')
-    adapter_names = {'main_edge61_contract.py','main_edge61_bridge.py','main_edge61_supervisor.py'}
+    adapter_names = {'main_edge61_contract.py','main_edge61_bridge.py','main_edge61_supervisor.py','main_edge61_state.py'}
     require(type(manifest.get('adapter_pins')) is dict and set(manifest['adapter_pins']) == adapter_names,
-            'ADAPTER_SET_INVALID', 'Three independently versioned candidate adapters required')
+            'ADAPTER_SET_INVALID', 'Four independently pinned candidate adapters/state modules required')
     for name in adapter_names:
         require(sha(Path(__file__).resolve().parent / name) == manifest['adapter_pins'][name],
                 'ADAPTER_SHA_MISMATCH', name)
@@ -186,6 +187,17 @@ def load_contract(root, *, manifest_sha256, approval_path):
                  'allow_browser': False, 'allow_real_engine': False, 'allow_png': False,
                  'allow_production': False}.items()),
             "DEVELOPMENT_APPROVAL_INVALID", "Development approval is not runtime approval")
+    require(manifest.get('candidate_revision')=='R08-E3-P1P2-R01' and
+            manifest.get('execution_state_policy')=='MAIN_C01_DURABLE_RUN_GATE_V1',
+            'REPAIR_POLICY_MISMATCH','P1/P2 revision and persistent gate required')
+    repair=manifest.get('repair_approval',{})
+    require(type(repair) is dict and type(repair.get('sha256')) is str,
+            'REPAIR_APPROVAL_INVALID','Pinned repair authorization required')
+    repair_record=pinned_json(Path(approval_path).parent.parent/'MCS_P01_R08_E3_FIX'/'OWNER_REPAIR_AUTHORIZATION.json',repair['sha256'])
+    require(repair_record.get('engine_id')==ENGINE_ID and repair_record.get('contract_id')==CONTRACT_ID and
+            repair_record.get('fixes')==['E2-F01','E2-F02'] and
+            repair_record.get('allow_browser') is False and repair_record.get('allow_real_engine') is False and
+            repair_record.get('allow_png') is False,'REPAIR_APPROVAL_INVALID','Repair scope differs')
     restored = None
     for name in FILES:
         raw = read_file(root / name)

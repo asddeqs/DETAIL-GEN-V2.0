@@ -1,0 +1,1001 @@
+diff --git a/.gitattributes b/.gitattributes
+index 5b60261..ea28f2b 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -13,0 +14,5 @@
++
++# R08-E3 P1/P2 repair byte pins (existing rules above remain unchanged).
++"02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_state.py" -text
++"02_代码骨架/tests/adapter/test_main_edge61_p1p2.py" -text
++"03_交付产物/MCS_P01_R08_E3_FIX/**" -text
+diff --git "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/engines/main_gen_edge61_c01/compatibility_manifest.json" "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/engines/main_gen_edge61_c01/compatibility_manifest.json"
+index 44c31b7..23b4e58 100644
+--- "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/engines/main_gen_edge61_c01/compatibility_manifest.json"
++++ "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/engines/main_gen_edge61_c01/compatibility_manifest.json"
+@@ -63,4 +63,11 @@
+-    "main_edge61_contract.py": "1fea2450453617794651462b20efbd3420267fa828186b25709837bd67174546",
+-    "main_edge61_bridge.py": "dd1cb75d59804c98dd0ac718724403c36e463ced5d99a1a66fa1bd86a51bfa61",
+-    "main_edge61_supervisor.py": "ee8244528ee01a535c6f8a08c8ef2ccecf114a48f3f1f84e0637a7504109442e"
+-  }
++    "main_edge61_contract.py": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
++    "main_edge61_bridge.py": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
++    "main_edge61_supervisor.py": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
++    "main_edge61_state.py": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389"
++  },
++  "candidate_revision": "R08-E3-P1P2-R01",
++  "repair_approval": {
++    "ref": "MCS_P01_R08_E3_FIX/OWNER_REPAIR_AUTHORIZATION.json",
++    "sha256": "6fdc50f1a8d9e353fd633a0421cded9671082c013914816a07fc69c344a04c25"
++  },
++  "execution_state_policy": "MAIN_C01_DURABLE_RUN_GATE_V1"
+diff --git "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_bridge.py" "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_bridge.py"
+index 0b58d1b..0e5c055 100644
+--- "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_bridge.py"
++++ "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_bridge.py"
+@@ -17,0 +18 @@ from .main_edge61_supervisor import run_worker
++from .main_edge61_state import RunStateStore
+@@ -229,0 +231,56 @@ def verify_png(target, result, profile):
++
++def require_worker_success(execution,target):
++    audit=dict(execution.supervision)
++    if execution.reason!='NORMAL' or not execution.job_empty_verified or execution.returncode:
++        audit['manual_reconciliation_required']=True
++        raise Edge61Error('UNKNOWN_EXECUTION','Do not retry; persisted Run reconciliation required',
++            {'supervision':audit,'stdout':execution.stdout,'stderr':execution.stderr,
++             'target_path':str(target),'target_exists':target.exists()})
++    return audit
++
++
++def _with_job_evidence(execution,target,operation):
++    """Retain owned-Job audit for every reply/postcondition failure."""
++    audit=require_worker_success(execution,target)
++    try:return operation(audit)
++    except BaseException as primary:
++        audit['manual_reconciliation_required']=True
++        audit['postcondition_status']=getattr(primary,'code',type(primary).__name__)
++        raise Edge61Error(getattr(primary,'code',None) or 'WORKER_REPLY_INVALID',str(primary),
++            {'supervision':audit,'original_error_type':type(primary).__name__,
++             'original_evidence':getattr(primary,'evidence',None),
++             'target_path':str(target),'target_exists':target.exists()}) from primary
++
++
++def _with_run_gate(store,identity,request_sha256,target,operation):
++    """Shared execution transaction boundary. reserve commits BEFORE operation."""
++    ticket=store.reserve(identity,request_sha256,target)
++    try:
++        result=operation(ticket)
++    except BaseException as primary:
++        original=getattr(primary,'evidence',None)
++        receipt={'identity':identity.to_dict(),'request_sha256':request_sha256,'attempt':ticket['attempt'],
++            'target_path':str(target),'original_error_type':type(primary).__name__,
++            'original_error_code':getattr(primary,'code',None),'original_error_message':str(primary),
++            'original_evidence':original,'manual_reconciliation_required':True}
++        state_error=None
++        try:store.finish(ticket,state='UNKNOWN_EXECUTION',receipt=receipt)
++        except BaseException as failed_state:state_error={'type':type(failed_state).__name__,'code':getattr(failed_state,'code',None),'message':str(failed_state)}
++        # If this write fails, the already committed RUNNING record still blocks.
++        raise Edge61Error(getattr(primary,'code',None) or 'UNKNOWN_EXECUTION',str(primary),
++            {'execution_state':'UNKNOWN_EXECUTION' if state_error is None else 'RUNNING_UNRESOLVED',
++             'state_store_id':store.store_id,'ticket':ticket,'primary_error':receipt,
++             'state_write_error':state_error,'supervision':original.get('supervision') if isinstance(original,dict) else None}) from primary
++    receipt={'identity':identity.to_dict(),'request_sha256':request_sha256,'attempt':ticket['attempt'],
++             'target_path':str(target),'result':result,'manual_reconciliation_required':False}
++    try:store.finish(ticket,state='COMPLETED',receipt=receipt)
++    except BaseException as storage:
++        # Artifact may be published. Never return success or remove it if state cannot commit.
++        raise Edge61Error('STATE_FINALIZATION_FAILED','Result exists but durable completion not committed',
++            {'ticket':ticket,'state':'RUNNING_UNRESOLVED','result':result,'state_error':str(storage),
++             'manual_reconciliation_required':True}) from storage
++    return dict(result,execution_state='COMPLETED',execution_receipt={
++        'identity':identity.to_dict(),'request_sha256':request_sha256,'attempt':ticket['attempt'],
++        'state_store_id':store.store_id,'state_anchor_sha256':store.expected_anchor_sha256})
++
++
+@@ -232 +289 @@ def process_edge61(contract, *, python, dependency_lock_path, technical_approval
+-                   cleanup_timeout=5, **inputs):
++                   cleanup_timeout=5, state_store=None, **inputs):
+@@ -236,0 +294,4 @@ def process_edge61(contract, *, python, dependency_lock_path, technical_approval
++    require(type(state_store) is RunStateStore, 'STATE_STORE_REQUIRED', 'Approved persistent RunStateStore required')
++    grant = pinned_json(runtime_approval_path, runtime_approval_sha256)
++    state_store.bind_runtime_grant(grant)
++    state_store.check_available(identity)
+@@ -248,36 +309,34 @@ def process_edge61(contract, *, python, dependency_lock_path, technical_approval
+-    request['request_sha256'] = digest(canonical(request))
+-    try:
+-        execution = run_worker([binding.python, '-I', '-B', '-c', WORKER, str(contract.root)], request,
+-                               cwd=contract.root, timeout=timeout, cleanup_timeout=cleanup_timeout)
+-    except Exception as exc:
+-        raise Edge61Error('UNKNOWN_EXECUTION', 'Supervision failed; reconcile possible output before retry',
+-                          {'error_type': type(exc).__name__, 'code': getattr(exc, 'code', None),
+-                           'reason': str(exc), 'target_path': str(target), 'target_exists': target.exists()}) from exc
+-    audit = dict(reason=execution.reason, returncode=execution.returncode,
+-                 job_empty_verified=execution.job_empty_verified, owned_processes=execution.owned_processes,
+-                 forced_cleanup=execution.forced_cleanup, elapsed_seconds=execution.elapsed_seconds)
+-    if execution.reason != 'NORMAL' or not execution.job_empty_verified or execution.returncode:
+-        raise Edge61Error('UNKNOWN_EXECUTION', 'Do not retry/delete possible output; reconcile first',
+-                          dict(supervision=audit, stdout=execution.stdout, stderr=execution.stderr,
+-                               target_exists=target.exists(), target_path=str(target)))
+-    try:
+-        result = read_worker_reply(execution.stdout, identity=identity, request_sha256=request['request_sha256'])
+-    except Edge61Error as exc:
+-        raise Edge61Error(exc.code, str(exc), dict(engine=exc.evidence, supervision=audit,
+-                          stderr=execution.stderr, target_exists=target.exists())) from exc
+-    require(Path(result.get('target_path', '')).resolve() == target.resolve(),
+-            'RETURN_PATH_MISMATCH', 'Publication target differs')
+-    require(result.get('source_pins') == data['manifest']['source_pins'],
+-            'SOURCE_SHA_MISMATCH', 'Child source evidence differs')
+-    evidence = check_render_evidence(result, profile)
+-    png_sha256 = verify_png(target, result, profile)
+-    contract.verify()  # Source, Profile, manifest and development approval unchanged.
+-    runtime_authorization(contract, runtime_approval_path, runtime_approval_sha256, identity)
+-    require(sha(python) == data['manifest']['environment']['interpreter_sha256'] and
+-            sha(dependency_lock_path) == data['manifest']['dependency_lock']['sha256'],
+-            'ENVIRONMENT_CHANGED', 'Interpreter/lock drift')
+-    browser_after = browser_identity(profile)
+-    require(browser_before == browser_after, 'BROWSER_CHANGED', 'Browser signature/file identity drift')
+-    return dict(result, supervision=audit, manifest_sha256=contract.manifest_sha256,
+-                verified_png_sha256=png_sha256, render_evidence=evidence,
+-                production_status='NOT_ASSESSED', visual_approved=False)
++    state_request_sha256=digest(canonical(request))
++    def operation(ticket):
++        request['state_attempt_id'] = ticket['attempt']
++        request['request_sha256'] = digest(canonical(request))
++        try:
++            execution = run_worker([binding.python, '-I', '-B', '-c', WORKER, str(contract.root)], request,
++                                   cwd=contract.root, timeout=timeout, cleanup_timeout=cleanup_timeout,
++                                   audit_sink=lambda audit:state_store.record_job_audit(ticket,audit))
++        except Exception as exc:
++            raise Edge61Error('UNKNOWN_EXECUTION', 'Supervision failed; reconcile possible output before retry',
++                              {'error_type': type(exc).__name__, 'code': getattr(exc, 'code', None),
++                               'reason': str(exc), 'target_path': str(target), 'target_exists': target.exists(),
++                               'supervision':getattr(exc,'evidence',{}).get('supervision') if isinstance(getattr(exc,'evidence',None),dict) else None,
++                               'original_supervisor_evidence':getattr(exc,'evidence',None)}) from exc
++        def validate_reply(audit):
++            result = read_worker_reply(execution.stdout, identity=identity, request_sha256=request['request_sha256'])
++            require(Path(result.get('target_path', '')).resolve() == target.resolve(),
++                    'RETURN_PATH_MISMATCH', 'Publication target differs')
++            require(result.get('source_pins') == data['manifest']['source_pins'],
++                    'SOURCE_SHA_MISMATCH', 'Child source evidence differs')
++            evidence = check_render_evidence(result, profile)
++            png_sha256 = verify_png(target, result, profile)
++            contract.verify()  # Source, Profile, manifest and development approval unchanged.
++            runtime_authorization(contract, runtime_approval_path, runtime_approval_sha256, identity)
++            require(sha(python) == data['manifest']['environment']['interpreter_sha256'] and
++                    sha(dependency_lock_path) == data['manifest']['dependency_lock']['sha256'],
++                    'ENVIRONMENT_CHANGED', 'Interpreter/lock drift')
++            browser_after = browser_identity(profile)
++            require(browser_before == browser_after, 'BROWSER_CHANGED', 'Browser signature/file identity drift')
++            return dict(result, supervision=audit, manifest_sha256=contract.manifest_sha256,
++                        verified_png_sha256=png_sha256, render_evidence=evidence,
++                        production_status='NOT_ASSESSED', visual_approved=False)
++        return _with_job_evidence(execution,target,validate_reply)
++    return _with_run_gate(state_store,identity,state_request_sha256,target,operation)
+diff --git "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_contract.py" "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_contract.py"
+index bd618cf..401738b 100644
+--- "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_contract.py"
++++ "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_contract.py"
+@@ -147 +147,2 @@ def load_contract(root, *, manifest_sha256, approval_path):
+-                     'environment','technical_asset_approval','runtime_authorization','status'}
++                     'environment','technical_asset_approval','runtime_authorization','status',
++                     'candidate_revision','repair_approval','execution_state_policy'}
+@@ -158 +159 @@ def load_contract(root, *, manifest_sha256, approval_path):
+-    adapter_names = {'main_edge61_contract.py','main_edge61_bridge.py','main_edge61_supervisor.py'}
++    adapter_names = {'main_edge61_contract.py','main_edge61_bridge.py','main_edge61_supervisor.py','main_edge61_state.py'}
+@@ -160 +161 @@ def load_contract(root, *, manifest_sha256, approval_path):
+-            'ADAPTER_SET_INVALID', 'Three independently versioned candidate adapters required')
++            'ADAPTER_SET_INVALID', 'Four independently pinned candidate adapters/state modules required')
+@@ -188,0 +190,11 @@ def load_contract(root, *, manifest_sha256, approval_path):
++    require(manifest.get('candidate_revision')=='R08-E3-P1P2-R01' and
++            manifest.get('execution_state_policy')=='MAIN_C01_DURABLE_RUN_GATE_V1',
++            'REPAIR_POLICY_MISMATCH','P1/P2 revision and persistent gate required')
++    repair=manifest.get('repair_approval',{})
++    require(type(repair) is dict and type(repair.get('sha256')) is str,
++            'REPAIR_APPROVAL_INVALID','Pinned repair authorization required')
++    repair_record=pinned_json(Path(approval_path).parent.parent/'MCS_P01_R08_E3_FIX'/'OWNER_REPAIR_AUTHORIZATION.json',repair['sha256'])
++    require(repair_record.get('engine_id')==ENGINE_ID and repair_record.get('contract_id')==CONTRACT_ID and
++            repair_record.get('fixes')==['E2-F01','E2-F02'] and
++            repair_record.get('allow_browser') is False and repair_record.get('allow_real_engine') is False and
++            repair_record.get('allow_png') is False,'REPAIR_APPROVAL_INVALID','Repair scope differs')
+diff --git "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_state.py" "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_state.py"
+new file mode 100644
+index 0000000..41a655b
+--- /dev/null
++++ "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_state.py"
+@@ -0,0 +1,256 @@
++"""MAIN C01 execution journal, not a task identity system or public scheduler.
++
++Explicit enrollment only. Missing/replaced DB or anchor never auto-initializes.
++Host must protect the directory/approved anchor; not an anti-admin tamper system.
++"""
++from contextlib import contextmanager, closing
++from datetime import datetime, timezone
++import hashlib
++import json
++import os
++from pathlib import Path
++import sqlite3
++import stat
++import uuid
++
++from .mcs_identity import TaskIdentity
++from .main_edge61_contract import Edge61Error, require, pinned_json
++
++
++def _now(): return datetime.now(timezone.utc).isoformat()
++def _json(x): return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)
++def _hash(x): return hashlib.sha256(x).hexdigest()
++def _paths(path):
++    path=Path(path)
++    require(path.is_absolute(), 'STATE_PATH_INVALID', 'Absolute local path required')
++    require(all(x.casefold()!='user data' for x in path.parts), 'STATE_PATH_INVALID', 'Personal User Data forbidden')
++    for p in (path,*path.parents):
++        if p.exists() or p.is_symlink():
++            info=p.lstat()
++            require(not (stat.S_ISLNK(info.st_mode) or getattr(info,'st_file_attributes',0)&0x400),
++                    'STATE_PATH_INVALID','Reparse state paths forbidden')
++    require(not str(path).startswith('\\\\'), 'STATE_PATH_INVALID','Local disk only')
++    return path
++
++def _identity(identity):
++    require(type(identity) is TaskIdentity and identity.module=='MAIN' and identity.slot=='MAIN-01',
++            'STATE_IDENTITY_INVALID','Reuse MAIN MAIN-01 TaskIdentity only')
++    return identity.to_dict()
++
++
++class RunStateStore:
++    """SQLite FULL-synchronous transactions and append-only event history.
++
++    Database file identity + immutable, externally pinned enrollment anchor detect
++    ordinary deletion/recreation. Never delete rows or reset a store on corruption.
++    """
++    def __init__(self, path, *, anchor_path, expected_anchor_sha256):
++        self.path=_paths(path);self.anchor_path=_paths(anchor_path)
++        self.expected_anchor_sha256=expected_anchor_sha256
++        self.anchor=pinned_json(self.anchor_path,expected_anchor_sha256)
++        require(self.anchor.get('schema')=='main-edge61-run-state/1','STATE_ANCHOR_INVALID','Wrong enrollment')
++        self._check_files()
++
++    @classmethod
++    def create(cls,path,*,anchor_path,store_id):
++        """Explicit one-time enrollment; caller must later pin the anchor in runtime grant."""
++        path=_paths(path);anchor_path=_paths(anchor_path)
++        require(type(store_id) is str and bool(store_id.strip()),'STATE_STORE_ID_INVALID','Store identity required')
++        require(path!=anchor_path and path.parent.is_dir() and anchor_path.parent.is_dir(),
++                'STATE_PATH_INVALID','Existing independent state directories required')
++        require(not path.exists() and not anchor_path.exists(),'STATE_ENROLLMENT_EXISTS','Never replace a state store')
++        nonce=uuid.uuid4().hex
++        try:
++            fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_RDWR,0o600);os.close(fd)
++            with closing(sqlite3.connect(path)) as c, c:
++                c.execute('PRAGMA synchronous=FULL');c.execute('PRAGMA journal_mode=DELETE')
++                c.executescript('''
++                CREATE TABLE meta (key TEXT PRIMARY KEY,value TEXT NOT NULL);
++                CREATE TABLE runs (run_id TEXT PRIMARY KEY,task_id TEXT NOT NULL,identity_json TEXT NOT NULL,
++                    request_sha TEXT NOT NULL,target TEXT NOT NULL,state TEXT NOT NULL,attempt TEXT NOT NULL,
++                    receipt_json TEXT NOT NULL,updated_at TEXT NOT NULL);
++                CREATE INDEX task_runs ON runs(task_id);
++                CREATE TABLE events (seq INTEGER PRIMARY KEY AUTOINCREMENT,run_id TEXT NOT NULL,
++                    at TEXT NOT NULL,kind TEXT NOT NULL,body TEXT NOT NULL,previous TEXT NOT NULL,sha TEXT NOT NULL);
++                CREATE TRIGGER no_run_delete BEFORE DELETE ON runs BEGIN SELECT RAISE(ABORT,'RUN_HISTORY_DELETE_FORBIDDEN'); END;
++                CREATE TRIGGER no_event_delete BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT,'EVENT_DELETE_FORBIDDEN'); END;
++                CREATE TRIGGER no_event_update BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT,'EVENT_UPDATE_FORBIDDEN'); END;
++                ''')
++                c.execute('INSERT INTO meta VALUES (?,?)',('generation',nonce))
++                c.execute('INSERT INTO meta VALUES (?,?)',('store_id',store_id))
++            info=path.stat()
++            require(info.st_dev!=0 and info.st_ino!=0,'STATE_FILE_ID_UNAVAILABLE','Reliable database file identity required')
++            anchor={'schema':'main-edge61-run-state/1','store_id':store_id,'generation':nonce,
++                    'device':info.st_dev,'file_id':info.st_ino,'created_at':_now()}
++            with anchor_path.open('xb') as f:
++                f.write((_json(anchor)+'\n').encode('utf-8'));f.flush();os.fsync(f.fileno())
++            return cls(path,anchor_path=anchor_path,expected_anchor_sha256=_hash(anchor_path.read_bytes()))
++        except Exception as exc:
++            # Partial enrollment is retained for investigation, never removed/reset.
++            raise Edge61Error('STATE_ENROLLMENT_FAILED',str(exc)) from exc
++
++    @property
++    def store_id(self): return self.anchor['store_id']
++
++    def _check_files(self):
++        require(self.path.is_file() and self.anchor_path.is_file(),'STATE_STORE_MISSING','Do not recreate missing state')
++        require(_hash(self.anchor_path.read_bytes())==self.expected_anchor_sha256,
++                'STATE_ANCHOR_CHANGED','Enrollment changed')
++        _paths(self.path);_paths(self.anchor_path)
++        s=self.path.stat()
++        require(s.st_dev==self.anchor['device'] and s.st_ino==self.anchor['file_id'],
++                'STATE_STORE_REPLACED','Database file identity changed')
++
++    def _connect(self):
++        self._check_files()
++        # mode=rw cannot silently create a missing DB after an earlier check.
++        c=sqlite3.connect(self.path.as_uri()+'?mode=rw',uri=True,timeout=5,isolation_level=None)
++        try:
++            c.row_factory=sqlite3.Row;c.execute('PRAGMA synchronous=FULL');c.execute('PRAGMA journal_mode=DELETE')
++            return c
++        except BaseException:
++            c.close();raise
++
++    @contextmanager
++    def _transaction(self):
++        c=None
++        try:
++            c=self._connect();c.execute('BEGIN IMMEDIATE')
++            require(dict(c.execute('SELECT key,value FROM meta'))=={
++                'generation':self.anchor['generation'],'store_id':self.store_id},
++                'STATE_STORE_REPLACED','Database enrollment differs')
++            previous='0'*64
++            for e in c.execute('SELECT * FROM events ORDER BY seq'):
++                expected=_hash(_json([e['run_id'],e['at'],e['kind'],e['body'],previous]).encode('utf-8'))
++                require(e['previous']==previous and e['sha']==expected,'STATE_HISTORY_CORRUPT','Event chain differs')
++                previous=e['sha']
++            self._check_files()
++            yield c
++            self._check_files();c.execute('COMMIT')
++        except Edge61Error:
++            if c is not None and c.in_transaction:c.rollback()
++            raise
++        except Exception as exc:
++            if c is not None and c.in_transaction:c.rollback()
++            raise Edge61Error('STATE_STORAGE_FAILURE',str(exc)) from exc
++        finally:
++            if c is not None:c.close()
++
++    def bind_runtime_grant(self,grant):
++        require(grant.get('state_store_id')==self.store_id and
++                grant.get('state_anchor_sha256')==self.expected_anchor_sha256,
++                'STATE_STORE_UNAPPROVED','Runtime grant must pin this store enrollment')
++        self._check_files()
++
++    def _event(self,c,run_id,kind,body):
++        old=c.execute('SELECT sha FROM events ORDER BY seq DESC LIMIT 1').fetchone()
++        prev=old[0] if old else '0'*64;at=_now();body=_json(body)
++        h=_hash(_json([run_id,at,kind,body,prev]).encode('utf-8'))
++        c.execute('INSERT INTO events(run_id,at,kind,body,previous,sha) VALUES (?,?,?,?,?,?)',
++                  (run_id,at,kind,body,prev,h))
++
++    def _gate(self,c,identity):
++        ident=_identity(identity);rows=c.execute('SELECT * FROM runs WHERE task_id=? OR run_id=?',
++                                               (identity.task_id,identity.run_id)).fetchall()
++        logical={k:v for k,v in ident.items() if k!='run_id'}
++        for row in rows:
++            prior=json.loads(row['identity_json'])
++            require(row['task_id']==identity.task_id and
++                    {k:v for k,v in prior.items() if k!='run_id'}==logical,
++                    'STATE_IDENTITY_CONFLICT','Task/Run reused across identities')
++            if row['run_id']==identity.run_id:
++                require(prior==ident,'STATE_IDENTITY_CONFLICT','Run identity differs')
++                require(row['state']=='RETRY_ALLOWED','RUN_RECONCILIATION_REQUIRED',row['state'])
++            else:
++                require(row['state']=='RECONCILED_CLOSED','TASK_RECONCILIATION_REQUIRED',row['state'])
++        return ident
++
++    def check_available(self,identity):
++        with self._transaction() as c:self._gate(c,identity)
++
++    def reserve(self,identity,request_sha256,target):
++        require(type(request_sha256) is str and len(request_sha256)==64 and all(x in '0123456789abcdef' for x in request_sha256),'STATE_REQUEST_INVALID','Frozen request SHA required')
++        target=_paths(target);require(not target.exists(),'OUTPUT_EXISTS','Existing artifact is never a blind retry')
++        attempt=uuid.uuid4().hex
++        with self._transaction() as c:
++            ident=self._gate(c,identity)
++            old=c.execute('SELECT * FROM runs WHERE run_id=?',(identity.run_id,)).fetchone()
++            if old:
++                require(old['request_sha']==request_sha256 and old['target']==str(target),
++                        'RECONCILIATION_SCOPE_MISMATCH','Retry must use the same reconciled payload and target')
++                c.execute('UPDATE runs SET state=?,attempt=?,receipt_json=?,updated_at=? WHERE run_id=?',
++                          ('RUNNING',attempt,'{}',_now(),identity.run_id))
++            else:
++                c.execute('INSERT INTO runs VALUES (?,?,?,?,?,?,?,?,?)',
++                    (identity.run_id,identity.task_id,_json(ident),request_sha256,str(target),'RUNNING',attempt,'{}',_now()))
++            self._event(c,identity.run_id,'RUNNING',{'identity':ident,'request_sha256':request_sha256,'target':str(target),'attempt':attempt})
++        # Durable commit above must complete before a worker can start.
++        return {'identity':ident,'request_sha256':request_sha256,'target':str(target),'attempt':attempt}
++
++    def record_job_audit(self,ticket,audit):
++        with self._transaction() as c:
++            row=c.execute('SELECT * FROM runs WHERE run_id=?',(ticket['identity']['run_id'],)).fetchone()
++            require(row is not None and row['state']=='RUNNING' and row['attempt']==ticket['attempt'],
++                    'STATE_TRANSITION_INVALID','Audit does not own current attempt')
++            receipt={'identity':ticket['identity'],'request_sha256':ticket['request_sha256'],
++                     'attempt':ticket['attempt'],'supervision':audit,'manual_reconciliation_required':True}
++            c.execute('UPDATE runs SET receipt_json=?,updated_at=? WHERE run_id=?',(_json(receipt),_now(),row['run_id']))
++            self._event(c,row['run_id'],'JOB_AUDIT',receipt)
++
++    def finish(self,ticket,*,state,receipt):
++        require(state in ('UNKNOWN_EXECUTION','COMPLETED'),'STATE_TRANSITION_INVALID','Invalid completion state')
++        with self._transaction() as c:
++            row=c.execute('SELECT * FROM runs WHERE run_id=?',(ticket['identity']['run_id'],)).fetchone()
++            require(row is not None and row['state']=='RUNNING' and row['attempt']==ticket['attempt'] and
++                    row['identity_json']==_json(ticket['identity']) and row['request_sha']==ticket['request_sha256'],
++                    'STATE_TRANSITION_INVALID','Attempt is not current RUNNING')
++            c.execute('UPDATE runs SET state=?,receipt_json=?,updated_at=? WHERE run_id=?',
++                      (state,_json(receipt),_now(),row['run_id']))
++            self._event(c,row['run_id'],state,{'attempt':ticket['attempt'],'receipt':receipt})
++
++    def read(self,identity):
++        _identity(identity)
++        with self._transaction() as c:
++            row=c.execute('SELECT * FROM runs WHERE run_id=?',(identity.run_id,)).fetchone()
++            if row is None:return None
++            require(row['identity_json']==_json(identity.to_dict()),'STATE_IDENTITY_CONFLICT','Run belongs elsewhere')
++            d=dict(row);d['identity']=json.loads(d.pop('identity_json'));d['receipt']=json.loads(d.pop('receipt_json'))
++            d['manual_reconciliation_required']=d['state'] in ('RUNNING','UNKNOWN_EXECUTION')
++            return d
++
++    def reconcile(self,identity,*,record_path,expected_sha256):
++        """Pinned human record + current artifact and receipt checks; no reset/delete API."""
++        record=pinned_json(record_path,expected_sha256);ident=_identity(identity)
++        require(record.get('decision') in ('ALLOW_RETRY','CLOSE_NO_RETRY') and
++                record.get('identity')==ident and record.get('store_id')==self.store_id and
++                record.get('state_anchor_sha256')==self.expected_anchor_sha256 and
++                type(record.get('reviewer')) is str and bool(record['reviewer'].strip()) and
++                record.get('manual_identity_artifact_sha_receipt_checked') is True,
++                'RECONCILIATION_INVALID','Explicit human identity/artifact/SHA/receipt reconciliation required')
++        receipt_ref=record.get('execution_receipt',{})
++        receipt=pinned_json(receipt_ref.get('path',''),receipt_ref.get('sha256'))
++        with self._transaction() as c:
++            row=c.execute('SELECT * FROM runs WHERE run_id=?',(identity.run_id,)).fetchone()
++            require(row is not None and row['state'] in ('RUNNING','UNKNOWN_EXECUTION'),
++                    'RECONCILIATION_INVALID','Only unresolved execution can be reconciled')
++            require(row['identity_json']==_json(ident) and row['request_sha']==record.get('request_sha256') and
++                    row['attempt']==record.get('attempt') and receipt.get('identity')==ident and
++                    receipt.get('request_sha256')==row['request_sha'] and receipt.get('attempt')==row['attempt'] and
++                    receipt.get('manual_reconciliation_complete') is True and
++                    receipt.get('cleanup_result')=='VERIFIED_EMPTY',
++                    'RECONCILIATION_INVALID','Receipt/attempt/cleanup not reconciled')
++            artifact=record.get('artifact',{});target=Path(row['target']);exists=target.exists()
++            require(artifact.get('path')==row['target'] and type(artifact.get('exists')) is bool and
++                    artifact['exists']==exists,'RECONCILIATION_INVALID','Artifact existence differs')
++            if exists:
++                require(target.is_file() and not target.is_symlink() and
++                        _hash(target.read_bytes())==artifact.get('sha256'),
++                        'RECONCILIATION_INVALID','Artifact SHA differs')
++            else:
++                require(artifact.get('sha256') is None,'RECONCILIATION_INVALID','No fabricated SHA for absent artifact')
++            retry=record['decision']=='ALLOW_RETRY'
++            require(not retry or not exists,'OUTPUT_EXISTS','Preserved artifact forbids retry')
++            new='RETRY_ALLOWED' if retry else 'RECONCILED_CLOSED'
++            c.execute('UPDATE runs SET state=?,updated_at=? WHERE run_id=?',(new,_now(),identity.run_id))
++            self._event(c,identity.run_id,new,{'reconciliation_sha256':expected_sha256,'record':record})
++        return new
+diff --git "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py" "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py"
+index 8c7eb33..1c8a981 100644
+--- "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py"
++++ "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py"
+@@ -8 +8 @@ from ctypes import wintypes as W
+-from dataclasses import dataclass
++from dataclasses import dataclass, field, replace
+@@ -9,0 +10,4 @@ import json
++import base64
++from datetime import datetime, timezone
++import traceback
++import uuid
+@@ -30,0 +35 @@ class WorkerResult:
++    supervision: dict = field(default_factory=dict)
+@@ -133 +138 @@ def _created(k, handle):
+-def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_limit=16*1024*1024):
++def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_limit=16*1024*1024, _kernel_instance=None, _audit=None):
+@@ -146 +151 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
+-    k = _kernel(); handles = set(); attrs = None; process = None; thread = None
++    k = _kernel_instance; handles = set(); attrs = None; process = None; thread = None
+@@ -148,0 +154 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
++    _audit['_seen'] = seen; _audit['_buffers'] = buffers
+@@ -184,0 +191,4 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
++        _audit['job_members'] = list(active)
++        current=tuple(sorted(seen))
++        if current!=_audit.get('_last_checkpoint_members'):
++            _audit['_last_checkpoint_members']=current;_checkpoint(_audit)
+@@ -187,0 +198 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
++        _checkpoint(_audit)
+@@ -208,0 +220 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
++        _checkpoint(_audit)
+@@ -214,0 +227,2 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
++        _audit['worker_create_time'] = stamp; _audit['worker_pid'] = pi.dwProcessId
++        _checkpoint(_audit)
+@@ -239,2 +253,2 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
+-                handles.discard(h)  # fd/thread becomes the sole handle owner.
+-                t = threading.Thread(target=fn, args=(h, *args), daemon=True); t.start(); threads.append(t)
++                t = threading.Thread(target=fn, args=(h, *args), daemon=True)
++                t.start(); handles.discard(h); threads.append(t)
+@@ -258,0 +273 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
++            if _audit['cleanup_started_at'] is None: _audit['cleanup_started_at'] = _utc()
+@@ -279,0 +295 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
++        if _audit['cleanup_started_at'] is None: _audit['cleanup_started_at'] = _utc()
+@@ -286,0 +303,159 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
++
++
++def _utc():
++    return datetime.now(timezone.utc).isoformat()
++
++
++def _error_record(exc):
++    return {'type':type(exc).__name__,'code':getattr(exc,'code',None),
++            'message':str(exc),'traceback':''.join(traceback.format_exception(type(exc),exc,exc.__traceback__))}
++
++
++class _AuditedKernel:
++    """Native API observer; never changes ownership or falls back to global PIDs."""
++    def __init__(self,k,audit,cleanup_timeout):
++        self.k=k;self.audit=audit;self.cleanup_timeout=cleanup_timeout
++        self.job=None;self.process=None
++
++    def _cleanup_error(self,step,error):
++        self.audit['cleanup_errors'].append({'step':step,'error':str(error)})
++
++    def _verify_job_empty(self):
++        deadline=time.monotonic()+self.cleanup_timeout
++        while True:
++            active=[]
++            for pid in _job_ids(self.k,self.job):
++                h=self.k.OpenProcess(0x1000|0x100000,False,pid)
++                if not h:
++                    if C.get_last_error()==87:continue
++                    raise C.WinError(C.get_last_error())
++                try:
++                    member=W.BOOL()
++                    _check(self.k.IsProcessInJob(h,self.job,C.byref(member)),'Audit owned membership')
++                    if not member.value:continue
++                    state=self.k.WaitForSingleObject(h,0)
++                    require(state in (0,258),'JOB_QUERY_UNVERIFIED','Audit wait failed')
++                    stamp=_created(self.k,h)
++                    require(stamp is not None,'JOB_QUERY_UNVERIFIED','Audit creation identity unavailable')
++                    prior=self.audit['_seen'].get(pid,stamp)
++                    require(prior==stamp,'JOB_QUERY_UNVERIFIED','Audit PID identity changed')
++                    self.audit['_seen'].setdefault(pid,stamp)
++                    if state==258:active.append(pid)
++                finally:
++                    if not self.k.CloseHandle(h):self._cleanup_error('close_audit_member_handle',C.WinError(C.get_last_error()))
++            self.audit['job_members']=active
++            if not active:return
++            if time.monotonic()>=deadline:raise Edge61Error('JOB_CLEANUP_UNVERIFIED','Owned Job still active')
++            time.sleep(.02)
++
++    def __getattr__(self,name):
++        fn=getattr(self.k,name)
++        def invoke(*args):
++            # All finally calls are nonthrowing observers; preserve a prior primary error.
++            cleanup=name in ('CloseHandle','TerminateJobObject','TerminateProcess','DeleteProcThreadAttributeList')
++            if name=='CloseHandle' and args[0]==self.job:
++                try:self._verify_job_empty()
++                except BaseException as exc:
++                    self.audit['job_members']=None;self._cleanup_error('verify_job_empty_before_close',exc)
++            if name=='CloseHandle' and args[0]==self.process:
++                try:
++                    state=self.k.WaitForSingleObject(self.process,int(self.cleanup_timeout*1000))
++                    if state!=0:self._cleanup_error('worker_exit_wait',state)
++                    else:self.audit['worker_exit_verified']=True
++                    code=W.DWORD()
++                    if self.k.GetExitCodeProcess(self.process,C.byref(code)):
++                        self.audit['exit_status']['worker_returncode']=code.value
++                except BaseException as exc:self._cleanup_error('worker_exit_query',exc)
++            try:result=fn(*args)
++            except BaseException as exc:
++                self.audit['api_errors'].append({'step':name,**_error_record(exc)})
++                if cleanup:self._cleanup_error(name,exc)
++                return 0xFFFFFFFF if name in ('WaitForSingleObject','ResumeThread') else 0
++            if name=='CreateJobObjectW' and result:
++                self.job=result;self.audit['job_created']=True
++            elif name=='CreateProcessW' and result:
++                pi=C.cast(args[-1],C.POINTER(_PI)).contents
++                self.process=pi.hProcess;self.audit['worker_pid']=pi.dwProcessId
++                try:self.audit['worker_create_time']=_created(self.k,self.process)
++                except BaseException as exc:self.audit['api_errors'].append({'step':'created_worker_identity',**_error_record(exc)})
++            elif name=='AssignProcessToJobObject':
++                self.audit['job_assigned']=bool(result)
++            elif name=='ResumeThread' and result!=0xFFFFFFFF:
++                self.audit['worker_resumed']=True
++            elif name=='GetExitCodeProcess' and result:
++                self.audit['exit_status']['worker_returncode']=C.cast(args[1],C.POINTER(W.DWORD)).contents.value
++            if cleanup:
++                success=(result is None) if name=='DeleteProcThreadAttributeList' else bool(result)
++                self.audit['cleanup_calls'].append({'operation':name,'success':success,
++                    'error':None if success else str(C.WinError(C.get_last_error()))})
++                if not success:self._cleanup_error(name,C.WinError(C.get_last_error()))
++            return result
++        return invoke
++
++
++def _run_supervised(command,request,*,cwd,timeout=90,cleanup_timeout=5,
++                    output_limit=16*1024*1024,kernel_factory=_kernel,audit_sink=None):
++    """Private explicit backend seam for targeted fault tests; no module monkey patch."""
++    audit={'job_id':str(uuid.uuid4()),'worker_pid':None,'worker_create_time':None,
++        'descendant_processes':[],'job_members':None,'exit_status':{'state':'NOT_STARTED','worker_returncode':None},
++        'cleanup_started_at':None,'cleanup_finished_at':None,'cleanup_result':'UNVERIFIED',
++        'cleanup_errors':[],'manual_reconciliation_required':True,'job_created':False,
++        'job_assigned':False,'worker_resumed':False,'worker_exit_verified':False,
++        'api_errors':[],'cleanup_calls':[],'_seen':{},'_buffers':[bytearray(),bytearray()], '_sink':audit_sink}
++    result=None;primary=None
++    try:
++        _checkpoint(audit)
++        native=kernel_factory()
++        result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,
++            output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit)
++    except BaseException as exc:primary=exc
++    finally:
++        if audit['cleanup_started_at'] is None:audit['cleanup_started_at']=_utc()
++        audit['cleanup_finished_at']=_utc()
++        audit['descendant_processes']=[{'pid':pid,'create_time':stamp} for pid,stamp in sorted(audit['_seen'].items()) if pid!=audit['worker_pid']]
++        audit['observed_job_members']=[{'pid':pid,'create_time':stamp} for pid,stamp in sorted(audit.pop('_seen').items())]
++        raw=audit.pop('_buffers');audit['stdout_base64']=base64.b64encode(bytes(raw[0])).decode('ascii')
++        audit['stderr_base64']=base64.b64encode(bytes(raw[1])).decode('ascii')
++        if not audit['job_created'] and audit['worker_pid'] is None:
++            audit['job_members']=[];audit['cleanup_result']='NOT_STARTED'
++        elif not audit['cleanup_errors'] and audit['job_members']==[] and (audit['worker_pid'] is None or audit['worker_exit_verified']):
++            audit['cleanup_result']='VERIFIED_EMPTY'
++        else:audit['cleanup_result']='FAILED_OR_UNVERIFIED'
++        audit['primary_error']=_error_record(primary) if primary else None
++        reason=result.reason if result is not None else getattr(primary,'code',type(primary).__name__)
++        audit['exit_status']['state']=reason
++        audit['manual_reconciliation_required']=bool(primary or audit['cleanup_errors'] or
++            audit['cleanup_result']=='FAILED_OR_UNVERIFIED' or result is None or
++            result.reason!='NORMAL' or result.returncode)
++    try:_checkpoint(audit)
++    except BaseException as sink_error:
++        audit['cleanup_errors'].append({'step':'persist_final_job_audit','error':str(sink_error)})
++        audit['cleanup_result']='FAILED_OR_UNVERIFIED'
++        audit['manual_reconciliation_required']=True
++        if primary is None:
++            primary=sink_error;audit['primary_error']=_error_record(sink_error)
++    for key in list(audit):
++        if key.startswith('_'):audit.pop(key,None)
++    if primary is not None:
++        code=getattr(primary,'code',None) or ('WORKER_PROTOCOL_INVALID' if isinstance(primary,UnicodeError) else 'JOB_SUPERVISION_FAILED')
++        raise Edge61Error(code,str(primary),{'supervision':audit,'original_error':audit['primary_error'],
++            'original_evidence':getattr(primary,'evidence',None)}) from primary
++    if audit['cleanup_errors'] or audit['cleanup_result']!='VERIFIED_EMPTY':
++        raise Edge61Error('JOB_CLEANUP_UNVERIFIED','Cleanup cannot be certified',{'supervision':audit})
++    return replace(result,supervision=audit)
++
++
++def run_worker(command,request,*,cwd,timeout=90,cleanup_timeout=5,output_limit=16*1024*1024,audit_sink=None):
++    """Production entry always uses native Job APIs, not an injected backend."""
++    return _run_supervised(command,request,cwd=cwd,timeout=timeout,
++        cleanup_timeout=cleanup_timeout,output_limit=output_limit,kernel_factory=_kernel,audit_sink=audit_sink)
++
++
++def _checkpoint(audit):
++    sink=audit.get('_sink')
++    if sink is None:return
++    snapshot={k:v for k,v in audit.items() if not k.startswith('_')}
++    seen=audit.get('_seen')
++    if seen is not None:
++        snapshot['descendant_processes']=[{'pid':pid,'create_time':stamp} for pid,stamp in sorted(seen.items()) if pid!=audit['worker_pid']]
++    sink(json.loads(json.dumps(snapshot,allow_nan=False)))
+diff --git "a/02_\344\273\243\347\240\201\351\252\250\346\236\266/tests/adapter/test_main_edge61_p1p2.py" "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/tests/adapter/test_main_edge61_p1p2.py"
+new file mode 100644
+index 0000000..10734c2
+--- /dev/null
++++ "b/02_\344\273\243\347\240\201\351\252\250\346\236\266/tests/adapter/test_main_edge61_p1p2.py"
+@@ -0,0 +1,332 @@
++"""E3 P1/P2 targeted boundary tests. No browser, real MAIN-GEN or PNG."""
++from concurrent.futures import ThreadPoolExecutor
++from contextlib import closing
++from dataclasses import replace
++import ctypes
++import hashlib
++import json
++import os
++from pathlib import Path
++import sqlite3
++import subprocess
++import sys
++import tempfile
++import unittest
++
++from ecommerce_visual.production.candidates.mcs_identity import TaskIdentity
++from ecommerce_visual.production.candidates.main_edge61_contract import Edge61Error
++from ecommerce_visual.production.candidates.main_edge61_state import RunStateStore
++from ecommerce_visual.production.candidates.main_edge61_bridge import _with_run_gate, require_worker_success, _with_job_evidence, read_worker_reply
++from ecommerce_visual.production.candidates.main_edge61_supervisor import run_worker, _run_supervised, _kernel
++
++SAMPLES=[]
++REPO=Path(__file__).resolve().parents[3]
++REQUIRED={'job_id','worker_pid','worker_create_time','descendant_processes','job_members','exit_status',
++          'cleanup_started_at','cleanup_finished_at','cleanup_result','cleanup_errors','manual_reconciliation_required'}
++
++def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++def write(path,data):Path(path).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');return sha(path)
++
++
++class ReadOnlyStore(RunStateStore):
++    def _connect(self):
++        c=super()._connect();c.execute('PRAGMA query_only=ON');return c
++
++
++class LateReadOnlyStore(RunStateStore):
++    fail_writes=False
++    def _connect(self):
++        c=super()._connect()
++        if self.fail_writes:c.execute('PRAGMA query_only=ON')
++        return c
++
++
++class DurableRunGateTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp=tempfile.TemporaryDirectory(prefix='edge61-e3-state-');self.addCleanup(self.tmp.cleanup)
++        self.root=Path(self.tmp.name);self.db=self.root/'state.sqlite';self.anchor=self.root/'anchor.json'
++        self.store=RunStateStore.create(self.db,anchor_path=self.anchor,store_id='TEST_ONLY_STORE')
++        self.identity=TaskIdentity('TEST_ONLY_PRODUCT','TEST_ONLY_TASK','TEST_ONLY_RUN','MAIN','MAIN-01')
++        self.request='a'*64;self.target=self.root/'artifact.dat'
++    def reopen(self,cls=RunStateStore):
++        return cls(self.db,anchor_path=self.anchor,expected_anchor_sha256=self.store.expected_anchor_sha256)
++    def error(self,code,fn):
++        with self.assertRaises(Edge61Error) as caught:fn()
++        self.assertEqual(caught.exception.code,code);return caught.exception
++    def unresolved(self):
++        ticket=self.store.reserve(self.identity,self.request,self.target)
++        self.store.finish(ticket,state='UNKNOWN_EXECUTION',receipt={'TEST_ONLY':True,'reason':'lost receipt'})
++        return ticket
++    def record(self,ticket,decision='ALLOW_RETRY',*,artifact_sha=None,cleanup='VERIFIED_EMPTY'):
++        receipt={'identity':self.identity.to_dict(),'request_sha256':self.request,'attempt':ticket['attempt'],
++            'manual_reconciliation_complete':True,'cleanup_result':cleanup,'fixture':'SCHEMA_ONLY_NOT_REAL_APPROVAL'}
++        receipt_path=self.root/'manual-execution-receipt.json';digest=write(receipt_path,receipt)
++        record={'identity':self.identity.to_dict(),'store_id':self.store.store_id,
++            'state_anchor_sha256':self.store.expected_anchor_sha256,'request_sha256':self.request,
++            'attempt':ticket['attempt'],'reviewer':'TEST_ONLY_REVIEWER','decision':decision,
++            'manual_identity_artifact_sha_receipt_checked':True,
++            'execution_receipt':{'path':str(receipt_path),'sha256':digest},
++            'artifact':{'path':str(self.target),'exists':self.target.exists(),'sha256':artifact_sha}}
++        path=self.root/'manual-reconciliation.json';return path,write(path,record)
++    def test_running_is_committed_before_operation(self):
++        def operation(ticket):
++            self.assertEqual(self.reopen().read(self.identity)['state'],'RUNNING')
++            return {'TEST_ONLY_OPERATION':True}
++        result=_with_run_gate(self.store,self.identity,self.request,self.target,operation)
++        self.assertEqual(result['execution_state'],'COMPLETED')
++    def test_unknown_is_persistent(self):
++        self.unresolved();self.assertEqual(self.reopen().read(self.identity)['state'],'UNKNOWN_EXECUTION')
++    def test_unknown_survives_a_fresh_python_process(self):
++        self.unresolved()
++        code="from pathlib import Path;import sys,json;sys.path.insert(0,sys.argv[1]);from ecommerce_visual.production.candidates.main_edge61_state import RunStateStore;from ecommerce_visual.production.candidates.mcs_identity import TaskIdentity;s=RunStateStore(Path(sys.argv[2]),anchor_path=Path(sys.argv[3]),expected_anchor_sha256=sys.argv[4]);print(s.read(TaskIdentity(**json.loads(sys.argv[5])))['state'])"
++        r=subprocess.run([sys.executable,'-I','-B',*(['-O'] if sys.flags.optimize else []),'-c',code,str(REPO/'02_代码骨架/src'),str(self.db),str(self.anchor),
++            self.store.expected_anchor_sha256,json.dumps(self.identity.to_dict())],capture_output=True,text=True,timeout=10,check=True)
++        self.assertEqual(r.stdout.strip(),'UNKNOWN_EXECUTION')
++    def test_same_run_cannot_retry(self):
++        self.unresolved();self.error('RUN_RECONCILIATION_REQUIRED',lambda:self.store.reserve(self.identity,self.request,self.target))
++    def test_renamed_output_cannot_bypass_unknown(self):
++        self.unresolved();self.error('RUN_RECONCILIATION_REQUIRED',lambda:self.store.reserve(self.identity,self.request,self.root/'renamed.dat'))
++    def test_new_run_cannot_bypass_unresolved_task(self):
++        self.unresolved();other=replace(self.identity,run_id='new-run')
++        self.error('TASK_RECONCILIATION_REQUIRED',lambda:self.store.reserve(other,self.request,self.target))
++    def test_run_cannot_move_to_another_task(self):
++        self.unresolved();other=replace(self.identity,task_id='other-task')
++        self.error('STATE_IDENTITY_CONFLICT',lambda:self.store.reserve(other,self.request,self.target))
++    def test_task_cannot_move_to_another_product(self):
++        self.unresolved();other=replace(self.identity,run_id='other-run',product_id='other-product')
++        self.error('STATE_IDENTITY_CONFLICT',lambda:self.store.reserve(other,self.request,self.target))
++    def test_concurrent_submit_only_one_running(self):
++        def submit(_):
++            try:return self.reopen().reserve(self.identity,self.request,self.target)['attempt']
++            except Edge61Error as e:return e.code
++        with ThreadPoolExecutor(max_workers=2) as pool:result=list(pool.map(submit,range(2)))
++        self.assertEqual(result.count('RUN_RECONCILIATION_REQUIRED'),1)
++        self.assertEqual(self.store.read(self.identity)['state'],'RUNNING')
++    def test_independent_processes_share_one_atomic_reservation(self):
++        code="""import sys,json
++from pathlib import Path
++sys.path.insert(0,sys.argv[1])
++from ecommerce_visual.production.candidates.main_edge61_state import RunStateStore
++from ecommerce_visual.production.candidates.mcs_identity import TaskIdentity
++from ecommerce_visual.production.candidates.main_edge61_contract import Edge61Error
++s=RunStateStore(Path(sys.argv[2]),anchor_path=Path(sys.argv[3]),expected_anchor_sha256=sys.argv[4])
++try:s.reserve(TaskIdentity(**json.loads(sys.argv[5])),'a'*64,Path(sys.argv[6]));print('RESERVED')
++except Edge61Error as exc:print(exc.code)
++"""
++        cmd=[sys.executable,'-I','-B',*(['-O'] if sys.flags.optimize else []),'-c',code,str(REPO/'02_代码骨架/src'),str(self.db),str(self.anchor),self.store.expected_anchor_sha256,json.dumps(self.identity.to_dict()),str(self.target)]
++        children=[subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) for _ in range(2)]
++        results=[]
++        for child in children:
++            out,err=child.communicate(timeout=10);self.assertEqual(child.returncode,0,err);results.append(out.strip())
++        self.assertCountEqual(results,['RESERVED','RUN_RECONCILIATION_REQUIRED'])
++    def test_write_failure_blocks_operation(self):
++        calls=[];fault=self.reopen(ReadOnlyStore)
++        self.error('STATE_STORAGE_FAILURE',lambda:_with_run_gate(fault,self.identity,self.request,self.target,lambda t:calls.append(t)))
++        self.assertEqual(calls,[]);self.assertIsNone(self.store.read(self.identity))
++    def test_unknown_write_failure_keeps_running_and_original_error(self):
++        store=self.reopen(LateReadOnlyStore)
++        def operation(ticket):
++            store.fail_writes=True;raise Edge61Error('PRIMARY_SENTINEL','preserve me')
++        exc=self.error('PRIMARY_SENTINEL',lambda:_with_run_gate(store,self.identity,self.request,self.target,operation))
++        self.assertIsNotNone(exc.evidence['state_write_error'])
++        self.assertEqual(self.store.read(self.identity)['state'],'RUNNING')
++        self.error('RUN_RECONCILIATION_REQUIRED',lambda:self.store.check_available(self.identity))
++    def test_completion_write_failure_never_returns_success(self):
++        store=self.reopen(LateReadOnlyStore)
++        def operation(ticket):store.fail_writes=True;return {'TEST_ONLY_RESULT':True}
++        self.error('STATE_FINALIZATION_FAILED',lambda:_with_run_gate(store,self.identity,self.request,self.target,operation))
++        self.assertEqual(self.store.read(self.identity)['state'],'RUNNING')
++    def test_running_from_crash_is_not_auto_reset(self):
++        self.store.reserve(self.identity,self.request,self.target)
++        row=self.reopen().read(self.identity);self.assertTrue(row['manual_reconciliation_required'])
++        self.error('RUN_RECONCILIATION_REQUIRED',lambda:self.reopen().check_available(self.identity))
++    def test_existing_artifact_blocks_first_execution(self):
++        self.target.write_bytes(b'TEST_ONLY_ARTIFACT_NOT_PNG')
++        self.error('OUTPUT_EXISTS',lambda:self.store.reserve(self.identity,self.request,self.target))
++        self.assertIsNone(self.store.read(self.identity))
++    def test_human_reconciliation_allows_same_payload_retry(self):
++        ticket=self.unresolved();path,pin=self.record(ticket)
++        self.assertEqual(self.store.reconcile(self.identity,record_path=path,expected_sha256=pin),'RETRY_ALLOWED')
++        next_ticket=self.store.reserve(self.identity,self.request,self.target)
++        self.assertNotEqual(ticket['attempt'],next_ticket['attempt'])
++        with closing(sqlite3.connect(self.db)) as c, c:self.assertGreaterEqual(c.execute('SELECT count(*) FROM events').fetchone()[0],4)
++    def test_reconciled_retry_cannot_change_request(self):
++        ticket=self.unresolved();path,pin=self.record(ticket);self.store.reconcile(self.identity,record_path=path,expected_sha256=pin)
++        self.error('RECONCILIATION_SCOPE_MISMATCH',lambda:self.store.reserve(self.identity,'b'*64,self.target))
++    def test_existing_artifact_forbids_human_retry(self):
++        ticket=self.unresolved();self.target.write_bytes(b'TEST_ONLY_EXISTING_ARTIFACT')
++        path,pin=self.record(ticket,artifact_sha=sha(self.target))
++        self.error('OUTPUT_EXISTS',lambda:self.store.reconcile(self.identity,record_path=path,expected_sha256=pin))
++    def test_wrong_artifact_sha_blocks_reconciliation(self):
++        ticket=self.unresolved();self.target.write_bytes(b'TEST_ONLY_EXISTING_ARTIFACT')
++        path,pin=self.record(ticket,decision='CLOSE_NO_RETRY',artifact_sha='0'*64)
++        self.error('RECONCILIATION_INVALID',lambda:self.store.reconcile(self.identity,record_path=path,expected_sha256=pin))
++    def test_wrong_receipt_identity_blocks_reconciliation(self):
++        ticket=self.unresolved();path,pin=self.record(ticket);record=json.loads(path.read_text('utf-8'))
++        receipt=Path(record['execution_receipt']['path']);data=json.loads(receipt.read_text('utf-8'));data['identity']['run_id']='other'
++        record['execution_receipt']['sha256']=write(receipt,data);pin=write(path,record)
++        self.error('RECONCILIATION_INVALID',lambda:self.store.reconcile(self.identity,record_path=path,expected_sha256=pin))
++    def test_unverified_cleanup_blocks_reconciliation(self):
++        ticket=self.unresolved();path,pin=self.record(ticket,cleanup='UNVERIFIED')
++        self.error('RECONCILIATION_INVALID',lambda:self.store.reconcile(self.identity,record_path=path,expected_sha256=pin))
++    def test_reconciliation_record_must_match_fixed_sha(self):
++        ticket=self.unresolved();path,pin=self.record(ticket);path.write_text('{}')
++        self.error('PIN_MISMATCH',lambda:self.store.reconcile(self.identity,record_path=path,expected_sha256=pin))
++    def test_state_database_deletion_is_not_reinitialized(self):
++        self.unresolved();self.db.unlink()
++        self.error('STATE_STORE_MISSING',lambda:self.store.check_available(self.identity))
++        self.assertFalse(self.db.exists())
++    def test_database_replacement_is_blocked(self):
++        self.unresolved();replacement=self.root/'other.sqlite';RunStateStore.create(replacement,anchor_path=self.root/'other-anchor.json',store_id='OTHER')
++        os.replace(replacement,self.db)
++        self.error('STATE_STORE_REPLACED',lambda:self.store.check_available(self.identity))
++    def test_sql_delete_does_not_clear_history(self):
++        self.unresolved()
++        with closing(sqlite3.connect(self.db)) as c, c:
++            with self.assertRaises(sqlite3.DatabaseError):c.execute('DELETE FROM runs')
++            with self.assertRaises(sqlite3.DatabaseError):c.execute('DELETE FROM events')
++        self.assertEqual(self.store.read(self.identity)['state'],'UNKNOWN_EXECUTION')
++    def test_enrollment_never_overwrites_existing_store(self):
++        self.error('STATE_ENROLLMENT_EXISTS',lambda:RunStateStore.create(self.db,anchor_path=self.anchor,store_id='TEST_ONLY_STORE'))
++    def test_runtime_grant_must_pin_store_anchor(self):
++        self.error('STATE_STORE_UNAPPROVED',lambda:self.store.bind_runtime_grant({'state_store_id':self.store.store_id,'state_anchor_sha256':'0'*64}))
++    def test_job_audit_survives_reopen(self):
++        ticket=self.store.reserve(self.identity,self.request,self.target)
++        self.store.record_job_audit(ticket,{'job_id':'TEST_ONLY_JOB','worker_pid':123,'worker_create_time':456})
++        row=self.reopen().read(self.identity);self.assertEqual(row['receipt']['supervision']['job_id'],'TEST_ONLY_JOB')
++
++
++class KernelFault:
++    """Explicit private test backend: real native calls except one denied API. No monkey patch."""
++    def __init__(self,native,operation,*,raise_cleanup=False):
++        self.native=native;self.operation=operation;self.fired=False;self.raise_cleanup=raise_cleanup
++    def __getattr__(self,name):
++        fn=getattr(self.native,name)
++        if name!=self.operation:return fn
++        def call(*args):
++            if not self.fired:
++                self.fired=True;ctypes.set_last_error(5)
++                if self.raise_cleanup:raise RuntimeError('TEST_ONLY_CLEANUP_EXCEPTION')
++                return 0
++            return fn(*args)
++        return call
++
++
++@unittest.skipUnless(os.name=='nt','Native Windows Job tests')
++class StructuredJobAuditTests(unittest.TestCase):
++    def run_code(self,code,*,fault=None,**options):
++        command=[sys.executable,'-I','-B','-c',code]
++        if fault:return _run_supervised(command,{},cwd=REPO,kernel_factory=lambda:fault,**options)
++        return run_worker(command,{},cwd=REPO,**options)
++    def audit(self,value):
++        a=value.supervision if hasattr(value,'supervision') else value.evidence['supervision']
++        self.assertTrue(REQUIRED<=set(a));self.assertIsNotNone(a['cleanup_started_at']);self.assertIsNotNone(a['cleanup_finished_at'])
++        SAMPLES.append(a);return a
++    def test_normal_exit_has_complete_audit(self):
++        r=self.run_code("print('TEST_ONLY_OK')",timeout=5);a=self.audit(r)
++        self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY');self.assertEqual(a['job_members'],[])
++        self.assertTrue(a['worker_pid']);self.assertTrue(a['worker_create_time']);self.assertFalse(a['manual_reconciliation_required'])
++    def test_worker_error_preserves_exit_status_and_cleanup(self):
++        r=self.run_code("import sys;sys.exit(7)",timeout=5);a=self.audit(r)
++        self.assertEqual(a['exit_status']['worker_returncode'],7);self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY')
++        self.assertTrue(a['manual_reconciliation_required'])
++    def test_protocol_encoding_error_retains_job_audit_and_raw_bytes(self):
++        with self.assertRaises(Edge61Error) as caught:self.run_code('import sys;sys.stdout.buffer.write(bytes([255]))',timeout=5)
++        self.assertEqual(caught.exception.code,'WORKER_PROTOCOL_INVALID');a=self.audit(caught.exception)
++        self.assertEqual(a['primary_error']['type'],'UnicodeDecodeError');self.assertEqual(a['stdout_base64'],'/w==')
++        self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY')
++    def test_soft_timeout_has_structured_receipt(self):
++        code="import sys,json,time;from pathlib import Path;p=Path(json.load(sys.stdin)['cancel_file']);\nwhile not p.exists():time.sleep(.01)"
++        r=self.run_code(code,timeout=.2,cleanup_timeout=2);a=self.audit(r)
++        self.assertEqual(r.reason,'TIMEOUT');self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY');self.assertTrue(a['manual_reconciliation_required'])
++    def test_hard_timeout_cleans_only_owned_descendants(self):
++        sentinel=subprocess.Popen([sys.executable,'-I','-B','-c','import time;time.sleep(2)'])
++        try:
++            code="import subprocess,sys,time;subprocess.Popen([sys.executable,'-I','-B','-c','import time;time.sleep(30)']);time.sleep(30)"
++            r=self.run_code(code,timeout=.25,cleanup_timeout=.2);a=self.audit(r)
++            self.assertTrue(a['descendant_processes']);self.assertEqual(a['job_members'],[])
++            self.assertIsNone(sentinel.poll());self.assertTrue(r.forced_cleanup)
++        finally:sentinel.wait(timeout=5)
++    def test_job_assignment_failure_blocks_resume_and_preserves_identity(self):
++        with self.assertRaises(Edge61Error) as caught:
++            self.run_code('raise RuntimeError("MUST_NOT_RUN")',fault=KernelFault(_kernel(),'AssignProcessToJobObject'),timeout=5)
++        self.assertEqual(caught.exception.code,'JOB_OPERATION_FAILED');a=self.audit(caught.exception)
++        self.assertFalse(a['worker_resumed']);self.assertTrue(a['worker_pid']);self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY')
++    def test_job_member_query_failure_retains_cleanup_audit(self):
++        with self.assertRaises(Edge61Error) as caught:
++            self.run_code('import time;time.sleep(.2)',fault=KernelFault(_kernel(),'QueryInformationJobObject'),timeout=5)
++        self.assertEqual(caught.exception.code,'JOB_OPERATION_FAILED');a=self.audit(caught.exception)
++        self.assertTrue(a['manual_reconciliation_required']);self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY')
++    def test_pipe_preparation_failure_has_structured_evidence(self):
++        with self.assertRaises(Edge61Error) as caught:
++            self.run_code('pass',fault=KernelFault(_kernel(),'CreatePipe'),timeout=5)
++        a=self.audit(caught.exception);self.assertIsNone(a['worker_pid']);self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY')
++    def test_job_creation_failure_has_not_started_audit(self):
++        with self.assertRaises(Edge61Error) as caught:self.run_code('raise RuntimeError()',fault=KernelFault(_kernel(),'CreateJobObjectW'),timeout=5)
++        a=self.audit(caught.exception);self.assertIsNone(a['worker_pid']);self.assertEqual(a['cleanup_result'],'NOT_STARTED')
++    def test_cleanup_exception_does_not_mask_primary_failure(self):
++        with self.assertRaises(Edge61Error) as caught:
++            self.run_code('import time;time.sleep(30)',fault=KernelFault(_kernel(),'TerminateJobObject',raise_cleanup=True),timeout=.2,cleanup_timeout=.2)
++        self.assertEqual(caught.exception.code,'JOB_OPERATION_FAILED');a=self.audit(caught.exception)
++        self.assertTrue(a['cleanup_errors']);self.assertEqual(a['cleanup_result'],'FAILED_OR_UNVERIFIED')
++        self.assertTrue(a['manual_reconciliation_required'])
++    def test_cleanup_error_never_returns_success(self):
++        with self.assertRaises(Edge61Error) as caught:
++            self.run_code("print('TEST_ONLY_OK')",fault=KernelFault(_kernel(),'TerminateJobObject'),timeout=5)
++        self.assertEqual(caught.exception.code,'JOB_CLEANUP_UNVERIFIED');self.assertTrue(self.audit(caught.exception)['cleanup_errors'])
++    def test_audit_write_failure_before_resume_blocks_worker(self):
++        snapshots=[]
++        def sink(a):
++            snapshots.append(a)
++            if a['worker_pid'] and a['job_assigned']:raise Edge61Error('STATE_STORAGE_FAILURE','TEST_ONLY_DB_WRITE_FAILURE')
++        with self.assertRaises(Edge61Error) as caught:
++            self.run_code("print('MUST_NOT_EXECUTE')",audit_sink=sink,timeout=5)
++        a=self.audit(caught.exception);self.assertFalse(a['worker_resumed']);self.assertEqual(caught.exception.code,'STATE_STORAGE_FAILURE')
++    def test_final_audit_persistence_failure_returns_failed_evidence(self):
++        def sink(a):
++            if a['cleanup_finished_at']:raise Edge61Error('STATE_STORAGE_FAILURE','TEST_ONLY_FINAL_SINK_FAILURE')
++        with self.assertRaises(Edge61Error) as caught:self.run_code("print('TEST_ONLY_OK')",audit_sink=sink,timeout=5)
++        a=self.audit(caught.exception);self.assertEqual(a['cleanup_result'],'FAILED_OR_UNVERIFIED')
++        self.assertEqual(caught.exception.code,'STATE_STORAGE_FAILURE');self.assertTrue(a['manual_reconciliation_required'])
++    def test_missing_worker_receipt_keeps_audit(self):
++        r=self.run_code('pass',timeout=5)
++        with self.assertRaises(Edge61Error) as caught:
++            _with_job_evidence(r,REPO/'TEST_ONLY_ABSENT.dat',lambda a:read_worker_reply(r.stdout,identity=None,request_sha256='a'*64))
++        a=self.audit(caught.exception);self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY')
++        self.assertTrue(a['manual_reconciliation_required'])
++    def test_protocol_json_error_keeps_audit(self):
++        r=self.run_code("print('INVALID_JSON')",timeout=5)
++        with self.assertRaises(Edge61Error) as caught:
++            _with_job_evidence(r,REPO/'TEST_ONLY_ABSENT.dat',lambda a:read_worker_reply(r.stdout,identity=None,request_sha256='a'*64))
++        self.assertEqual(caught.exception.code,'WORKER_PROTOCOL_INVALID');self.audit(caught.exception)
++    def test_browser_launch_error_envelope_keeps_audit_without_browser(self):
++        # Protocol fixture only. No browser or renderer is invoked.
++        r=self.run_code("print('{\"ok\":false,\"message\":\"TEST_ONLY_BROWSER_LAUNCH_FAILED\"}')",timeout=5)
++        with self.assertRaises(Edge61Error) as caught:
++            _with_job_evidence(r,REPO/'TEST_ONLY_ABSENT.dat',lambda a:read_worker_reply(r.stdout,identity=None,request_sha256='a'*64))
++        self.assertEqual(caught.exception.code,'ENGINE_FAILURE');self.audit(caught.exception)
++        self.assertEqual(caught.exception.evidence['original_evidence']['message'],'TEST_ONLY_BROWSER_LAUNCH_FAILED')
++    def test_postcondition_error_keeps_audit_and_primary(self):
++        r=self.run_code("print('TEST_ONLY_OK')",timeout=5)
++        def failed(a):raise Edge61Error('OUTPUT_SHA_MISMATCH','TEST_ONLY_POSTCHECK')
++        with self.assertRaises(Edge61Error) as caught:_with_job_evidence(r,REPO/'TEST_ONLY_ABSENT.dat',failed)
++        self.assertEqual(caught.exception.code,'OUTPUT_SHA_MISMATCH');self.audit(caught.exception)
++        self.assertIsInstance(caught.exception.__cause__,Edge61Error)
++    def test_owned_child_abnormal_exit_is_recorded(self):
++        r=self.run_code("import subprocess,sys,time;subprocess.Popen([sys.executable,'-I','-B','-c','import time;time.sleep(.15);raise RuntimeError(\"TEST_ONLY_CHILD_FAILURE\")']);time.sleep(.3)",timeout=5)
++        a=self.audit(r);self.assertTrue(a['descendant_processes']);self.assertEqual(a['job_members'],[])
++    def test_unknown_receipt_is_persisted_with_job_evidence(self):
++        with tempfile.TemporaryDirectory(prefix='edge61-e3-combined-') as folder:
++            root=Path(folder);store=RunStateStore.create(root/'runs.sqlite',anchor_path=root/'anchor.json',store_id='TEST_ONLY_COMBINED')
++            ident=TaskIdentity('TEST_ONLY_PRODUCT','TEST_ONLY_COMBINED','TEST_ONLY_RUN','MAIN','MAIN-01');target=root/'never-created.dat'
++            def operation(ticket):
++                r=self.run_code('import time;time.sleep(30)',timeout=.2,cleanup_timeout=.2,
++                    audit_sink=lambda a:store.record_job_audit(ticket,a))
++                require_worker_success(r,target);return {'TEST_ONLY':True}
++            with self.assertRaises(Edge61Error):_with_run_gate(store,ident,'b'*64,target,operation)
++            row=store.read(ident);self.assertEqual(row['state'],'UNKNOWN_EXECUTION')
++            self.assertIn('supervision',row['receipt']['original_evidence'])
++            with self.assertRaises(Edge61Error):store.reserve(ident,'b'*64,root/'renamed.dat')
++
++
++if __name__=='__main__':unittest.main(verbosity=2)

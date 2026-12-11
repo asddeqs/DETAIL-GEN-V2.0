@@ -5,8 +5,12 @@ Job before resume. Never enumerates/kills unrelated Edge or WebView2 processes.
 """
 import ctypes as C
 from ctypes import wintypes as W
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 import json
+import base64
+from datetime import datetime, timezone
+import traceback
+import uuid
 import math
 import os
 from pathlib import Path
@@ -28,6 +32,7 @@ class WorkerResult:
     owned_processes: tuple
     forced_cleanup: bool
     elapsed_seconds: float
+    supervision: dict = field(default_factory=dict)
 
 
 class _SA(C.Structure):
@@ -130,7 +135,7 @@ def _created(k, handle):
         handle, C.byref(a), C.byref(b), C.byref(c), C.byref(d)) else None
 
 
-def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_limit=16*1024*1024):
+def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_limit=16*1024*1024, _kernel_instance=None, _audit=None):
     """Run a worker in an owned Job; timeout never retries or deletes published output.
 
     Generic boundary tests may use harmless Python workers. The real engine bridge
@@ -143,9 +148,10 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
     require(all(type(x) in (int, float) and math.isfinite(x) and x > 0
                 for x in (timeout, cleanup_timeout)), 'WORKER_TIMEOUT_INVALID', 'Positive finite deadlines required')
     require(type(output_limit) is int and output_limit > 0, 'OUTPUT_LIMIT_INVALID', 'Positive bound required')
-    k = _kernel(); handles = set(); attrs = None; process = None; thread = None
+    k = _kernel_instance; handles = set(); attrs = None; process = None; thread = None
     job = None; threads = []; io_errors = []; buffers = [bytearray(), bytearray()]
     overflow = threading.Event(); seen = {}; resumed = False; started = time.monotonic()
+    _audit['_seen'] = seen; _audit['_buffers'] = buffers
     def close(h):
         if h and h in handles:
             k.CloseHandle(h); handles.discard(h)
@@ -182,9 +188,14 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
                 if state == 258: active.append(pid)
             finally:
                 k.CloseHandle(h)
+        _audit['job_members'] = list(active)
+        current=tuple(sorted(seen))
+        if current!=_audit.get('_last_checkpoint_members'):
+            _audit['_last_checkpoint_members']=current;_checkpoint(_audit)
         return active
     try:
         job = own(k.CreateJobObjectW(None, None)); _check(job, 'CreateJobObjectW')
+        _checkpoint(_audit)
         limits = _EXTENDED(); limits.BasicLimitInformation.LimitFlags = 0x2000
         _check(k.SetInformationJobObject(job, 9, C.byref(limits), C.sizeof(limits)), 'Kill-on-close Job')
         child_in, parent_in = pipe(); parent_out, child_out = pipe(); parent_err, child_err = pipe()
@@ -206,12 +217,15 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
                                0x80000 | 4 | 0x8000000, None, str(Path(cwd)),
                                C.byref(si), C.byref(pi)), 'Create suspended worker')
         process = own(pi.hProcess); thread = own(pi.hThread)
+        _checkpoint(_audit)
         _check(k.AssignProcessToJobObject(job, process), 'Assign before resume')
         member = W.BOOL()
         _check(k.IsProcessInJob(process, job, C.byref(member)) and member.value, 'Verify Job membership')
         stamp = _created(k, process)
         require(stamp is not None, 'JOB_QUERY_UNVERIFIED', 'Worker creation identity unavailable')
         seen[pi.dwProcessId] = stamp
+        _audit['worker_create_time'] = stamp; _audit['worker_pid'] = pi.dwProcessId
+        _checkpoint(_audit)
         close(child_in); close(child_out); close(child_err)
         with tempfile.TemporaryDirectory(prefix='main-edge61-control-') as control:
             cancel = Path(control) / 'cancel'
@@ -236,8 +250,8 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
                 except Exception as exc: io_errors.append(repr(exc))
             for h, fn, args in ((parent_out, read_pipe, (0,)), (parent_err, read_pipe, (1,)),
                                 (parent_in, write_pipe, ())):
-                handles.discard(h)  # fd/thread becomes the sole handle owner.
-                t = threading.Thread(target=fn, args=(h, *args), daemon=True); t.start(); threads.append(t)
+                t = threading.Thread(target=fn, args=(h, *args), daemon=True)
+                t.start(); handles.discard(h); threads.append(t)
             require(k.ResumeThread(thread) != 0xFFFFFFFF, 'JOB_RESUME_FAILED', 'Cannot resume assigned worker')
             resumed = True; close(thread)
             reason = 'NORMAL'; forced = False; soft_at = None
@@ -256,6 +270,7 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
             # Windows-owned console/runtime helpers can outlive the worker's
             # signaled handle briefly. Give OWNED descendants a bounded natural
             # cleanup interval; never equate a returned worker with an empty Job.
+            if _audit['cleanup_started_at'] is None: _audit['cleanup_started_at'] = _utc()
             natural_deadline = time.monotonic() + cleanup_timeout
             while record() and time.monotonic() < natural_deadline:
                 time.sleep(0.02)
@@ -277,6 +292,7 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
                                 tuple({'pid': pid, 'created_filetime': stamp} for pid, stamp in sorted(seen.items())),
                                 forced, time.monotonic() - started)
     finally:
+        if _audit['cleanup_started_at'] is None: _audit['cleanup_started_at'] = _utc()
         # Even assignment failure cannot leave a suspended process behind.
         if process and not resumed:
             k.TerminateProcess(process, 126); k.WaitForSingleObject(process, 5000)
@@ -284,3 +300,162 @@ def run_worker(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_l
             k.TerminateJobObject(job, 127)  # This handle owns only our candidate Job.
         if attrs: k.DeleteProcThreadAttributeList(attrs)
         for h in list(handles): close(h)
+
+
+def _utc():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _error_record(exc):
+    return {'type':type(exc).__name__,'code':getattr(exc,'code',None),
+            'message':str(exc),'traceback':''.join(traceback.format_exception(type(exc),exc,exc.__traceback__))}
+
+
+class _AuditedKernel:
+    """Native API observer; never changes ownership or falls back to global PIDs."""
+    def __init__(self,k,audit,cleanup_timeout):
+        self.k=k;self.audit=audit;self.cleanup_timeout=cleanup_timeout
+        self.job=None;self.process=None
+
+    def _cleanup_error(self,step,error):
+        self.audit['cleanup_errors'].append({'step':step,'error':str(error)})
+
+    def _verify_job_empty(self):
+        deadline=time.monotonic()+self.cleanup_timeout
+        while True:
+            active=[]
+            for pid in _job_ids(self.k,self.job):
+                h=self.k.OpenProcess(0x1000|0x100000,False,pid)
+                if not h:
+                    if C.get_last_error()==87:continue
+                    raise C.WinError(C.get_last_error())
+                try:
+                    member=W.BOOL()
+                    _check(self.k.IsProcessInJob(h,self.job,C.byref(member)),'Audit owned membership')
+                    if not member.value:continue
+                    state=self.k.WaitForSingleObject(h,0)
+                    require(state in (0,258),'JOB_QUERY_UNVERIFIED','Audit wait failed')
+                    stamp=_created(self.k,h)
+                    require(stamp is not None,'JOB_QUERY_UNVERIFIED','Audit creation identity unavailable')
+                    prior=self.audit['_seen'].get(pid,stamp)
+                    require(prior==stamp,'JOB_QUERY_UNVERIFIED','Audit PID identity changed')
+                    self.audit['_seen'].setdefault(pid,stamp)
+                    if state==258:active.append(pid)
+                finally:
+                    if not self.k.CloseHandle(h):self._cleanup_error('close_audit_member_handle',C.WinError(C.get_last_error()))
+            self.audit['job_members']=active
+            if not active:return
+            if time.monotonic()>=deadline:raise Edge61Error('JOB_CLEANUP_UNVERIFIED','Owned Job still active')
+            time.sleep(.02)
+
+    def __getattr__(self,name):
+        fn=getattr(self.k,name)
+        def invoke(*args):
+            # All finally calls are nonthrowing observers; preserve a prior primary error.
+            cleanup=name in ('CloseHandle','TerminateJobObject','TerminateProcess','DeleteProcThreadAttributeList')
+            if name=='CloseHandle' and args[0]==self.job:
+                try:self._verify_job_empty()
+                except BaseException as exc:
+                    self.audit['job_members']=None;self._cleanup_error('verify_job_empty_before_close',exc)
+            if name=='CloseHandle' and args[0]==self.process:
+                try:
+                    state=self.k.WaitForSingleObject(self.process,int(self.cleanup_timeout*1000))
+                    if state!=0:self._cleanup_error('worker_exit_wait',state)
+                    else:self.audit['worker_exit_verified']=True
+                    code=W.DWORD()
+                    if self.k.GetExitCodeProcess(self.process,C.byref(code)):
+                        self.audit['exit_status']['worker_returncode']=code.value
+                except BaseException as exc:self._cleanup_error('worker_exit_query',exc)
+            try:result=fn(*args)
+            except BaseException as exc:
+                self.audit['api_errors'].append({'step':name,**_error_record(exc)})
+                if cleanup:self._cleanup_error(name,exc)
+                return 0xFFFFFFFF if name in ('WaitForSingleObject','ResumeThread') else 0
+            if name=='CreateJobObjectW' and result:
+                self.job=result;self.audit['job_created']=True
+            elif name=='CreateProcessW' and result:
+                pi=C.cast(args[-1],C.POINTER(_PI)).contents
+                self.process=pi.hProcess;self.audit['worker_pid']=pi.dwProcessId
+                try:self.audit['worker_create_time']=_created(self.k,self.process)
+                except BaseException as exc:self.audit['api_errors'].append({'step':'created_worker_identity',**_error_record(exc)})
+            elif name=='AssignProcessToJobObject':
+                self.audit['job_assigned']=bool(result)
+            elif name=='ResumeThread' and result!=0xFFFFFFFF:
+                self.audit['worker_resumed']=True
+            elif name=='GetExitCodeProcess' and result:
+                self.audit['exit_status']['worker_returncode']=C.cast(args[1],C.POINTER(W.DWORD)).contents.value
+            if cleanup:
+                success=(result is None) if name=='DeleteProcThreadAttributeList' else bool(result)
+                self.audit['cleanup_calls'].append({'operation':name,'success':success,
+                    'error':None if success else str(C.WinError(C.get_last_error()))})
+                if not success:self._cleanup_error(name,C.WinError(C.get_last_error()))
+            return result
+        return invoke
+
+
+def _run_supervised(command,request,*,cwd,timeout=90,cleanup_timeout=5,
+                    output_limit=16*1024*1024,kernel_factory=_kernel,audit_sink=None):
+    """Private explicit backend seam for targeted fault tests; no module monkey patch."""
+    audit={'job_id':str(uuid.uuid4()),'worker_pid':None,'worker_create_time':None,
+        'descendant_processes':[],'job_members':None,'exit_status':{'state':'NOT_STARTED','worker_returncode':None},
+        'cleanup_started_at':None,'cleanup_finished_at':None,'cleanup_result':'UNVERIFIED',
+        'cleanup_errors':[],'manual_reconciliation_required':True,'job_created':False,
+        'job_assigned':False,'worker_resumed':False,'worker_exit_verified':False,
+        'api_errors':[],'cleanup_calls':[],'_seen':{},'_buffers':[bytearray(),bytearray()], '_sink':audit_sink}
+    result=None;primary=None
+    try:
+        _checkpoint(audit)
+        native=kernel_factory()
+        result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,
+            output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit)
+    except BaseException as exc:primary=exc
+    finally:
+        if audit['cleanup_started_at'] is None:audit['cleanup_started_at']=_utc()
+        audit['cleanup_finished_at']=_utc()
+        audit['descendant_processes']=[{'pid':pid,'create_time':stamp} for pid,stamp in sorted(audit['_seen'].items()) if pid!=audit['worker_pid']]
+        audit['observed_job_members']=[{'pid':pid,'create_time':stamp} for pid,stamp in sorted(audit.pop('_seen').items())]
+        raw=audit.pop('_buffers');audit['stdout_base64']=base64.b64encode(bytes(raw[0])).decode('ascii')
+        audit['stderr_base64']=base64.b64encode(bytes(raw[1])).decode('ascii')
+        if not audit['job_created'] and audit['worker_pid'] is None:
+            audit['job_members']=[];audit['cleanup_result']='NOT_STARTED'
+        elif not audit['cleanup_errors'] and audit['job_members']==[] and (audit['worker_pid'] is None or audit['worker_exit_verified']):
+            audit['cleanup_result']='VERIFIED_EMPTY'
+        else:audit['cleanup_result']='FAILED_OR_UNVERIFIED'
+        audit['primary_error']=_error_record(primary) if primary else None
+        reason=result.reason if result is not None else getattr(primary,'code',type(primary).__name__)
+        audit['exit_status']['state']=reason
+        audit['manual_reconciliation_required']=bool(primary or audit['cleanup_errors'] or
+            audit['cleanup_result']=='FAILED_OR_UNVERIFIED' or result is None or
+            result.reason!='NORMAL' or result.returncode)
+    try:_checkpoint(audit)
+    except BaseException as sink_error:
+        audit['cleanup_errors'].append({'step':'persist_final_job_audit','error':str(sink_error)})
+        audit['cleanup_result']='FAILED_OR_UNVERIFIED'
+        audit['manual_reconciliation_required']=True
+        if primary is None:
+            primary=sink_error;audit['primary_error']=_error_record(sink_error)
+    for key in list(audit):
+        if key.startswith('_'):audit.pop(key,None)
+    if primary is not None:
+        code=getattr(primary,'code',None) or ('WORKER_PROTOCOL_INVALID' if isinstance(primary,UnicodeError) else 'JOB_SUPERVISION_FAILED')
+        raise Edge61Error(code,str(primary),{'supervision':audit,'original_error':audit['primary_error'],
+            'original_evidence':getattr(primary,'evidence',None)}) from primary
+    if audit['cleanup_errors'] or audit['cleanup_result']!='VERIFIED_EMPTY':
+        raise Edge61Error('JOB_CLEANUP_UNVERIFIED','Cleanup cannot be certified',{'supervision':audit})
+    return replace(result,supervision=audit)
+
+
+def run_worker(command,request,*,cwd,timeout=90,cleanup_timeout=5,output_limit=16*1024*1024,audit_sink=None):
+    """Production entry always uses native Job APIs, not an injected backend."""
+    return _run_supervised(command,request,cwd=cwd,timeout=timeout,
+        cleanup_timeout=cleanup_timeout,output_limit=output_limit,kernel_factory=_kernel,audit_sink=audit_sink)
+
+
+def _checkpoint(audit):
+    sink=audit.get('_sink')
+    if sink is None:return
+    snapshot={k:v for k,v in audit.items() if not k.startswith('_')}
+    seen=audit.get('_seen')
+    if seen is not None:
+        snapshot['descendant_processes']=[{'pid':pid,'create_time':stamp} for pid,stamp in sorted(seen.items()) if pid!=audit['worker_pid']]
+    sink(json.loads(json.dumps(snapshot,allow_nan=False)))
