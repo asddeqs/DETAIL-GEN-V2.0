@@ -1,0 +1,133 @@
+--- ORIGINAL/browser_render.py
++++ C03/c03_browser_render.py
+@@ -35 +35 @@
+-    profile_id="G2-06-A-R02", driver_name="playwright-python", driver_version="1.65.3",
++    profile_id="MAIN-C03-EDGE61", driver_name="playwright-python", driver_version="1.65.3",
+@@ -37,2 +37,2 @@
+-    browser_version="158.0.4370.45",
+-    browser_sha256="7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f",
++    browser_version="158.0.4370.61",
++    browser_sha256="a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+@@ -313,35 +313,5 @@
+-def _processes(timeout=2):
+-    command = "@(Get-CimInstance Win32_Process -Filter \"Name='msedge.exe' OR Name='node.exe'\" | ForEach-Object { [pscustomobject]@{pid=$_.ProcessId; parent=$_.ParentProcessId; created=$_.CreationDate.ToString('o'); command=$_.CommandLine} }) | ConvertTo-Json -Compress"
+-    r = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
+-                       capture_output=True, timeout=timeout, creationflags=subprocess.CREATE_NO_WINDOW)
+-    if r.returncode:
+-        raise RenderExecutionError("cleanup", "PROCESS_QUERY_FAILED", ())
+-    data = json.loads(r.stdout.decode("utf-8-sig") or "null")
+-    return data if isinstance(data, list) else ([] if data is None else [data])
+-
+-
+-def _sandbox(rows):
+-    main = [p for p in rows if "--type=" not in (p["command"] or "")]
+-    renderer = [p for p in rows if "--type=renderer" in (p["command"] or "")]
+-    _require(bool(main) and bool(renderer), "PROFILE_MISMATCH")
+-    denied = {"--no-sandbox", "--disable-sandbox", "--disable-setuid-sandbox",
+-              "--disable-gpu-sandbox", "--disable-seccomp-filter-sandbox",
+-              "--disable-namespace-sandbox", "--single-process", "--in-process-gpu",
+-              "--disable-web-security", "--allow-file-access-from-files",
+-              "--disable-site-isolation-trials"}
+-    for p in rows:
+-        switches = re.findall(r'--[^\s"]+', (p["command"] or "").lower())
+-        _require(not any(s.split("=")[0] in denied for s in switches), "PROFILE_MISMATCH")
+-        _require(not any(s.startswith("--disable-") and any(w in s for w in
+-                 ("sandbox", "appcontainer", "winsbox", "win32k", "isolateorigins", "site-per-process"))
+-                 for s in switches), "PROFILE_MISMATCH")
+-
+-
+-async def _cleanup(context, runtime, profile_path, owned):
+-    """Five-second split budget, no outer cancellation that skips later steps.
+-
+-    Context/driver each get 1s. Query and deletion each get 1.5s in separate OS
+-    processes. subprocess.run kills/waits for its direct child on timeout; it is
+-    not an asyncio wrapper around a blocking filesystem call. OS process creation
+-    and termination themselves are not preemptible Python operations; a timeout
+-    means completion is unknown, never that deletion or process closure succeeded.
++async def _cleanup(context, runtime, profile_path):
++    """Close only this context/driver; outer owned Job proves process exit.
++
++    Never enumerate processes or delete a possibly-live browser profile here.
++    The parent removes its exclusive Run TEMP root only after verified Job exit.
+@@ -349,44 +319,13 @@
+-    errors, steps = [], []
+-    for label, action in (("context", context.close if context else None),
+-                          ("driver", runtime.stop if runtime else None)):
+-        if action:
+-            try:
+-                await asyncio.wait_for(action(), timeout=1)
+-                steps.append((label, "completed"))
+-            except Exception as exc:
+-                errors.append(f"{label}: {exc!r}")
+-                steps.append((label, repr(exc)))
+-        else:
+-            steps.append((label, "not_created"))
+-    remaining = None
+-    profile_removed = False
+-    try:
+-        remaining = [p for p in _processes(timeout=1.5) if str(profile_path) in (p["command"] or "")
+-                     or (p["pid"], p["created"]) in owned]
+-        steps.append(("process_query", "completed"))
+-        if remaining:
+-            errors.append("Owned processes remain: " + repr(remaining))
+-            steps.append(("profile_delete", "skipped_live_processes"))
+-        else:
+-            # Validation and recursive deletion both occur inside the bounded child.
+-            script = ("import pathlib,sys,tempfile,shutil; p=pathlib.Path(sys.argv[1]).resolve(); "
+-                      "assert p.parent==pathlib.Path(tempfile.gettempdir()).resolve() "
+-                      "and p.name.startswith('main-gen-render-'); shutil.rmtree(p); "
+-                      "assert not p.exists(); print('PROFILE_REMOVED')")
+-            result = subprocess.run([sys.executable, "-I", "-B", "-c", script, str(profile_path)],
+-                         capture_output=True, timeout=1.5, creationflags=subprocess.CREATE_NO_WINDOW)
+-            _require(result.returncode == 0 and result.stdout.strip() == b"PROFILE_REMOVED",
+-                     "PROFILE_DELETE_FAILED: " + result.stderr.decode("utf-8", "replace"))
+-            steps.append(("profile_delete", "completed"))
+-            profile_removed = True
+-    except Exception as exc:
+-        errors.append(f"profile/process cleanup: {exc!r}")
+-        steps.append(("process_query" if remaining is None else "profile_delete", repr(exc)))
+-    if not profile_removed:
+-        errors.append("Unverified profile path: " + str(profile_path))
+-    if remaining is None:
+-        errors.append("Process state unknown; known identities: " + repr(sorted(owned)))
+-        steps.append(("profile_delete", "skipped_process_state_unknown"))
+-    print("CLEANUP_EVIDENCE=" + json.dumps({"steps": steps, "errors": errors,
+-          "remaining_processes": remaining, "known_owned": sorted(owned),
+-          "profile": str(profile_path), "profile_removed": profile_removed}, ensure_ascii=True), flush=True)
++    errors,steps=[],[]
++    deadline=time.monotonic()+5
++    for label,action in (("context",context.close if context else None),
++                         ("driver",runtime.stop if runtime else None)):
++        if action is None:
++            steps.append((label,"not_created"));continue
++        try:
++            await asyncio.wait_for(action(),timeout=max(0,min(1,deadline-time.monotonic())))
++            steps.append((label,"completed"))
++        except Exception as exc:
++            errors.append(f"{label}: {exc!r}");steps.append((label,repr(exc)))
++    print("C03_BROWSER_CLOSE="+json.dumps({"steps":steps,"errors":errors,
++          "profile":str(profile_path),"profile_disposition":"RETAINED_FOR_PARENT_JOB_EXIT_CHECK"},ensure_ascii=True),flush=True)
+@@ -410,2 +349,4 @@
+-    profile_path = Path(tempfile.mkdtemp(prefix="main-gen-render-"))
+-    owned = set()
++    temp_root=Path(os.environ.get("MAIN_C03_TEMP_ROOT",""))
++    _require(temp_root.is_absolute() and temp_root.is_dir() and not temp_root.is_symlink()
++             and not (getattr(temp_root.lstat(),"st_file_attributes",0)&0x400),"C03_TEMP_INVALID")
++    profile_path = Path(tempfile.mkdtemp(prefix="main-gen-render-",dir=temp_root))
+@@ -430,2 +370,0 @@
+-        owned.update((p["pid"], p["created"]) for p in _processes()
+-                     if p["parent"] == os.getpid() and "playwright" in (p["command"] or "").lower())
+@@ -438,6 +376,0 @@
+-        rows = _processes()
+-        ids = {p["pid"] for p in rows if str(profile_path) in (p["command"] or "")}
+-        for _ in rows:
+-            ids.update(p["pid"] for p in rows if p["parent"] in ids)
+-        owned.update((p["pid"], p["created"]) for p in rows if p["pid"] in ids)
+-        _sandbox([p for p in rows if p["pid"] in ids])
+@@ -446,0 +380,3 @@
++        print("C03_BROWSER_RUNTIME="+json.dumps({"actual_version":context.browser.version,
++              "cdp":browser_info,"executable":profile.browser_executable,"verified_exe_sha256":profile.browser_sha256,
++              "chromium_sandbox_requested":True,"command_line_sandbox_audit":"NOT_PERFORMED_C03_OWNER_APPROVED"},ensure_ascii=True),flush=True)
+@@ -510 +446 @@
+-            cleanup_errors = await _cleanup(context, runtime, profile_path, owned)
++            cleanup_errors = await _cleanup(context, runtime, profile_path)

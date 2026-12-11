@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-12-11T18:29:50.264875+08:00",
+  "source": "Owner explicit C03 confirmation in this chat",
+  "scope": "FOUR_PATH_CANDIDATE_CODE_AND_TARGETED_TESTS_ONLY",
+  "approved_paths": [
+    ".gitattributes",
+    "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py",
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_c03.py",
+    "02_代码骨架/tests/adapter/test_main_c03.py"
+  ],
+  "selected_route": "ORIGINAL_MAIN_PLAYWRIGHT",
+  "command_line_sandbox_audit": "NOT_PERFORMED_C03_OWNER_APPROVED",
+  "retain": [
+    "chromium_sandbox=True",
+    "Edge EXE SHA",
+    "actual browser version",
+    "native Job ownership",
+    "TaskIdentity",
+    "RunStateStore",
+    "single execution",
+    "PNG integrity/SHA/no-overwrite"
+  ],
+  "allow_real_browser": false,
+  "allow_real_pipeline": false,
+  "allow_png_output": false,
+  "allow_production_route_change": false,
+  "allow_old_unknown_retry_or_reset": false
+}

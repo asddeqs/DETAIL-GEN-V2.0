@@ -22,3 +22,8 @@
 "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_job_observer.py" -text
 "02_代码骨架/tests/adapter/test_main_job_observer.py" -text
 "02_代码骨架/tests/adapter/test_main_observer_integration.py" -text
+
+# Owner-approved C03 minimal entry and renderer bytes.
+"02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py" -text
+"02_代码骨架/src/ecommerce_visual/production/candidates/main_c03.py" -text
+"02_代码骨架/tests/adapter/test_main_c03.py" -text

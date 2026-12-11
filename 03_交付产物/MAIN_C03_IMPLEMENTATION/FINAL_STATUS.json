@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-11T18:29:50.264875+08:00",
+  "code_status": "CANDIDATE_IMPLEMENTED",
+  "normal": {
+    "tests": 37,
+    "success": true
+  },
+  "optimized": {
+    "tests": 37,
+    "success": true
+  },
+  "COMPONENT_PASS": "PASS",
+  "INDEPENDENT_REVIEW": "REQUESTED_NOT_YET_PERFORMED",
+  "REAL_INTEGRATION": "NOT_AUTHORIZED_NOT_RUN",
+  "EDGE_COMPATIBILITY": "UNDETERMINED",
+  "P01_FINAL": "BLOCKED",
+  "EDGE_DOWNGRADE": "CANCELLED",
+  "runtime_grant_created": false,
+  "real_browser_started": false,
+  "real_pipeline_called": false,
+  "png_files_created": false,
+  "old_run": "UNKNOWN_EXECUTION_UNCHANGED"
+}

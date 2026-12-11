@@ -1,0 +1,241 @@
+"""C03-only boundaries. No browser, real pipeline call, PNG creation or old Run."""
+import ast
+import copy
+from datetime import datetime,timedelta,timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+import zlib
+
+from ecommerce_visual.production.candidates import main_c03 as c03
+from ecommerce_visual.production.candidates.mcs_identity import TaskIdentity
+from ecommerce_visual.production.candidates.main_edge61_state import RunStateStore
+from ecommerce_visual.production.candidates.main_edge61_supervisor import run_worker
+from ecommerce_visual.production.candidates.main_edge61_bridge import _with_run_gate,_with_job_evidence,read_worker_reply,verify_png
+from ecommerce_visual.production.candidates.main_edge61_contract import Edge61Error
+
+REPO=Path(__file__).resolve().parents[3]
+SAMPLES=[]
+REQUIRED={'job_id','worker_pid','worker_create_time','descendant_processes','job_members','exit_status','cleanup_started_at','cleanup_finished_at','cleanup_result','cleanup_errors','manual_reconciliation_required'}
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def write(p,x):p.write_bytes((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode('utf-8'));return sha(p)
+
+
+class C03Fixture(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory(prefix='c03-boundary-');self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name);self.output=self.root/'output';self.output.mkdir()
+        self.identity=TaskIdentity('TEST_ONLY_PRODUCT','C03_TEST_ONLY_TASK','C03_TEST_ONLY_RUN','MAIN','MAIN-01')
+        self.photo={'relative_path':'templates/main/MAIN-01.svg','object_id':'mg-main-01-photo'}
+        self.config={'root_bindings':{},'registered_identities':[self.photo],'font_bindings':[],'approved_text_by_identity':[],'output_root':str(self.output)}
+        self.inputs={'identity':self.identity,'expected_product_id':'TEST_ONLY_PRODUCT','pipeline_config':self.config,'photo_identity':self.photo,
+            'image_bytes':b'TEST_ONLY_NOT_AN_IMAGE','image_sha256':hashlib.sha256(b'TEST_ONLY_NOT_AN_IMAGE').hexdigest(),'texts':[],'filename':'TEST_ONLY.png'}
+    def error(self,code,fn):
+        with self.assertRaises(Edge61Error) as e:fn()
+        self.assertEqual(e.exception.code,code);return e.exception
+    def digest(self):
+        return c03.request_digest(original_root=self.root/'original',runtime_root=self.root/'runtime',temp_root=self.root/'main-c03-temp',
+            python=sys.executable,dependency_lock_path=self.root/'lock',**self.inputs)
+
+
+class AdmissionTests(C03Fixture):
+    def grant(self):
+        profile=c03.profile_values();now=datetime.now(timezone.utc)
+        review={'decision':'REVIEW_PASS','engine_id':c03.ENGINE_ID,'runner_sha256':sha(Path(c03.__file__)),
+                'renderer_sha256':sha(c03.RENDERER),'code_commit':'e'*40,'TEST_ONLY_SCHEMA_NOT_APPROVAL':True}
+        rp=self.root/'review.json';rh=write(rp,review)
+        return {'schema':'main-c03-technical-run/1','engine_id':c03.ENGINE_ID,'scope':'ONE_MAIN01_TECHNICAL_POSTPROCESS','approved':True,
+            'allow_browser':True,'allow_real_engine':True,'allow_png':True,'allow_production':False,'max_runs':1,'max_retries':0,
+            'identity':self.identity.to_dict(),'command_line_sandbox_audit':c03.ASSURANCE,
+            'not_before':(now-timedelta(seconds=2)).isoformat(),'expires_at':(now+timedelta(minutes=10)).isoformat(),
+            'runner_sha256':sha(Path(c03.__file__)),'renderer_sha256':sha(c03.RENDERER),'code_commit':'e'*40,'source_pins':c03.source_pins(sha(c03.RENDERER)),
+            'profile':profile,'profile_sha256':hashlib.sha256(c03.canonical(profile)).hexdigest(),
+            'interpreter_sha256':'a'*64,'dependency_lock_sha256':'b'*64,'request_sha256':'c'*64,
+            'technical_asset_approval':{'ref':'TEST_ONLY_SCHEMA','sha256':'d'*64},'independent_review':{'path':str(rp),'sha256':rh},
+            'TEST_ONLY_SCHEMA_NEVER_PASSED_TO_RUNTIME':True}
+    def check(self,g):
+        p=self.root/'grant.json';h=write(p,g);return c03._authorize(p,h,self.identity)
+    def test_missing_grant_no_execution(self):
+        self.error('INTEGRATION_NOT_AUTHORIZED',lambda:c03.run_c03(original_root='unused',runtime_root='unused',python='unused',
+            dependency_lock_path='unused',technical_approval_path='unused',temp_root='unused',state_store=None,**self.inputs))
+        self.assertEqual(list(self.output.iterdir()),[])
+    def test_schema_only_admission_no_worker_or_asset(self):
+        g,p,pins=self.check(self.grant());self.assertEqual(len(p),36);self.assertEqual(len(pins),8)
+    def test_expired_grant(self):
+        g=self.grant();g['expires_at']=(datetime.now(timezone.utc)-timedelta(seconds=1)).isoformat()
+        self.error('INTEGRATION_NOT_AUTHORIZED',lambda:self.check(g))
+    def test_production_forbidden(self):
+        g=self.grant();g['allow_production']=True;self.error('INTEGRATION_NOT_AUTHORIZED',lambda:self.check(g))
+    def test_retry_forbidden(self):
+        g=self.grant();g['max_retries']=1;self.error('INTEGRATION_NOT_AUTHORIZED',lambda:self.check(g))
+    def test_integer_not_boolean_grant(self):
+        g=self.grant();g['approved']=1;self.error('INTEGRATION_NOT_AUTHORIZED',lambda:self.check(g))
+    def test_wrong_task(self):
+        g=self.grant();g['identity']['run_id']='OTHER_RUN';self.error('INTEGRATION_NOT_AUTHORIZED',lambda:self.check(g))
+    def test_renderer_sha(self):
+        g=self.grant();g['renderer_sha256']='0'*64;self.error('C03_RENDERER_CHANGED',lambda:self.check(g))
+    def test_profile_cannot_disable_sandbox(self):
+        g=self.grant();g['profile']['sandbox']=False;self.error('PROFILE_MISMATCH',lambda:self.check(g))
+    def test_profile_missing_field(self):
+        g=self.grant();g['profile'].pop('width');self.error('PROFILE_MISMATCH',lambda:self.check(g))
+    def test_missing_review(self):
+        g=self.grant();g['independent_review']={};self.error('INDEPENDENT_REVIEW_REQUIRED',lambda:self.check(g))
+    def test_changed_review_rejected(self):
+        g=self.grant();Path(g['independent_review']['path']).write_text('{}')
+        self.error('PIN_MISMATCH',lambda:self.check(g))
+    def test_wrong_product_rejected(self):
+        self.inputs['expected_product_id']='OTHER';self.error('PRODUCT_MISMATCH',self.digest)
+    def test_wrong_image_sha_rejected(self):
+        self.inputs['image_sha256']='0'*64;self.error('IMAGE_SHA_MISMATCH',self.digest)
+    def test_existing_target_not_overwritten(self):
+        p=self.output/self.inputs['filename'];p.write_bytes(b'KEEP')
+        self.error('OUTPUT_EXISTS',self.digest);self.assertEqual(p.read_bytes(),b'KEEP')
+    def test_request_hash_changes_with_text(self):
+        a=self.digest()[0];self.inputs['texts']=[{'identity':self.photo,'text':'TEST_ONLY_TEXT'}]
+        self.assertNotEqual(a,self.digest()[0])
+
+
+class SourceAssemblyTests(C03Fixture):
+    def original(self):
+        # Reuse already-frozen seven identical bytes; restore only the three
+        # profile literals in C01 browser to recreate the trusted ORIGINAL pin.
+        root=self.root/'original';shutil.copytree(REPO/'02_代码骨架/engines/main_gen_edge61_c01',root)
+        (root/'profile.json').unlink();(root/'compatibility_manifest.json').unlink()
+        b=(root/'modules/browser_render.py').read_bytes()
+        for old,new in [(b'profile_id="G2-06-A-EDGE61-C01"',b'profile_id="G2-06-A-R02"'),
+            (b'browser_version="158.0.4370.61"',b'browser_version="158.0.4370.45"'),
+            (b'a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd',b'7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f')]:b=b.replace(old,new)
+        (root/'modules/browser_render.py').write_bytes(b)
+        return root
+    def test_assembled_seven_original_bytes(self):
+        orig=self.original();root,pins=c03.prepare_runtime(orig,self.root/'runtime',renderer_sha256=sha(c03.RENDERER))
+        self.assertEqual(len(list(root.rglob('*.py'))),8)
+        for name in c03.FILES:
+            self.assertEqual(sha(root/name),pins[name])
+            if name!='modules/browser_render.py':self.assertEqual((root/name).read_bytes(),(orig/name).read_bytes())
+    def test_original_never_overwritten(self):
+        orig=self.original();before={x:sha(orig/x) for x in c03.FILES}
+        self.error('C03_PATH_OVERLAP',lambda:c03.prepare_runtime(orig,orig/'copy',renderer_sha256=sha(c03.RENDERER)))
+        self.assertEqual(before,{x:sha(orig/x) for x in c03.FILES})
+    def test_original_extra_records_not_copied_or_executed(self):
+        orig=self.original();extra=orig/'UNSELECTED.py';extra.write_text('raise RuntimeError("MUST_NOT_RUN")')
+        root,pins=c03.prepare_runtime(orig,self.root/'runtime',renderer_sha256=sha(c03.RENDERER))
+        self.assertFalse((root/'UNSELECTED.py').exists());self.assertEqual(len(list(root.rglob('*.py'))),8)
+        self.assertTrue(extra.is_file())
+    def test_source_sha_mismatch(self):
+        orig=self.original();(orig/'api.py').write_bytes(b'CORRUPT')
+        self.error('SOURCE_SHA_MISMATCH',lambda:c03.prepare_runtime(orig,self.root/'runtime',renderer_sha256=sha(c03.RENDERER)))
+    def test_existing_partial_snapshot_not_repaired(self):
+        orig=self.original();dest=self.root/'runtime';dest.mkdir();(dest/'KEEP').write_text('KEEP')
+        self.error('SOURCE_SET_INVALID',lambda:c03.prepare_runtime(orig,dest,renderer_sha256=sha(c03.RENDERER)))
+        self.assertEqual((dest/'KEEP').read_text(),'KEEP')
+    def test_extra_import_shadow_rejected(self):
+        root,pins=c03.prepare_runtime(self.original(),self.root/'runtime',renderer_sha256=sha(c03.RENDERER))
+        (root/'modules/__init__.py').write_text('raise RuntimeError("MUST_NOT_IMPORT")')
+        self.error('SOURCE_SET_INVALID',lambda:c03.verify_runtime(root,pins))
+    def test_import_origin_only_no_pipeline(self):
+        root,pins=c03.prepare_runtime(self.original(),self.root/'runtime',renderer_sha256=sha(c03.RENDERER))
+        code='import sys,json;from pathlib import Path;sys.path.insert(0,sys.argv[1]);import api,functions,modules.browser_render as r;print(json.dumps([str(Path(x.__file__).resolve().relative_to(Path(sys.argv[1]))) for x in (api,functions,r)]))'
+        result=subprocess.run([sys.executable,'-I','-B',*(['-O'] if sys.flags.optimize else []),'-c',code,str(root)],capture_output=True,text=True,timeout=10,check=True)
+        self.assertEqual(len(json.loads(result.stdout)),3)
+    def test_renderer_mature_algorithms_unchanged(self):
+        old=ast.parse((REPO/'02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py').read_bytes())
+        new=ast.parse(c03.RENDERER.read_bytes())
+        o={x.name:ast.dump(x) for x in old.body if isinstance(x,(ast.FunctionDef,ast.AsyncFunctionDef))}
+        n={x.name:ast.dump(x) for x in new.body if isinstance(x,(ast.FunctionDef,ast.AsyncFunctionDef))}
+        for name in ('_inputs','_frame','_geometry','_verify_dom','_load_resources','_take_samples'):self.assertEqual(o[name],n[name])
+        self.assertNotIn('_processes',n);self.assertNotIn('_sandbox',n)
+    def test_launch_call_and_sandbox_unchanged(self):
+        def call(p):return [ast.dump(x) for x in ast.walk(ast.parse(p.read_bytes())) if isinstance(x,ast.Call) and isinstance(x.func,ast.Attribute) and x.func.attr=='launch_persistent_context']
+        self.assertEqual(call(c03.RENDERER),call(REPO/'02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py'))
+        tree=ast.parse(Path(c03.__file__).read_bytes());calls=[x for x in ast.walk(tree) if isinstance(x,ast.Call) and isinstance(x.func,ast.Name) and x.func.id=='run_worker']
+        self.assertEqual(len(calls),1);self.assertTrue(any(k.arg=='observation' and isinstance(k.value,ast.Constant) and k.value.value is None for k in calls[0].keywords))
+
+
+class PersistentAndJobTests(C03Fixture):
+    def store(self):
+        return RunStateStore.create(self.root/'TEST_ONLY.sqlite',anchor_path=self.root/'TEST_ONLY.anchor',store_id='C03_TEST_ONLY_STORE')
+    def test_persistent_unknown_blocks_retry(self):
+        store=self.store();target=self.output/'artifact.dat'
+        def failed(ticket):raise RuntimeError('TEST_ONLY_LOST_RECEIPT')
+        self.error('UNKNOWN_EXECUTION',lambda:_with_run_gate(store,self.identity,'a'*64,target,failed))
+        fresh=RunStateStore(store.path,anchor_path=store.anchor_path,expected_anchor_sha256=store.expected_anchor_sha256)
+        self.assertEqual(fresh.read(self.identity)['state'],'UNKNOWN_EXECUTION')
+        self.error('RUN_RECONCILIATION_REQUIRED',lambda:fresh.reserve(self.identity,'a'*64,target))
+    def test_running_is_persisted_before_operation(self):
+        store=self.store()
+        def op(ticket):
+            self.assertEqual(store.read(self.identity)['state'],'RUNNING');return {'TEST_ONLY':True}
+        result=_with_run_gate(store,self.identity,'a'*64,self.output/'artifact.dat',op)
+        self.assertEqual(result['execution_state'],'COMPLETED')
+    @unittest.skipUnless(os.name=='nt','Native Job required')
+    def test_native_job_without_observer_no_engine(self):
+        r=run_worker([sys.executable,'-I','-B','-c','import sys,json;json.load(sys.stdin);print("TEST_ONLY")'],{},cwd=self.root,observation=None)
+        SAMPLES.append(r.supervision);self.assertTrue(r.job_empty_verified);self.assertEqual(r.returncode,0)
+        self.assertNotIn('observer',r.supervision);self.assertTrue(REQUIRED<=r.supervision.keys())
+    @unittest.skipUnless(os.name=='nt','Native Job required')
+    def test_worker_failure_retains_job_and_unknown(self):
+        store=self.store();target=self.output/'artifact.dat'
+        def op(ticket):
+            r=run_worker([sys.executable,'-I','-B','-c','raise RuntimeError("TEST_ONLY_FAILURE")'],{},cwd=self.root,
+                observation=None,audit_sink=lambda a:store.record_job_audit(ticket,a))
+            SAMPLES.append(r.supervision)
+            return _with_job_evidence(r,target,lambda a:{'MUST_NOT_PASS':True})
+        e=self.error('UNKNOWN_EXECUTION',lambda:_with_run_gate(store,self.identity,'a'*64,target,op))
+        self.assertEqual(store.read(self.identity)['state'],'UNKNOWN_EXECUTION');self.assertTrue(REQUIRED<=SAMPLES[-1].keys())
+    @unittest.skipUnless(os.name=='nt','Native Job required')
+    def test_timeout_only_owns_its_job(self):
+        external=subprocess.Popen([sys.executable,'-I','-B','-c','import time;time.sleep(15)'],creationflags=subprocess.CREATE_NO_WINDOW)
+        try:
+            r=run_worker([sys.executable,'-I','-B','-c','import time;time.sleep(15)'],{},cwd=self.root,timeout=.25,cleanup_timeout=.5,observation=None)
+            SAMPLES.append(r.supervision);self.assertEqual(r.reason,'TIMEOUT');self.assertTrue(r.job_empty_verified)
+            self.assertIsNone(external.poll());self.assertNotIn(external.pid,[x['pid'] for x in r.owned_processes])
+        finally:external.terminate();external.wait(timeout=5) # Owned TEST_ONLY handle; no global PID kill.
+    def test_owned_temp_removal(self):
+        p=self.root/'main-c03-temp';p.mkdir();(p/'TEST_ONLY.txt').write_text('TEST_ONLY');s=p.stat()
+        c03._remove_owned_temp(p,(s.st_dev,s.st_ino));self.assertFalse(p.exists())
+    def test_wrong_temp_identity_retained(self):
+        p=self.root/'main-c03-temp';p.mkdir()
+        self.error('C03_TEMP_CHANGED',lambda:c03._remove_owned_temp(p,(0,0)));self.assertTrue(p.is_dir())
+    def test_temp_parent_traversal_rejected(self):
+        self.error('C03_PATH_INVALID',lambda:c03._local(self.root/'a'/'..'/'b'))
+
+
+def png_fixture(width=800,height=800):
+    # In-memory integrity fixture only; never written to disk or called a render.
+    def chunk(kind,data):return len(data).to_bytes(4,'big')+kind+data+zlib.crc32(kind+data).to_bytes(4,'big')
+    return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',width,height,8,6,0,0,0))+chunk(b'IDAT',b'TEST_ONLY_NOT_DECODED')+chunk(b'IEND',b'')
+
+
+class PngGuardTests(unittest.TestCase):
+    def check(self,data,*,disk_sha=None,dimensions=(800,800)):
+        class MemoryOnly:
+            def is_file(self):return True
+            def is_symlink(self):return False
+            def read_bytes(self):return data
+        h=hashlib.sha256(data).hexdigest()
+        result={'disk_sha256':disk_sha or h,'memory_sha256':h,'output_sha256':h,'byte_count':len(data),
+                'render_evidence':{'png_sha256':h},'width':dimensions[0],'height':dimensions[1],'png_decode_verified':True}
+        # Decoder is NOT being tested here; true is an explicit fixture input.
+        return verify_png(MemoryOnly(),result,{'width':800,'height':800})
+    def test_sha_mismatch_rejected(self):
+        with self.assertRaises(Edge61Error) as e:self.check(png_fixture(),disk_sha='0'*64)
+        self.assertEqual(e.exception.code,'OUTPUT_SHA_MISMATCH')
+    def test_wrong_dimensions_rejected(self):
+        with self.assertRaises(Edge61Error) as e:self.check(png_fixture(400,800),dimensions=(400,800))
+        self.assertEqual(e.exception.code,'PNG_INVALID')
+    def test_incomplete_png_rejected(self):
+        with self.assertRaises(Edge61Error) as e:self.check(png_fixture()[:-3])
+        self.assertEqual(e.exception.code,'PNG_INVALID')
+    def test_crc_corruption_rejected(self):
+        x=bytearray(png_fixture());x[20]^=1
+        with self.assertRaises(Edge61Error) as e:self.check(bytes(x))
+        self.assertEqual(e.exception.code,'PNG_INVALID')

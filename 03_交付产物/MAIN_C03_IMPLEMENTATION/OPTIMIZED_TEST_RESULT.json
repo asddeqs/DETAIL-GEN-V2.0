@@ -1,0 +1,611 @@
+{
+  "scope": "SANITIZED_TEST_EVIDENCE_NOT_RUNTIME_INPUT",
+  "raw_sha256": "084181e95e0071e9be9fc95f881224b9e515f7e71a032801184e95a043952f48",
+  "result": {
+    "recorded_at": "2026-12-11T18:28:29.906808+08:00",
+    "scope": "C03_NEW_AND_AFFECTED_ONLY_NO_BROWSER_NO_PIPELINE_NO_PNG_FILES",
+    "optimized": 1,
+    "interpreter_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+    "source_pins_before": {
+      "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+      "02_代码骨架/src/ecommerce_visual/production/candidates/main_c03.py": "a79f195be703a3673c3d7d97d1c6071f3b4889c81da0270651ffcf0df8334725",
+      "02_代码骨架/tests/adapter/test_main_c03.py": "44c5e61b210036829c5165ad38673dbe1f4d95b05e322be4bb40d4edcbeaa0c5",
+      ".gitattributes": "82552c3f467effce54556ac172aa6a4e48e368873f1eb2c25e3d7130442bcc35"
+    },
+    "source_pins_after": {
+      "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+      "02_代码骨架/src/ecommerce_visual/production/candidates/main_c03.py": "a79f195be703a3673c3d7d97d1c6071f3b4889c81da0270651ffcf0df8334725",
+      "02_代码骨架/tests/adapter/test_main_c03.py": "44c5e61b210036829c5165ad38673dbe1f4d95b05e322be4bb40d4edcbeaa0c5",
+      ".gitattributes": "82552c3f467effce54556ac172aa6a4e48e368873f1eb2c25e3d7130442bcc35"
+    },
+    "test_ids": [
+      "test_main_c03.AdmissionTests.test_changed_review_rejected",
+      "test_main_c03.AdmissionTests.test_existing_target_not_overwritten",
+      "test_main_c03.AdmissionTests.test_expired_grant",
+      "test_main_c03.AdmissionTests.test_integer_not_boolean_grant",
+      "test_main_c03.AdmissionTests.test_missing_grant_no_execution",
+      "test_main_c03.AdmissionTests.test_missing_review",
+      "test_main_c03.AdmissionTests.test_production_forbidden",
+      "test_main_c03.AdmissionTests.test_profile_cannot_disable_sandbox",
+      "test_main_c03.AdmissionTests.test_profile_missing_field",
+      "test_main_c03.AdmissionTests.test_renderer_sha",
+      "test_main_c03.AdmissionTests.test_request_hash_changes_with_text",
+      "test_main_c03.AdmissionTests.test_retry_forbidden",
+      "test_main_c03.AdmissionTests.test_schema_only_admission_no_worker_or_asset",
+      "test_main_c03.AdmissionTests.test_wrong_image_sha_rejected",
+      "test_main_c03.AdmissionTests.test_wrong_product_rejected",
+      "test_main_c03.AdmissionTests.test_wrong_task",
+      "test_main_c03.PersistentAndJobTests.test_native_job_without_observer_no_engine",
+      "test_main_c03.PersistentAndJobTests.test_owned_temp_removal",
+      "test_main_c03.PersistentAndJobTests.test_persistent_unknown_blocks_retry",
+      "test_main_c03.PersistentAndJobTests.test_running_is_persisted_before_operation",
+      "test_main_c03.PersistentAndJobTests.test_temp_parent_traversal_rejected",
+      "test_main_c03.PersistentAndJobTests.test_timeout_only_owns_its_job",
+      "test_main_c03.PersistentAndJobTests.test_worker_failure_retains_job_and_unknown",
+      "test_main_c03.PersistentAndJobTests.test_wrong_temp_identity_retained",
+      "test_main_c03.PngGuardTests.test_crc_corruption_rejected",
+      "test_main_c03.PngGuardTests.test_incomplete_png_rejected",
+      "test_main_c03.PngGuardTests.test_sha_mismatch_rejected",
+      "test_main_c03.PngGuardTests.test_wrong_dimensions_rejected",
+      "test_main_c03.SourceAssemblyTests.test_assembled_seven_original_bytes",
+      "test_main_c03.SourceAssemblyTests.test_existing_partial_snapshot_not_repaired",
+      "test_main_c03.SourceAssemblyTests.test_extra_import_shadow_rejected",
+      "test_main_c03.SourceAssemblyTests.test_import_origin_only_no_pipeline",
+      "test_main_c03.SourceAssemblyTests.test_launch_call_and_sandbox_unchanged",
+      "test_main_c03.SourceAssemblyTests.test_original_extra_records_not_copied_or_executed",
+      "test_main_c03.SourceAssemblyTests.test_original_never_overwritten",
+      "test_main_c03.SourceAssemblyTests.test_renderer_mature_algorithms_unchanged",
+      "test_main_c03.SourceAssemblyTests.test_source_sha_mismatch"
+    ],
+    "durations": {
+      "test_main_c03.AdmissionTests.test_changed_review_rejected": 0.037072299997817026,
+      "test_main_c03.AdmissionTests.test_existing_target_not_overwritten": 0.002150299998902483,
+      "test_main_c03.AdmissionTests.test_expired_grant": 0.01896159999887459,
+      "test_main_c03.AdmissionTests.test_integer_not_boolean_grant": 0.019541699999535922,
+      "test_main_c03.AdmissionTests.test_missing_grant_no_execution": 0.0009692000021459535,
+      "test_main_c03.AdmissionTests.test_missing_review": 0.029632800000399584,
+      "test_main_c03.AdmissionTests.test_production_forbidden": 0.025009299999510404,
+      "test_main_c03.AdmissionTests.test_profile_cannot_disable_sandbox": 0.025872899997921195,
+      "test_main_c03.AdmissionTests.test_profile_missing_field": 0.030459300000075018,
+      "test_main_c03.AdmissionTests.test_renderer_sha": 0.02358059999824036,
+      "test_main_c03.AdmissionTests.test_request_hash_changes_with_text": 0.015235200000461191,
+      "test_main_c03.AdmissionTests.test_retry_forbidden": 0.020831099998758873,
+      "test_main_c03.AdmissionTests.test_schema_only_admission_no_worker_or_asset": 0.03217120000044815,
+      "test_main_c03.AdmissionTests.test_wrong_image_sha_rejected": 0.0009528000009595416,
+      "test_main_c03.AdmissionTests.test_wrong_product_rejected": 0.0008300999979837798,
+      "test_main_c03.AdmissionTests.test_wrong_task": 0.022185099998750957,
+      "test_main_c03.PersistentAndJobTests.test_native_job_without_observer_no_engine": 0.09933109999838052,
+      "test_main_c03.PersistentAndJobTests.test_owned_temp_removal": 0.0036338999998406507,
+      "test_main_c03.PersistentAndJobTests.test_persistent_unknown_blocks_retry": 0.1230360000008659,
+      "test_main_c03.PersistentAndJobTests.test_running_is_persisted_before_operation": 0.07686119999925722,
+      "test_main_c03.PersistentAndJobTests.test_temp_parent_traversal_rejected": 0.0018190000009781215,
+      "test_main_c03.PersistentAndJobTests.test_timeout_only_owns_its_job": 0.5527425999971456,
+      "test_main_c03.PersistentAndJobTests.test_worker_failure_retains_job_and_unknown": 0.2692553999986558,
+      "test_main_c03.PersistentAndJobTests.test_wrong_temp_identity_retained": 0.001579600000695791,
+      "test_main_c03.PngGuardTests.test_crc_corruption_rejected": 0.00021289999858709052,
+      "test_main_c03.PngGuardTests.test_incomplete_png_rejected": 0.00014309999824035913,
+      "test_main_c03.PngGuardTests.test_sha_mismatch_rejected": 0.0001097999993362464,
+      "test_main_c03.PngGuardTests.test_wrong_dimensions_rejected": 0.00012600000263773836,
+      "test_main_c03.SourceAssemblyTests.test_assembled_seven_original_bytes": 0.17357489999994868,
+      "test_main_c03.SourceAssemblyTests.test_existing_partial_snapshot_not_repaired": 0.07643230000030599,
+      "test_main_c03.SourceAssemblyTests.test_extra_import_shadow_rejected": 0.15211450000060722,
+      "test_main_c03.SourceAssemblyTests.test_import_origin_only_no_pipeline": 0.939001200000348,
+      "test_main_c03.SourceAssemblyTests.test_launch_call_and_sandbox_unchanged": 0.031015900000056718,
+      "test_main_c03.SourceAssemblyTests.test_original_extra_records_not_copied_or_executed": 0.19180169999890495,
+      "test_main_c03.SourceAssemblyTests.test_original_never_overwritten": 0.08948249999957625,
+      "test_main_c03.SourceAssemblyTests.test_renderer_mature_algorithms_unchanged": 0.03731079999852227,
+      "test_main_c03.SourceAssemblyTests.test_source_sha_mismatch": 0.025674000000435626
+    },
+    "tests_run": 37,
+    "success": true,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "seconds": 3.1542517999987467,
+    "native_job_audits": [
+      {
+        "job_id": "940c0a48-a0c6-4002-b0ac-5622f3d17f20",
+        "worker_pid": 18204,
+        "worker_create_time": 134414585070624933,
+        "descendant_processes": [
+          {
+            "pid": 17364,
+            "create_time": 134414585070708394
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "NORMAL",
+          "worker_returncode": 0
+        },
+        "cleanup_started_at": "2026-12-11T10:28:27.138850+00:00",
+        "cleanup_finished_at": "2026-12-11T10:28:27.159659+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": false,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "api_errors": [],
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "cleanup_budget_seconds": 5,
+        "cleanup_verify_reserve_seconds": 0.5,
+        "observed_job_members": [
+          {
+            "pid": 17364,
+            "create_time": 134414585070708394
+          },
+          {
+            "pid": 18204,
+            "create_time": 134414585070624933
+          }
+        ],
+        "stdout_base64_redacted": {
+          "encoded_sha256": "59d8b0571abdd87fe83c97c53a1f1e3733ac0cdd1989ac79f9775640e578ba4e",
+          "encoded_bytes": 16,
+          "raw_ref": "LOCAL_TEST_EVIDENCE"
+        },
+        "stderr_base64_redacted": {
+          "encoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoded_bytes": 0,
+          "raw_ref": "LOCAL_TEST_EVIDENCE"
+        },
+        "primary_error": null
+      },
+      {
+        "job_id": "e551b979-bf37-42c6-b141-7c10801aa3a0",
+        "worker_pid": 4324,
+        "worker_create_time": 134414585073724362,
+        "descendant_processes": [
+          {
+            "pid": 6056,
+            "create_time": 134414585073769004
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "TIMEOUT",
+          "worker_returncode": 124
+        },
+        "cleanup_started_at": "2026-12-11T10:28:27.632063+00:00",
+        "cleanup_finished_at": "2026-12-11T10:28:27.916129+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "api_errors": [],
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "cleanup_budget_seconds": 0.5,
+        "cleanup_verify_reserve_seconds": 0.25,
+        "observed_job_members": [
+          {
+            "pid": 4324,
+            "create_time": 134414585073724362
+          },
+          {
+            "pid": 6056,
+            "create_time": 134414585073769004
+          }
+        ],
+        "stdout_base64_redacted": {
+          "encoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoded_bytes": 0,
+          "raw_ref": "LOCAL_TEST_EVIDENCE"
+        },
+        "stderr_base64_redacted": {
+          "encoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoded_bytes": 0,
+          "raw_ref": "LOCAL_TEST_EVIDENCE"
+        },
+        "primary_error": null
+      },
+      {
+        "job_id": "ead41b19-ba72-47c7-a3a9-5edcb2618d2d",
+        "worker_pid": 2076,
+        "worker_create_time": 134414585079945768,
+        "descendant_processes": [
+          {
+            "pid": 16164,
+            "create_time": 134414585080305698
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "NORMAL",
+          "worker_returncode": 1
+        },
+        "cleanup_started_at": "2026-12-11T10:28:28.143330+00:00",
+        "cleanup_finished_at": "2026-12-11T10:28:28.164557+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "api_errors": [],
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "cleanup_budget_seconds": 5,
+        "cleanup_verify_reserve_seconds": 0.5,
+        "observed_job_members": [
+          {
+            "pid": 2076,
+            "create_time": 134414585079945768
+          },
+          {
+            "pid": 16164,
+            "create_time": 134414585080305698
+          }
+        ],
+        "stdout_base64_redacted": {
+          "encoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoded_bytes": 0,
+          "raw_ref": "LOCAL_TEST_EVIDENCE"
+        },
+        "stderr_base64_redacted": {
+          "encoded_sha256": "7840fa43ef1e2d58a162ec4ef72421718baa4121135a46449cb8b08a29006c43",
+          "encoded_bytes": 208,
+          "raw_ref": "LOCAL_TEST_EVIDENCE"
+        },
+        "primary_error": null
+      }
+    ]
+  }
+}

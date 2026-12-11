@@ -1,0 +1,29 @@
+{
+  "scope": "SOURCE_ASSEMBLY_ONLY_NO_ENGINE_IMPORT_OR_CALL_NO_BROWSER_NO_PNG",
+  "source_ref": "R06_ORIGINAL_COMPANY_RECEIPT",
+  "selected_source_files": [
+    "api.py",
+    "functions.py",
+    "modules/template_io.py",
+    "modules/image_fill.py",
+    "modules/text_fill.py",
+    "modules/composition.py",
+    "modules/browser_render.py",
+    "modules/png_output.py"
+  ],
+  "runtime_file_count": 8,
+  "source_pins": {
+    "api.py": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+    "functions.py": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+    "modules/template_io.py": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+    "modules/image_fill.py": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+    "modules/text_fill.py": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+    "modules/composition.py": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+    "modules/browser_render.py": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+    "modules/png_output.py": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d"
+  },
+  "seven_original_files_identical": true,
+  "unselected_original_support_files_copied": false,
+  "runtime_manifest_or_profile_file_created": false,
+  "state_store_api_called": false
+}

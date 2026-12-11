@@ -1,0 +1,69 @@
+{
+  "base_commit": "76eabb2404981a03d3fbb9d4322ffaebf81a31da",
+  "implementation_paths": 4,
+  "scope_exact": true,
+  "changes": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py",
+      "before_sha256": null,
+      "after_sha256": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+      "reason": "从R06原始renderer派生的唯一引擎改动；保留Playwright/资源/字体/稳定帧/截图；仅替换版本绑定、进程观测和清理边界"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_c03.py",
+      "before_sha256": null,
+      "after_sha256": "a79f195be703a3673c3d7d97d1c6071f3b4889c81da0270651ffcf0df8334725",
+      "reason": "唯一运行入口：复用身份/校验/状态门禁/原生Job，单次worker参数转接及结果回读；不新增Contract或Bridge文件"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_c03.py",
+      "before_sha256": null,
+      "after_sha256": "44c5e61b210036829c5165ad38673dbe1f4d95b05e322be4bb40d4edcbeaa0c5",
+      "reason": "只覆盖C03改动和必要保障，Normal/-O；不重跑C02的观测服务性能或全部历史测试"
+    },
+    {
+      "path": ".gitattributes",
+      "before_sha256": "fd721bbd8991a18ffe09a99a744d1c22d8ba69e0149a426b09d0e9e9a000af80",
+      "after_sha256": "82552c3f467effce54556ac172aa6a4e48e368873f1eb2c25e3d7130442bcc35",
+      "reason": "只为以上三个新文件增加字节保护，不调整旧规则或其他目录"
+    }
+  ],
+  "renderer_origin_ref": "R06 original MAIN-GEN/modules/browser_render.py",
+  "renderer_origin_sha256": "2b0aaf75314c808bea812790aba0723e020ba380021d14a4c047497a2d77dc1d",
+  "renderer_c03_sha256": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+  "runner_sha256": "a79f195be703a3673c3d7d97d1c6071f3b4889c81da0270651ffcf0df8334725",
+  "unchanged_mature_renderer_functions": [
+    "_sha",
+    "_digest",
+    "_require",
+    "_immutable",
+    "_box",
+    "_overlap",
+    "_geometry",
+    "_svg_structure",
+    "_verify_dom",
+    "_inputs",
+    "_take_samples",
+    "_frame",
+    "_load_resources",
+    "render_composition"
+  ],
+  "playwright_launch_ast_identical": true,
+  "profile_field_count": 36,
+  "profile_delta": {
+    "profile_id": {
+      "original": "G2-06-A-R02",
+      "c03": "MAIN-C03-EDGE61"
+    },
+    "browser_version": {
+      "original": "158.0.4370.45",
+      "c03": "158.0.4370.61"
+    },
+    "browser_sha256": {
+      "original": "7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f",
+      "c03": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd"
+    }
+  },
+  "frozen_original_c01_c02_and_old_state_drift_count": 0,
+  "no_new_contract_bridge_manifest_profile_or_database": true
+}
