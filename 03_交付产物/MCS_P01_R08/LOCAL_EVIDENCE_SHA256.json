@@ -1,0 +1,107 @@
+[
+  {
+    "path": "acl_backup_result.json",
+    "bytes": 109,
+    "sha256": "a700fe13a6b2645fa8d819abdeb3ef40a24827f9e5f2fab0243f45fe37eb9a57"
+  },
+  {
+    "path": "acl_integrity_result.json",
+    "bytes": 268,
+    "sha256": "b3d6b4cfab5d0f251b846c40ed52d82c4eb1c2ea2825966b25e5694c0db4bd09"
+  },
+  {
+    "path": "alternate_stream_check.local.json",
+    "bytes": 82,
+    "sha256": "d1f2c1f36b81acb3e26ab953906035d7b510fb79110453c2bb5d4532149ca8ee"
+  },
+  {
+    "path": "application_dacl.txt",
+    "bytes": 908026,
+    "sha256": "deeb5d4d66fc0e49c3a9d80998985fadcba537c48c350f9d5a90c58fcbdc77b2"
+  },
+  {
+    "path": "application_dacl_log.txt",
+    "bytes": 59,
+    "sha256": "96ad02c01773d051b071f9aaa5111d43289f62ffa7c20b7720ae068fb94cb617"
+  },
+  {
+    "path": "application_root_acl.local.json",
+    "bytes": 1408,
+    "sha256": "45bf85ae8ed877eb33eb154fbc4948038f20a75dbcee85e6e450fc6aecddef77"
+  },
+  {
+    "path": "backup_content_result.json",
+    "bytes": 737,
+    "sha256": "e7e49dddbd91ebe0ef1a9b8c5fa057fceed7b67b1f878fd28f337e1c95884a4c"
+  },
+  {
+    "path": "BACKUP_FINAL_RESULT.json",
+    "bytes": 1973,
+    "sha256": "350ca93d1421a5dd05e6408eeac0c63d7c66fb78330845a9ad947d324fc5a8c4"
+  },
+  {
+    "path": "BACKUP_SHA256.json",
+    "bytes": 426244,
+    "sha256": "b00ba763ab95267683d5e2e8161ae83ba7e04f80f80b2bfb9dc0bdc7453d3cf1"
+  },
+  {
+    "path": "installation_and_rollback_log.json",
+    "bytes": 367,
+    "sha256": "545742d1a94fac5eeec118ec6fd2225bbc29450ea8aabfe89c00903b3fa3e696"
+  },
+  {
+    "path": "installer_verification.json",
+    "bytes": 1280,
+    "sha256": "d6062166b8656a89f67afa8900bc81b14eaf8b2442091dbc66bac4dcb6c6d562"
+  },
+  {
+    "path": "policy_presence_summary.json",
+    "bytes": 1001,
+    "sha256": "4b85ee346445f93897d291b894e0944602843f359a240ef64b10c7603d709504"
+  },
+  {
+    "path": "source_installation_inventory.json",
+    "bytes": 176016,
+    "sha256": "83a2c0cc7fc261686e8ca16d00d2d1b15c6702d9a937bd41b1550eece15f25eb"
+  },
+  {
+    "path": "state_after_backup.json",
+    "bytes": 505,
+    "sha256": "87b80df927030c9674dd3614cae2ee76396d7569b9330332c6b3f05892bd1582"
+  },
+  {
+    "path": "state_after_registry.local.json",
+    "bytes": 15478,
+    "sha256": "afa1befb3eead812055d4571bf9b3a92225e5eef33d0ae4b5ece4ce383204d73"
+  },
+  {
+    "path": "state_before/edge_processes.json",
+    "bytes": 2207,
+    "sha256": "a1669dda3c191a9912eec4f0a00c25ba824ca2f61bf784977c349560ee49a0e6"
+  },
+  {
+    "path": "state_before/identity_browser.local.json",
+    "bytes": 644,
+    "sha256": "e2af415db01a74a0b3623364fe2aa24324d9a6e83fb2e4eb731403f464bb4a03"
+  },
+  {
+    "path": "state_before/registry.local.json",
+    "bytes": 15478,
+    "sha256": "afa1befb3eead812055d4571bf9b3a92225e5eef33d0ae4b5ece4ce383204d73"
+  },
+  {
+    "path": "state_before/services.json",
+    "bytes": 536,
+    "sha256": "d7ab73756c11dc09293f1501f5401a5c4955a1f95c43d59aa9d7a2761b60dc2f"
+  },
+  {
+    "path": "system_recovery_state.local.json",
+    "bytes": 747,
+    "sha256": "a3d0522d0264e892e247ef686cad6905414cf8b8449f46e1b9c8ebf4961998e6"
+  },
+  {
+    "path": "tool_verification.json",
+    "bytes": 478,
+    "sha256": "ec5316cfe8efd11c6ce6b6f3242a5cc9952115cbd40b4a1801f2282b2a3ccd7b"
+  }
+]

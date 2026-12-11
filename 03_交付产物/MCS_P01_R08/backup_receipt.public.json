@@ -1,0 +1,67 @@
+{
+  "batch": "MCS-P01-R08-A-20261211-R01",
+  "created_at": "2026-12-11T09:24:19.369404+08:00",
+  "BACKUP_PASS": "PASS",
+  "backup_scope": "All regular installation-file contents and directory membership, per-entry DACL export plus root owner/group/DACL, selected update-policy and installation registry, service/system and installer evidence. No personal User Data; not a full-device image or SACL backup.",
+  "checks": {
+    "file_content": true,
+    "acl_coverage": true,
+    "no_unbacked_named_streams": true,
+    "installation_and_rollback_packages": true,
+    "registry_unchanged": true,
+    "exe_version": true,
+    "exe_sha": true,
+    "exe_signature": true,
+    "recovery_state_recorded": true
+  },
+  "files": 932,
+  "directories": 48,
+  "bytes": 1234115696,
+  "acl_entries": 981,
+  "registry_records": 14,
+  "BROWSER_INSTALL_PASS": "NOT_EXECUTED",
+  "BROWSER_RUNTIME_PASS": "NOT_EXECUTED",
+  "P01_INTEGRATION_PASS": "NOT_EXECUTED",
+  "ROLLBACK_PASS": "NOT_EXECUTED",
+  "P01_FINAL": "BLOCKED",
+  "execution_state": "AWAITING_ADMINISTRATOR_WINDOW",
+  "pending_restart": true,
+  "user_instruction": "先完成备份，等待管理员窗口",
+  "admin_before_install": [
+    "Confirm elevated device administrator and maintenance window",
+    "Resolve or review CBS/WU pending restart under administrator control; this task does not reboot",
+    "Recheck executable version, SHA, Microsoft signature, policy and system state against this dated backup; stop and re-review on drift",
+    "Arrange related users to exit Edge voluntarily; no task-initiated session termination",
+    "Use verified official .45 installer, validate actual installed EXE SHA separately, then test with isolated profile and roll back .61 under approved plan"
+  ],
+  "r07_policy_comparison": "R07 does not contain a complete same-scope policy/system snapshot; only executable version/SHA can be compared to that record. No whole-system equivalence claim.",
+  "packages": [
+    {
+      "name": "Edge45",
+      "bytes": 294813696,
+      "sha256": "8bfccaf626627e37b72e3e57108530b1479fac5710f939e528866cc1095ca172",
+      "sha_match": true,
+      "signature": "Valid",
+      "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "pass": true
+    },
+    {
+      "name": "Edge61Rollback",
+      "bytes": 295178240,
+      "sha256": "e6f4cba7a03701b795195fc4b8b95fc9658f71cf421e1b01580dd6abe609c09e",
+      "sha_match": true,
+      "signature": "Valid",
+      "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "pass": true
+    }
+  ],
+  "browser_file": {
+    "file_version": "158.0.4370.61",
+    "exe_sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+    "signature": "Valid",
+    "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+  },
+  "user_data_read_or_copied": false,
+  "personal_browser_sessions_stopped": false,
+  "source_commit": "ff371b66f0639e5dfe26a99c6762f89ddaf75385"
+}
