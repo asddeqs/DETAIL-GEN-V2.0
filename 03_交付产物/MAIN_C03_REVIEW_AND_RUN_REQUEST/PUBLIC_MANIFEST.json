@@ -1,0 +1,53 @@
+{
+  "schema": "main-c03-independent-review-public-manifest/1",
+  "code_commit": "357647fba5025df51625b4b5d8fb09a84574b16c",
+  "decision": "REVIEW_PASS",
+  "created_at": "2026-12-11T10:40:42.9090783Z",
+  "payload_files": [
+    {
+      "path": "PUBLIC/FINDINGS.json",
+      "sha256": "0cb416255ae0205f3abc16ed2f56e82689ac53acf585d78f7bd13a72b2e4efe0",
+      "bytes": 1007,
+      "upload_allowed": true
+    },
+    {
+      "path": "PUBLIC/INDEPENDENT_PURE_CHECKS_NORMAL.json",
+      "sha256": "2f35a33ca7fbaad4361f2808ca6746b620b09626e543d550509fc4bc5d5564ae",
+      "bytes": 3730,
+      "upload_allowed": true
+    },
+    {
+      "path": "PUBLIC/INDEPENDENT_PURE_CHECKS_OPTIMIZED.json",
+      "sha256": "c9be16882bf80844a337b8693b54cc14d930727b78978f631e0712c23ab44e4b",
+      "bytes": 3730,
+      "upload_allowed": true
+    },
+    {
+      "path": "PUBLIC/independent_pure_checks.py",
+      "sha256": "d4a2c01be213857a18347c84e9cbfb33b073001a08db89e4f74756b2472c2012",
+      "bytes": 9983,
+      "upload_allowed": true
+    },
+    {
+      "path": "PUBLIC/MAIN_C03_四项实现独立审核报告.md",
+      "sha256": "b5beff5326e9c5c6e7f39884fd8c27b732d3360e8f997b6a556740a02f615925",
+      "bytes": 9517,
+      "upload_allowed": true
+    },
+    {
+      "path": "PUBLIC/REVIEW_DECISION.json",
+      "sha256": "7f8031d41f7ef945ab2939bd5eacfcfc684bf6ac14a978765d7557182b468109",
+      "bytes": 1899,
+      "upload_allowed": true
+    }
+  ],
+  "manifest_control_file": "PUBLIC_MANIFEST.json",
+  "manifest_upload_allowed": true,
+  "manifest_detached_sha_file": "PUBLIC_MANIFEST.json.sha256",
+  "privacy": "Payloads contain no real account names, private absolute paths, or captured process command lines",
+  "private_upload_forbidden": [
+    "PRIVATE_LOCAL_ONLY.md",
+    "LOCAL_SEAL_SHA256SUMS.txt"
+  ],
+  "run_authorized": false
+}

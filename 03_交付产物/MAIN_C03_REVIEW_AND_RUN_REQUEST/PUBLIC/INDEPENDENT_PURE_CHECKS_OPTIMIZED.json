@@ -1,0 +1,145 @@
+{
+  "base_commit": "76eabb2404981a03d3fbb9d4322ffaebf81a31da",
+  "browser_started": false,
+  "check_count": 30,
+  "checks": [
+    {
+      "id": "fixed_commit_and_clean_worktree",
+      "pass": true
+    },
+    {
+      "id": "exact_four_implementation_paths",
+      "pass": true
+    },
+    {
+      "id": "working_bytes_match_commit:.gitattributes",
+      "pass": true
+    },
+    {
+      "id": "working_bytes_match_commit:02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py",
+      "pass": true
+    },
+    {
+      "id": "working_bytes_match_commit:02_代码骨架/src/ecommerce_visual/production/candidates/main_c03.py",
+      "pass": true
+    },
+    {
+      "id": "working_bytes_match_commit:02_代码骨架/tests/adapter/test_main_c03.py",
+      "pass": true
+    },
+    {
+      "id": "attributes_append_only_three_rules",
+      "pass": true
+    },
+    {
+      "id": "comparison_origin_matches_frozen_original_pin",
+      "pass": true
+    },
+    {
+      "id": "all_14_mature_functions_unchanged",
+      "pass": true
+    },
+    {
+      "id": "launch_call_identical_including_chromium_sandbox_true",
+      "pass": true
+    },
+    {
+      "id": "exact_three_profile_deltas_only",
+      "pass": true
+    },
+    {
+      "id": "worker_compiles_without_execution",
+      "pass": true
+    },
+    {
+      "id": "single_native_job_call_observation_none",
+      "pass": true
+    },
+    {
+      "id": "no_c02_runtime_or_reconciliation_calls",
+      "pass": true
+    },
+    {
+      "id": "recorded_normal_37_success_no_skips",
+      "pass": true
+    },
+    {
+      "id": "recorded_normal_source_pins_stable",
+      "pass": true
+    },
+    {
+      "id": "raw_normal_evidence_sha_matches_public_reference",
+      "pass": true
+    },
+    {
+      "id": "recorded_optimized_37_success_no_skips",
+      "pass": true
+    },
+    {
+      "id": "recorded_optimized_source_pins_stable",
+      "pass": true
+    },
+    {
+      "id": "raw_optimized_evidence_sha_matches_public_reference",
+      "pass": true
+    },
+    {
+      "id": "recorded_normal_and_optimized_same_37_test_ids",
+      "pass": true
+    },
+    {
+      "id": "review_code_commit_mismatch_rejected",
+      "pass": true
+    },
+    {
+      "id": "review_runner_sha256_mismatch_rejected",
+      "pass": true
+    },
+    {
+      "id": "review_renderer_sha256_mismatch_rejected",
+      "pass": true
+    },
+    {
+      "id": "grant_source_map_tamper_rejected",
+      "pass": true
+    },
+    {
+      "id": "profile_boolean_type_substitution_rejected",
+      "pass": true
+    },
+    {
+      "id": "future_grant_rejected",
+      "pass": true
+    },
+    {
+      "id": "grant_window_over_30_minutes_rejected",
+      "pass": true
+    },
+    {
+      "id": "nonhex_request_sha_rejected",
+      "pass": true
+    },
+    {
+      "id": "external_grant_sha_tamper_rejected",
+      "pass": true
+    }
+  ],
+  "code_commit": "357647fba5025df51625b4b5d8fb09a84574b16c",
+  "engine_imported": false,
+  "full_component_suite_repeated": false,
+  "interpreter_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "native_job_repeated": false,
+  "optimized": 1,
+  "pipeline_invoked": false,
+  "png_created": false,
+  "raw_development_evidence_sha256": {
+    "normal": "9ebe8f46dec69fbb1322802f5ec3e205e6071e60e0f7ec065edf7652db2f44a0",
+    "optimized": "084181e95e0071e9be9fc95f881224b9e515f7e71a032801184e95a043952f48"
+  },
+  "recorded_at": "2026-12-11T10:40:25.462327+00:00",
+  "renderer_sha256": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+  "runner_sha256": "a79f195be703a3673c3d7d97d1c6071f3b4889c81da0270651ffcf0df8334725",
+  "scope": "INDEPENDENT_STATIC_AND_PURE_FUNCTION_CHECKS_ONLY",
+  "state_store_opened": false,
+  "success": true
+}

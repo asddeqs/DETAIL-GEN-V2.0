@@ -1,0 +1,75 @@
+{
+  "recorded_at": "2026-12-11T18:44:58.127193+08:00",
+  "status": "NOT_AUTHORIZED",
+  "code_commit": "357647fba5025df51625b4b5d8fb09a84574b16c",
+  "independent_review": "REVIEW_PASS",
+  "independent_review_sha256": "7f8031d41f7ef945ab2939bd5eacfcfc684bf6ac14a978765d7557182b468109",
+  "engine_id": "MAIN-GEN-C03",
+  "identity": {
+    "product_id": "HX57",
+    "task_id": "MCS-P01-C03-MAIN01-TECH-R01",
+    "run_id": "MCS-P01-C03-MAIN01-TECH-RUN-R01",
+    "module": "MAIN",
+    "slot": "MAIN-01",
+    "sku_id": null
+  },
+  "request_sha256": "7aa97504c2e020c2515187d1a141b65c16ec3831660b21b596ad1a529baed923",
+  "runner_sha256": "a79f195be703a3673c3d7d97d1c6071f3b4889c81da0270651ffcf0df8334725",
+  "renderer_sha256": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+  "profile_sha256": "7d2a57c1b7e048d9bff56893e3c5091d4233cb55cbfc07a290a07bd38792966d",
+  "source_pins": {
+    "api.py": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+    "functions.py": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+    "modules/template_io.py": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+    "modules/image_fill.py": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+    "modules/text_fill.py": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+    "modules/composition.py": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+    "modules/browser_render.py": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+    "modules/png_output.py": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d"
+  },
+  "edge_target_version": "158.0.4370.61",
+  "edge_exe_sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+  "edge_actual_runtime_version": "NOT_OBSERVED_NOT_RUN",
+  "input_photo_sha256": "e226abf2635e963cd15bba0605d83baa61e207c9395c88c9e87e5f673b157a6f",
+  "technical_asset_approval_sha256": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4",
+  "requested_material_use": "Existing exact MAIN-01, Regular/Bold, three technical texts and HX57 photograph; NEW C03 technical postprocess only",
+  "state_store_id": "MAIN-C01-R08F-TECH-R01",
+  "state_anchor_sha256": "65eed6e4e4efd61a2643fef8de1cfcb26dacec1795afe572d1df3f40eae0ad32",
+  "new_state_database_created": false,
+  "state_store_api_called": false,
+  "output": {
+    "size": [
+      800,
+      800
+    ],
+    "filename": "C03_MAIN01_TECH_R01.png",
+    "directory_ref": "LOCAL_FIXED_C03_REQUEST#/pipeline_config/output_root"
+  },
+  "temp_ref": "LOCAL_FIXED_C03_REQUEST#/temp_root",
+  "raw_request_sha256": "5cf6a1e792358b84931053e1283796761161148f2dd4f70c9c9b057a384e1410",
+  "unapproved_grant_draft_sha256": "fdf2250c2738a05882f97c6e4d2fbd2ae907b1a5f974f1bcfdc14e9513c7f62e",
+  "runtime_grant_sha256": null,
+  "requested_limits": {
+    "max_runs": 1,
+    "max_retries": 0,
+    "worker_seconds": 90,
+    "cleanup_seconds": 5,
+    "valid_minutes_after_owner_confirmation": 30
+  },
+  "runtime_authorized": false,
+  "not_before": null,
+  "expires_at": null,
+  "manual_reconciliation_authority": "OWNER_NEW_CONFIRMATION_PENDING",
+  "static_hash_checks_only": {
+    "interpreter": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+    "dependency_lock": "18afcafa72c1124e457c81b567db1cb9437367722dbdf3c48c526c9254c3daf1",
+    "edge_exe": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+    "asset_approval": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4",
+    "anchor": "65eed6e4e4efd61a2643fef8de1cfcb26dacec1795afe572d1df3f40eae0ad32"
+  },
+  "environment_runtime_reprobe_performed": false,
+  "browser_started": false,
+  "real_pipeline_called": false,
+  "png_created": false,
+  "old_unknown_modified": false
+}
