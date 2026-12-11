@@ -1,0 +1,192 @@
+{
+  "batch": "MCS-P01-R08-C",
+  "prepared_at": "2026-12-11T10:28:14.081561+08:00",
+  "source_snapshot_started_at": "2026-12-11T10:24:33.7891717+08:00",
+  "source_snapshot_is_point_in_time": true,
+  "checks": [
+    {
+      "id": "C01",
+      "item": "管理员及维护窗口",
+      "decision": "BLOCKED",
+      "reason": "用户已确认承担管理员/安装/回退职责；当前令牌未提升，姓名/复核人/异常责任人/窗口/回退时间/最终签认未完成。"
+    },
+    {
+      "id": "C02",
+      "item": "Edge进程交接",
+      "decision": "BLOCKED",
+      "reason": "当前 10 个 Edge 进程，归属字段已读取；用户正常退出及工作保存尚未确认。"
+    },
+    {
+      "id": "C03",
+      "item": "WebView2占用",
+      "decision": "BLOCKED",
+      "reason": "当前 19 个进程，父链可归属3类宿主，无Codex父链；不同运行时目录，但安装占用影响未获管理员确认，不要求清零无关应用。"
+    },
+    {
+      "id": "C04",
+      "item": "Windows待重启及安装事务",
+      "decision": "BLOCKED",
+      "reason": "CBS=False、WU=False；无观察到的安装/更新进程、InProgress键或运行中相关计划任务。PendingFileRenameOperations非空，事务清理/安装影响未确认，不能宣称无未完成事务。"
+    },
+    {
+      "id": "C05",
+      "item": "更新策略",
+      "decision": "BLOCKED",
+      "reason": "A/B策略未变化，4项ClientState当前与B相同、与A不同；没有获签认的目标版本稳定控制及撤销方案。"
+    },
+    {
+      "id": "C06",
+      "item": "Edge .45 MSI",
+      "decision": "PASS",
+      "reason": "文件存在、294813696字节、SHA和微软签名实测通过，与R07官方来源记录一致。"
+    },
+    {
+      "id": "C07",
+      "item": "Edge .61回退MSI及可用性",
+      "decision": "BLOCKED",
+      "reason": "文件存在、295178240字节、SHA和微软签名通过，日志目录创建/写入/回读通过；回退时间未确定。"
+    },
+    {
+      "id": "C08",
+      "item": "原始备份",
+      "decision": "PASS",
+      "reason": "原4项索引/权限证据SHA与Git固定记录一致，3项关键文件可读且SHA一致，目录集合48项/文件计数932不变；未重复备份或全量重算。"
+    },
+    {
+      "id": "C09",
+      "item": "回退责任及时间",
+      "decision": "BLOCKED",
+      "reason": "用户已承担回退执行职责；回退复核人、异常升级责任人、窗口及回退预留时间未签认。既有失败分支和3010/1641处理方案保留。"
+    }
+  ],
+  "INSTALL_GO": "NO_GO",
+  "install_go_application": "NOT_ELIGIBLE_UNTIL_ALL_CHECKS_PASS_AND_EXECUTOR_REVIEWER_SIGN",
+  "administrator_responsibility_confirmed_by_user": true,
+  "install_executor_responsibility_confirmed_by_user": true,
+  "rollback_executor_responsibility_confirmed_by_user": true,
+  "current_token_elevated": false,
+  "window_confirmed": false,
+  "final_executor_signature_present": false,
+  "final_reviewer_signature_present": false,
+  "edge_process_count": 10,
+  "webview2_process_count": 19,
+  "cbs_reboot_pending": false,
+  "wu_reboot_required": false,
+  "pending_rename_review": "UNRESOLVED",
+  "browser_installation": "NOT_EXECUTED",
+  "browser_runtime": "NOT_EXECUTED",
+  "P01_INTEGRATION_PASS": "NOT_EXECUTED",
+  "P01_FINAL": "BLOCKED",
+  "backup_recreated": false,
+  "personal_user_data_read_or_copied": false,
+  "processes_terminated": false,
+  "reboot_performed": false,
+  "policies_modified": false,
+  "source_or_adapter_modified": false,
+  "png_generated": false,
+  "local_identity_and_session_evidence_not_uploaded": true,
+  "local_evidence": [
+    {
+      "path": "backup_reuse.json",
+      "sha256": "391e9b01babc8b38ec5ae96b9572b57072cd9ee332760b31ff6a0ffd3aaf0057",
+      "bytes": 2050
+    },
+    {
+      "path": "collect_readonly.ps1",
+      "sha256": "83e0d778ae24e1b75ed3c19255639abc313206f2cd22dbb097bd11b1d3f1494e",
+      "bytes": 5908
+    },
+    {
+      "path": "collection_transcript.local.txt",
+      "sha256": "d3cc8c814bd21b965e67b4dd9318bb200873bb0a7043eb1b286174ee7dd3813f",
+      "bytes": 833
+    },
+    {
+      "path": "edge_exe.local.json",
+      "sha256": "873eb2c648707aa5601c999a69abc8113ef19d60ff94c407e5190fc7854958ea",
+      "bytes": 380
+    },
+    {
+      "path": "edge_processes.local.json",
+      "sha256": "64a6ce5bcbf8d55af15e0e06a653cef46e3a7d3441b8282945b42d5cf2c8d4bc",
+      "bytes": 7736
+    },
+    {
+      "path": "FUTURE_WINDOW_LOGS/writability_probe.txt",
+      "sha256": "28c9f70ff82bee978cb18520c5bd7d7941380734762b00aeae0cd56034bfba38",
+      "bytes": 52
+    },
+    {
+      "path": "identity.local.json",
+      "sha256": "6f2e34f92ebc4f97f54b442ecfbf626f428d6b0eefefcc6c03dd7e07a244b19c",
+      "bytes": 181
+    },
+    {
+      "path": "log_directory_check.json",
+      "sha256": "a428c69add5e5489c17e2f15abcd615159b47a6e97d6e39ff78a2046587912d9",
+      "bytes": 310
+    },
+    {
+      "path": "packages.local.json",
+      "sha256": "b2b65d71083159f12469668e222efe3a8799013d9d3d55a89b0d302cda1b36d0",
+      "bytes": 1473
+    },
+    {
+      "path": "pending_rename.local.json",
+      "sha256": "b565417a4f2caf63f605b3dfbaeb1b2f81f03c941ad0af03e4289d8d3cbd7eb3",
+      "bytes": 1681
+    },
+    {
+      "path": "pending_rename_summary.json",
+      "sha256": "3d8ed490a41991e422aed3c318075df7af9f2d75f7213f2f3ad5821a1dac4a01",
+      "bytes": 231
+    },
+    {
+      "path": "policy_differences.local.json",
+      "sha256": "c9611b2d4fb9ffa652e68394879784677dcb2171ab63edd76248022f8ec435cc",
+      "bytes": 1326
+    },
+    {
+      "path": "registry_current.local.json",
+      "sha256": "4390f10aeab4233b6606d68630ebfca66677b77cea3ba3eb5b62a8ac48303478",
+      "bytes": 15478
+    },
+    {
+      "path": "system_update_state.local.json",
+      "sha256": "1c571a13bba8e72adfa802b1308b84d5ab7f42d5f356d6adcb956d8fcad15af1",
+      "bytes": 2571
+    },
+    {
+      "path": "webview2_attribution.local.json",
+      "sha256": "bdad2ac7db41f567adde774914d5eb3df16246cf0d74c1fc36daa51eea134b38",
+      "bytes": 21342
+    },
+    {
+      "path": "webview2_processes.local.json",
+      "sha256": "bedfd370e0b8a63657ba88392a5cf2b3765c602ad3f6c8b06a9b2d65e8ca9f95",
+      "bytes": 20502
+    },
+    {
+      "path": "更新策略实际差异.local.md",
+      "sha256": "7237a5471fd9256426db4b08f2cca2912b618874120a3516f0cc82af7763f408",
+      "bytes": 1449
+    },
+    {
+      "path": "管理员签认填写说明.local.md",
+      "sha256": "f8323e80a04bd848a6aa6fc79d5db552bc20ada9e3574e9d22da0db290de8a8a",
+      "bytes": 460
+    },
+    {
+      "path": "管理员签认记录模板.local.json",
+      "sha256": "1a75714cf0fa1fdc4c9c77e65106fa7004b5a0cdf7e4e8cbe2a91d64b2fb3ff6",
+      "bytes": 1323
+    },
+    {
+      "path": "进程及WebView2占用核验表.local.md",
+      "sha256": "d1801677df059594c1f01e1f97625bfba77927c642017549bb3ce03e0a9d3788",
+      "bytes": 6562
+    }
+  ],
+  "requires_new_readonly_final_check_at_confirmed_window": true,
+  "even_if_all_checks_pass_wait_for_user_and_device_admin_final_confirmation": true
+}
