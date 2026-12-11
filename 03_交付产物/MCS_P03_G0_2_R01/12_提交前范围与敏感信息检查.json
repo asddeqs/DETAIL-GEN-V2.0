@@ -1,0 +1,51 @@
+{
+  "base_head": "385d08a949726d9754ae62258f1a3eab9eca69a4",
+  "branch": "codex/mcs-p03-g0-2",
+  "scope": "only added files under 03_交付产物/MCS_P03_G0_2_R01/",
+  "staged_paths_before_audit": [
+    "03_交付产物/MCS_P03_G0_2_R01/00_既有工作区状态.json",
+    "03_交付产物/MCS_P03_G0_2_R01/01_定向复核证据.json",
+    "03_交付产物/MCS_P03_G0_2_R01/02_四图独立任务数据契约.md",
+    "03_交付产物/MCS_P03_G0_2_R01/03_身份映射与绑定矩阵.md",
+    "03_交付产物/MCS_P03_G0_2_R01/04_四图合成夹具.json",
+    "03_交付产物/MCS_P03_G0_2_R01/05_合成验证用例.json",
+    "03_交付产物/MCS_P03_G0_2_R01/06_失败隔离与恢复验收规格.md",
+    "03_交付产物/MCS_P03_G0_2_R01/07_状态转换与UNKNOWN_EXECUTION.md",
+    "03_交付产物/MCS_P03_G0_2_R01/08_G1-G3接口需求与R03交接缺口.md",
+    "03_交付产物/MCS_P03_G0_2_R01/09_静态检查报告.json",
+    "03_交付产物/MCS_P03_G0_2_R01/README.md"
+  ],
+  "staged_diff_check": "git diff --cached --check exit 0",
+  "diff_scope": "11 patch covers the 11 payload files before adding audit files; excludes itself, manifest and this audit to prevent recursive embedding",
+  "sensitive_scan": {
+    "rules": [
+      "private_key",
+      "github_token",
+      "openai_key",
+      "credential_assignment"
+    ],
+    "files": "all payload files and captured diff",
+    "findings": [],
+    "limitations": "pattern-based and manual scope review, not proof against every possible secret"
+  },
+  "scope_review": {
+    "production_code_changed": false,
+    "scheduler_created": false,
+    "real_generation": false,
+    "other_staged_changes": false,
+    "baseline_overwritten": false
+  },
+  "prior_changes": "existing .gitignore, test_path_resolver and unrelated untracked batches retained, not staged",
+  "runtime_tests": "NOT_EXECUTED; only 50 static checks; no repeats of historical tests",
+  "followup_review": {
+    "files": [
+      "README.md",
+      "10_文件清单与SHA256.json",
+      "12_提交前范围与敏感信息检查.json",
+      "13_提交与推送状态.json"
+    ],
+    "reason": "Record failed network/connector publication and explicit NOT_VERIFIED; no contract or production changes",
+    "findings": [],
+    "sensitive_scan": "all current G0.2 files reviewed; no private keys, known token formats or credential assignments found"
+  }
+}

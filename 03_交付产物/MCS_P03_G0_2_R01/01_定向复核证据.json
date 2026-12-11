@@ -1,0 +1,437 @@
+{
+  "date": "2026-12-11",
+  "environment": "company current authoritative workspace",
+  "initial_branch": "codex/b02-3-m02-testonly-execution",
+  "base_head": "385d08a949726d9754ae62258f1a3eab9eca69a4",
+  "branch": "codex/mcs-p03-g0-2",
+  "g01_commit": "fd87282f36342bca007690aa2267c39be3c97e72",
+  "g01_remote_verification": "git ls-remote --heads origin *mcs-p03* returned same full SHA",
+  "g01_ancestor_of_base": false,
+  "common_ancestor": "e98405bd47b87aff7e005d3db02cd9f99dfc63f5",
+  "baseline_policy": "new branch at current company HEAD, no reset/merge/checkout of sibling or remote baseline",
+  "prior_files": [
+    {
+      "path": "03_交付产物/MCS_P03_PREP_R01/CAROUSEL四图开发准备与实施任务书.md",
+      "working_sha256": "1f842037d979f6d57a85681b2026e5d4e4fccb69371638c0c14bda58bcfc1556",
+      "commit_blob_sha256": "54e4a110021ac610b0b138fbfa196f1a51a1923b0a08129b44ac91fcb724c89f",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_PREP_R01/SHA256.json",
+      "working_sha256": "766f0c4550fa86a3824c2fe9722264d720b4f43f5ba8dbe1e1cf84c90b78f453",
+      "commit_blob_sha256": "b258fc36683f96c8e678ca5c70434beb2a56798a8229f0a8fd895e1680d92782",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_PREP_R01/定向接口与四图证据.json",
+      "working_sha256": "f6004e736519caf89cc3a3892b5dbeae9b276212c33f83641b834a0eda980c15",
+      "commit_blob_sha256": "43e9e8cd99958ebb60cfd7965ea3f924caadd41f298b6a03bd172072a3d89a86",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_R01/R03接口定位与复用裁决.md",
+      "working_sha256": "e33e821758daad2979d284af45b50d596b9c2b72b032c93f7b6efb46ffd2fca2",
+      "commit_blob_sha256": "dd7684a045cb1f7c00722b1cf8b7230e1ac81b9b024511e1b34801ba66a60c71",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_R01/R03提供方交接与授权清单.json",
+      "working_sha256": "3e69a1103c2c145330d8184e3318a65eaff525230b6c336cbb0ccc78aad0ed54",
+      "commit_blob_sha256": "a8425a5664a9ab29740e514bdbc5e3ef9e9b8f64fddaba62e5d4abab13d3e85c",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_R01/SHA256.json",
+      "working_sha256": "2508c18ccadd0e42afc04d29b4a09b9db6b689f71cf517d6bd122f88041bc0db",
+      "commit_blob_sha256": "63ab921a137f9ef925df29390e5907728d5368ea84eb57e7da958314e9d7b9b2",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_R01/实际源码签名与SHA证据.json",
+      "working_sha256": "f05a8fcfdb5bb640683ade9bfcb10cb9c6b6d05ca53ce814a2bd555b7cb7eeab",
+      "commit_blob_sha256": "b7450a6f8841a1befc951db26b11879d0b941e4ea1121eeacc42c8c2d339b8f9",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_R01/调度及检查点能力矩阵.json",
+      "working_sha256": "2e1610e273bdf61de57b09940e6a03a2230a10f160093d0d3d5bde48a75014c8",
+      "commit_blob_sha256": "eb1259dcda58190bb9b85508f6fbd3629a0a310a75e7ca78cf07a0f509517b20",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_1_R01/G1-G3修改文件范围裁决.json",
+      "working_sha256": "e0713c4e0e558f1850b4f312ba61fcdc8f0e500e93af94ddb3639c1f480627ff",
+      "commit_blob_sha256": "be11822bab54817bafdec032fbf0cbb27a31de9fbcebd305b4495282ee2e9ad3",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_1_R01/R03交接状态与正式开发授权申请.md",
+      "working_sha256": "a15fe98123c44ad51f0e227ec5c766671b48c305a72abf730bafc7f4c804cc47",
+      "commit_blob_sha256": "eafd4caf0cc71b1c92dc013fe6dfb900230c988442862d71e7874667ade6a216",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_1_R01/R03资料收件与缺口台账.json",
+      "working_sha256": "b5ddda26d244ddc411bf072dd72c9525e75bab86625fab593bd5268f89a40610",
+      "commit_blob_sha256": "ec0fb73935c44983896ffe0fb6841b70e1670f45a8a697337f16146e7ff87fed",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_1_R01/SHA256.json",
+      "working_sha256": "de2b3475e3feb866e92b223314068725fb5cc6cb3bc5f3059c94769447e23413",
+      "commit_blob_sha256": "582213a69c7f3eba01a511159f59dd0a3f0c1adfe45573ca049263c8bc3d2de2",
+      "exact_bytes_equal": false,
+      "lf_normalized_equal": true
+    }
+  ],
+  "identity": {
+    "path": "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py",
+    "source_commit": "2deb8837385c5b244d0f83bcc973f3859c5e4552",
+    "working_sha256": "60e7dcc6909d5a486b08eff8052747a880cea6d040d716f43e144cfba50adcd7",
+    "git_blob_sha256": "60e7dcc6909d5a486b08eff8052747a880cea6d040d716f43e144cfba50adcd7",
+    "exact_bytes_equal": true,
+    "lf_normalized_equal": true,
+    "signatures": [
+      {
+        "line": 54,
+        "declaration": "def validate_batch(identities):"
+      },
+      {
+        "line": 92,
+        "declaration": "def freeze_candidate(identity, inputs):"
+      },
+      {
+        "line": 106,
+        "declaration": "def verify_return_identity(frozen, returned):"
+      },
+      {
+        "line": 81,
+        "declaration": "    def read(self):"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "slot": "CAR-01",
+      "historical_alias": "CAROUSEL-01",
+      "members": [
+        {
+          "path": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-01.svg",
+          "sha256": "1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2",
+          "bytes": 4290
+        },
+        {
+          "path": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-01/BUSINESS_BRIEF.md",
+          "sha256": "b5785f11b639028a1599e89708c8f0f8163619a3082e47bfbe1664b92f2b0884",
+          "bytes": 4521
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/scene_input.json",
+          "sha256": "4bf508a37733a3546c7495f59c2b139edd3bd643b135dd2830c70df5153c8750",
+          "bytes": 3135
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/actual_request.json",
+          "sha256": "e23399c66b7478b3572a4db059fa43ef69bede0d2e9628ba8bfa0b9353d23c76",
+          "bytes": 8064
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/visual_QA_expected.json",
+          "sha256": "891048b22e9de0a5675d95ae7e8e38f09e6703c8fba8408cbbbacea62556a4c7",
+          "bytes": 15142
+        }
+      ],
+      "template_metadata": {
+        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-01.svg",
+        "sha256": "1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2",
+        "version": "G1-03-R01",
+        "status": "READY_FOR_REVIEW",
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "objects": [
+          "mg-car-01-photo",
+          "mg-car-01-headline",
+          "mg-car-01-subline",
+          "mg-car-01-canvas-logo"
+        ]
+      },
+      "business_rows": [
+        "| 图片业务目标 | 材质与内里暖护的视觉表达，显示自然穿戴及真实可见织物 | [PRD] L672–692；[CAR-01_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
+        "| 场景要求 | 暖米色客厅/窗边；与CAR-04区别机位、道具和动作。 | [PRD] L672–692；[CAR-01_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
+      ],
+      "historical_scene": {
+        "policy_path": "11-全局前置约束/11_全局场景约束.json",
+        "policy_version": "1.0.0",
+        "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+        "applicable": true,
+        "scene_kind": "LIFESTYLE",
+        "scene_id": "HX57_HOME",
+        "audience_id": "ADULT_HOME",
+        "audience_description": "成年女性居家穿戴",
+        "place": "米白沙发旁窗光客厅",
+        "activity": "轮播：同样成年女性居家穿搭，沙发坐姿侧面近景，从大腿至脚踝取景，一膝佩戴本品，自然弯膝约110度，完整表现侧前方织纹和上下收口。产品高度约画面55%。",
+        "objects": [
+          {
+            "object_id": "sofa",
+            "name": "米白沙发",
+            "category": "FURNITURE",
+            "quantity": 1,
+            "purpose": "居家休息",
+            "placement": "人物身后"
+          }
+        ],
+        "marker_ids": [
+          "sofa"
+        ],
+        "identity_explanation": "沙发体现居家休息使用情境"
+      },
+      "historical_task": "HX57_GLOBAL_VISUAL_R01_TECH",
+      "historical_run": null,
+      "qa_expected": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/visual_QA_expected.json",
+        "plan_state": "待确认",
+        "generation_authorized": false,
+        "formal_release": false
+      }
+    },
+    {
+      "slot": "CAR-02",
+      "historical_alias": "CAROUSEL-02",
+      "members": [
+        {
+          "path": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-02.svg",
+          "sha256": "2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b",
+          "bytes": 4290
+        },
+        {
+          "path": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-02/BUSINESS_BRIEF.md",
+          "sha256": "f5588cc750e6ec0fbf8cb909c70dde48d05e7b887134e58eeee5199ff0d5072b",
+          "bytes": 4485
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/scene_input.json",
+          "sha256": "520fa0e0e50b9874ea30ad3be41d3c61026ac13e21c4f9df8c9b2c0b7876670d",
+          "bytes": 2574
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/actual_request.json",
+          "sha256": "633e2b6a63f7eb3185da6ba837d3a462e7ccf3497eef640c3d2f2a0af1c644c6",
+          "bytes": 6346
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/visual_QA_expected.json",
+          "sha256": "a71f9c818f2493378b9089ccb4cf66200353621622ebfcf69e4d691dadbe22b5",
+          "bytes": 14522
+        }
+      ],
+      "template_metadata": {
+        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-02.svg",
+        "sha256": "2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b",
+        "version": "G1-03-R01",
+        "status": "READY_FOR_REVIEW",
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "objects": [
+          "mg-car-02-photo",
+          "mg-car-02-headline",
+          "mg-car-02-subline",
+          "mg-car-02-canvas-logo"
+        ]
+      },
+      "business_rows": [
+        "| 图片业务目标 | PRD候选为床边双膝覆盖范围；旧SPEC候选为局部结构展示，目标待裁决 | [PRD] L694–714；[CAR-02_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
+        "| 场景要求 | PRD：卧室床边、米白织物、浅木床头；旧SPEC为未定商品展示背景，二者不自动合并。 | [PRD] L694–714；[CAR-02_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
+      ],
+      "historical_scene": {
+        "policy_path": "11-全局前置约束/11_全局场景约束.json",
+        "policy_version": "1.0.0",
+        "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+        "applicable": false,
+        "scene_kind": "STRUCTURE",
+        "non_applicable_reason": "独立商品摄影，无生活场景",
+        "objects": [],
+        "marker_ids": []
+      },
+      "historical_task": "HX57_GLOBAL_VISUAL_R01_TECH",
+      "historical_run": null,
+      "qa_expected": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/visual_QA_expected.json",
+        "plan_state": "待确认",
+        "generation_authorized": false,
+        "formal_release": false
+      }
+    },
+    {
+      "slot": "CAR-03",
+      "historical_alias": "CAROUSEL-03",
+      "members": [
+        {
+          "path": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-03.svg",
+          "sha256": "a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf",
+          "bytes": 4859
+        },
+        {
+          "path": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-03/BUSINESS_BRIEF.md",
+          "sha256": "3f1ac664270742d32a9708d311649e8460af8c17933a7617fb000e6b35dfb739",
+          "bytes": 4372
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/scene_input.json",
+          "sha256": "a22be14ce48a225098644701789530702c83765893bcac68a2352b453b5a2400",
+          "bytes": 3565
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/actual_request.json",
+          "sha256": "67087442ddaef8ecd52f0a6a79d41b65c7f92223e32ac1b7e99c471158ac95d3",
+          "bytes": 8337
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/visual_QA_expected.json",
+          "sha256": "d43d4bf7fe0207998671406f245e1c348b481aec308b98685e26725a10645de4",
+          "bytes": 15142
+        }
+      ],
+      "template_metadata": {
+        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-03.svg",
+        "sha256": "a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf",
+        "version": "G1-03-R01",
+        "status": "READY_FOR_REVIEW",
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "objects": [
+          "mg-car-03-photo",
+          "mg-car-03-headline",
+          "mg-car-03-subline",
+          "mg-car-03-canvas-logo"
+        ]
+      },
+      "business_rows": [
+        "| 图片业务目标 | 自然活动中的视觉贴合关系，与静态坐姿图形成动作差异 | [PRD] L716–736；[CAR-03_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
+        "| 场景要求 | 居家活动区，浅木、暖灰褐；边几/收纳篮少量可选。 | [PRD] L716–736；[CAR-03_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
+      ],
+      "historical_scene": {
+        "policy_path": "11-全局前置约束/11_全局场景约束.json",
+        "policy_version": "1.0.0",
+        "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+        "applicable": true,
+        "scene_kind": "LIFESTYLE",
+        "scene_id": "HX57_HOME",
+        "audience_id": "ADULT_HOME",
+        "audience_description": "成年女性居家穿戴",
+        "place": "米白沙发旁窗光客厅",
+        "activity": "轮播：成年女性肩下局部在米白沙发上阅读一本打开的书，奶油白长袖和浅灰短裤，腿自然弯曲，一膝佩戴本品，光线柔和。借主图构图参考的阅读关系，但不要俯拍使产品缩短，不要复制被褥、绿沙发、杯子或其他杂物。商品是焦点，完整可见。",
+        "objects": [
+          {
+            "object_id": "sofa",
+            "name": "米白沙发",
+            "category": "FURNITURE",
+            "quantity": 1,
+            "purpose": "居家休息",
+            "placement": "人物身后"
+          },
+          {
+            "object_id": "book",
+            "name": "打开的书",
+            "category": "PROP",
+            "quantity": 1,
+            "purpose": "阅读",
+            "placement": "人物手中"
+          }
+        ],
+        "marker_ids": [
+          "sofa"
+        ],
+        "identity_explanation": "沙发体现居家休息使用情境"
+      },
+      "historical_task": "HX57_GLOBAL_VISUAL_R01_TECH",
+      "historical_run": null,
+      "qa_expected": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/visual_QA_expected.json",
+        "plan_state": "待确认",
+        "generation_authorized": false,
+        "formal_release": false
+      }
+    },
+    {
+      "slot": "CAR-04",
+      "historical_alias": "CAROUSEL-04",
+      "members": [
+        {
+          "path": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-04.svg",
+          "sha256": "bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203",
+          "bytes": 4859
+        },
+        {
+          "path": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-04/BUSINESS_BRIEF.md",
+          "sha256": "2409ca6943011dbfe8671d48dc3d061959cbe0e28121fbd4621918debf186bc8",
+          "bytes": 4350
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/scene_input.json",
+          "sha256": "8bd79ce56fdaa47c3936e03bbbcefcf426598a59587e7a488472fff8f0530292",
+          "bytes": 2448
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/actual_request.json",
+          "sha256": "bcce8e823451e0f3cd912f49dd13a7e95e8b6570f1e76cce9374cd9acf1e8687",
+          "bytes": 6247
+        },
+        {
+          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/visual_QA_expected.json",
+          "sha256": "f90c0ca034aa88acbd3d78f517f56a813b30873226e89f543c1fc6979f48790e",
+          "bytes": 14549
+        }
+      ],
+      "template_metadata": {
+        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-04.svg",
+        "sha256": "bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203",
+        "version": "G1-03-R01",
+        "status": "READY_FOR_REVIEW",
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "objects": [
+          "mg-car-04-photo",
+          "mg-car-04-headline",
+          "mg-car-04-subline",
+          "mg-car-04-canvas-logo"
+        ]
+      },
+      "business_rows": [
+        "| 图片业务目标 | 阅读休息情境下的自然穿着与舒适视觉感受 | [PRD] L738–758；[CAR-04_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
+        "| 场景要求 | 客厅窗边，暖灰褐家具、浅木柔影；书、茶杯、披毯可选，区别CAR-01。 | [PRD] L738–758；[CAR-04_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
+      ],
+      "historical_scene": {
+        "policy_path": "11-全局前置约束/11_全局场景约束.json",
+        "policy_version": "1.0.0",
+        "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+        "applicable": false,
+        "scene_kind": "STRUCTURE",
+        "non_applicable_reason": "独立商品摄影，无生活场景",
+        "objects": [],
+        "marker_ids": []
+      },
+      "historical_task": "HX57_GLOBAL_VISUAL_R01_TECH",
+      "historical_run": null,
+      "qa_expected": {
+        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/visual_QA_expected.json",
+        "plan_state": "待确认",
+        "generation_authorized": false,
+        "formal_release": false
+      }
+    }
+  ],
+  "R03": {
+    "status": "INTERFACE_UNRESOLVED",
+    "evidence": "EVIDENCE_MISSING",
+    "real_signature": null
+  },
+  "generation_run": false,
+  "historical_tests_rerun": false
+}

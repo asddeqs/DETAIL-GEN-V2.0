@@ -1,0 +1,456 @@
+{
+  "fixture_only": true,
+  "production_allowed": false,
+  "network_allowed": false,
+  "contract_status": "CANDIDATE_BUSINESS_CONTRACT_NOT_SCHEMA",
+  "batch_id": "SYNTH-BATCH-G02",
+  "tasks": [
+    {
+      "identity": {
+        "product_id": "SYNTH-PRODUCT-G02",
+        "task_id": "SYNTH-CAR-TASK-01-REV01",
+        "run_id": "SYNTH-CAR-RUN-01-A01",
+        "module": "CAROUSEL",
+        "slot": "CAR-01",
+        "sku_id": null
+      },
+      "inputs": {
+        "carousel_id": "CAR-01",
+        "template_identity": {
+          "ref": "synthetic:template:CAR-01:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "82455d28638ed7de0af87e763094485c73910c241817d50bf12ff7a2e261bdfc",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-01"
+        },
+        "template_sha256": "82455d28638ed7de0af87e763094485c73910c241817d50bf12ff7a2e261bdfc",
+        "prompt_ref": {
+          "ref": "synthetic:prompt:CAR-01:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "7de68d63e282f5ad9920b1c4462423eb658b3139062c37069f56919d492b7b05",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-01"
+        },
+        "asset_refs": [
+          {
+            "ref": "synthetic:asset:CAR-01:v1",
+            "version": "SYNTHETIC-v1",
+            "sha256": "dc62755e6f2ad817bcb8a62259621c5225c1961e947f56b68c2b2f1aa1d80d07",
+            "product_id": "SYNTH-PRODUCT-G02",
+            "carousel_id": "CAR-01",
+            "role": "synthetic_product_reference",
+            "permission_ref": "synthetic:permission:offline-only",
+            "lineage": "SYNTHETIC_NOT_MAIN_OUTPUT"
+          }
+        ],
+        "scene_identity": {
+          "ref": "synthetic:scene:CAR-01:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "ba89973ed3ac35a1687a3d8e5eed58361af2a2471efdd2a326a4b631df282633",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-01"
+        },
+        "composition_identity": {
+          "ref": "synthetic:composition:CAR-01:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "a00d9ddc200132c3c0e3e56df2b874c96dcef24ce2ce88990d2d3c2a046ca98b",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-01"
+        },
+        "output_identity": {
+          "output_id": "SYNTH-OUTPUT-CAR-01-A01",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "task_id": "SYNTH-CAR-TASK-01-REV01",
+          "run_id": "SYNTH-CAR-RUN-01-A01",
+          "carousel_id": "CAR-01",
+          "artifact_ref": "synthetic:output:CAR-01:A01",
+          "sha256": "436db32f340c88e4864826e7f4665628701597a5bd97713568533b353878644d"
+        },
+        "expected_order": 1,
+        "QA": {
+          "qa_id": "SYNTH-QA-CAR-01-A01",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "task_id": "SYNTH-CAR-TASK-01-REV01",
+          "run_id": "SYNTH-CAR-RUN-01-A01",
+          "carousel_id": "CAR-01",
+          "output_id": "SYNTH-OUTPUT-CAR-01-A01",
+          "output_sha256": "436db32f340c88e4864826e7f4665628701597a5bd97713568533b353878644d",
+          "criteria": {
+            "ref": "synthetic:qa-criteria:CAR-01:v1",
+            "version": "SYNTHETIC-v1",
+            "sha256": "59d37ee919392c471abfc2b1c6989f9774e40992d37c84b728c9626ab2ed3469",
+            "product_id": "SYNTH-PRODUCT-G02",
+            "carousel_id": "CAR-01"
+          },
+          "status": "NOT_REVIEWED"
+        }
+      }
+    },
+    {
+      "identity": {
+        "product_id": "SYNTH-PRODUCT-G02",
+        "task_id": "SYNTH-CAR-TASK-02-REV01",
+        "run_id": "SYNTH-CAR-RUN-02-A01",
+        "module": "CAROUSEL",
+        "slot": "CAR-02",
+        "sku_id": null
+      },
+      "inputs": {
+        "carousel_id": "CAR-02",
+        "template_identity": {
+          "ref": "synthetic:template:CAR-02:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "141552c94b1cbb88cb37cc31e6a6d1c02c0fc2d2f6a825409c48f9bc55f647cc",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-02"
+        },
+        "template_sha256": "141552c94b1cbb88cb37cc31e6a6d1c02c0fc2d2f6a825409c48f9bc55f647cc",
+        "prompt_ref": {
+          "ref": "synthetic:prompt:CAR-02:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "0ea06fdd05935d1566d7167eeb26eb0c35c0a30c9eea51db1c964e02332ddac5",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-02"
+        },
+        "asset_refs": [
+          {
+            "ref": "synthetic:asset:CAR-02:v1",
+            "version": "SYNTHETIC-v1",
+            "sha256": "c0910e081dac80d27340e2c3c1324ce28272ebb418adbf955d1ec1ea9f3f4095",
+            "product_id": "SYNTH-PRODUCT-G02",
+            "carousel_id": "CAR-02",
+            "role": "synthetic_product_reference",
+            "permission_ref": "synthetic:permission:offline-only",
+            "lineage": "SYNTHETIC_NOT_MAIN_OUTPUT"
+          }
+        ],
+        "scene_identity": {
+          "ref": "synthetic:scene:CAR-02:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "846b79254c362e0c9e5230889bb81541c598bacbb0d5ace23f710d4e60037e19",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-02"
+        },
+        "composition_identity": {
+          "ref": "synthetic:composition:CAR-02:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "a0d34c575120d52236046a358a36a90fbf9257f0af6f4c560345167e9eadc7f2",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-02"
+        },
+        "output_identity": {
+          "output_id": "SYNTH-OUTPUT-CAR-02-A01",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "task_id": "SYNTH-CAR-TASK-02-REV01",
+          "run_id": "SYNTH-CAR-RUN-02-A01",
+          "carousel_id": "CAR-02",
+          "artifact_ref": "synthetic:output:CAR-02:A01",
+          "sha256": "9a258539613d70ad1f5af33db0add8e866b239f54bde03e00c13325c673e3236"
+        },
+        "expected_order": 2,
+        "QA": {
+          "qa_id": "SYNTH-QA-CAR-02-A01",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "task_id": "SYNTH-CAR-TASK-02-REV01",
+          "run_id": "SYNTH-CAR-RUN-02-A01",
+          "carousel_id": "CAR-02",
+          "output_id": "SYNTH-OUTPUT-CAR-02-A01",
+          "output_sha256": "9a258539613d70ad1f5af33db0add8e866b239f54bde03e00c13325c673e3236",
+          "criteria": {
+            "ref": "synthetic:qa-criteria:CAR-02:v1",
+            "version": "SYNTHETIC-v1",
+            "sha256": "4045d01ca726db930a4accf256864051458fa90344bf8c9dc85cb79f3cd08595",
+            "product_id": "SYNTH-PRODUCT-G02",
+            "carousel_id": "CAR-02"
+          },
+          "status": "NOT_REVIEWED"
+        }
+      }
+    },
+    {
+      "identity": {
+        "product_id": "SYNTH-PRODUCT-G02",
+        "task_id": "SYNTH-CAR-TASK-03-REV01",
+        "run_id": "SYNTH-CAR-RUN-03-A01",
+        "module": "CAROUSEL",
+        "slot": "CAR-03",
+        "sku_id": null
+      },
+      "inputs": {
+        "carousel_id": "CAR-03",
+        "template_identity": {
+          "ref": "synthetic:template:CAR-03:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "6f498196f204dd77e96f97922f959b45c5b90c5d454f5e2bb6bb65ca87b1ff29",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-03"
+        },
+        "template_sha256": "6f498196f204dd77e96f97922f959b45c5b90c5d454f5e2bb6bb65ca87b1ff29",
+        "prompt_ref": {
+          "ref": "synthetic:prompt:CAR-03:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "921066dae38ff86cff2c6efaa7961f39525fef432bf49ad0144000a064fd439a",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-03"
+        },
+        "asset_refs": [
+          {
+            "ref": "synthetic:asset:CAR-03:v1",
+            "version": "SYNTHETIC-v1",
+            "sha256": "0156bb1fa95ef2bc9623fe403120213c36ee87736728c07649879d49a0640aa3",
+            "product_id": "SYNTH-PRODUCT-G02",
+            "carousel_id": "CAR-03",
+            "role": "synthetic_product_reference",
+            "permission_ref": "synthetic:permission:offline-only",
+            "lineage": "SYNTHETIC_NOT_MAIN_OUTPUT"
+          }
+        ],
+        "scene_identity": {
+          "ref": "synthetic:scene:CAR-03:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "4356d1e112f913789214e84b19ee56329c13eb1ad6c5771c62a01ca124425244",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-03"
+        },
+        "composition_identity": {
+          "ref": "synthetic:composition:CAR-03:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "e53ae712cddbc60652707d622b7004afbfbad72d7f257d679578c09f5b5a0503",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-03"
+        },
+        "output_identity": {
+          "output_id": "SYNTH-OUTPUT-CAR-03-A01",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "task_id": "SYNTH-CAR-TASK-03-REV01",
+          "run_id": "SYNTH-CAR-RUN-03-A01",
+          "carousel_id": "CAR-03",
+          "artifact_ref": "synthetic:output:CAR-03:A01",
+          "sha256": "29fbd9b138a9a1f27d5fb45c32d3090dfe738b1ff1d95bc44ee7d8b99d2b3a6c"
+        },
+        "expected_order": 3,
+        "QA": {
+          "qa_id": "SYNTH-QA-CAR-03-A01",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "task_id": "SYNTH-CAR-TASK-03-REV01",
+          "run_id": "SYNTH-CAR-RUN-03-A01",
+          "carousel_id": "CAR-03",
+          "output_id": "SYNTH-OUTPUT-CAR-03-A01",
+          "output_sha256": "29fbd9b138a9a1f27d5fb45c32d3090dfe738b1ff1d95bc44ee7d8b99d2b3a6c",
+          "criteria": {
+            "ref": "synthetic:qa-criteria:CAR-03:v1",
+            "version": "SYNTHETIC-v1",
+            "sha256": "7ad3eb85e0f25264777d450f0e650127cff6029235f973776f2a799c2eebb8a7",
+            "product_id": "SYNTH-PRODUCT-G02",
+            "carousel_id": "CAR-03"
+          },
+          "status": "NOT_REVIEWED"
+        }
+      }
+    },
+    {
+      "identity": {
+        "product_id": "SYNTH-PRODUCT-G02",
+        "task_id": "SYNTH-CAR-TASK-04-REV01",
+        "run_id": "SYNTH-CAR-RUN-04-A01",
+        "module": "CAROUSEL",
+        "slot": "CAR-04",
+        "sku_id": null
+      },
+      "inputs": {
+        "carousel_id": "CAR-04",
+        "template_identity": {
+          "ref": "synthetic:template:CAR-04:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "74c339e76454751f0022962f5f4bd4df137758fb4e479e4443f283a5e55e3542",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-04"
+        },
+        "template_sha256": "74c339e76454751f0022962f5f4bd4df137758fb4e479e4443f283a5e55e3542",
+        "prompt_ref": {
+          "ref": "synthetic:prompt:CAR-04:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "72126831c515922ac6cc3de58eb4d7e9ec27e83448242e779e1334ec1e5da237",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-04"
+        },
+        "asset_refs": [
+          {
+            "ref": "synthetic:asset:CAR-04:v1",
+            "version": "SYNTHETIC-v1",
+            "sha256": "3073ea71519cf22fa3e61b28cd3ef4662407c90d8e0c87f7cb2b10e05d14d138",
+            "product_id": "SYNTH-PRODUCT-G02",
+            "carousel_id": "CAR-04",
+            "role": "synthetic_product_reference",
+            "permission_ref": "synthetic:permission:offline-only",
+            "lineage": "SYNTHETIC_NOT_MAIN_OUTPUT"
+          }
+        ],
+        "scene_identity": {
+          "ref": "synthetic:scene:CAR-04:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "21e149957fa4da4cfc7ac9e907da21fe5b9da9a0cc0a2a8b62c4e6b6fef3dee8",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-04"
+        },
+        "composition_identity": {
+          "ref": "synthetic:composition:CAR-04:v1",
+          "version": "SYNTHETIC-v1",
+          "sha256": "62c503b8626d2c340d7afd105a6e0fa3e07d7f746e5a8c8aa3ca760003c50d7c",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "carousel_id": "CAR-04"
+        },
+        "output_identity": {
+          "output_id": "SYNTH-OUTPUT-CAR-04-A01",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "task_id": "SYNTH-CAR-TASK-04-REV01",
+          "run_id": "SYNTH-CAR-RUN-04-A01",
+          "carousel_id": "CAR-04",
+          "artifact_ref": "synthetic:output:CAR-04:A01",
+          "sha256": "1a8ae09d42b4f10c0b389b6ae583fc5138ba6824cddf32be67f56eb8d7e0dff8"
+        },
+        "expected_order": 4,
+        "QA": {
+          "qa_id": "SYNTH-QA-CAR-04-A01",
+          "product_id": "SYNTH-PRODUCT-G02",
+          "task_id": "SYNTH-CAR-TASK-04-REV01",
+          "run_id": "SYNTH-CAR-RUN-04-A01",
+          "carousel_id": "CAR-04",
+          "output_id": "SYNTH-OUTPUT-CAR-04-A01",
+          "output_sha256": "1a8ae09d42b4f10c0b389b6ae583fc5138ba6824cddf32be67f56eb8d7e0dff8",
+          "criteria": {
+            "ref": "synthetic:qa-criteria:CAR-04:v1",
+            "version": "SYNTHETIC-v1",
+            "sha256": "55b82194b9ac29dde9479004a14d35b4a4c924ee9cf523b94c46832306a00699",
+            "product_id": "SYNTH-PRODUCT-G02",
+            "carousel_id": "CAR-04"
+          },
+          "status": "NOT_REVIEWED"
+        }
+      }
+    }
+  ],
+  "inline_records": {
+    "synthetic:template:CAR-01:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_template_CAR-01",
+      "sha256": "82455d28638ed7de0af87e763094485c73910c241817d50bf12ff7a2e261bdfc",
+      "synthetic": true
+    },
+    "synthetic:asset:CAR-01:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_asset_CAR-01",
+      "sha256": "dc62755e6f2ad817bcb8a62259621c5225c1961e947f56b68c2b2f1aa1d80d07",
+      "synthetic": true
+    },
+    "synthetic:qa-criteria:CAR-01:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_qa-criteria_CAR-01",
+      "sha256": "59d37ee919392c471abfc2b1c6989f9774e40992d37c84b728c9626ab2ed3469",
+      "synthetic": true
+    },
+    "synthetic:prompt:CAR-01:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_prompt_CAR-01",
+      "sha256": "7de68d63e282f5ad9920b1c4462423eb658b3139062c37069f56919d492b7b05",
+      "synthetic": true
+    },
+    "synthetic:scene:CAR-01:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_scene_CAR-01",
+      "sha256": "ba89973ed3ac35a1687a3d8e5eed58361af2a2471efdd2a326a4b631df282633",
+      "synthetic": true
+    },
+    "synthetic:composition:CAR-01:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_composition_CAR-01",
+      "sha256": "a00d9ddc200132c3c0e3e56df2b874c96dcef24ce2ce88990d2d3c2a046ca98b",
+      "synthetic": true
+    },
+    "synthetic:template:CAR-02:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_template_CAR-02",
+      "sha256": "141552c94b1cbb88cb37cc31e6a6d1c02c0fc2d2f6a825409c48f9bc55f647cc",
+      "synthetic": true
+    },
+    "synthetic:asset:CAR-02:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_asset_CAR-02",
+      "sha256": "c0910e081dac80d27340e2c3c1324ce28272ebb418adbf955d1ec1ea9f3f4095",
+      "synthetic": true
+    },
+    "synthetic:qa-criteria:CAR-02:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_qa-criteria_CAR-02",
+      "sha256": "4045d01ca726db930a4accf256864051458fa90344bf8c9dc85cb79f3cd08595",
+      "synthetic": true
+    },
+    "synthetic:prompt:CAR-02:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_prompt_CAR-02",
+      "sha256": "0ea06fdd05935d1566d7167eeb26eb0c35c0a30c9eea51db1c964e02332ddac5",
+      "synthetic": true
+    },
+    "synthetic:scene:CAR-02:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_scene_CAR-02",
+      "sha256": "846b79254c362e0c9e5230889bb81541c598bacbb0d5ace23f710d4e60037e19",
+      "synthetic": true
+    },
+    "synthetic:composition:CAR-02:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_composition_CAR-02",
+      "sha256": "a0d34c575120d52236046a358a36a90fbf9257f0af6f4c560345167e9eadc7f2",
+      "synthetic": true
+    },
+    "synthetic:template:CAR-03:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_template_CAR-03",
+      "sha256": "6f498196f204dd77e96f97922f959b45c5b90c5d454f5e2bb6bb65ca87b1ff29",
+      "synthetic": true
+    },
+    "synthetic:asset:CAR-03:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_asset_CAR-03",
+      "sha256": "0156bb1fa95ef2bc9623fe403120213c36ee87736728c07649879d49a0640aa3",
+      "synthetic": true
+    },
+    "synthetic:qa-criteria:CAR-03:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_qa-criteria_CAR-03",
+      "sha256": "7ad3eb85e0f25264777d450f0e650127cff6029235f973776f2a799c2eebb8a7",
+      "synthetic": true
+    },
+    "synthetic:prompt:CAR-03:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_prompt_CAR-03",
+      "sha256": "921066dae38ff86cff2c6efaa7961f39525fef432bf49ad0144000a064fd439a",
+      "synthetic": true
+    },
+    "synthetic:scene:CAR-03:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_scene_CAR-03",
+      "sha256": "4356d1e112f913789214e84b19ee56329c13eb1ad6c5771c62a01ca124425244",
+      "synthetic": true
+    },
+    "synthetic:composition:CAR-03:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_composition_CAR-03",
+      "sha256": "e53ae712cddbc60652707d622b7004afbfbad72d7f257d679578c09f5b5a0503",
+      "synthetic": true
+    },
+    "synthetic:template:CAR-04:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_template_CAR-04",
+      "sha256": "74c339e76454751f0022962f5f4bd4df137758fb4e479e4443f283a5e55e3542",
+      "synthetic": true
+    },
+    "synthetic:asset:CAR-04:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_asset_CAR-04",
+      "sha256": "3073ea71519cf22fa3e61b28cd3ef4662407c90d8e0c87f7cb2b10e05d14d138",
+      "synthetic": true
+    },
+    "synthetic:qa-criteria:CAR-04:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_qa-criteria_CAR-04",
+      "sha256": "55b82194b9ac29dde9479004a14d35b4a4c924ee9cf523b94c46832306a00699",
+      "synthetic": true
+    },
+    "synthetic:prompt:CAR-04:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_prompt_CAR-04",
+      "sha256": "72126831c515922ac6cc3de58eb4d7e9ec27e83448242e779e1334ec1e5da237",
+      "synthetic": true
+    },
+    "synthetic:scene:CAR-04:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_scene_CAR-04",
+      "sha256": "21e149957fa4da4cfc7ac9e907da21fe5b9da9a0cc0a2a8b62c4e6b6fef3dee8",
+      "synthetic": true
+    },
+    "synthetic:composition:CAR-04:v1": {
+      "payload_utf8": "OFFLINE_SENTINEL_composition_CAR-04",
+      "sha256": "62c503b8626d2c340d7afd105a6e0fa3e07d7f746e5a8c8aa3ca760003c50d7c",
+      "synthetic": true
+    }
+  },
+  "note": "Sentinel strings are not images, SVGs or generation prompts. Actual frozen SHA must be computed by the real freeze_candidate in a future authorized component test. Actual output/QA receipts are external to frozen inputs; bind their frozen_sha256 to that computed value, avoiding circular hashes."
+}
