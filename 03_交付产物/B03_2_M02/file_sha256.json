@@ -1,7 +1,7 @@
 {
   "02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py": {
-    "sha256": "a9761b930a71d214c63dbb7419f16acc7b052a3dccf2257d3e6e60a986c5a8dc",
-    "bytes": 13035
+    "sha256": "1a4d81a5688d7a9806b51c398fe35e97b21f34059bc8bb365f42fc12bc15fe6a",
+    "bytes": 13032
   },
   "02_代码骨架/tools/b032_prepare.py": {
     "sha256": "e707092b13f38516b0426658c52ae4cd96de06a37256df50ffc1d2e4530a2586",
@@ -16,8 +16,8 @@
     "bytes": 7093
   },
   "03_交付产物/B03_2_M02/DETAIL-GEN_V2.0_M02真实TMT商品任务合同与三图位接入报告_B03.2.md": {
-    "sha256": "9fc750814e424d9ad88d55bee39db235e39e7ce11975c5558724f0e8942b607e",
-    "bytes": 14184
+    "sha256": "16c8952b206e371a53bcd576b8e525e35b44fab7b48e46e60b2c7f0cc29ebd77",
+    "bytes": 14432
   },
   "03_交付产物/B03_2_M02/M02_REAL_TASK_READ_ONLY_CONTRACT_R01_CANDIDATE.md": {
     "sha256": "cde106173a58be1718ecad4f65d2fc08866b0ea4d342b8680736e20ef51f2684",
@@ -84,7 +84,11 @@
     "bytes": 13197
   },
   "03_交付产物/B03_2_M02/review.json": {
-    "sha256": "7cb12cb06462c4ac6a2651236ba719c421602e79368a3e0a3b9f6ca24d644903",
-    "bytes": 1292
+    "sha256": "0a30963d46101a76a716a33dfd0d7971da0f753c295f792d0464030fde568e5a",
+    "bytes": 1431
+  },
+  "03_交付产物/B03_2_M02/readonly_plan_final.audit.json": {
+    "sha256": "ae4fd8fc5442fc6c9b537447df555500fb049cbf22198d24211fa8cb098e57a0",
+    "bytes": 11254
   }
 }

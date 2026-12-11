@@ -11,7 +11,7 @@
 |---|---|---|
 | 真实商品合同是否建立 | 已建立独立技术合同候选，含封闭Schema；未标记为正式原生或通用生产合同 | M02_REAL_TASK_READ_ONLY_CONTRACT_R01_CANDIDATE.md及.schema.json |
 | 四图用途是否完整绑定 | 四图目录、SHA、职责与既有固定测试许可已完整绑定；不等于每个R06图位都消费四图，也未扩大许可 | data/binding.json fixed_reference_catalog |
-| 三图位精确几何 | 三个image_box/clip均与所选R06原SVG精确相等，通过只读检查；没有容差 | 三个data/projection_scene-photo-*.json、readonly_plan_release.audit.json |
+| 三图位精确几何 | 三个image_box/clip均与所选R06原SVG精确相等，通过只读检查；没有容差 | 三个data/projection_scene-photo-*.json、readonly_plan_final.audit.json |
 | PRD来源是否明确 | 五个候选字段已明确JSON来源、pointer及拟消费阶段；真实PRE/POST的PRD适用性仍UNVERIFIED，不签N/A | data/prd_lineage.json |
 | 18项审核 | 18项独立待办全部建立；真实审核完成0/18，批准0/18；没有自动PASS | data/review_todos.json |
 | 只读计划条件 | 已实际构建并验证独立RealCandidatePlanR01 | 状态READ_ONLY_VALIDATED_EXECUTION_BLOCKED |
@@ -99,7 +99,7 @@ R06画布1124×1944；B02.3空白R04画布1124×1974。所谓坐标冲突实际�
 
 ## 7. 实际只读计划、验证与失效机制
 
-最终审计见 [readonly_plan_release.audit.json](readonly_plan_release.audit.json)。商品/SKU、五字段来源、四图职责/原SHA、15项历史引用、三图位精确几何已实际核验。
+最终审计见 [readonly_plan_final.audit.json](readonly_plan_final.audit.json)。商品/SKU、五字段来源、四图职责/原SHA、15项历史引用、三图位精确几何已实际核验。
 
 状态是READ_ONLY_VALIDATED_EXECUTION_BLOCKED。它与原生完整合同通过、原RuntimeProfile接受、真实PRE/POST可执行、生产授权是不同状态；本批没有声称原RuntimeProfile/TaskPlan已支持REAL_TASK。
 
@@ -131,3 +131,5 @@ R06画布1124×1944；B02.3空白R04画布1124×1974。所谓坐标冲突实际�
 之后才考虑独立只读Profile/TaskPlan适配及新范围的验证回执：既有只读候选可供输入研究，但不得改成MOCK逃过限制。标准：新原生任务绑定与独立合同实际验证通过；回执绑定当前全部输入/源码/模板并可失效；全部执行阻断有真实解决依据。
 
 真实图片、六项审核及真实执行需要后续单独授权和验收。当前可以继续进行真实任务只读计划研究与合同完善；不能进入真实模型、原生PRE/POST或正式生产。本批按候选只读开发目标完成，生产权限继续NOT_AUTHORIZED。
+
+交付前另提交一条仅清除新增验证器空行末空格的维护记录，保留首提交历史；规则/Schema/候选数据不变，并按新源码SHA实际重建最终只读审计。此前release审计保留作前一源码字节版本证据。

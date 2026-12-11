@@ -99,7 +99,7 @@ class CandidateSession:
   need(tuple(p['photo_id'] for p in t['photos'])==PHOTOS and tuple(p['photo_id'] for p in ps)==PHOTOS,'PHOTO_ORDER_MISMATCH')
   for i,(photo,projection,old) in enumerate(zip(t['photos'],ps,history,strict=True),1):
    need(photo['sequence']==i and photo['photo_id']==old['photo_id'],'PHOTO_SEQUENCE_MISMATCH')
-   
+
    for key,sid in [('history_input',old['latest_observed_source_id']),('history_review',old['historical_review_source_id'])]:
     row=next(r for r in index if r['source_id']==sid);need(photo[key]==dict(root='B031_ORIGINAL',path=row['archive_alias']+'/'+row['member'],sha256=row['actual_sha256']),'HISTORICAL_SOURCE_IDENTITY_MISMATCH')
    inp=read(original(photo['history_input']));rev=read(original(photo['history_review']))

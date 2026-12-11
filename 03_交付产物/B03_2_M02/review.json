@@ -20,7 +20,8 @@
     "Each historical reference has no new execution permission",
     "Pinned Schema and B03.1 indexes prevent caller-defined trust",
     "Source paths are root-scoped and traversal rejected",
-    "No raw templates/photos/config/logs staged; new LF files only"
+    "No raw templates/photos/config/logs staged; new LF files only",
+    "Removed one whitespace-only line reported before push; preserved first commit; rebuilt final audit against new validator source SHA"
   ],
   "limitations": [
     "Candidate contract only, not native production Schema",
