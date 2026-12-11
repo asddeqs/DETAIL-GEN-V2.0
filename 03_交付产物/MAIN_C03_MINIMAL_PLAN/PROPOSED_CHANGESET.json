@@ -1,0 +1,49 @@
+{
+  "status": "PROPOSED_AWAITING_OWNER_CONFIRMATION",
+  "implementation_path_count": 4,
+  "files": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py",
+      "operation": "NEW",
+      "reason": "从R06原始renderer派生的唯一引擎改动；保留Playwright/资源/字体/稳定帧/截图；仅替换版本绑定、进程观测和清理边界"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_c03.py",
+      "operation": "NEW",
+      "reason": "唯一运行入口：复用身份/校验/状态门禁/原生Job，单次worker参数转接及结果回读；不新增Contract或Bridge文件"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_c03.py",
+      "operation": "NEW",
+      "reason": "只覆盖C03改动和必要保障，Normal/-O；不重跑C02的观测服务性能或全部历史测试"
+    },
+    {
+      "path": ".gitattributes",
+      "operation": "SCOPED_APPEND",
+      "reason": "只为以上三个新文件增加字节保护，不调整旧规则或其他目录"
+    }
+  ],
+  "not_created": [
+    "C03 runtime code",
+    "new RunStateStore/database",
+    "new scheduler",
+    "Process Observer",
+    "extra IPC service",
+    "new Contract class/file",
+    "new Bridge class/file",
+    "compatibility_manifest.json",
+    "profile.json"
+  ],
+  "runtime_source_assembly": "Seven original files copied byte-for-byte from the approved R06 source plus one C03 renderer into one isolated eight-file root; verify each SHA; no original source overwrite or mixed sys.path imports",
+  "original_source_files_unchanged": [
+    "api.py",
+    "functions.py",
+    "modules/template_io.py",
+    "modules/image_fill.py",
+    "modules/text_fill.py",
+    "modules/composition.py",
+    "modules/png_output.py"
+  ],
+  "profile": "Use existing RenderProfile type and 36-field shape; no new profile file/defaults; three C03 version-binding literal differences require owner approval; originals/C01/C02 frozen",
+  "safety_scope_change": "C03 will not provide process command-line sandbox inspection; preserve chromium_sandbox=True and external owned-Job cleanup. Do not claim C01/C02 full assurance equivalence."
+}
