@@ -1,0 +1,207 @@
+{
+  "request_id": "MCS-P01-R08-F-AUTH-REQUEST-R01",
+  "status": "NOT_AUTHORIZED",
+  "recorded_at": "2026-12-11T14:54:32.290177+08:00",
+  "candidate_commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+  "review_commit": "b07e437bcb88ece8ff596c2db3f11da28625cb0c",
+  "review_result_sha256": "8a32315ddb1fba2dcb95d5ee2ed4ed1a2c4c413bbe6522b699c232287e94b701",
+  "review_decision": "REVIEW_PASS",
+  "manifest_ref": "commit:ce0596c2f0b8c3b38b48e2d145a7d412afe8825e:02_代码骨架/engines/main_gen_edge61_c01/compatibility_manifest.json",
+  "manifest_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+  "candidate_sources": [
+    {
+      "ref": "commit:ce0596c2f0b8c3b38b48e2d145a7d412afe8825e:02_代码骨架/engines/main_gen_edge61_c01/api.py",
+      "sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee"
+    },
+    {
+      "ref": "commit:ce0596c2f0b8c3b38b48e2d145a7d412afe8825e:02_代码骨架/engines/main_gen_edge61_c01/functions.py",
+      "sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30"
+    },
+    {
+      "ref": "commit:ce0596c2f0b8c3b38b48e2d145a7d412afe8825e:02_代码骨架/engines/main_gen_edge61_c01/modules/template_io.py",
+      "sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba"
+    },
+    {
+      "ref": "commit:ce0596c2f0b8c3b38b48e2d145a7d412afe8825e:02_代码骨架/engines/main_gen_edge61_c01/modules/image_fill.py",
+      "sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b"
+    },
+    {
+      "ref": "commit:ce0596c2f0b8c3b38b48e2d145a7d412afe8825e:02_代码骨架/engines/main_gen_edge61_c01/modules/text_fill.py",
+      "sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309"
+    },
+    {
+      "ref": "commit:ce0596c2f0b8c3b38b48e2d145a7d412afe8825e:02_代码骨架/engines/main_gen_edge61_c01/modules/composition.py",
+      "sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57"
+    },
+    {
+      "ref": "commit:ce0596c2f0b8c3b38b48e2d145a7d412afe8825e:02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py",
+      "sha256": "a319c174bcbd72819c40d2de61c15a1ab26d762b1dc62e04294db70b1d38ca5f"
+    },
+    {
+      "ref": "commit:ce0596c2f0b8c3b38b48e2d145a7d412afe8825e:02_代码骨架/engines/main_gen_edge61_c01/modules/png_output.py",
+      "sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d"
+    }
+  ],
+  "adapter_pins": {
+    "main_edge61_contract.py": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+    "main_edge61_bridge.py": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+    "main_edge61_supervisor.py": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+    "main_edge61_state.py": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389"
+  },
+  "profile_sha256": "9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2",
+  "profile_canonical_sha256": "842e13d9f05aabd57c4acb9f95d2a23a6803645de85af44c3662961f4cf61cf7",
+  "profile_field_count": 36,
+  "edge_expected_sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+  "edge_observed_file_sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+  "edge_expected_version": "158.0.4370.61",
+  "edge_static_observation": {
+    "subject": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "signature": "Valid",
+    "file_version": "158.0.4370.61"
+  },
+  "edge_preparation_status": "STATIC_FILE_IDENTITY_MATCH",
+  "edge_actual_running_version": "NOT_OBSERVED_NO_BROWSER_LAUNCH",
+  "environment": {
+    "python": "3.14.7",
+    "pillow": "12.3.0",
+    "freetype": "2.14.3",
+    "raqm": false,
+    "playwright": "1.65.3",
+    "greenlet": "3.5.6"
+  },
+  "driver_dependency_probe": {
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "playwright_version": "1.65.3",
+    "playwright_requires_dist": [
+      "greenlet<4.0.0,>=3.1.1"
+    ],
+    "greenlet_requires_dist": [
+      "Sphinx; extra == \"docs\"",
+      "furo; extra == \"docs\"",
+      "objgraph; extra == \"test\"",
+      "psutil; extra == \"test\"",
+      "setuptools; extra == \"test\""
+    ],
+    "pyee_module_found": false,
+    "browser_launched": false,
+    "async_api_import": "PASS"
+  },
+  "pyee_observed": {
+    "installed": false,
+    "version": null,
+    "required_by_installed_playwright_metadata": false,
+    "reason": "Pinned Playwright Requires-Dist lists greenlet only; async_api import passed without a browser."
+  },
+  "python_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "dependency_lock_ref": "MCS_P01_R07/candidate_requirements.lock",
+  "dependency_lock_sha256": "18afcafa72c1124e457c81b567db1cb9437367722dbdf3c48c526c9254c3daf1",
+  "dependency_lock_status": "R07_CANDIDATE_LOCK_NOT_ORIGINAL_LOCK",
+  "identity": {
+    "product_id": "HX57",
+    "task_id": "MCS-P01-R08-F-MAIN01-TECH-R01",
+    "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+    "module": "MAIN",
+    "slot": "MAIN-01",
+    "sku_id": null
+  },
+  "technical_approval_ref": "MCS_P01_R07/负责人技术联调批准记录_R07.json",
+  "technical_approval_sha256": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4",
+  "material_scope": "REQUESTED_REUSE_OF_APPROVED_R07_TECH_ASSETS_ONLY_NOT_PRODUCTION",
+  "photo_source_ref": "08_迁移包_R01.zip!/assets/MAIN_V1/product_tasks/HX57/output/MAIN-01/HX57_MAIN-01_photo_test_R01.png",
+  "photo_sha256": "e226abf2635e963cd15bba0605d83baa61e207c9395c88c9e87e5f673b157a6f",
+  "assets": [
+    {
+      "ref": "R07_APPROVED_MAIN01_TEMPLATE",
+      "version": "G1-03-R01",
+      "sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488"
+    },
+    {
+      "ref": "R06_FONT_LICENSED/HarmonyOS_Sans_SC_Regular.ttf",
+      "sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1"
+    },
+    {
+      "ref": "R06_FONT_LICENSED/HarmonyOS_Sans_SC_Bold.ttf",
+      "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+    },
+    {
+      "ref": "R06_FONT_LICENSED/LICENSE.txt",
+      "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+    }
+  ],
+  "texts": [
+    {
+      "identity": {
+        "logical_root": "MAIN_PROJECT_ROOT",
+        "relative_path": "templates/main/MAIN-01.svg",
+        "template_version": "G1-03-R01",
+        "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+        "object_id": "mg-main-01-category"
+      },
+      "text": "技术验证"
+    },
+    {
+      "identity": {
+        "logical_root": "MAIN_PROJECT_ROOT",
+        "relative_path": "templates/main/MAIN-01.svg",
+        "template_version": "G1-03-R01",
+        "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+        "object_id": "mg-main-01-headline"
+      },
+      "text": "主图渲染验证"
+    },
+    {
+      "identity": {
+        "logical_root": "MAIN_PROJECT_ROOT",
+        "relative_path": "templates/main/MAIN-01.svg",
+        "template_version": "G1-03-R01",
+        "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+        "object_id": "mg-main-01-subline"
+      },
+      "text": "仅用于后处理联调"
+    }
+  ],
+  "photo_identity": {
+    "logical_root": "MAIN_PROJECT_ROOT",
+    "relative_path": "templates/main/MAIN-01.svg",
+    "template_version": "G1-03-R01",
+    "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+    "object_id": "mg-main-01-photo"
+  },
+  "pipeline_config_sha256": "e2d5fbaf3e7afb24d6a426b9ddaaa7b3eb92348f21d2b652d66aeae94961667e",
+  "private_request_file_sha256": "97391ac3211842884b3b810b9067d7fba5d944ac36b87fd21ebabd5a25c02672",
+  "request_payload_sha256": "c72339b050a83dc8ba57d4d8d440fe1feedb6d113eb35e3e97dcfd4df218ddc8",
+  "output_root_ref": "F_LOCAL_OUTPUT_ROOT",
+  "output_filename": "MCS_P01_R08_F_MAIN01_TECH_R01.png",
+  "output_size": [
+    800,
+    800
+  ],
+  "state_store_id": "MAIN-C01-R08F-TECH-R01",
+  "state_anchor_ref": "F_LOCAL_ENROLLMENT_ANCHOR",
+  "state_anchor_sha256": "65eed6e4e4efd61a2643fef8de1cfcb26dacec1795afe572d1df3f40eae0ad32",
+  "state_registration": "EMPTY_CANDIDATE_ONLY_NOT_EXECUTION",
+  "state_counts": {
+    "runs": 0,
+    "events": 0
+  },
+  "state_acl": "RUNNER_ACCOUNT_SYSTEM_ADMINISTRATORS_ONLY_VERIFIED_CANDIDATE_PENDING_OWNER_ACCEPTANCE",
+  "state_directory_and_reconciler_owner_acceptance": "PENDING",
+  "manual_reconciliation_authority": null,
+  "grant_expires_at": null,
+  "proposed_grant_duration_seconds": 1800,
+  "worker_timeout_seconds": 90,
+  "cleanup_timeout_seconds": 5,
+  "maximum_real_engine_attempts": 1,
+  "maximum_png_outputs": 1,
+  "automatic_retry": false,
+  "admission_record_status": "MISSING_APPROVED_FOR_TECHNICAL_INTEGRATION",
+  "owner_runtime_grant": "NOT_RECEIVED",
+  "no_browser_engine_worker_or_png_executed": true,
+  "results": {
+    "EDGE_COMPATIBILITY": "UNDETERMINED",
+    "CANDIDATE_INTEGRATION_PASS": "NOT_EXECUTED",
+    "PROCESS_CLEANUP_PASS": "NOT_EXECUTED",
+    "OUTPUT_INTEGRITY_PASS": "NOT_EXECUTED",
+    "P01_FINAL": "BLOCKED"
+  }
+}

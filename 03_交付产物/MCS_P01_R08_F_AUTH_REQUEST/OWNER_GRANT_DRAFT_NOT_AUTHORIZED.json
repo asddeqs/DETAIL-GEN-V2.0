@@ -1,0 +1,40 @@
+{
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "stage": "AUTHORIZATION_REQUEST_DRAFT",
+  "engine_id": "MAIN-GEN-EDGE61-C01",
+  "contract_id": "MAIN-EDGE61-CONTRACT-C01",
+  "manifest_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+  "identity": {
+    "product_id": "HX57",
+    "task_id": "MCS-P01-R08-F-MAIN01-TECH-R01",
+    "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+    "module": "MAIN",
+    "slot": "MAIN-01",
+    "sku_id": null
+  },
+  "allow_browser": false,
+  "allow_real_engine": false,
+  "allow_png": false,
+  "allow_production": false,
+  "independent_review": {
+    "ref": "E4_FIXED_REVIEW_RESULT",
+    "sha256": "8a32315ddb1fba2dcb95d5ee2ed4ed1a2c4c413bbe6522b699c232287e94b701",
+    "observed_decision": "REVIEW_PASS_NOT_RUNTIME_ADMISSION"
+  },
+  "state_store_id": "MAIN-C01-R08F-TECH-R01",
+  "state_anchor_sha256": "65eed6e4e4efd61a2643fef8de1cfcb26dacec1795afe572d1df3f40eae0ad32",
+  "expires_at": null,
+  "manual_reconciliation_authority": null,
+  "runtime_admission_record": null,
+  "owner_approval_ref": null,
+  "proposed_limits": {
+    "engine_attempts": 1,
+    "png_count": 1,
+    "worker_timeout_seconds": 90,
+    "cleanup_timeout_seconds": 5,
+    "proposed_grant_duration_seconds": 1800
+  },
+  "local_runtime_paths": "LOCAL_ONLY_NOT_PUBLISHED",
+  "candidate_commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+  "request_payload_sha256": "c72339b050a83dc8ba57d4d8d440fe1feedb6d113eb35e3e97dcfd4df218ddc8"
+}
