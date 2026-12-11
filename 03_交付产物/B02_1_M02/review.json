@@ -1,0 +1,20 @@
+{
+  "batch": "B02.1-M02",
+  "base": "67324e531b7840e209a8e9d3d1220c38d059a253",
+  "type": "LOCAL_SELF_REVIEW_CANDIDATE_INTERFACE_NOT_PRODUCTION_RELEASE",
+  "results": [
+    "Design R01 recorded before implementation; old RuntimeProfile/TaskPlan unchanged",
+    "Native validators actually execute; no manual result argument or trusted JSON import",
+    "Live registration, immutable digest, current source/input/context and monotonic expiry checks",
+    "Original five issues retained; three actual PASS independently satisfied in derived view; two unresolved",
+    "TEST_ONLY execution requires use-time revalidation; production fields cannot be set",
+    "B02 three-slot data and 12 evidence records reused through isolated path overlay",
+    "Negative mutations only in new isolated copies; all original B02 bytes unchanged",
+    "27 tests passed, including actual changed source/input bytes and expiry",
+    "No PRE/POST/model calls; M09/main/unrelated working changes untouched"
+  ],
+  "findings": [],
+  "scanned_files": 17,
+  "old_interfaces_changed": false,
+  "complete_native_integration_accepted": false
+}

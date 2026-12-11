@@ -10,3 +10,7 @@
 02_代码骨架/tools/b015_* text eol=lf
 03_交付产物/B01_5_M02/generated_test_only/R02/**/*.json text eol=lf
 03_交付产物/B01_5_M02/generated_test_only/R02/*.json text eol=lf
+# B02 auditor receipt identity is SHA-pinned; preserve its existing LF bytes.
+02_代码骨架/tools/b02_m02_stage1.py text eol=lf
+02_代码骨架/src/ecommerce_visual/production/detail/receipt_integration_r01.py text eol=lf
+02_代码骨架/tools/b021_receipt_trial.py text eol=lf
