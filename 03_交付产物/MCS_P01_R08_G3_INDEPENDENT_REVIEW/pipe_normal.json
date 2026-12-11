@@ -1,0 +1,42 @@
+{
+  "scope": "TEST_ONLY_COMPONENT_NATIVE_PRIVATE_PIPES_NO_JOB_NO_CIM_NO_PROCESS_NO_BROWSER_NO_ENGINE_NO_PNG",
+  "optimize": 0,
+  "cases": [
+    {
+      "case": "empty_eof",
+      "thread_exited": true,
+      "peer_closed": true,
+      "failed": null,
+      "fatal_error": null,
+      "observer_state": "READY",
+      "buffer_bytes": 0,
+      "complete_reply_ok": null,
+      "client_close_errors": [],
+      "server_close_errors": []
+    },
+    {
+      "case": "complete_frame_then_eof",
+      "thread_exited": true,
+      "peer_closed": true,
+      "failed": null,
+      "fatal_error": null,
+      "observer_state": "READY",
+      "buffer_bytes": 0,
+      "complete_reply_ok": true,
+      "client_close_errors": [],
+      "server_close_errors": []
+    },
+    {
+      "case": "truncated_frame_then_eof",
+      "thread_exited": true,
+      "peer_closed": true,
+      "failed": null,
+      "fatal_error": null,
+      "observer_state": "READY",
+      "buffer_bytes": 5,
+      "complete_reply_ok": null,
+      "client_close_errors": [],
+      "server_close_errors": []
+    }
+  ]
+}

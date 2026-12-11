@@ -1,0 +1,259 @@
+{
+  "fixed_commit_checks": {
+    "fixed_head": true,
+    "worktree_clean_before": true,
+    "exact_17_scope": true,
+    "delivery_after_hashes_match": true,
+    "implementation_worktree_equals_fixed_commit": true,
+    "c01_unchanged_since_e3": true,
+    "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+    "original_source_matches_pins": true,
+    "c01_source_matches_pins": true,
+    "c02_source_matches_pins": true,
+    "profile_field_count": 36,
+    "profile_bytes_unchanged": true,
+    "independent_functions_inverse_byte_match": true,
+    "independent_renderer_inverse_byte_match": true,
+    "protected_state_identity_adapter_blobs_unchanged": true,
+    "independent_read_only_contract_load_fixed_external_pin": true,
+    "wrong_external_manifest_pin_rejected": true,
+    "same_55_test_ids_normal_optimized": true,
+    "same_56_regression_ids_normal_optimized": true
+  },
+  "existing_evidence_files": [
+    {
+      "source": "accepted_normal_all.json",
+      "sha256": "51e1111a58cb256766dd9be3eac310f6a9c3ef7801112a9d0ed87bf13cd8c187",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 55,
+      "success": true,
+      "optimize": 0,
+      "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+      "skipped": [],
+      "failure_test_ids": [],
+      "cold_count": 20,
+      "hot_count": 21
+    },
+    {
+      "source": "accepted_optimized_all.json",
+      "sha256": "f91a4dac601c16e53205e66f64ee7562031c20c6ebea4e8a0952d60e035d47c9",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 55,
+      "success": true,
+      "optimize": 1,
+      "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+      "skipped": [],
+      "failure_test_ids": [],
+      "cold_count": 20,
+      "hot_count": 21
+    },
+    {
+      "source": "final2_normal_all.json",
+      "sha256": "ce6ff26679ac95e8bb82dca66aac483313b6bf6805af622fbfbe4618566b861f",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 55,
+      "success": true,
+      "optimize": 0,
+      "manifest_sha256": null,
+      "skipped": [],
+      "failure_test_ids": [],
+      "cold_count": 20,
+      "hot_count": 21
+    },
+    {
+      "source": "final_normal_all.json",
+      "sha256": "af7e37bff30c82afbd3d656d3b3ee86dc9645d8f9baabd5f79067de98cf62917",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 53,
+      "success": false,
+      "optimize": 0,
+      "manifest_sha256": null,
+      "skipped": [],
+      "failure_test_ids": [
+        "test_main_observer_integration.ObservationPerformanceTests.test_twenty_cold_runs"
+      ],
+      "cold_count": 20,
+      "hot_count": 21
+    },
+    {
+      "source": "final_normal_regression.json",
+      "sha256": "7a19e14b05515a366c507490f50e5e1c223a5dc90bd0c86f814847ba881a1e5b",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 56,
+      "success": true,
+      "optimize": 0,
+      "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+      "skipped": [],
+      "failure_test_ids": [],
+      "cold_count": 0,
+      "hot_count": 0
+    },
+    {
+      "source": "final_optimized_regression.json",
+      "sha256": "3cdd5004fe007b06ab9667de6aebdfddeecfe18ef1183fcb286134cdc0dcc411",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 56,
+      "success": true,
+      "optimize": 1,
+      "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+      "skipped": [],
+      "failure_test_ids": [],
+      "cold_count": 0,
+      "hot_count": 0
+    },
+    {
+      "source": "initial_smoke.json",
+      "sha256": "840bdb13871923d48ea54c211f3e485c0e1a323bd793dbdd21f4aefaa3fedfe3",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 1,
+      "success": true,
+      "optimize": 0,
+      "manifest_sha256": null,
+      "skipped": [],
+      "failure_test_ids": [],
+      "cold_count": 0,
+      "hot_count": 0
+    },
+    {
+      "source": "initial_unit.json",
+      "sha256": "9c57bb6d46089c993889dbcb4054df366a6db40be1f23907555f664f8e8f5caf",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 30,
+      "success": true,
+      "optimize": 0,
+      "manifest_sha256": null,
+      "skipped": [],
+      "failure_test_ids": [],
+      "cold_count": 0,
+      "hot_count": 0
+    },
+    {
+      "source": "normal_all.json",
+      "sha256": "8aecff5f5ebe620660f67ef094183145bdb9fb556325258e66a2c95b561833fa",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 52,
+      "success": true,
+      "optimize": 0,
+      "manifest_sha256": null,
+      "skipped": [],
+      "failure_test_ids": [],
+      "cold_count": 20,
+      "hot_count": 21
+    },
+    {
+      "source": "normal_regression.json",
+      "sha256": "cc956a4291346fadb58c838a4ac94534436a6c2edeaef73259cd7b0ca0118809",
+      "raw_sha_matches_history": true,
+      "raw_sha_matches_public_wrapper": true,
+      "tests_run": 56,
+      "success": false,
+      "optimize": 0,
+      "manifest_sha256": "bfce2f760f93ab1b10f4f3cb68bdbec90bb769a89d49987fb297810bf876caa5",
+      "skipped": [],
+      "failure_test_ids": [
+        "test_main_edge61_contract.NativeJobBoundaryTests.test_hard_timeout_reaps_descendants_without_touching_unrelated_process",
+        "test_main_edge61_contract.NativeJobBoundaryTests.test_orphaned_descendant_is_owned_and_reaped",
+        "test_main_edge61_p1p2.StructuredJobAuditTests.test_hard_timeout_cleans_only_owned_descendants"
+      ],
+      "cold_count": 0,
+      "hot_count": 0
+    }
+  ],
+  "sanitized_comparisons": {
+    "accepted_normal_all.json": {
+      "differences_count": 7,
+      "differences_first_12": [
+        "/job_audits/21/primary_error/traceback: repository path redaction verified",
+        "/job_audits/24/primary_error/traceback: repository path redaction verified",
+        "/job_audits/26/primary_error/traceback: repository path redaction verified",
+        "/job_audits/29/primary_error/traceback: repository path redaction verified",
+        "/job_audits/30/primary_error/traceback: repository path redaction verified",
+        "/job_audits/31/primary_error/traceback: repository path redaction verified",
+        "/job_audits/32/primary_error/traceback: repository path redaction verified"
+      ]
+    },
+    "accepted_optimized_all.json": {
+      "differences_count": 7,
+      "differences_first_12": [
+        "/job_audits/21/primary_error/traceback: repository path redaction verified",
+        "/job_audits/24/primary_error/traceback: repository path redaction verified",
+        "/job_audits/26/primary_error/traceback: repository path redaction verified",
+        "/job_audits/29/primary_error/traceback: repository path redaction verified",
+        "/job_audits/30/primary_error/traceback: repository path redaction verified",
+        "/job_audits/31/primary_error/traceback: repository path redaction verified",
+        "/job_audits/32/primary_error/traceback: repository path redaction verified"
+      ]
+    },
+    "final_normal_all.json": {
+      "differences_count": 10,
+      "differences_first_12": [
+        "/failures/0/1: repository path redaction verified",
+        "/performance/0/evidence/supervision/primary_error/traceback: repository path redaction verified",
+        "/performance/0/evidence/original_error/traceback: repository path redaction verified",
+        "/job_audits/20/primary_error/traceback: repository path redaction verified",
+        "/job_audits/22/primary_error/traceback: repository path redaction verified",
+        "/job_audits/24/primary_error/traceback: repository path redaction verified",
+        "/job_audits/26/primary_error/traceback: repository path redaction verified",
+        "/job_audits/27/primary_error/traceback: repository path redaction verified",
+        "/job_audits/28/primary_error/traceback: repository path redaction verified",
+        "/job_audits/29/primary_error/traceback: repository path redaction verified"
+      ]
+    },
+    "normal_regression.json": {
+      "differences_count": 3,
+      "differences_first_12": [
+        "/errors/0/1: repository path redaction verified",
+        "/errors/1/1: repository path redaction verified",
+        "/errors/2/1: repository path redaction verified"
+      ]
+    }
+  },
+  "independent_performance_recalculation": {
+    "normal": {
+      "cold": 20,
+      "hot": 21,
+      "cold_distinct_job_ids": 20,
+      "hot_distinct_job_ids": 1,
+      "ready_min": 1.2979526999988593,
+      "ready_max": 2.3901852999988478,
+      "hot_full_rpc_max": 0.25573939999958384,
+      "snapshots_within_phase_budgets": true,
+      "client_rpc_within_phase_budgets": true,
+      "job_audit_count": 34,
+      "all_job_audits_have_11_fields": true
+    },
+    "optimized": {
+      "cold": 20,
+      "hot": 21,
+      "cold_distinct_job_ids": 20,
+      "hot_distinct_job_ids": 1,
+      "ready_min": 1.3388226999995823,
+      "ready_max": 2.8144804000003205,
+      "hot_full_rpc_max": 0.0990471000004618,
+      "snapshots_within_phase_budgets": true,
+      "client_rpc_within_phase_budgets": true,
+      "job_audit_count": 34,
+      "all_job_audits_have_11_fields": true
+    }
+  },
+  "retained_early_failed_samples": [
+    {
+      "kind": "COLD",
+      "sample": 1,
+      "error_code": "OBSERVER_DEADLINE",
+      "ready_attempt_seconds": null,
+      "worker_resumed": false,
+      "cleanup_result": "FAILED_OR_UNVERIFIED"
+    }
+  ],
+  "worktree_clean_after": true
+}

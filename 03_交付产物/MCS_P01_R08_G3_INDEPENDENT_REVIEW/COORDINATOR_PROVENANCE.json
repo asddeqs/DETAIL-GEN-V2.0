@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-12-11T17:29:45.403370+08:00",
+  "review_subject": "9bebc107e53e3354e4c0e82ee18eaf54f92e051a",
+  "review_subject_manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+  "reviewer": "Fresh independent AI review agent /root/g3_independent_review",
+  "reviewer_participated_in_g2": false,
+  "review_context_inheritance": "none",
+  "coordinator": "Prior G2 implementer; integrity/packaging/Git only; did not issue independent judgement",
+  "review_report_original_sha256": "b47d36548e51a7e7587aa200d885c94a9466d7134ed04987ba75b471cb03aade",
+  "review_public_manifest_original_sha256": "d21737ca05d75d95c7ddc29dd160256664427213b588df6568f805e6879688de",
+  "independent_artifact_bytes_unchanged": true,
+  "review_decision": "REVIEW_BLOCKED",
+  "only_code_blocker": "G3-F01/P2",
+  "review_commit_branch": "codex/mcs-p01-r08-g3-review",
+  "github_subject_command": [
+    "git",
+    "-c",
+    "http.sslBackend=openssl",
+    "ls-remote",
+    "--heads",
+    "origin",
+    "refs/heads/codex/mcs-p01-r08-g2"
+  ],
+  "github_subject_raw_result": "9bebc107e53e3354e4c0e82ee18eaf54f92e051a\trefs/heads/codex/mcs-p01-r08-g2",
+  "github_subject_sha_matches": true,
+  "runtime_authorization_request_created": false,
+  "runtime_authorization_request_reason": "Independent review is blocked",
+  "excluded_private_artifacts": "Every artifact not listed by independent PUBLIC_MANIFEST, including LOCAL_ONLY_* and the failed full-Job probe script",
+  "review_limitations": "Two fresh full harmless Job attempts failed before worker; structured cleanup fields were not serialized. No cleanup success claim for those attempts."
+}

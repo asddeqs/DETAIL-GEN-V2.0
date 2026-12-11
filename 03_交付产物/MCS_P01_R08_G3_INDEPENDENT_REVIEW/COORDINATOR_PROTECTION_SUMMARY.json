@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-12-11T17:29:45.403370+08:00",
+  "scope": "Coordinator checks, separate from independent code judgement",
+  "implementation_file_count": 17,
+  "fixed_subject_blobs_equal_both_checkouts": true,
+  "targeted_protected_file_count": 44,
+  "protected_before_after_sha_equal": true,
+  "historical_original_c01_e3_database_drift_count": 0,
+  "old_database_journal_or_wal_present": [],
+  "old_state_store_api_called": false,
+  "old_unknown_reconciled_reset_or_retried": false,
+  "code_or_profile_modified": false,
+  "edge_started": false,
+  "real_pipeline_called": false,
+  "png_generated": false,
+  "private_path_map": "LOCAL_ONLY_COORDINATOR_PROTECTION_RECORDS_NOT_UPLOADED"
+}

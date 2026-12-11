@@ -1,0 +1,29 @@
+{
+  "schema": "mcs-p01-r08-g3-independent-review/1",
+  "review_commit": "9bebc107e53e3354e4c0e82ee18eaf54f92e051a",
+  "engine_id": "MAIN-GEN-EDGE61-C02",
+  "version": "0.2.0-candidate",
+  "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+  "decision": "REVIEW_BLOCKED",
+  "independent_reviewer_participated_in_g2": false,
+  "findings": [{
+    "id": "G3-F01",
+    "severity": "P2",
+    "blocking": true,
+    "title": "Truncated observer frame is treated as clean peer EOF",
+    "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_job_observer.py",
+    "primary_line": 451,
+    "related_lines": [113,123,434,447,486],
+    "normal_and_optimized_native_pipe_reproduction": true,
+    "real_pipeline_incorrect_publication_demonstrated": false,
+    "minimum_repair": "Distinguish clean frame-boundary read EOF from truncated frames and other I/O failures; preserve fatal protocol state and add targeted Normal/-O regressions; update pinned candidate metadata in a new commit."
+  }],
+  "existing_evidence_reviewed": {"normal_new":55,"optimized_new":55,"normal_regression":56,"optimized_regression":56,"cold_per_mode":20,"hot_per_mode":21,"earlier_failures_retained":true},
+  "new_full_job_probe": "BLOCKED_BEFORE_WORKER_READY_CIM_ERROR_AND_READY_DEADLINE_NOT_RETRIED",
+  "new_component_probe": "NORMAL_AND_OPTIMIZED_NATIVE_PRIVATE_PIPES_CONFIRM_G3_F01",
+  "REAL_ENGINE_INTEGRATION": "NOT_AUTHORIZED_NOT_RUN",
+  "EDGE_COMPATIBILITY": "UNDETERMINED",
+  "P01_FINAL": "BLOCKED",
+  "EDGE_DOWNGRADE": "CANCELLED",
+  "old_r08_f_run_action": "NOT_OPENED_RESET_RETRIED_OR_RECONCILED"
+}

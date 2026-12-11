@@ -1,0 +1,55 @@
+{
+  "review_commit": "9bebc107e53e3354e4c0e82ee18eaf54f92e051a",
+  "decision": "REVIEW_BLOCKED",
+  "public_files": [
+    {
+      "path": "G3独立代码审核报告.md",
+      "sha256": "b47d36548e51a7e7587aa200d885c94a9466d7134ed04987ba75b471cb03aade",
+      "byte_count": 12703,
+      "byte_kind": "ORIGINAL_REVIEW_ARTIFACT_NOT_A_SANITIZED_SUBSTITUTE"
+    },
+    {
+      "path": "REVIEW_DECISION.json",
+      "sha256": "42152cc54ce2634add21883db23cb9bf8d02fd1352acd849414370f62b97d410",
+      "byte_count": 1634,
+      "byte_kind": "ORIGINAL_REVIEW_ARTIFACT_NOT_A_SANITIZED_SUBSTITUTE"
+    },
+    {
+      "path": "FIXED_COMMIT_AND_EVIDENCE_CHECKS.json",
+      "sha256": "964414546339c5a316b9585d834707da0c2aa166b9d20607d1984092b9f8689f",
+      "byte_count": 10039,
+      "byte_kind": "ORIGINAL_REVIEW_ARTIFACT_NOT_A_SANITIZED_SUBSTITUTE"
+    },
+    {
+      "path": "pipe_normal.json",
+      "sha256": "f1c56f53a8cc7ca47f15644a5b0947abfa41a5ab9fdc0e0a5f67f96e86d16fa1",
+      "byte_count": 1119,
+      "byte_kind": "ORIGINAL_REVIEW_ARTIFACT_NOT_A_SANITIZED_SUBSTITUTE"
+    },
+    {
+      "path": "pipe_optimized.json",
+      "sha256": "bea506ecb31dedb3d6e0cff94ac6f886c7a95a0c639a9209fbb26a5797ee2efc",
+      "byte_count": 1119,
+      "byte_kind": "ORIGINAL_REVIEW_ARTIFACT_NOT_A_SANITIZED_SUBSTITUTE"
+    },
+    {
+      "path": "probe_native_pipe_eof.py",
+      "sha256": "56babd955d2740ecd002c08f72e05632580f2bb6047a440c54384de4432d23b3",
+      "byte_count": 3116,
+      "byte_kind": "ORIGINAL_REVIEW_ARTIFACT_NOT_A_SANITIZED_SUBSTITUTE"
+    },
+    {
+      "path": "verify_fixed_evidence.py",
+      "sha256": "e8f0c27eda07226fad57ad2103d132ca9e1c7d8cef1d7ec04265f80f4960eb71",
+      "byte_count": 10402,
+      "byte_kind": "ORIGINAL_REVIEW_ARTIFACT_NOT_A_SANITIZED_SUBSTITUTE"
+    },
+    {
+      "path": "PUBLIC_REPRODUCTION.md",
+      "sha256": "a7cfd80194f6361775791d6bcf6b2d0e6f8c35a58010904fb73ce11eb5b7c255",
+      "byte_count": 1408,
+      "byte_kind": "ORIGINAL_REVIEW_ARTIFACT_NOT_A_SANITIZED_SUBSTITUTE"
+    }
+  ],
+  "exclude": "All files not explicitly listed, including probe_truncated_frame.py and LOCAL_ONLY_*; original G2 raw logs are not included."
+}
