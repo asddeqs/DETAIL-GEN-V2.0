@@ -1,0 +1,18 @@
+{
+  "contract_id": "M02_REAL_TASK_READINESS_R02_CANDIDATE",
+  "task": {
+    "root": "B033_DATA",
+    "path": "task.json",
+    "sha256": "be211f2e234e4478ff118b29eb1a0f18c3984b60db1afd11c5d9b4c615de84be"
+  },
+  "binding": {
+    "root": "B033_DATA",
+    "path": "binding.json",
+    "sha256": "ce2dc1c0da2e11394e1c12f40b68a0947bb3d144ccf250f1207fb96a2a747ece"
+  },
+  "manifest": {
+    "root": "B033_DATA",
+    "path": "manifest.json",
+    "sha256": "067ef5df96919893ca238358ce64cb951d9a5945576ad960e5d5f3bda5fe0f66"
+  }
+}

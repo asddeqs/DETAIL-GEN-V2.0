@@ -1,0 +1,25 @@
+{
+  "route": {
+    "root": "ROUTE_READBACK",
+    "path": "当前显式任务执行入口_GLOBAL_R01.json",
+    "sha256": "4c64633d56ce337cb635e815e0d459778adbdaf8818cc45d0b95683608aa72fc"
+  },
+  "registry": {
+    "root": "V1_ORIGINAL",
+    "path": "02-全局资产与数据/02-统一资产索引/asset_registry.json",
+    "sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0"
+  },
+  "registry_schema": {
+    "root": "V1_SCHEMA",
+    "path": "02-全局资产与数据/02-统一资产索引/asset_registry_schema.json",
+    "sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25"
+  },
+  "structure_121": {
+    "root": "V1_ORIGINAL",
+    "path": "03-商品资料/TMT保暖护膝/06_产品视觉约束/releases/TMT_DETAIL_12P_VISUAL/1.2.1/constraint.json",
+    "sha256": "a3e2395ca469fc54cadacbaca07bbfbe87ec5172c998db73dc7d2434ca0493e6"
+  },
+  "route_registry_historical_pin": "b204430b7434edf5052888bf6415119bb5eefba1b1cbc2e6ee7a325b72c6942e",
+  "current_registry_transition": "UNVERIFIED_NOT_REWRITTEN",
+  "scope": "Exact restored snapshots; not a claim of a live upstream release"
+}

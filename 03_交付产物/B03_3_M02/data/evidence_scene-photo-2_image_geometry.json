@@ -1,0 +1,108 @@
+{
+  "validator_id": "B033_READINESS_EVIDENCE_R02",
+  "validator_source_sha256": "4f5d845275e333f4dc660552c741dc88e4f6cebd442865346d4948d09d01d546",
+  "timestamp_utc": "2026-12-11T05:29:43.100197+00:00",
+  "evidence_id": "B033_scene-photo-2_image_geometry",
+  "reviewer": "DETERMINISTIC_MACHINE_PREFLIGHT_B033_R02",
+  "human_review": false,
+  "production_approval": false,
+  "identity": {
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "task_id": "TMT_M02_B033_READINESS_R02",
+    "run_id": "B033_READ_ONLY_RUN_R02",
+    "group_id": "TMT_M02_B033_GROUP_R02",
+    "module_id": "M02_T01"
+  },
+  "photo_id": "scene-photo-2",
+  "check": "image_geometry",
+  "inputs": [
+    {
+      "root": "B033_DATA",
+      "path": "task.json",
+      "sha256": "be211f2e234e4478ff118b29eb1a0f18c3984b60db1afd11c5d9b4c615de84be"
+    },
+    {
+      "root": "B032_TEMPLATES",
+      "path": "R06.svg",
+      "sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623"
+    },
+    {
+      "root": "B031_ORIGINAL",
+      "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/01_商品主档/product.json",
+      "sha256": "ab317d187b5346a0f662f7126914676149a068cc9ffc58836553ca13adcf12c3"
+    },
+    {
+      "root": "B031_ORIGINAL",
+      "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/06_产品视觉约束/current/TMT_DETAIL_STRUCTURE_R01.json",
+      "sha256": "8c7c787f4027a060b1e4f9b8c4ecae05476088ed9825ff04337e2c706399f8c6"
+    },
+    {
+      "root": "V1_ORIGINAL",
+      "path": "03-商品资料/TMT保暖护膝/06_产品视觉约束/releases/TMT_DETAIL_12P_VISUAL/1.2.1/constraint.json",
+      "sha256": "a3e2395ca469fc54cadacbaca07bbfbe87ec5172c998db73dc7d2434ca0493e6"
+    },
+    {
+      "root": "B031_ORIGINAL",
+      "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/06_产品视觉约束/overrides/SILICONE_UPPER_CUFF_R01.json",
+      "sha256": "59736faeb3e272e17447ce20aed098d6643be3b4e99d909f0d66366201f971d5"
+    },
+    {
+      "root": "V1_ORIGINAL",
+      "path": "02-全局资产与数据/02-统一资产索引/asset_registry.json",
+      "sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0"
+    },
+    {
+      "root": "B033_DATA",
+      "path": "reference_permissions.json",
+      "sha256": "cf4c85fdf5ee9d605ce61fd60da04f2ba2e48a1dd0b8e9270d467761c11a7286"
+    },
+    {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/B/输入.json",
+      "sha256": "7014459e4806b15ddeda76a69350520078805a70ba9f84ecfca85fce8265d81f"
+    },
+    {
+      "root": "B033_DATA",
+      "path": "slots_scene-photo-2.json",
+      "sha256": "3bc2c7766aff4ab1994012b38c4e37a9bb7bb3ebbbb8fdc10db037808b1c29d1"
+    },
+    {
+      "root": "B033_DATA",
+      "path": "scene_snapshot_scene-photo-2.json",
+      "sha256": "a3770ad356aef3d045e69abe3817b94351fe513ff89de98b26e10f835614c820"
+    },
+    {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/04_离腿整体与手提结构参考/肤色_正面.png",
+      "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e"
+    },
+    {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+      "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+    },
+    {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/B_摄影取景参考.png",
+      "sha256": "08d5a3c90b1a10c17cc868c3427e6e76f029af640ef65d6597709ccb1228daba"
+    },
+    {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/摄影A.png",
+      "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6"
+    },
+    {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/居家动作.webp",
+      "sha256": "27a3b1cf66ce92a2e5bb33cdd5269c131c851d2354dc9f9720273c6d2ba09338"
+    }
+  ],
+  "input_digest": "26f9c934a54c77b7890bf9151bb5ff84e54d92f258b4aa9079ab82cc198adef4",
+  "input_precheck": "PASS_LIMITED_INPUT_SCOPE",
+  "result": "BLOCKED",
+  "reason": "EXACT_TEMPLATE_GEOMETRY_PASSED_BUT_PRODUCT_SEMANTIC_SAFE_AREA_UNVERIFIED",
+  "output_image_sha256": null,
+  "scope": "NEW_TASK_READINESS_ONLY",
+  "invalidates_on": "Any referenced SHA/task/template change; live plan expiry <=300 seconds"
+}

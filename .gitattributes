@@ -32,3 +32,11 @@
 03_交付产物/B03_2_M02/*.json text eol=lf
 03_交付产物/B03_2_M02/*.md text eol=lf
 03_交付产物/B03_2_M02/data/*.json text eol=lf
+
+# B03.3 new readiness artifacts only.
+02_代码骨架/tools/b033_*.py text eol=lf
+02_代码骨架/tests/service/test_b033_*.py text eol=lf
+03_交付产物/B03_3_M02/*.json text eol=lf
+03_交付产物/B03_3_M02/*.md text eol=lf
+03_交付产物/B03_3_M02/data/*.json text eol=lf
+02_代码骨架/tools/b033_*.js text eol=lf

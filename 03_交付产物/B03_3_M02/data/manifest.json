@@ -1,0 +1,43 @@
+{
+  "identity": {
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "task_id": "TMT_M02_B033_READINESS_R02",
+    "run_id": "B033_READ_ONLY_RUN_R02",
+    "group_id": "TMT_M02_B033_GROUP_R02",
+    "module_id": "M02_T01"
+  },
+  "binding_ref": {
+    "root": "B033_DATA",
+    "path": "binding.json",
+    "sha256": "ce2dc1c0da2e11394e1c12f40b68a0947bb3d144ccf250f1207fb96a2a747ece"
+  },
+  "template_ref": {
+    "root": "B032_TEMPLATES",
+    "path": "R06.svg",
+    "sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623"
+  },
+  "registry_ref": {
+    "root": "V1_ORIGINAL",
+    "path": "02-全局资产与数据/02-统一资产索引/asset_registry.json",
+    "sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0"
+  },
+  "route_ref": {
+    "root": "ROUTE_READBACK",
+    "path": "当前显式任务执行入口_GLOBAL_R01.json",
+    "sha256": "4c64633d56ce337cb635e815e0d459778adbdaf8818cc45d0b95683608aa72fc"
+  },
+  "contract_status": "READINESS_EXTENSION_CANDIDATE_NOT_FULL_NATIVE_EXECUTION_CONTRACT",
+  "production_authorized": false,
+  "execution_allowed": false,
+  "native_dependencies": {
+    "root": "B033_DATA",
+    "path": "native_dependencies.json",
+    "sha256": "0200a76143622ec129622a0566be274b2ae92cdaf68bb2ccf75c6eb61f64c5c8"
+  },
+  "crop_assessment": {
+    "root": "B033_DATA",
+    "path": "crop_assessment.json",
+    "sha256": "5d4babcc1474f55ab8c67ffd27553f03f910be293234fcbd3260e05277ae8d5d"
+  }
+}
