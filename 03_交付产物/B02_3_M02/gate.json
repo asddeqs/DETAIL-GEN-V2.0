@@ -1,0 +1,55 @@
+{
+  "transport": "Unchanged R01 live receipt registration/acceptance",
+  "policy": "Owner R02 contract R01",
+  "observations": [
+    {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "prdprefill",
+      "native_result": "NOT_APPLICABLE_VERIFIED",
+      "production_authorized": false
+    },
+    {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "scene",
+      "native_result": "PASS",
+      "production_authorized": false
+    },
+    {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "registry",
+      "native_result": "PASS",
+      "production_authorized": false
+    },
+    {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "output",
+      "native_result": "PASS",
+      "production_authorized": false
+    },
+    {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "task_contract",
+      "native_result": "PASS",
+      "production_authorized": false
+    }
+  ],
+  "unresolved": [],
+  "base_status": "BLOCKED",
+  "original_blockers": [
+    "PRDPREFILL_UNVERIFIED",
+    "SCENE_GATE_UNVERIFIED",
+    "V1_REGISTRY_CONTRACT_UNVERIFIED",
+    "OUTPUT_WRITABILITY_UNVERIFIED",
+    "TASKPLAN_NATIVE_CONTRACT_UNVERIFIED"
+  ],
+  "execution_ready": true,
+  "scope_status": "TEST_ONLY_CONDITIONS_MET",
+  "production_authorized": false,
+  "contract_sha256": "a37c9e0516fb7a53d67f207c0e0960d772dc34b9f7af9070c9f05c9711d49338",
+  "owner_sha256": "0f1f79993698c248cc7557c84ac69aab7b1d77c979113f7b72ccc0cc623f38a6"
+}

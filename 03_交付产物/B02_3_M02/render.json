@@ -1,0 +1,23 @@
+{
+  "status": "PASS_TECHNICAL_RENDER_ONLY",
+  "renderer": "resvg 2.6.2",
+  "PNG_sha256": "589af33393e736c44c531c9ff43b6a1df7a03154feacaacbb6786e6a874054e3",
+  "SVG_sha256": "ee93c9666c96bd93e35de21af03902d9d6a56afeaf185360217fcee9f8a81bbb",
+  "three_slot_center_pixels": [
+    [
+      205,
+      225,
+      245
+    ],
+    [
+      225,
+      245,
+      205
+    ],
+    [
+      245,
+      205,
+      225
+    ]
+  ]
+}

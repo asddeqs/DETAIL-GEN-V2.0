@@ -1,0 +1,20 @@
+{
+  "SVG": {
+    "path": "local/delivery_R01/M02_B023_TEST_ONLY.svg",
+    "sha256": "ee93c9666c96bd93e35de21af03902d9d6a56afeaf185360217fcee9f8a81bbb",
+    "bytes": 11042878
+  },
+  "PNG": {
+    "path": "local/delivery_R01/M02_B023_TEST_ONLY.png",
+    "sha256": "589af33393e736c44c531c9ff43b6a1df7a03154feacaacbb6786e6a874054e3",
+    "bytes": 69677,
+    "dimensions": [
+      1124,
+      1974
+    ],
+    "mode": "RGBA"
+  },
+  "original_POST_receipt_png_field": null,
+  "separate_renderer": true,
+  "visual_inspection": "Three labeled synthetic panels visible; original template placeholders/transparent background retained, not commercial acceptance"
+}

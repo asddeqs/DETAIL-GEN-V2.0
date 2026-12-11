@@ -14,3 +14,7 @@
 02_代码骨架/tools/b02_m02_stage1.py text eol=lf
 02_代码骨架/src/ecommerce_visual/production/detail/receipt_integration_r01.py text eol=lf
 02_代码骨架/tools/b021_receipt_trial.py text eol=lf
+02_代码骨架/tools/b023_execution.py text eol=lf
+02_代码骨架/tools/b023_install_renderer.py text eol=lf
+03_交付产物/B02_3_M02/*.schema.json text eol=lf
+03_交付产物/B02_3_M02/负责人正式决议_R02.md text eol=lf

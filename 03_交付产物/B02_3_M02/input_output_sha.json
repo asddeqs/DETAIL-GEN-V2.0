@@ -1,0 +1,162 @@
+{
+  "files": [
+    {
+      "path": "local/run_R07/local/POST/binding.json",
+      "bytes": 15851,
+      "sha256": "400cd36eeb0d8444b53c1d777966180136730a5bdd5bae03bd572a48867b020d"
+    },
+    {
+      "path": "local/run_R07/local/POST/composite.svg",
+      "bytes": 11042878,
+      "sha256": "ee93c9666c96bd93e35de21af03902d9d6a56afeaf185360217fcee9f8a81bbb"
+    },
+    {
+      "path": "local/run_R07/local/POST/input.json",
+      "bytes": 4390,
+      "sha256": "353fb6bc806e051f39fd5be774f426c45bbd9be26681f6223b374e19fa2b6302"
+    },
+    {
+      "path": "local/run_R07/local/POST/manifest.json",
+      "bytes": 1092,
+      "sha256": "1fceeff7e23b0f1e0a8e0058a3ff4a04268462b355bdd86cac9d9250e5061cb1"
+    },
+    {
+      "path": "local/run_R07/local/POST/output.png",
+      "bytes": 69677,
+      "sha256": "589af33393e736c44c531c9ff43b6a1df7a03154feacaacbb6786e6a874054e3"
+    },
+    {
+      "path": "local/run_R07/local/POST/post.json",
+      "bytes": 13227,
+      "sha256": "9b7cded1b55a44b1dfa7e5c0c85d11f428c09ba7b83261ba5ae10e910a746e0a"
+    },
+    {
+      "path": "local/run_R07/local/POST/registration.json",
+      "bytes": 7279,
+      "sha256": "cce229522ba59e8e0c28de0b1fd7986ef18fcc235b6826e7096b804b045819bf"
+    },
+    {
+      "path": "local/run_R07/local/PRE_1/binding.json",
+      "bytes": 15851,
+      "sha256": "400cd36eeb0d8444b53c1d777966180136730a5bdd5bae03bd572a48867b020d"
+    },
+    {
+      "path": "local/run_R07/local/PRE_1/input.json",
+      "bytes": 2577,
+      "sha256": "d07adc176c9d14b49d20133a462145581836073347712e459d212e5dd9bab7af"
+    },
+    {
+      "path": "local/run_R07/local/PRE_1/manifest.json",
+      "bytes": 1093,
+      "sha256": "f625c7abc88a8e3ba38ba664c40bd0794b117e0011be9bf892abd80897e3feac"
+    },
+    {
+      "path": "local/run_R07/local/PRE_1/preflight.json",
+      "bytes": 4849,
+      "sha256": "c5509c017fbe2247196aa6d4a52d1669092c022550e145ea77436c551157efc7"
+    },
+    {
+      "path": "local/run_R07/local/PRE_1/registration.json",
+      "bytes": 277,
+      "sha256": "f52bbc6a3964aea80ec670412f4e8e91311e0e3212453d783cc396e671f1ffdc"
+    },
+    {
+      "path": "local/run_R07/local/PRE_2/binding.json",
+      "bytes": 15851,
+      "sha256": "400cd36eeb0d8444b53c1d777966180136730a5bdd5bae03bd572a48867b020d"
+    },
+    {
+      "path": "local/run_R07/local/PRE_2/input.json",
+      "bytes": 2577,
+      "sha256": "b78ed6555eb72ecfa042d99c792058d5bfd08ae8aec151e4d69455b9c16d6e6a"
+    },
+    {
+      "path": "local/run_R07/local/PRE_2/manifest.json",
+      "bytes": 1093,
+      "sha256": "ebf8a19bdf89e5a7e8651789100a57664a5ffe3598f8e5fba738877a71c53655"
+    },
+    {
+      "path": "local/run_R07/local/PRE_2/preflight.json",
+      "bytes": 4849,
+      "sha256": "5dfdf89c9bc2c69feb018eae93aa445d5380b680b3d1bd0a0e7c75de18dfc024"
+    },
+    {
+      "path": "local/run_R07/local/PRE_2/registration.json",
+      "bytes": 277,
+      "sha256": "28548cf67cb37df29b6f94ac75bf906590dcc00e8ff23fb7d7b39e3ceb7b6fda"
+    },
+    {
+      "path": "local/run_R07/local/PRE_3/binding.json",
+      "bytes": 15851,
+      "sha256": "400cd36eeb0d8444b53c1d777966180136730a5bdd5bae03bd572a48867b020d"
+    },
+    {
+      "path": "local/run_R07/local/PRE_3/input.json",
+      "bytes": 2577,
+      "sha256": "5abcc45b3dcb21c548862f55b9d88d7e36165645135016bb5dc12ee14715cc73"
+    },
+    {
+      "path": "local/run_R07/local/PRE_3/manifest.json",
+      "bytes": 1093,
+      "sha256": "c4ac9234f7ccb7826c48af2c6d815ed18e90814a9d02d02c63d70e7f9ad2534c"
+    },
+    {
+      "path": "local/run_R07/local/PRE_3/preflight.json",
+      "bytes": 4849,
+      "sha256": "636ad40fddac8a7d9c0686e4bc1b8ecb040d3a3b2f4293fdb289b4964b310118"
+    },
+    {
+      "path": "local/run_R07/local/PRE_3/registration.json",
+      "bytes": 277,
+      "sha256": "fe9d22af1278e7c846d53c477d88e13a90e33c3d6778c8aa7c65f8f853cb26a1"
+    },
+    {
+      "path": "local/run_R07/local/runtime/runtime_v1/fixtures/binding.json",
+      "bytes": 2591,
+      "sha256": "3d048c3d6255ecc5970407acaf4f89aa96199fc9ce2700d57c7f117a192fedae"
+    },
+    {
+      "path": "local/run_R07/local/runtime/runtime_v1/fixtures/input.json",
+      "bytes": 2475,
+      "sha256": "e370575afab607e15052b89f63b9067e3ec1877ab3126dc724d3da7f58e4d3be"
+    },
+    {
+      "path": "local/run_R07/local/runtime/runtime_v1/fixtures/manifest.json",
+      "bytes": 640,
+      "sha256": "8bb0f6c883042aa95c77de4c3adb8c42bc8a0072fbfb74af17a5fda3a2226c0b"
+    },
+    {
+      "path": "local/run_R07/local/runtime/runtime_v1/templates/M02_T01_TEST_TEMPLATE.svg",
+      "bytes": 11020692,
+      "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+    },
+    {
+      "path": "local/run_R07/local/runtime/runtime_v1/fixtures/b02/binding.json",
+      "bytes": 15852,
+      "sha256": "7ac694e0c2e7d65009c707ed3f6f39f1d4b1bdf086e404eebea260d98ca67e5e"
+    },
+    {
+      "path": "local/run_R07/local/runtime/runtime_v1/fixtures/b02/manifest.json",
+      "bytes": 1123,
+      "sha256": "3d075a29c3511786626ee4e0d29b3299b6f155543d1d7d544d5cba723e6f82ff"
+    },
+    {
+      "path": "local/run_R07/local/runtime/runtime_v1/fixtures/b02/post/1/synthetic.png",
+      "bytes": 5772,
+      "sha256": "d48739a8c7b38eeab5a4d5debd999e76dd1df15a2bac8bea7a59041b643ba881"
+    },
+    {
+      "path": "local/run_R07/local/runtime/runtime_v1/fixtures/b02/post/2/synthetic.png",
+      "bytes": 5885,
+      "sha256": "20463fd58647da15b6bcef89237ca6a7b3b83d0fd39ab4283fcff90e2eb7590f"
+    },
+    {
+      "path": "local/run_R07/local/runtime/runtime_v1/fixtures/b02/post/3/synthetic.png",
+      "bytes": 6058,
+      "sha256": "80a2d082585f24c5e843d92fe615632c04f914d2beb226fb81eb9ed42743bf83"
+    }
+  ],
+  "source_pin_index": "source_locks.json",
+  "SVG": "local/delivery_R01/M02_B023_TEST_ONLY.svg",
+  "PNG": "local/delivery_R01/M02_B023_TEST_ONLY.png"
+}
