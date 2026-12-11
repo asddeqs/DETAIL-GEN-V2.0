@@ -1,0 +1,2593 @@
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/00_既有工作区状态.json b/03_交付产物/MCS_P03_G0_2_R01/00_既有工作区状态.json
+new file mode 100644
+index 0000000..13da52a
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/00_既有工作区状态.json
+@@ -0,0 +1,7 @@
++{
++  "head": "385d08a949726d9754ae62258f1a3eab9eca69a4",
++  "tracked_diff": "M\t.gitignore\nM\t\"02_\\344\\273\\243\\347\\240\\201\\351\\252\\250\\346\\236\\266/tests/unit/test_path_resolver.py\"",
++  "staged_diff": "",
++  "status": "M .gitignore\n M \"02_\\344\\273\\243\\347\\240\\201\\351\\252\\250\\346\\236\\266/tests/unit/test_path_resolver.py\"\n?? \"02_\\344\\273\\243\\347\\240\\201\\351\\252\\250\\346\\236\\266/src/ecommerce_visual/repositories/asset/registry.py\"\n?? \"02_\\344\\273\\243\\347\\240\\201\\351\\252\\250\\346\\236\\266/tests/unit/test_asset_repository.py\"\n?? \"02_\\344\\273\\243\\347\\240\\201\\351\\252\\250\\346\\236\\266/tools/b023_execution.py\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/01B-4_PATH_TEST_FIX_R03/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/01B-4_PATH_TEST_FIX_R03_AUDIT/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/01B-4_PATH_TEST_FIX_R03_EXTERNAL_R03/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/01B-4_PATH_TEST_FIX_R03_FINAL/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/01B-4_PATH_TEST_FIX_R03_FINAL_AUDIT_R05/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/20261210_01B-5-A_Repository\\345\\205\\203\\346\\225\\260\\346\\215\\256\\345\\217\\252\\350\\257\\273\\346\\240\\270\\345\\277\\203_R01/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/20261211_01B-5-A_REPOSITORY_FINAL_AUDIT_R01/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/20261211_01B-5-A_Repository\\345\\205\\203\\346\\225\\260\\346\\215\\256\\345\\217\\252\\350\\257\\273\\346\\240\\270\\345\\277\\203_R02/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/ASSET_REPOSITORY_HARDENING_R01_B/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/ASSET_REPOSITORY_HARDENING_R01_B_EXTERNAL_R01/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/B01_M02/test_detail_adapter.txt\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/B01_M02/test_detail_api.txt\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/B01_M02/test_detail_functions.txt\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/B01_M02/test_detail_read_model.txt\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/B01_M02/test_m02_test_gate.txt\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/B02_3_M02/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/BATCH_ASSET_01/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/BATCH_ASSET_01_APPROVAL_REQUEST_R01/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/BATCH_ASSET_01_BASELINE_BLOCKED.zip\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/BATCH_ASSET_01_FINAL_START_R02/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/BATCH_ASSET_01_RECOVERY_R01/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/BATCH_ASSET_01_RECOVERY_R01_EVIDENCE.zip\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/BATCH_ASSET_01_RECOVERY_R01_PACKAGE_CHECK.json\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/BATCH_ASSET_01_ZIP_CHECK.txt\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/BATCH_ASSET_01_ZIP_SHA256.txt\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/MCS_CONTINUATION_R01/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/MCS_P03_G0_2_R01/\"\n?? \"03_\\344\\272\\244\\344\\273\\230\\344\\272\\247\\347\\211\\251/WINDOWS_JUNCTION_ENV_DIAG_R01/\"",
++  "note": "Existing unrelated changes excluded; G0.2 itself may appear as new directory."
++}
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/01_定向复核证据.json b/03_交付产物/MCS_P03_G0_2_R01/01_定向复核证据.json
+new file mode 100644
+index 0000000..16731f4
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/01_定向复核证据.json
+@@ -0,0 +1,437 @@
++{
++  "date": "2026-12-11",
++  "environment": "company current authoritative workspace",
++  "initial_branch": "codex/b02-3-m02-testonly-execution",
++  "base_head": "385d08a949726d9754ae62258f1a3eab9eca69a4",
++  "branch": "codex/mcs-p03-g0-2",
++  "g01_commit": "fd87282f36342bca007690aa2267c39be3c97e72",
++  "g01_remote_verification": "git ls-remote --heads origin *mcs-p03* returned same full SHA",
++  "g01_ancestor_of_base": false,
++  "common_ancestor": "e98405bd47b87aff7e005d3db02cd9f99dfc63f5",
++  "baseline_policy": "new branch at current company HEAD, no reset/merge/checkout of sibling or remote baseline",
++  "prior_files": [
++    {
++      "path": "03_交付产物/MCS_P03_PREP_R01/CAROUSEL四图开发准备与实施任务书.md",
++      "working_sha256": "1f842037d979f6d57a85681b2026e5d4e4fccb69371638c0c14bda58bcfc1556",
++      "commit_blob_sha256": "54e4a110021ac610b0b138fbfa196f1a51a1923b0a08129b44ac91fcb724c89f",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_PREP_R01/SHA256.json",
++      "working_sha256": "766f0c4550fa86a3824c2fe9722264d720b4f43f5ba8dbe1e1cf84c90b78f453",
++      "commit_blob_sha256": "b258fc36683f96c8e678ca5c70434beb2a56798a8229f0a8fd895e1680d92782",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_PREP_R01/定向接口与四图证据.json",
++      "working_sha256": "f6004e736519caf89cc3a3892b5dbeae9b276212c33f83641b834a0eda980c15",
++      "commit_blob_sha256": "43e9e8cd99958ebb60cfd7965ea3f924caadd41f298b6a03bd172072a3d89a86",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_G0_R01/R03接口定位与复用裁决.md",
++      "working_sha256": "e33e821758daad2979d284af45b50d596b9c2b72b032c93f7b6efb46ffd2fca2",
++      "commit_blob_sha256": "dd7684a045cb1f7c00722b1cf8b7230e1ac81b9b024511e1b34801ba66a60c71",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_G0_R01/R03提供方交接与授权清单.json",
++      "working_sha256": "3e69a1103c2c145330d8184e3318a65eaff525230b6c336cbb0ccc78aad0ed54",
++      "commit_blob_sha256": "a8425a5664a9ab29740e514bdbc5e3ef9e9b8f64fddaba62e5d4abab13d3e85c",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_G0_R01/SHA256.json",
++      "working_sha256": "2508c18ccadd0e42afc04d29b4a09b9db6b689f71cf517d6bd122f88041bc0db",
++      "commit_blob_sha256": "63ab921a137f9ef925df29390e5907728d5368ea84eb57e7da958314e9d7b9b2",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_G0_R01/实际源码签名与SHA证据.json",
++      "working_sha256": "f05a8fcfdb5bb640683ade9bfcb10cb9c6b6d05ca53ce814a2bd555b7cb7eeab",
++      "commit_blob_sha256": "b7450a6f8841a1befc951db26b11879d0b941e4ea1121eeacc42c8c2d339b8f9",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_G0_R01/调度及检查点能力矩阵.json",
++      "working_sha256": "2e1610e273bdf61de57b09940e6a03a2230a10f160093d0d3d5bde48a75014c8",
++      "commit_blob_sha256": "eb1259dcda58190bb9b85508f6fbd3629a0a310a75e7ca78cf07a0f509517b20",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_G0_1_R01/G1-G3修改文件范围裁决.json",
++      "working_sha256": "e0713c4e0e558f1850b4f312ba61fcdc8f0e500e93af94ddb3639c1f480627ff",
++      "commit_blob_sha256": "be11822bab54817bafdec032fbf0cbb27a31de9fbcebd305b4495282ee2e9ad3",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_G0_1_R01/R03交接状态与正式开发授权申请.md",
++      "working_sha256": "a15fe98123c44ad51f0e227ec5c766671b48c305a72abf730bafc7f4c804cc47",
++      "commit_blob_sha256": "eafd4caf0cc71b1c92dc013fe6dfb900230c988442862d71e7874667ade6a216",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_G0_1_R01/R03资料收件与缺口台账.json",
++      "working_sha256": "b5ddda26d244ddc411bf072dd72c9525e75bab86625fab593bd5268f89a40610",
++      "commit_blob_sha256": "ec0fb73935c44983896ffe0fb6841b70e1670f45a8a697337f16146e7ff87fed",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    },
++    {
++      "path": "03_交付产物/MCS_P03_G0_1_R01/SHA256.json",
++      "working_sha256": "de2b3475e3feb866e92b223314068725fb5cc6cb3bc5f3059c94769447e23413",
++      "commit_blob_sha256": "582213a69c7f3eba01a511159f59dd0a3f0c1adfe45573ca049263c8bc3d2de2",
++      "exact_bytes_equal": false,
++      "lf_normalized_equal": true
++    }
++  ],
++  "identity": {
++    "path": "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py",
++    "source_commit": "2deb8837385c5b244d0f83bcc973f3859c5e4552",
++    "working_sha256": "60e7dcc6909d5a486b08eff8052747a880cea6d040d716f43e144cfba50adcd7",
++    "git_blob_sha256": "60e7dcc6909d5a486b08eff8052747a880cea6d040d716f43e144cfba50adcd7",
++    "exact_bytes_equal": true,
++    "lf_normalized_equal": true,
++    "signatures": [
++      {
++        "line": 54,
++        "declaration": "def validate_batch(identities):"
++      },
++      {
++        "line": 92,
++        "declaration": "def freeze_candidate(identity, inputs):"
++      },
++      {
++        "line": 106,
++        "declaration": "def verify_return_identity(frozen, returned):"
++      },
++      {
++        "line": 81,
++        "declaration": "    def read(self):"
++      }
++    ]
++  },
++  "resources": [
++    {
++      "slot": "CAR-01",
++      "historical_alias": "CAROUSEL-01",
++      "members": [
++        {
++          "path": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-01.svg",
++          "sha256": "1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2",
++          "bytes": 4290
++        },
++        {
++          "path": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-01/BUSINESS_BRIEF.md",
++          "sha256": "b5785f11b639028a1599e89708c8f0f8163619a3082e47bfbe1664b92f2b0884",
++          "bytes": 4521
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/scene_input.json",
++          "sha256": "4bf508a37733a3546c7495f59c2b139edd3bd643b135dd2830c70df5153c8750",
++          "bytes": 3135
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/actual_request.json",
++          "sha256": "e23399c66b7478b3572a4db059fa43ef69bede0d2e9628ba8bfa0b9353d23c76",
++          "bytes": 8064
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/visual_QA_expected.json",
++          "sha256": "891048b22e9de0a5675d95ae7e8e38f09e6703c8fba8408cbbbacea62556a4c7",
++          "bytes": 15142
++        }
++      ],
++      "template_metadata": {
++        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-01.svg",
++        "sha256": "1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2",
++        "version": "G1-03-R01",
++        "status": "READY_FOR_REVIEW",
++        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
++        "objects": [
++          "mg-car-01-photo",
++          "mg-car-01-headline",
++          "mg-car-01-subline",
++          "mg-car-01-canvas-logo"
++        ]
++      },
++      "business_rows": [
++        "| 图片业务目标 | 材质与内里暖护的视觉表达，显示自然穿戴及真实可见织物 | [PRD] L672–692；[CAR-01_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
++        "| 场景要求 | 暖米色客厅/窗边；与CAR-04区别机位、道具和动作。 | [PRD] L672–692；[CAR-01_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
++      ],
++      "historical_scene": {
++        "policy_path": "11-全局前置约束/11_全局场景约束.json",
++        "policy_version": "1.0.0",
++        "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
++        "applicable": true,
++        "scene_kind": "LIFESTYLE",
++        "scene_id": "HX57_HOME",
++        "audience_id": "ADULT_HOME",
++        "audience_description": "成年女性居家穿戴",
++        "place": "米白沙发旁窗光客厅",
++        "activity": "轮播：同样成年女性居家穿搭，沙发坐姿侧面近景，从大腿至脚踝取景，一膝佩戴本品，自然弯膝约110度，完整表现侧前方织纹和上下收口。产品高度约画面55%。",
++        "objects": [
++          {
++            "object_id": "sofa",
++            "name": "米白沙发",
++            "category": "FURNITURE",
++            "quantity": 1,
++            "purpose": "居家休息",
++            "placement": "人物身后"
++          }
++        ],
++        "marker_ids": [
++          "sofa"
++        ],
++        "identity_explanation": "沙发体现居家休息使用情境"
++      },
++      "historical_task": "HX57_GLOBAL_VISUAL_R01_TECH",
++      "historical_run": null,
++      "qa_expected": {
++        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-01/visual_QA_expected.json",
++        "plan_state": "待确认",
++        "generation_authorized": false,
++        "formal_release": false
++      }
++    },
++    {
++      "slot": "CAR-02",
++      "historical_alias": "CAROUSEL-02",
++      "members": [
++        {
++          "path": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-02.svg",
++          "sha256": "2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b",
++          "bytes": 4290
++        },
++        {
++          "path": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-02/BUSINESS_BRIEF.md",
++          "sha256": "f5588cc750e6ec0fbf8cb909c70dde48d05e7b887134e58eeee5199ff0d5072b",
++          "bytes": 4485
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/scene_input.json",
++          "sha256": "520fa0e0e50b9874ea30ad3be41d3c61026ac13e21c4f9df8c9b2c0b7876670d",
++          "bytes": 2574
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/actual_request.json",
++          "sha256": "633e2b6a63f7eb3185da6ba837d3a462e7ccf3497eef640c3d2f2a0af1c644c6",
++          "bytes": 6346
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/visual_QA_expected.json",
++          "sha256": "a71f9c818f2493378b9089ccb4cf66200353621622ebfcf69e4d691dadbe22b5",
++          "bytes": 14522
++        }
++      ],
++      "template_metadata": {
++        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-02.svg",
++        "sha256": "2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b",
++        "version": "G1-03-R01",
++        "status": "READY_FOR_REVIEW",
++        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
++        "objects": [
++          "mg-car-02-photo",
++          "mg-car-02-headline",
++          "mg-car-02-subline",
++          "mg-car-02-canvas-logo"
++        ]
++      },
++      "business_rows": [
++        "| 图片业务目标 | PRD候选为床边双膝覆盖范围；旧SPEC候选为局部结构展示，目标待裁决 | [PRD] L694–714；[CAR-02_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
++        "| 场景要求 | PRD：卧室床边、米白织物、浅木床头；旧SPEC为未定商品展示背景，二者不自动合并。 | [PRD] L694–714；[CAR-02_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
++      ],
++      "historical_scene": {
++        "policy_path": "11-全局前置约束/11_全局场景约束.json",
++        "policy_version": "1.0.0",
++        "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
++        "applicable": false,
++        "scene_kind": "STRUCTURE",
++        "non_applicable_reason": "独立商品摄影，无生活场景",
++        "objects": [],
++        "marker_ids": []
++      },
++      "historical_task": "HX57_GLOBAL_VISUAL_R01_TECH",
++      "historical_run": null,
++      "qa_expected": {
++        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-02/visual_QA_expected.json",
++        "plan_state": "待确认",
++        "generation_authorized": false,
++        "formal_release": false
++      }
++    },
++    {
++      "slot": "CAR-03",
++      "historical_alias": "CAROUSEL-03",
++      "members": [
++        {
++          "path": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-03.svg",
++          "sha256": "a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf",
++          "bytes": 4859
++        },
++        {
++          "path": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-03/BUSINESS_BRIEF.md",
++          "sha256": "3f1ac664270742d32a9708d311649e8460af8c17933a7617fb000e6b35dfb739",
++          "bytes": 4372
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/scene_input.json",
++          "sha256": "a22be14ce48a225098644701789530702c83765893bcac68a2352b453b5a2400",
++          "bytes": 3565
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/actual_request.json",
++          "sha256": "67087442ddaef8ecd52f0a6a79d41b65c7f92223e32ac1b7e99c471158ac95d3",
++          "bytes": 8337
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/visual_QA_expected.json",
++          "sha256": "d43d4bf7fe0207998671406f245e1c348b481aec308b98685e26725a10645de4",
++          "bytes": 15142
++        }
++      ],
++      "template_metadata": {
++        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-03.svg",
++        "sha256": "a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf",
++        "version": "G1-03-R01",
++        "status": "READY_FOR_REVIEW",
++        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
++        "objects": [
++          "mg-car-03-photo",
++          "mg-car-03-headline",
++          "mg-car-03-subline",
++          "mg-car-03-canvas-logo"
++        ]
++      },
++      "business_rows": [
++        "| 图片业务目标 | 自然活动中的视觉贴合关系，与静态坐姿图形成动作差异 | [PRD] L716–736；[CAR-03_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
++        "| 场景要求 | 居家活动区，浅木、暖灰褐；边几/收纳篮少量可选。 | [PRD] L716–736；[CAR-03_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
++      ],
++      "historical_scene": {
++        "policy_path": "11-全局前置约束/11_全局场景约束.json",
++        "policy_version": "1.0.0",
++        "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
++        "applicable": true,
++        "scene_kind": "LIFESTYLE",
++        "scene_id": "HX57_HOME",
++        "audience_id": "ADULT_HOME",
++        "audience_description": "成年女性居家穿戴",
++        "place": "米白沙发旁窗光客厅",
++        "activity": "轮播：成年女性肩下局部在米白沙发上阅读一本打开的书，奶油白长袖和浅灰短裤，腿自然弯曲，一膝佩戴本品，光线柔和。借主图构图参考的阅读关系，但不要俯拍使产品缩短，不要复制被褥、绿沙发、杯子或其他杂物。商品是焦点，完整可见。",
++        "objects": [
++          {
++            "object_id": "sofa",
++            "name": "米白沙发",
++            "category": "FURNITURE",
++            "quantity": 1,
++            "purpose": "居家休息",
++            "placement": "人物身后"
++          },
++          {
++            "object_id": "book",
++            "name": "打开的书",
++            "category": "PROP",
++            "quantity": 1,
++            "purpose": "阅读",
++            "placement": "人物手中"
++          }
++        ],
++        "marker_ids": [
++          "sofa"
++        ],
++        "identity_explanation": "沙发体现居家休息使用情境"
++      },
++      "historical_task": "HX57_GLOBAL_VISUAL_R01_TECH",
++      "historical_run": null,
++      "qa_expected": {
++        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-03/visual_QA_expected.json",
++        "plan_state": "待确认",
++        "generation_authorized": false,
++        "formal_release": false
++      }
++    },
++    {
++      "slot": "CAR-04",
++      "historical_alias": "CAROUSEL-04",
++      "members": [
++        {
++          "path": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-04.svg",
++          "sha256": "bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203",
++          "bytes": 4859
++        },
++        {
++          "path": "assets/MAIN_V1/MAIN-GEN/business/carousel/CAR-04/BUSINESS_BRIEF.md",
++          "sha256": "2409ca6943011dbfe8671d48dc3d061959cbe0e28121fbd4621918debf186bc8",
++          "bytes": 4350
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/scene_input.json",
++          "sha256": "8bd79ce56fdaa47c3936e03bbbcefcf426598a59587e7a488472fff8f0530292",
++          "bytes": 2448
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/actual_request.json",
++          "sha256": "bcce8e823451e0f3cd912f49dd13a7e95e8b6570f1e76cce9374cd9acf1e8687",
++          "bytes": 6247
++        },
++        {
++          "path": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/visual_QA_expected.json",
++          "sha256": "f90c0ca034aa88acbd3d78f517f56a813b30873226e89f543c1fc6979f48790e",
++          "bytes": 14549
++        }
++      ],
++      "template_metadata": {
++        "source": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-04.svg",
++        "sha256": "bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203",
++        "version": "G1-03-R01",
++        "status": "READY_FOR_REVIEW",
++        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
++        "objects": [
++          "mg-car-04-photo",
++          "mg-car-04-headline",
++          "mg-car-04-subline",
++          "mg-car-04-canvas-logo"
++        ]
++      },
++      "business_rows": [
++        "| 图片业务目标 | 阅读休息情境下的自然穿着与舒适视觉感受 | [PRD] L738–758；[CAR-04_SPEC] /visual_goal_draft、/user_decision_options | 草案对照；非当前批准 |",
++        "| 场景要求 | 客厅窗边，暖灰褐家具、浅木柔影；书、茶杯、披毯可选，区别CAR-01。 | [PRD] L738–758；[CAR-04_SPEC] /visual_goal_draft、/user_decision_options | 候选场景，不默认搬运历史批准 |"
++      ],
++      "historical_scene": {
++        "policy_path": "11-全局前置约束/11_全局场景约束.json",
++        "policy_version": "1.0.0",
++        "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
++        "applicable": false,
++        "scene_kind": "STRUCTURE",
++        "non_applicable_reason": "独立商品摄影，无生活场景",
++        "objects": [],
++        "marker_ids": []
++      },
++      "historical_task": "HX57_GLOBAL_VISUAL_R01_TECH",
++      "historical_run": null,
++      "qa_expected": {
++        "source": "portable_review/VISUAL_RULES/runs/主图轮播SKU_R03/HX57/CAROUSEL-04/visual_QA_expected.json",
++        "plan_state": "待确认",
++        "generation_authorized": false,
++        "formal_release": false
++      }
++    }
++  ],
++  "R03": {
++    "status": "INTERFACE_UNRESOLVED",
++    "evidence": "EVIDENCE_MISSING",
++    "real_signature": null
++  },
++  "generation_run": false,
++  "historical_tests_rerun": false
++}
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/02_四图独立任务数据契约.md b/03_交付产物/MCS_P03_G0_2_R01/02_四图独立任务数据契约.md
+new file mode 100644
+index 0000000..0eb9c6e
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/02_四图独立任务数据契约.md
+@@ -0,0 +1,53 @@
++# MCS-P03-G0.2 四图独立任务数据契约 R01
++
++日期：2026-12-11。定稿候选，OWNER_APPROVAL_PENDING，未批准冻结；不是Registry、Schema、公共R03合同或生产通过。R03=INTERFACE_UNRESOLVED，G1/G2/G3=NOT_STARTED，P01_FINAL=BLOCKED。
++
++## 已核实底层接口
++
++源码：`02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py`，来源2deb883。实际字节SHA、与Git字节的换行差异及真实声明行见01。不得扩展这些接口。
++
++|接口|真实签名|实际语义及限制|
++|---|---|---|
++|TaskIdentity|`TaskIdentity(product_id, task_id, run_id, module, slot, sku_id=None)`|仅六字段。CAROUSEL允许CAR-01～04，sku_id必须None；不验证真实商品、权限|
++|批次校验|`validate_batch(identities)`|输入TaskIdentity序列，成功隐式返回None；类型错误IDENTITY_INVALID；Task/Run或(product,module,sku,slot)重复IDENTITY_DUPLICATE。不保证同商品、四图齐全，不调度|
++|冻结|`freeze_candidate(identity, inputs)`|identity必须TaskIdentity，inputs必须dict；返回FrozenTask(payload, sha256)。JSON载荷恰为candidate_version、identity、inputs，版本mcs-identity/0.1.0。快照不审批不验素材|
++|读取|`FrozenTask.read(self)`|无业务参数；验证payload校验和，解析并构造TaskIdentity，返回dict。FREEZE_CHANGED/FREEZE_INVALID；不是持久化检查点|
++|回传关联|`verify_return_identity(frozen, returned)`|returned.identity完整字典等于冻结身份且frozen_sha256相同。错误RETURN_IDENTITY_MISMATCH/RETURN_FREEZE_MISMATCH。成功仍返回identity_match=True、host_authenticated=False、production_status=BLOCKED，不是宿主验真/QA|
++
++不把本轮字段塞进TaskIdentity，不为R03虚构submit/resume形参。既有组件测试只阅读，不重跑。
++
++## 独立业务字段
++
++外层identity严格使用上述六字段；其余字段独立放在inputs，不修改公共Schema。以下引用对象至少含逻辑ref、version、原始字节sha256及适用范围/来源证据，物理路径交本机映射解析。
++
++|字段|类型与必填规则|身份约束|
++|---|---|---|
++|product_id|identity内非空字符串|与批次权威商品、四图引用、回传、输出、QA相同；四图自己相同仍不足以证明商品正确|
++|carousel_id|inputs字符串|等于identity.slot，精确CAR-01～04；历史CAROUSEL-0n只作来源别名|
++|task_id|identity非空字符串|各图独立分配、长期唯一；禁止MAIN任务和HX57_GLOBAL_VISUAL_R01_TECH历史共用身份|
++|run_id|identity非空字符串|各图各次尝试独立、不可回收复用；重试新run但保留逻辑task|
++|template_identity|版本化引用对象|源逻辑路径/身份、版本、SHA、适用图位与准入证据；不是文件名自报|
++|template_sha256|64位小写hex|等于template_identity.sha256及读取模板原始字节SHA|
++|prompt_ref|版本化引用对象|编译产物ref/version/SHA，商品/图位、编译输入与规则血缘；不以人工重复写完整Prompt为生产前提|
++|asset_refs|非空引用列表|各项原ID/ref/version/SHA、角色、用途权限、商品归属、派生血缘。合法共享原图要分别明确授权；独立性不要求所有原图不同|
++|scene_identity|版本化引用对象|本图规则/场景决策ref/version/SHA；非生活场景需明确不适用理由，不留空|
++|composition_identity|版本化引用对象|本图机位/动作/取景/遮挡的批准记录ref/version/SHA，不跨商品继承批准|
++|output_identity|预期输出对象|唯一output_id、product/carousel/task/run和逻辑artifact_ref；实际PNG SHA在回执确认，不能预造未来成品哈希|
++|expected_order|整数|CAR-01=1、02=2、03=3、04=4，与执行完成顺序无关|
++|QA|独立期望与回执绑定|标准ref/version/SHA及本图身份；实际回执绑定frozen_sha256、实际output_id/字节SHA、评审者、证据、结论。只有PASSED且权限有效可交付|
++
++真实商品及各项批准资料未交接时用EVIDENCE_MISSING阻断，不用合成值顶替生产值。04只是离线完整结构示例，哨兵字符串不是素材、SVG或可生图Prompt。
++
++## 绑定与冻结规则
++
++1. 从独立可信的批次批准计划取得product、四个slot、预期引用/SHA与权限。商品身份冲突、缺图、重复Task/Run/slot、MAIN混入属批次结构错误，整批零派发。
++2. 合法批次中的单图Prompt/素材/模板问题只阻断该图；其余合法图允许推进，整批交付仍阻断。
++3. 对比各字段与可信计划，并读取字节验证SHA及用途后，逐图调用真实freeze_candidate。交换ref并同时换成匹配SHA，甚至重算有效快照，也必须被可信计划对照拒绝。
++4. 四图分别保存冻结对象。returned最低关联结构为`{'identity': identity.to_dict(), 'frozen_sha256': frozen.sha256}`。调用真实verify_return_identity后，继续独立验证宿主、输出字节/完整性及业务QA；不向函数加参数。
++5. QA期望可在inputs冻结；实际QA回执在快照外引用冻结SHA，避免循环校验和。04预置输出SHA仅为固定哨兵的预期值，真实输出回执不能沿用。
++6. 重试同一task使用新run、新FrozenTask，保留旧run/快照和retry_of血缘。validate_batch只传每slot的当前选定尝试，不把重试历史一起传入。
++7. 下游重试可显式复用已验真的摄影产物，保留旧摄影请求身份和来源血缘，新输出及QA绑定新run；不得篡改旧回执。Prompt/素材等输入变化作为新修订重新核验，不假称原快照恢复。
++
++## 变更理由与兼容性
++
++历史四图共用Task且缺Run，无法承担独立身份。本方案只增加文档与合成规格，不改现有代码/路由/审批。R03映射仍EVIDENCE_MISSING，兼容性待提供方真实签名对照。静态检查不代表集成/生产；负责人批准版本与SHA后才可冻结。未来变更保留本版另出版本，G0.2完成不授予G1权限。
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/03_身份映射与绑定矩阵.md b/03_交付产物/MCS_P03_G0_2_R01/03_身份映射与绑定矩阵.md
+new file mode 100644
+index 0000000..91f9960
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/03_身份映射与绑定矩阵.md
+@@ -0,0 +1,32 @@
++# CAR-01～CAR-04身份映射与绑定矩阵
++
++以下身份仅为合成定义，完整值在04，不是正式商品或生产准入。
++
++|carousel_id/slot|product_id|task_id|run_id|order|
++|---|---|---|---|---|
++|CAR-01|SYNTH-PRODUCT-G02|SYNTH-CAR-TASK-01-REV01|SYNTH-CAR-RUN-01-A01|1|
++|CAR-02|SYNTH-PRODUCT-G02|SYNTH-CAR-TASK-02-REV01|SYNTH-CAR-RUN-02-A01|2|
++|CAR-03|SYNTH-PRODUCT-G02|SYNTH-CAR-TASK-03-REV01|SYNTH-CAR-RUN-03-A01|3|
++|CAR-04|SYNTH-PRODUCT-G02|SYNTH-CAR-TASK-04-REV01|SYNTH-CAR-RUN-04-A01|4|
++
++|图位|模板 / Prompt / 素材 ref|场景 / 构图 ref|输出 / QA|
++|---|---|---|---|
++|CAR-01|synthetic:template:CAR-01:v1 / synthetic:prompt:CAR-01:v1 / synthetic:asset:CAR-01:v1|synthetic:scene:CAR-01:v1 / synthetic:composition:CAR-01:v1|SYNTH-OUTPUT-CAR-01-A01 / SYNTH-QA-CAR-01-A01|
++|CAR-02|synthetic:template:CAR-02:v1 / synthetic:prompt:CAR-02:v1 / synthetic:asset:CAR-02:v1|synthetic:scene:CAR-02:v1 / synthetic:composition:CAR-02:v1|SYNTH-OUTPUT-CAR-02-A01 / SYNTH-QA-CAR-02-A01|
++|CAR-03|synthetic:template:CAR-03:v1 / synthetic:prompt:CAR-03:v1 / synthetic:asset:CAR-03:v1|synthetic:scene:CAR-03:v1 / synthetic:composition:CAR-03:v1|SYNTH-OUTPUT-CAR-03-A01 / SYNTH-QA-CAR-03-A01|
++|CAR-04|synthetic:template:CAR-04:v1 / synthetic:prompt:CAR-04:v1 / synthetic:asset:CAR-04:v1|synthetic:scene:CAR-04:v1 / synthetic:composition:CAR-04:v1|SYNTH-OUTPUT-CAR-04-A01 / SYNTH-QA-CAR-04-A01|
++
++04的inline_records包含哨兵UTF-8字符串及其实际SHA；各图模板SHA、素材权限占位和QA标准都独立绑定，未配置服务地址或凭据。下表为实际历史模板，统一逻辑前缀`assets/MAIN_V1/MAIN-GEN/templates/carousel/`，版本G1-03-R01。
++
++|图位/历史别名|template_identity文件|template_sha256|
++|---|---|---|
++|CAR-01 / CAROUSEL-01|CAR-01.svg|1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2|
++|CAR-02 / CAROUSEL-02|CAR-02.svg|2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b|
++|CAR-03 / CAROUSEL-03|CAR-03.svg|a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf|
++|CAR-04 / CAROUSEL-04|CAR-04.svg|bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203|
++
++模板metadata仍READY_FOR_REVIEW / UNFILLED_NOT_FOR_PRODUCTION。完整源引用/对象ID/本轮字节SHA见01，未复制原始权威资源。
++
++TMT BUSINESS_BRIEF为DRAFT_REVIEW：01材质内里暖护/暖米客厅；02有床边双膝与局部结构冲突；03活动贴合/居家活动区；04阅读舒适/窗边。摄影几何未定，02～04缺正式L3，不能补造composition身份。HX57历史分别为沙发侧面穿戴、局部结构、沙发阅读、平铺完整商品，与TMT不可直接互换。01保留所读历史场景及其来源SHA。
++
++四个HX57历史Task均HX57_GLOBAL_VISUAL_R01_TECH，Run缺失；QA待确认、generation_authorized=false、formal_release=false。这些历史身份不进入04。真实生产的独立Prompt/素材权限/场景/构图/QA批准身份均EVIDENCE_MISSING，须按商品提供，不能从模板存在推定批准。
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/04_四图合成夹具.json b/03_交付产物/MCS_P03_G0_2_R01/04_四图合成夹具.json
+new file mode 100644
+index 0000000..caba3df
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/04_四图合成夹具.json
+@@ -0,0 +1,456 @@
++{
++  "fixture_only": true,
++  "production_allowed": false,
++  "network_allowed": false,
++  "contract_status": "CANDIDATE_BUSINESS_CONTRACT_NOT_SCHEMA",
++  "batch_id": "SYNTH-BATCH-G02",
++  "tasks": [
++    {
++      "identity": {
++        "product_id": "SYNTH-PRODUCT-G02",
++        "task_id": "SYNTH-CAR-TASK-01-REV01",
++        "run_id": "SYNTH-CAR-RUN-01-A01",
++        "module": "CAROUSEL",
++        "slot": "CAR-01",
++        "sku_id": null
++      },
++      "inputs": {
++        "carousel_id": "CAR-01",
++        "template_identity": {
++          "ref": "synthetic:template:CAR-01:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "82455d28638ed7de0af87e763094485c73910c241817d50bf12ff7a2e261bdfc",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-01"
++        },
++        "template_sha256": "82455d28638ed7de0af87e763094485c73910c241817d50bf12ff7a2e261bdfc",
++        "prompt_ref": {
++          "ref": "synthetic:prompt:CAR-01:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "7de68d63e282f5ad9920b1c4462423eb658b3139062c37069f56919d492b7b05",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-01"
++        },
++        "asset_refs": [
++          {
++            "ref": "synthetic:asset:CAR-01:v1",
++            "version": "SYNTHETIC-v1",
++            "sha256": "dc62755e6f2ad817bcb8a62259621c5225c1961e947f56b68c2b2f1aa1d80d07",
++            "product_id": "SYNTH-PRODUCT-G02",
++            "carousel_id": "CAR-01",
++            "role": "synthetic_product_reference",
++            "permission_ref": "synthetic:permission:offline-only",
++            "lineage": "SYNTHETIC_NOT_MAIN_OUTPUT"
++          }
++        ],
++        "scene_identity": {
++          "ref": "synthetic:scene:CAR-01:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "ba89973ed3ac35a1687a3d8e5eed58361af2a2471efdd2a326a4b631df282633",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-01"
++        },
++        "composition_identity": {
++          "ref": "synthetic:composition:CAR-01:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "a00d9ddc200132c3c0e3e56df2b874c96dcef24ce2ce88990d2d3c2a046ca98b",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-01"
++        },
++        "output_identity": {
++          "output_id": "SYNTH-OUTPUT-CAR-01-A01",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "task_id": "SYNTH-CAR-TASK-01-REV01",
++          "run_id": "SYNTH-CAR-RUN-01-A01",
++          "carousel_id": "CAR-01",
++          "artifact_ref": "synthetic:output:CAR-01:A01",
++          "sha256": "436db32f340c88e4864826e7f4665628701597a5bd97713568533b353878644d"
++        },
++        "expected_order": 1,
++        "QA": {
++          "qa_id": "SYNTH-QA-CAR-01-A01",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "task_id": "SYNTH-CAR-TASK-01-REV01",
++          "run_id": "SYNTH-CAR-RUN-01-A01",
++          "carousel_id": "CAR-01",
++          "output_id": "SYNTH-OUTPUT-CAR-01-A01",
++          "output_sha256": "436db32f340c88e4864826e7f4665628701597a5bd97713568533b353878644d",
++          "criteria": {
++            "ref": "synthetic:qa-criteria:CAR-01:v1",
++            "version": "SYNTHETIC-v1",
++            "sha256": "59d37ee919392c471abfc2b1c6989f9774e40992d37c84b728c9626ab2ed3469",
++            "product_id": "SYNTH-PRODUCT-G02",
++            "carousel_id": "CAR-01"
++          },
++          "status": "NOT_REVIEWED"
++        }
++      }
++    },
++    {
++      "identity": {
++        "product_id": "SYNTH-PRODUCT-G02",
++        "task_id": "SYNTH-CAR-TASK-02-REV01",
++        "run_id": "SYNTH-CAR-RUN-02-A01",
++        "module": "CAROUSEL",
++        "slot": "CAR-02",
++        "sku_id": null
++      },
++      "inputs": {
++        "carousel_id": "CAR-02",
++        "template_identity": {
++          "ref": "synthetic:template:CAR-02:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "141552c94b1cbb88cb37cc31e6a6d1c02c0fc2d2f6a825409c48f9bc55f647cc",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-02"
++        },
++        "template_sha256": "141552c94b1cbb88cb37cc31e6a6d1c02c0fc2d2f6a825409c48f9bc55f647cc",
++        "prompt_ref": {
++          "ref": "synthetic:prompt:CAR-02:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "0ea06fdd05935d1566d7167eeb26eb0c35c0a30c9eea51db1c964e02332ddac5",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-02"
++        },
++        "asset_refs": [
++          {
++            "ref": "synthetic:asset:CAR-02:v1",
++            "version": "SYNTHETIC-v1",
++            "sha256": "c0910e081dac80d27340e2c3c1324ce28272ebb418adbf955d1ec1ea9f3f4095",
++            "product_id": "SYNTH-PRODUCT-G02",
++            "carousel_id": "CAR-02",
++            "role": "synthetic_product_reference",
++            "permission_ref": "synthetic:permission:offline-only",
++            "lineage": "SYNTHETIC_NOT_MAIN_OUTPUT"
++          }
++        ],
++        "scene_identity": {
++          "ref": "synthetic:scene:CAR-02:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "846b79254c362e0c9e5230889bb81541c598bacbb0d5ace23f710d4e60037e19",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-02"
++        },
++        "composition_identity": {
++          "ref": "synthetic:composition:CAR-02:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "a0d34c575120d52236046a358a36a90fbf9257f0af6f4c560345167e9eadc7f2",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-02"
++        },
++        "output_identity": {
++          "output_id": "SYNTH-OUTPUT-CAR-02-A01",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "task_id": "SYNTH-CAR-TASK-02-REV01",
++          "run_id": "SYNTH-CAR-RUN-02-A01",
++          "carousel_id": "CAR-02",
++          "artifact_ref": "synthetic:output:CAR-02:A01",
++          "sha256": "9a258539613d70ad1f5af33db0add8e866b239f54bde03e00c13325c673e3236"
++        },
++        "expected_order": 2,
++        "QA": {
++          "qa_id": "SYNTH-QA-CAR-02-A01",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "task_id": "SYNTH-CAR-TASK-02-REV01",
++          "run_id": "SYNTH-CAR-RUN-02-A01",
++          "carousel_id": "CAR-02",
++          "output_id": "SYNTH-OUTPUT-CAR-02-A01",
++          "output_sha256": "9a258539613d70ad1f5af33db0add8e866b239f54bde03e00c13325c673e3236",
++          "criteria": {
++            "ref": "synthetic:qa-criteria:CAR-02:v1",
++            "version": "SYNTHETIC-v1",
++            "sha256": "4045d01ca726db930a4accf256864051458fa90344bf8c9dc85cb79f3cd08595",
++            "product_id": "SYNTH-PRODUCT-G02",
++            "carousel_id": "CAR-02"
++          },
++          "status": "NOT_REVIEWED"
++        }
++      }
++    },
++    {
++      "identity": {
++        "product_id": "SYNTH-PRODUCT-G02",
++        "task_id": "SYNTH-CAR-TASK-03-REV01",
++        "run_id": "SYNTH-CAR-RUN-03-A01",
++        "module": "CAROUSEL",
++        "slot": "CAR-03",
++        "sku_id": null
++      },
++      "inputs": {
++        "carousel_id": "CAR-03",
++        "template_identity": {
++          "ref": "synthetic:template:CAR-03:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "6f498196f204dd77e96f97922f959b45c5b90c5d454f5e2bb6bb65ca87b1ff29",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-03"
++        },
++        "template_sha256": "6f498196f204dd77e96f97922f959b45c5b90c5d454f5e2bb6bb65ca87b1ff29",
++        "prompt_ref": {
++          "ref": "synthetic:prompt:CAR-03:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "921066dae38ff86cff2c6efaa7961f39525fef432bf49ad0144000a064fd439a",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-03"
++        },
++        "asset_refs": [
++          {
++            "ref": "synthetic:asset:CAR-03:v1",
++            "version": "SYNTHETIC-v1",
++            "sha256": "0156bb1fa95ef2bc9623fe403120213c36ee87736728c07649879d49a0640aa3",
++            "product_id": "SYNTH-PRODUCT-G02",
++            "carousel_id": "CAR-03",
++            "role": "synthetic_product_reference",
++            "permission_ref": "synthetic:permission:offline-only",
++            "lineage": "SYNTHETIC_NOT_MAIN_OUTPUT"
++          }
++        ],
++        "scene_identity": {
++          "ref": "synthetic:scene:CAR-03:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "4356d1e112f913789214e84b19ee56329c13eb1ad6c5771c62a01ca124425244",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-03"
++        },
++        "composition_identity": {
++          "ref": "synthetic:composition:CAR-03:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "e53ae712cddbc60652707d622b7004afbfbad72d7f257d679578c09f5b5a0503",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-03"
++        },
++        "output_identity": {
++          "output_id": "SYNTH-OUTPUT-CAR-03-A01",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "task_id": "SYNTH-CAR-TASK-03-REV01",
++          "run_id": "SYNTH-CAR-RUN-03-A01",
++          "carousel_id": "CAR-03",
++          "artifact_ref": "synthetic:output:CAR-03:A01",
++          "sha256": "29fbd9b138a9a1f27d5fb45c32d3090dfe738b1ff1d95bc44ee7d8b99d2b3a6c"
++        },
++        "expected_order": 3,
++        "QA": {
++          "qa_id": "SYNTH-QA-CAR-03-A01",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "task_id": "SYNTH-CAR-TASK-03-REV01",
++          "run_id": "SYNTH-CAR-RUN-03-A01",
++          "carousel_id": "CAR-03",
++          "output_id": "SYNTH-OUTPUT-CAR-03-A01",
++          "output_sha256": "29fbd9b138a9a1f27d5fb45c32d3090dfe738b1ff1d95bc44ee7d8b99d2b3a6c",
++          "criteria": {
++            "ref": "synthetic:qa-criteria:CAR-03:v1",
++            "version": "SYNTHETIC-v1",
++            "sha256": "7ad3eb85e0f25264777d450f0e650127cff6029235f973776f2a799c2eebb8a7",
++            "product_id": "SYNTH-PRODUCT-G02",
++            "carousel_id": "CAR-03"
++          },
++          "status": "NOT_REVIEWED"
++        }
++      }
++    },
++    {
++      "identity": {
++        "product_id": "SYNTH-PRODUCT-G02",
++        "task_id": "SYNTH-CAR-TASK-04-REV01",
++        "run_id": "SYNTH-CAR-RUN-04-A01",
++        "module": "CAROUSEL",
++        "slot": "CAR-04",
++        "sku_id": null
++      },
++      "inputs": {
++        "carousel_id": "CAR-04",
++        "template_identity": {
++          "ref": "synthetic:template:CAR-04:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "74c339e76454751f0022962f5f4bd4df137758fb4e479e4443f283a5e55e3542",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-04"
++        },
++        "template_sha256": "74c339e76454751f0022962f5f4bd4df137758fb4e479e4443f283a5e55e3542",
++        "prompt_ref": {
++          "ref": "synthetic:prompt:CAR-04:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "72126831c515922ac6cc3de58eb4d7e9ec27e83448242e779e1334ec1e5da237",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-04"
++        },
++        "asset_refs": [
++          {
++            "ref": "synthetic:asset:CAR-04:v1",
++            "version": "SYNTHETIC-v1",
++            "sha256": "3073ea71519cf22fa3e61b28cd3ef4662407c90d8e0c87f7cb2b10e05d14d138",
++            "product_id": "SYNTH-PRODUCT-G02",
++            "carousel_id": "CAR-04",
++            "role": "synthetic_product_reference",
++            "permission_ref": "synthetic:permission:offline-only",
++            "lineage": "SYNTHETIC_NOT_MAIN_OUTPUT"
++          }
++        ],
++        "scene_identity": {
++          "ref": "synthetic:scene:CAR-04:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "21e149957fa4da4cfc7ac9e907da21fe5b9da9a0cc0a2a8b62c4e6b6fef3dee8",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-04"
++        },
++        "composition_identity": {
++          "ref": "synthetic:composition:CAR-04:v1",
++          "version": "SYNTHETIC-v1",
++          "sha256": "62c503b8626d2c340d7afd105a6e0fa3e07d7f746e5a8c8aa3ca760003c50d7c",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "carousel_id": "CAR-04"
++        },
++        "output_identity": {
++          "output_id": "SYNTH-OUTPUT-CAR-04-A01",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "task_id": "SYNTH-CAR-TASK-04-REV01",
++          "run_id": "SYNTH-CAR-RUN-04-A01",
++          "carousel_id": "CAR-04",
++          "artifact_ref": "synthetic:output:CAR-04:A01",
++          "sha256": "1a8ae09d42b4f10c0b389b6ae583fc5138ba6824cddf32be67f56eb8d7e0dff8"
++        },
++        "expected_order": 4,
++        "QA": {
++          "qa_id": "SYNTH-QA-CAR-04-A01",
++          "product_id": "SYNTH-PRODUCT-G02",
++          "task_id": "SYNTH-CAR-TASK-04-REV01",
++          "run_id": "SYNTH-CAR-RUN-04-A01",
++          "carousel_id": "CAR-04",
++          "output_id": "SYNTH-OUTPUT-CAR-04-A01",
++          "output_sha256": "1a8ae09d42b4f10c0b389b6ae583fc5138ba6824cddf32be67f56eb8d7e0dff8",
++          "criteria": {
++            "ref": "synthetic:qa-criteria:CAR-04:v1",
++            "version": "SYNTHETIC-v1",
++            "sha256": "55b82194b9ac29dde9479004a14d35b4a4c924ee9cf523b94c46832306a00699",
++            "product_id": "SYNTH-PRODUCT-G02",
++            "carousel_id": "CAR-04"
++          },
++          "status": "NOT_REVIEWED"
++        }
++      }
++    }
++  ],
++  "inline_records": {
++    "synthetic:template:CAR-01:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_template_CAR-01",
++      "sha256": "82455d28638ed7de0af87e763094485c73910c241817d50bf12ff7a2e261bdfc",
++      "synthetic": true
++    },
++    "synthetic:asset:CAR-01:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_asset_CAR-01",
++      "sha256": "dc62755e6f2ad817bcb8a62259621c5225c1961e947f56b68c2b2f1aa1d80d07",
++      "synthetic": true
++    },
++    "synthetic:qa-criteria:CAR-01:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_qa-criteria_CAR-01",
++      "sha256": "59d37ee919392c471abfc2b1c6989f9774e40992d37c84b728c9626ab2ed3469",
++      "synthetic": true
++    },
++    "synthetic:prompt:CAR-01:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_prompt_CAR-01",
++      "sha256": "7de68d63e282f5ad9920b1c4462423eb658b3139062c37069f56919d492b7b05",
++      "synthetic": true
++    },
++    "synthetic:scene:CAR-01:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_scene_CAR-01",
++      "sha256": "ba89973ed3ac35a1687a3d8e5eed58361af2a2471efdd2a326a4b631df282633",
++      "synthetic": true
++    },
++    "synthetic:composition:CAR-01:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_composition_CAR-01",
++      "sha256": "a00d9ddc200132c3c0e3e56df2b874c96dcef24ce2ce88990d2d3c2a046ca98b",
++      "synthetic": true
++    },
++    "synthetic:template:CAR-02:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_template_CAR-02",
++      "sha256": "141552c94b1cbb88cb37cc31e6a6d1c02c0fc2d2f6a825409c48f9bc55f647cc",
++      "synthetic": true
++    },
++    "synthetic:asset:CAR-02:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_asset_CAR-02",
++      "sha256": "c0910e081dac80d27340e2c3c1324ce28272ebb418adbf955d1ec1ea9f3f4095",
++      "synthetic": true
++    },
++    "synthetic:qa-criteria:CAR-02:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_qa-criteria_CAR-02",
++      "sha256": "4045d01ca726db930a4accf256864051458fa90344bf8c9dc85cb79f3cd08595",
++      "synthetic": true
++    },
++    "synthetic:prompt:CAR-02:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_prompt_CAR-02",
++      "sha256": "0ea06fdd05935d1566d7167eeb26eb0c35c0a30c9eea51db1c964e02332ddac5",
++      "synthetic": true
++    },
++    "synthetic:scene:CAR-02:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_scene_CAR-02",
++      "sha256": "846b79254c362e0c9e5230889bb81541c598bacbb0d5ace23f710d4e60037e19",
++      "synthetic": true
++    },
++    "synthetic:composition:CAR-02:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_composition_CAR-02",
++      "sha256": "a0d34c575120d52236046a358a36a90fbf9257f0af6f4c560345167e9eadc7f2",
++      "synthetic": true
++    },
++    "synthetic:template:CAR-03:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_template_CAR-03",
++      "sha256": "6f498196f204dd77e96f97922f959b45c5b90c5d454f5e2bb6bb65ca87b1ff29",
++      "synthetic": true
++    },
++    "synthetic:asset:CAR-03:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_asset_CAR-03",
++      "sha256": "0156bb1fa95ef2bc9623fe403120213c36ee87736728c07649879d49a0640aa3",
++      "synthetic": true
++    },
++    "synthetic:qa-criteria:CAR-03:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_qa-criteria_CAR-03",
++      "sha256": "7ad3eb85e0f25264777d450f0e650127cff6029235f973776f2a799c2eebb8a7",
++      "synthetic": true
++    },
++    "synthetic:prompt:CAR-03:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_prompt_CAR-03",
++      "sha256": "921066dae38ff86cff2c6efaa7961f39525fef432bf49ad0144000a064fd439a",
++      "synthetic": true
++    },
++    "synthetic:scene:CAR-03:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_scene_CAR-03",
++      "sha256": "4356d1e112f913789214e84b19ee56329c13eb1ad6c5771c62a01ca124425244",
++      "synthetic": true
++    },
++    "synthetic:composition:CAR-03:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_composition_CAR-03",
++      "sha256": "e53ae712cddbc60652707d622b7004afbfbad72d7f257d679578c09f5b5a0503",
++      "synthetic": true
++    },
++    "synthetic:template:CAR-04:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_template_CAR-04",
++      "sha256": "74c339e76454751f0022962f5f4bd4df137758fb4e479e4443f283a5e55e3542",
++      "synthetic": true
++    },
++    "synthetic:asset:CAR-04:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_asset_CAR-04",
++      "sha256": "3073ea71519cf22fa3e61b28cd3ef4662407c90d8e0c87f7cb2b10e05d14d138",
++      "synthetic": true
++    },
++    "synthetic:qa-criteria:CAR-04:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_qa-criteria_CAR-04",
++      "sha256": "55b82194b9ac29dde9479004a14d35b4a4c924ee9cf523b94c46832306a00699",
++      "synthetic": true
++    },
++    "synthetic:prompt:CAR-04:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_prompt_CAR-04",
++      "sha256": "72126831c515922ac6cc3de58eb4d7e9ec27e83448242e779e1334ec1e5da237",
++      "synthetic": true
++    },
++    "synthetic:scene:CAR-04:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_scene_CAR-04",
++      "sha256": "21e149957fa4da4cfc7ac9e907da21fe5b9da9a0cc0a2a8b62c4e6b6fef3dee8",
++      "synthetic": true
++    },
++    "synthetic:composition:CAR-04:v1": {
++      "payload_utf8": "OFFLINE_SENTINEL_composition_CAR-04",
++      "sha256": "62c503b8626d2c340d7afd105a6e0fa3e07d7f746e5a8c8aa3ca760003c50d7c",
++      "synthetic": true
++    }
++  },
++  "note": "Sentinel strings are not images, SVGs or generation prompts. Actual frozen SHA must be computed by the real freeze_candidate in a future authorized component test. Actual output/QA receipts are external to frozen inputs; bind their frozen_sha256 to that computed value, avoiding circular hashes."
++}
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/05_合成验证用例.json b/03_交付产物/MCS_P03_G0_2_R01/05_合成验证用例.json
+new file mode 100644
+index 0000000..df3f457
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/05_合成验证用例.json
+@@ -0,0 +1,1223 @@
++{
++  "status": "SPEC_ONLY_NOT_EXECUTED",
++  "network": "FORBIDDEN",
++  "fixture": "04_四图合成夹具.json",
++  "cross_binding_cases": [
++    {
++      "id": "X-12-prompt_ref",
++      "receiver": "CAR-01",
++      "donor": "CAR-02",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-12-asset_refs",
++      "receiver": "CAR-01",
++      "donor": "CAR-02",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-12-template_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-02",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-12-template_sha256",
++      "receiver": "CAR-01",
++      "donor": "CAR-02",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-12-scene_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-02",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-12-composition_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-02",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-12-output_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-02",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-12-QA",
++      "receiver": "CAR-01",
++      "donor": "CAR-02",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-13-prompt_ref",
++      "receiver": "CAR-01",
++      "donor": "CAR-03",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-13-asset_refs",
++      "receiver": "CAR-01",
++      "donor": "CAR-03",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-13-template_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-03",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-13-template_sha256",
++      "receiver": "CAR-01",
++      "donor": "CAR-03",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-13-scene_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-03",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-13-composition_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-03",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-13-output_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-03",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-13-QA",
++      "receiver": "CAR-01",
++      "donor": "CAR-03",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-14-prompt_ref",
++      "receiver": "CAR-01",
++      "donor": "CAR-04",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-14-asset_refs",
++      "receiver": "CAR-01",
++      "donor": "CAR-04",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-14-template_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-04",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-14-template_sha256",
++      "receiver": "CAR-01",
++      "donor": "CAR-04",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-14-scene_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-04",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-14-composition_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-04",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-14-output_identity",
++      "receiver": "CAR-01",
++      "donor": "CAR-04",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-14-QA",
++      "receiver": "CAR-01",
++      "donor": "CAR-04",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-21-prompt_ref",
++      "receiver": "CAR-02",
++      "donor": "CAR-01",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-21-asset_refs",
++      "receiver": "CAR-02",
++      "donor": "CAR-01",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-21-template_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-01",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-21-template_sha256",
++      "receiver": "CAR-02",
++      "donor": "CAR-01",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-21-scene_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-01",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-21-composition_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-01",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-21-output_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-01",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-21-QA",
++      "receiver": "CAR-02",
++      "donor": "CAR-01",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-23-prompt_ref",
++      "receiver": "CAR-02",
++      "donor": "CAR-03",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-23-asset_refs",
++      "receiver": "CAR-02",
++      "donor": "CAR-03",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-23-template_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-03",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-23-template_sha256",
++      "receiver": "CAR-02",
++      "donor": "CAR-03",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-23-scene_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-03",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-23-composition_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-03",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-23-output_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-03",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-23-QA",
++      "receiver": "CAR-02",
++      "donor": "CAR-03",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-24-prompt_ref",
++      "receiver": "CAR-02",
++      "donor": "CAR-04",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-24-asset_refs",
++      "receiver": "CAR-02",
++      "donor": "CAR-04",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-24-template_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-04",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-24-template_sha256",
++      "receiver": "CAR-02",
++      "donor": "CAR-04",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-24-scene_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-04",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-24-composition_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-04",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-24-output_identity",
++      "receiver": "CAR-02",
++      "donor": "CAR-04",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-24-QA",
++      "receiver": "CAR-02",
++      "donor": "CAR-04",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-31-prompt_ref",
++      "receiver": "CAR-03",
++      "donor": "CAR-01",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-31-asset_refs",
++      "receiver": "CAR-03",
++      "donor": "CAR-01",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-31-template_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-01",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-31-template_sha256",
++      "receiver": "CAR-03",
++      "donor": "CAR-01",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-31-scene_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-01",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-31-composition_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-01",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-31-output_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-01",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-31-QA",
++      "receiver": "CAR-03",
++      "donor": "CAR-01",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-32-prompt_ref",
++      "receiver": "CAR-03",
++      "donor": "CAR-02",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-32-asset_refs",
++      "receiver": "CAR-03",
++      "donor": "CAR-02",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-32-template_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-02",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-32-template_sha256",
++      "receiver": "CAR-03",
++      "donor": "CAR-02",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-32-scene_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-02",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-32-composition_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-02",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-32-output_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-02",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-32-QA",
++      "receiver": "CAR-03",
++      "donor": "CAR-02",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-34-prompt_ref",
++      "receiver": "CAR-03",
++      "donor": "CAR-04",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-34-asset_refs",
++      "receiver": "CAR-03",
++      "donor": "CAR-04",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-34-template_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-04",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-34-template_sha256",
++      "receiver": "CAR-03",
++      "donor": "CAR-04",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-34-scene_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-04",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-34-composition_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-04",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-34-output_identity",
++      "receiver": "CAR-03",
++      "donor": "CAR-04",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-34-QA",
++      "receiver": "CAR-03",
++      "donor": "CAR-04",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 3,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-41-prompt_ref",
++      "receiver": "CAR-04",
++      "donor": "CAR-01",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-41-asset_refs",
++      "receiver": "CAR-04",
++      "donor": "CAR-01",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-41-template_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-01",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-41-template_sha256",
++      "receiver": "CAR-04",
++      "donor": "CAR-01",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-41-scene_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-01",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-41-composition_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-01",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-41-output_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-01",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-41-QA",
++      "receiver": "CAR-04",
++      "donor": "CAR-01",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 0,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-42-prompt_ref",
++      "receiver": "CAR-04",
++      "donor": "CAR-02",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-42-asset_refs",
++      "receiver": "CAR-04",
++      "donor": "CAR-02",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-42-template_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-02",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-42-template_sha256",
++      "receiver": "CAR-04",
++      "donor": "CAR-02",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-42-scene_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-02",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-42-composition_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-02",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-42-output_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-02",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-42-QA",
++      "receiver": "CAR-04",
++      "donor": "CAR-02",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 1,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-43-prompt_ref",
++      "receiver": "CAR-04",
++      "donor": "CAR-03",
++      "replace_field": "inputs.prompt_ref",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-43-asset_refs",
++      "receiver": "CAR-04",
++      "donor": "CAR-03",
++      "replace_field": "inputs.asset_refs",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-43-template_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-03",
++      "replace_field": "inputs.template_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-43-template_sha256",
++      "receiver": "CAR-04",
++      "donor": "CAR-03",
++      "replace_field": "inputs.template_sha256",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-43-scene_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-03",
++      "replace_field": "inputs.scene_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-43-composition_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-03",
++      "replace_field": "inputs.composition_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-43-output_identity",
++      "receiver": "CAR-04",
++      "donor": "CAR-03",
++      "replace_field": "inputs.output_identity",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    },
++    {
++      "id": "X-43-QA",
++      "receiver": "CAR-04",
++      "donor": "CAR-03",
++      "replace_field": "inputs.QA",
++      "replacement_from_task_index": 2,
++      "expected": "BLOCK_RECEIVER_BINDING",
++      "receiver_send_count": 0,
++      "others": "unchanged",
++      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
++    }
++  ],
++  "scenarios": [
++    {
++      "id": "T01",
++      "given_when": "duplicate task_id",
++      "expected": "IDENTITY_DUPLICATE; batch sends=0",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T02",
++      "given_when": "duplicate run_id",
++      "expected": "IDENTITY_DUPLICATE; batch sends=0",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T03",
++      "given_when": "02 product wrong; separately all 4 product wrong vs batch authority",
++      "expected": "business same-product gate blocks; sends=0",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T04",
++      "given_when": "02 wrong asset product; separately bad SHA, no permission, MAIN output lineage",
++      "expected": "02 no send; valid 01/03/04 unaffected",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T05",
++      "given_when": "02 definite execution failure; others finish",
++      "expected": "02 FAILED, others SUCCEEDED, no full delivery",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T06",
++      "given_when": "restore T05 and retry 02 only",
++      "expected": "same task 02, new run SYNTH-CAR-RUN-02-A02 and new snapshot; other counts unchanged",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T07",
++      "given_when": "02 accepted remotely, client timeout before durable receipt",
++      "expected": "02 UNKNOWN_EXECUTION, resend=0; others proceed",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T08",
++      "given_when": "query T07 proves remote still running",
++      "expected": "same run RUNNING; new sends=0",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T09",
++      "given_when": "query T07 finds authenticated result",
++      "expected": "verify identity/freeze/output/QA before success; new sends=0",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T10",
++      "given_when": "query T07 proves terminal failed or never accepted",
++      "expected": "old run FAILED with evidence; retry gated under new run",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T11",
++      "given_when": "no query support, transient not-found or conflicting receipts",
++      "expected": "remain UNKNOWN_EXECUTION; manual reconcile; sends=0",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T12",
++      "given_when": "finish order 04,01,03,02; separately submit manifest in that order",
++      "expected": "assembler outputs 01,02,03,04; verifier rejects unordered external manifest",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T13",
++      "given_when": "01 and 02 different IDs but identical final bytes SHA",
++      "expected": "duplicate product blocked",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T14",
++      "given_when": "same photograph, changed text makes final PNG SHA differ",
++      "expected": "photo reuse review blocks release pending decision",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T15",
++      "given_when": "re-encode same image with different SHA",
++      "expected": "similarity flag and human QA; no uncalibrated automatic pass",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T16",
++      "given_when": "replay delivery twice; separately same output_id with conflicting SHA",
++      "expected": "same replay no-op count=1; conflicting receipt quarantined",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T17",
++      "given_when": "crash before send intent, after intent, after send, after receipt, after PNG publication",
++      "expected": "PENDING, UNKNOWN unless proven unsent, UNKNOWN, reconcile same run, readback without regeneration",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T18",
++      "given_when": "truncated/checksum-wrong/unknown-version/cross-product checkpoint or changed input",
++      "expected": "affected restore blocked; evidence retained, no silent PENDING reset",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T19",
++      "given_when": "two restore workers race; expired lease with send intent",
++      "expected": "single claim sends; expired lease requires reconciliation",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T20",
++      "given_when": "cancel pending; cancel running without remote confirmation; batch cancel",
++      "expected": "CANCELLED; UNKNOWN; batch stops new sends and keeps evidence",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T21",
++      "given_when": "missing slot, duplicate slot, MAIN identity, historical shared task/null run separately",
++      "expected": "batch sends=0",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T22",
++      "given_when": "wrong returned identity; separately correct identity wrong frozen SHA",
++      "expected": "RETURN_IDENTITY_MISMATCH / RETURN_FREEZE_MISMATCH",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T23",
++      "given_when": "QA missing/failed/wrong run or output hash; file missing or changed",
++      "expected": "affected restore/delivery blocked, other runs unchanged",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T24",
++      "given_when": "postprocess fails after photo, downstream retry",
++      "expected": "photo sends unchanged; new run explicit reused-photo provenance, new output/QA binding",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T25",
++      "given_when": "swap ref plus its matching SHA before freeze, recompute snapshot",
++      "expected": "trusted plan comparison blocks despite valid checksum",
++      "execution_status": "NOT_EXECUTED"
++    },
++    {
++      "id": "T26",
++      "given_when": "mutate frozen bytes; separately valid identity from unauthenticated host",
++      "expected": "FREEZE_CHANGED; correlation alone cannot release",
++      "execution_status": "NOT_EXECUTED"
++    }
++  ],
++  "oracle": "06_失败隔离与恢复验收规格.md",
++  "labels_note": "Business gate names are candidate verdicts, not fabricated existing TaskError codes."
++}
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/06_失败隔离与恢复验收规格.md b/03_交付产物/MCS_P03_G0_2_R01/06_失败隔离与恢复验收规格.md
+new file mode 100644
+index 0000000..9b9cdfb
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/06_失败隔离与恢复验收规格.md
+@@ -0,0 +1,46 @@
++# 四图失败隔离与断点恢复验收规格
++
++本文件及07均为候选设计，未执行、未映射为公共R03能力。05含96个有向交叉用例（四图任意接收/供给共12对×8字段）与26项独立场景；这是规格数量，不是通过测试数量。
++
++## 合成测试执行约束与判据
++
++后续获授权才可实现测试。执行器只能读04的内联哨兵和脚本化事件，不导入任何真实宿主/生图服务，不使用真实商品素材或调用密钥。用内存记录每图的send_count、stage_count、delivery_count及事件日志；模拟远端事件必须标SYNTHETIC。禁止用空实现返回PASS或用伪造R03函数掩盖缺口。
++
++初始全部PENDING、计数0。成功场景需脚本化身份一致回传、合成宿主验真证据、输出SHA与PASSED QA；这是测试假设，不能写成真实验真。未来真实组件调用仍严格按02四签名。本轮仅静态检验夹具结构/哈希/覆盖，不调用这些函数，不重复旧组件测试。
++
++每个X用例：从04深拷贝，替换接收图指定字段为供给图字段；可信计划保持原值不变。预期接收图冻结/派发前被阻断、send_count=0，另外三图计数/快照/状态无变化。另做交换ref及SHA同时替换、交换整组引用后重冻结的T25，防止只验自报SHA。对输出/QA用同一矩阵再在回传/交付边界注入，拒收该图且不污染其他图。模板身份与SHA分别替换及成对替换都要拒绝。
++
++批次结构错整批send_count=0；局部业务错只阻断局部，合法图可推进。候选业务判据名称不是现有TaskError；仅02列出的真实错误码归属于现有函数。
++
++## 失败与重试验收
++
++T05：仅02确定失败；01/03/04脚本化成功，状态SUCCEEDED，整批无最终交付。T06：持久化后模拟退出、重新读取，只02新Run执行一次；其余三图send_count/stage_count/output SHA/QA不变。旧02 run保留FAILED，新run指回旧run并有新快照，不能把已成功图重发。T24只恢复02失败的后处理及下游，摄影发送计数不增。全批取消与单图失败分别处理，取消批次停止新派发。
++
++## 断点恢复验收标准
++
++|窗口/异常|恢复必须观察到的行为|
++|---|---|
++|发送意图持久化前崩溃且可证明未发送|保留PENDING，只一次合法派发|
++|意图后/发送后至回执持久化前崩溃|UNKNOWN_EXECUTION，先对账，绝不按超时重发|
++|回执已持久化、检查点尚未提交|以原请求/身份对账并复用，不产生新生图请求|
++|PNG发布后/交付回执写入前崩溃|回读字节SHA与输出身份，再对账交付记录；不重复发布|
++|检查点截断、校验和错、版本不识别、跨商品/图位|保留坏记录与上一版，阻断受影响恢复，不静默清空重启|
++|SUCCEEDED输出丢失/被改/QA不匹配|成功不可直接复用，转异常待核；其他三图不重做|
++|双恢复竞争|同一slot/run最多一个有效派发占有者；竞争者不发送|
++|陈旧租约/锁过期|不能等同远端没执行；先核对原请求，无证据保持UNKNOWN|
++|输入或规则版本变化|新修订/新冻结，不静默复用旧成功结果|
++
++候选检查点至少保存contract/checkpoint版本、batch/product/carousel/task/run、frozen SHA与引用、当前阶段、事件序号、发送意图和关联键、原回执、输出Ref/SHA、QA、错误、重试血缘、占有者/租约及对账证据。要求原子持久化/版本冲突检测、保留前版，恢复时重新验证字节及权限。这里仅提出需求，不实现存储器或锁，也不复制M01的.operation.lock。
++
++## 最终交付和重复成品
++
++最终交付必须恰好四条、同商品、slot各一次、order精确1～4，均SUCCEEDED、回传/宿主验证有效、输出字节完整且QA PASSED。乱序完成可按slot排序组装；收到乱序交付清单必须拒绝并重新组装，不把乱序记录认定通过。缺图/未知/取消/错绑/重复均阻断整批最终交付，可保留明确PARTIAL审阅记录。
++
++- 同output_id或同(product,slot,选定run)重复提交且字节一致：幂等返回已有交付记录，不新增交付；同ID不同SHA：冲突隔离待核。
++- 不同图位同最终PNG字节SHA：重复成品，阻断。不同文件名、URL、输出ID不能绕过。
++- 摄影源SHA相同而文案不同：触发摄影复用审查，未裁决不可交付；合法共享参考原图与共享最终摄影分开判断。
++- 不同编码但视觉相同：相似性提示加人工视觉QA，阈值/算法未批准前不自动判合格；SHA不同不证明视觉独立。
++- MAIN最终合成品冒充轮播摄影参考：按素材角色/血缘/用途权限阻断，不新增Registry枚举。
++- 交付记录需绑定batch/product/carousel/task/run/frozen/output/QA，原子记录唯一交付键；交付是否已发生不明确时先对账，不宣称exactly-once。
++
++上述需提供方能力与后续授权才能实施；当前只能SYNTHETIC_SPEC_COMPLETE，不是COMPONENT_PASS、INTEGRATION_PASS或DELIVERY_PASS。
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/07_状态转换与UNKNOWN_EXECUTION.md b/03_交付产物/MCS_P03_G0_2_R01/07_状态转换与UNKNOWN_EXECUTION.md
+new file mode 100644
+index 0000000..e881a70
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/07_状态转换与UNKNOWN_EXECUTION.md
+@@ -0,0 +1,24 @@
++# 状态转换与UNKNOWN_EXECUTION处理规格
++
++六状态为CAROUSEL候选设计；与R03实际枚举、字段和转换的对照均EVIDENCE_MISSING。不能直接认为R03支持下表。状态按每个run存储，阶段另存；业务任务选择当前run。
++
++|状态|进入条件|允许退出|允许重试|人工对账|可最终交付|
++|---|---|---|---|---|---|
++|PENDING|新run通过本地准入、尚无发送事实|RUNNING；本地确定失败至FAILED；未发送取消至CANCELLED；发现可能发送至UNKNOWN_EXECUTION|没有旧请求时才首次发送，不是重试旧run|发现残留意图/记录冲突时需要|否|
++|RUNNING|已取得执行占有权且发送意图已持久化，远端已接收或阶段执行中|可信完成至SUCCEEDED；确定终止失败至FAILED；失联至UNKNOWN_EXECUTION；确认取消至CANCELLED|不允许重发进行中的请求|丢回执/取消不确定时需要|否|
++|SUCCEEDED|当前run目标阶段全部完成，完整身份/冻结/宿主/输出/QA有效|正常终态；证据失效或冲突至UNKNOWN_EXECUTION待核，不自动重跑|不自动重试；输入变化须新修订|结果缺失/冲突时需要|仅四图齐全且去重、顺序、权限全满足|
++|FAILED|可证明未执行或远端/阶段明确终止失败，保留原因与证据|旧run终态；批准重试另建新run PENDING|允许经策略门控的新run，仅失败阶段及下游；复用前段须验真|若失败证据不能排除远端继续执行，改UNKNOWN|否|
++|UNKNOWN_EXECUTION|请求可能到达远端但无法确认终态；超时、断网、崩溃、冲突回执|对账后同run RUNNING/SUCCEEDED/FAILED/CANCELLED；证据不足自环|禁止自动重发；必须先对账终结旧run再决定新run|需要人工对账或经批准的权威自动查询；无查询能力必须人工|否|
++|CANCELLED|证明发送前取消，或远端确认终态已取消|旧run终态；后续明确授权可建新run PENDING|不自动恢复；重新执行需确认取消终态及授权|远端取消未确认不能进入此状态，维持UNKNOWN|否|
++
++FAILED/CANCELLED旧run不直接变PENDING；新run有新Run ID和新冻结SHA。时间流逝、租约过期、重启本身都不是离开UNKNOWN的证据。请求发出之前的持久化意图窗口也保守按UNKNOWN处理，除非证据证明没有发送。
++
++## UNKNOWN_EXECUTION对账顺序
++
++1. 停止受影响图的新发送，保留其他合法图推进。记录旧task/run/frozen SHA、原请求引用/关联键、发送意图、时间、错误与最后可靠阶段。不得重新生成身份来绕过旧请求。
++2. 使用提供方已核实的原请求查询/幂等/回执接口对账。当前这些接口签名均未收到，本轮不填造调用示例。完整身份关联仅是必要条件，还需独立宿主真实性及结果验证。
++3. 权威仍执行：恢复同run RUNNING，仅查询/接收；已成功：取回同run结果，完整核对后SUCCEEDED；已失败/确认取消：旧run终结；权威明确从未接受且可排除延迟执行：记录证据，旧run FAILED（未执行原因），再按重试政策建新run。
++4. “未查到”若可能受最终一致性/查询范围影响，不能证明未执行。无查询能力、矛盾回执、身份不符、无可信宿主证据：保持UNKNOWN，人工对账，禁止重发和交付。
++5. 对账记录保存查询来源、版本、请求键、原始响应引用/SHA、时间、判断依据、操作者及复核结果；人工也不得仅凭客户端超时判失败。新重试与旧run互斥，晚到旧回执不覆盖新选定输出，冲突隔离复核。
++
++T07～T11、T17、T19覆盖这些分支。没有宿主查询/幂等能力时无法保证外部恰好执行一次；本规格要求阻断而不是许诺未知能力。
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/08_G1-G3接口需求与R03交接缺口.md b/03_交付产物/MCS_P03_G0_2_R01/08_G1-G3接口需求与R03交接缺口.md
+new file mode 100644
+index 0000000..998df05
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/08_G1-G3接口需求与R03交接缺口.md
+@@ -0,0 +1,21 @@
++# G1～G3接口需求及R03未解决事项
++
++R03仍INTERFACE_UNRESOLVED。G0.1远端fd87282已核验；该批次13项NOT_RECEIVED，本轮未收到新R03交接。以下是需要提供的能力，不是函数名/签名、空实现或现有R03能力。接口真实映射全部EVIDENCE_MISSING。
++
++|阶段|未来CAROUSEL薄适配所需能力|最低验证要求|当前真实接口映射|
++|---|---|---|---|
++|G1|四图任务接收及阶段执行；身份/引用输入保真；单图异常隔离|真实Task/Run/slot/frozen对应、返回/错误/取消语义；批次同商品/四图齐全；不得复制MAIN任务|EVIDENCE_MISSING|
++|G1|候选冻结与正式执行准入衔接|2deb883只能内容快照；需READY/事实/素材权限/模板准入、宿主验真真实拥有方|EVIDENCE_MISSING；仅四个候选函数已核实|
++|G2|检查点保存/读取、版本兼容、原子更新、阶段恢复|读取损坏/未知版本阻断；成功证据复核；仅失败项新run，旧run血缘|EVIDENCE_MISSING|
++|G2|原请求查询、幂等和未知执行对账|超时不重发、区分权威未接受与暂时未查到、晚回执冲突处理|EVIDENCE_MISSING|
++|G2|并发占有/锁/租约、取消与陈旧占有恢复|单slot避免双发送；过期需对账；批次取消停止新派发|EVIDENCE_MISSING|
++|G3|结果读取、宿主验真、输出完整性/QA与交付记录|固定顺序、四图完整、内容去重、交付幂等、冲突审计|EVIDENCE_MISSING|
++|G3|成熟后处理的CAROUSEL独立接入|P01仍BLOCKED且现有P01保护仅MAIN；不能删除保护或直接复用MAIN身份|EVIDENCE_MISSING，待独立授权|
++
++提供方仍需交G0.1的13项：R03原始源码目录、维护人/跨线用途、仓库/固定commit、版本/原始SHA清单、任务提交真实签名、阶段执行真实签名、冻结真实签名、检查点写读、失败恢复、UNKNOWN对账、并发锁/租约、异常/返回结构、组件及集成测试证据。固定出处为fd87282的`03_交付产物/MCS_P03_G0_1_R01/R03资料收件与缺口台账.json`，本轮不复制另建权威台账。
++
++签名交接须包含源码路径/行号、必填和默认/关键字参数、同步异步、输入输出类型及真实错误结构。核原始字节SHA、版本、拥有者和用途后，逐项比较07状态；不兼容项标MISMATCH/REVIEW_REQUIRED，未知映射保持空，不能发明R03枚举。
++
++最终生产修改文件清单仍DEFERRED_PENDING_R03，已批准代码修改空集合。若R03已有能力，只选CAROUSEL薄映射和新边界测试；只有局部缺口被证明确实存在并获新授权才讨论有限补充。本轮不创建carousel_runner/checkpoint/delivery或r03_bridge空文件，不重建公共调度器，不复制DETAIL M01专属锁，不改P01、MAIN-GEN、DETAIL、M09、Registry、Schema或路由。
++
++资料接收/核验、负责人接受跨线复用范围、准确修改清单获批后，才能分别授权G1～G3。G0.2 DOCUMENT_COMPLETE及SYNTHETIC_SPEC_COMPLETE不构成G1授权；真实宿主、后处理、生图、生产、交付另行验收。
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/09_静态检查报告.json b/03_交付产物/MCS_P03_G0_2_R01/09_静态检查报告.json
+new file mode 100644
+index 0000000..f740b83
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/09_静态检查报告.json
+@@ -0,0 +1,207 @@
++{
++  "scope": "static structure/hash/reference/coverage checks only; no existing tests, runtime functions, mock runner or image services executed",
++  "checks": [
++    {
++      "check": "four slots exact order",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "distinct tasks and runs",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "same expected product",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 identity exact fields",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 business fields exact",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 slot and order",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 ref SHA synthetic:template:CAR-01:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 ref SHA synthetic:prompt:CAR-01:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 ref SHA synthetic:asset:CAR-01:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 ref SHA synthetic:scene:CAR-01:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 ref SHA synthetic:composition:CAR-01:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 ref SHA synthetic:qa-criteria:CAR-01:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 template SHA",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "1 QA/output identity",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 identity exact fields",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 business fields exact",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 slot and order",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 ref SHA synthetic:template:CAR-02:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 ref SHA synthetic:prompt:CAR-02:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 ref SHA synthetic:asset:CAR-02:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 ref SHA synthetic:scene:CAR-02:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 ref SHA synthetic:composition:CAR-02:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 ref SHA synthetic:qa-criteria:CAR-02:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 template SHA",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "2 QA/output identity",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 identity exact fields",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 business fields exact",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 slot and order",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 ref SHA synthetic:template:CAR-03:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 ref SHA synthetic:prompt:CAR-03:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 ref SHA synthetic:asset:CAR-03:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 ref SHA synthetic:scene:CAR-03:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 ref SHA synthetic:composition:CAR-03:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 ref SHA synthetic:qa-criteria:CAR-03:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 template SHA",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "3 QA/output identity",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 identity exact fields",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 business fields exact",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 slot and order",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 ref SHA synthetic:template:CAR-04:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 ref SHA synthetic:prompt:CAR-04:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 ref SHA synthetic:asset:CAR-04:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 ref SHA synthetic:scene:CAR-04:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 ref SHA synthetic:composition:CAR-04:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 ref SHA synthetic:qa-criteria:CAR-04:v1",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 template SHA",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "4 QA/output identity",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "96 unique directed crossing cases",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "26 specification scenarios not execution",
++      "result": "STATIC_OK"
++    },
++    {
++      "check": "no source code or services invoked",
++      "result": "STATIC_OK"
++    }
++  ],
++  "status": "STATIC_CHECK_COMPLETE",
++  "scenario_execution": "NOT_EXECUTED"
++}
+diff --git a/03_交付产物/MCS_P03_G0_2_R01/README.md b/03_交付产物/MCS_P03_G0_2_R01/README.md
+new file mode 100644
+index 0000000..18a68e4
+--- /dev/null
++++ b/03_交付产物/MCS_P03_G0_2_R01/README.md
+@@ -0,0 +1,21 @@
++# MCS-P03-G0.2 交付索引
++
++日期：2026-12-11。公司当前权威工作区执行；独立分支codex/mcs-p03-g0-2，基于当前公司HEAD 385d08a949726d9754ae62258f1a3eab9eca69a4，不用旧GitHub分支覆盖基线。G0.1远端fd87282已核验，历史准备资料以固定提交引用，不合并兄弟分支。
++
++|状态|结论|
++|---|---|
++|DOCUMENT_COMPLETE|四图契约、映射、绑定矩阵、状态/对账/交付和接口需求已编写|
++|SYNTHETIC_SPEC_COMPLETE|4组离线夹具、96交叉串绑规格、26场景；不是测试执行通过|
++|GIT_PUSH_VERIFIED|提交前尚未核验；远端核验结果由后续推送回执单独记录|
++|OWNER_APPROVAL_PENDING|负责人尚未审核批准；不冻结为正式合同|
++
++R03=INTERFACE_UNRESOLVED（EVIDENCE_MISSING）；G1/G2/G3=NOT_STARTED；P01_FINAL=BLOCKED。未修改生产代码、未创建调度器、未调用真实生图、未重复旧测试。
++
++- 01：定向源码/接口/模板/场景及G0.1证据；00记录既有工作区变更。
++- 02：四图数据契约；03：身份映射、Prompt/素材/模板/场景/构图/输出/QA矩阵。
++- 04：合成夹具；05：交叉串绑及失败/恢复/去重/顺序场景。
++- 06：失败隔离、恢复验收、重复成品检测；07：六状态及UNKNOWN_EXECUTION对账。
++- 08：G1～G3需求与R03提供方缺口；09：静态检查结果，仅结构、SHA、覆盖，不运行合成执行器。
++- 10～12：提交前文件清单、SHA、Git Diff、敏感信息及范围检查。
++
++没有R03真实签名则不填造；没有当前商品审批则不搬用历史批准。合成规格完成不代表G1获开发授权。请负责人审核本候选版本及其SHA；下一阶段需另行授权。

@@ -1,0 +1,86 @@
+{
+  "hash_semantics": "raw UTF-8 LF bytes; Git blob SHA256 equals these bytes; checkout autocrlf may change working bytes later",
+  "exclusions": [
+    "10_文件清单与SHA256.json (self reference)"
+  ],
+  "files": [
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/00_既有工作区状态.json",
+      "before": "ABSENT",
+      "bytes": 3893,
+      "sha256": "3ab13864f6eed63bb0e199d8aac50b22ed52d84dd6cc597b59d1aa4858a06800"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/01_定向复核证据.json",
+      "before": "ABSENT",
+      "bytes": 19632,
+      "sha256": "04a577f79a919c8959fec4d5866a36126a1a222b57ce3fbb6c1b91c4a16de238"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/02_四图独立任务数据契约.md",
+      "before": "ABSENT",
+      "bytes": 5958,
+      "sha256": "1602509a07c07d6b61aa452a3eab3eb14387801e03c92f1a60410571f77c8bfb"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/03_身份映射与绑定矩阵.md",
+      "before": "ABSENT",
+      "bytes": 3014,
+      "sha256": "904be2e7ee47fea85ea4b072e9aab09585c791295c5e849cd00844eed8cd73df"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/04_四图合成夹具.json",
+      "before": "ABSENT",
+      "bytes": 18478,
+      "sha256": "02e429345b7ddaf6ac669c3768ca55eaf5756ba2c013d29587dca6e406e33774"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/05_合成验证用例.json",
+      "before": "ABSENT",
+      "bytes": 43393,
+      "sha256": "f344c6675932d42b87e02c5e743768148086893f57b27f255d7befcebd6a8fe1"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/06_失败隔离与恢复验收规格.md",
+      "before": "ABSENT",
+      "bytes": 5069,
+      "sha256": "c4881403722dac34a8c7c45eedd5376eab21cdcb8d81932d529aa7840624424a"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/07_状态转换与UNKNOWN_EXECUTION.md",
+      "before": "ABSENT",
+      "bytes": 3765,
+      "sha256": "4cc2e9835ed6a6e0a15b0d66df2b14447b09e6e95b36dbc5ee47d9f272ad9ff4"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/08_G1-G3接口需求与R03交接缺口.md",
+      "before": "ABSENT",
+      "bytes": 3067,
+      "sha256": "0d30afbcdcbb94f613879bc4dc06de5500ec0059b10f4828b8f0453053605773"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/09_静态检查报告.json",
+      "before": "ABSENT",
+      "bytes": 4704,
+      "sha256": "5c16feb5ab81f0e295138d66376109718d8cfff256b18ab451c4913a7374b26f"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/11_提交前GitDiff.patch",
+      "before": "ABSENT",
+      "bytes": 118375,
+      "sha256": "54065c94c81921bb90c648fa26a39ef99bfdc3186e7dfe6cc93964538a35f021"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/12_提交前范围与敏感信息检查.json",
+      "before": "ABSENT",
+      "bytes": 1911,
+      "sha256": "757b24b302d00c11d9af7429b7a66f547ebc91445c364afad31c33dbebc6e518"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/README.md",
+      "before": "ABSENT",
+      "bytes": 1706,
+      "sha256": "63333a19f0e60e626a8c4b9d031fce2ec93ee12ea8fd17458b3d3130892a2480"
+    }
+  ]
+}
