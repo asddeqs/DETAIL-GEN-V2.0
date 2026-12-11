@@ -1,0 +1,317 @@
+{
+  "fixture_only": true,
+  "real_page_or_browser_evidence": false,
+  "notice": "Synthetic Console event fixtures and pure asyncio helper; no INSTALL JS execution, no renderer/pipeline/browser.",
+  "parameter_digest_and_host_timings_are_actual_helper_outputs_on_test_only_values": true,
+  "browser_timestamps_and_readyState_are_explicit_fixture_values": true,
+  "events": [
+    {
+      "event": "parameters",
+      "elapsed_ms": 0.05199999577598646,
+      "sequence": 0,
+      "semantic_json_utf8_bytes": 48,
+      "semantic_json_sha256": "ccc6f9b653de84e4d6f6999497f5fd983853f2e733ea0464a65d3a0e82c721d7",
+      "format": "SEMANTIC_JSON_NOT_WIRE_PAYLOAD",
+      "source_utf8_bytes": 23,
+      "source_sha256": "2c35650713aff901123163de7cd3c5f0fa4a7b59d40009c76f34b59a5a78e83b",
+      "python_summary_ms": 0.04539999645203352,
+      "protocol_transfer_ms": null,
+      "execution_context_wait_ms": null,
+      "missing_timing_reason": "PUBLIC_EVALUATE_DOES_NOT_SEPARATE_TRANSPORT_AND_CONTEXT"
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.09169999975711107,
+      "sequence": 1,
+      "kind": "debug",
+      "text_utf8_bytes": 99,
+      "text_sha256": "375cdaecd7e6156b1588834fff98ae8afbf237a71bd6b096f1193ffc2b4a0f29",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.11579999409150332,
+      "sequence": 2,
+      "step": "start",
+      "at_ms": 100,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": null,
+      "browser_since_first_marker_ms": 0
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.1460999992559664,
+      "sequence": 3,
+      "kind": "debug",
+      "text_utf8_bytes": 105,
+      "text_sha256": "3899b617e983035641b831524acc8162c19d3cb62218d048d543bfce628fff20",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.1601999974809587,
+      "sequence": 4,
+      "step": "parse.begin",
+      "at_ms": 101,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 1
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.18149999959859997,
+      "sequence": 5,
+      "kind": "debug",
+      "text_utf8_bytes": 103,
+      "text_sha256": "3344f1d3b28750ed18232f1e7944d07e04c2e19fc3c9c06d35489fb7465a9b06",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.19359999714652076,
+      "sequence": 6,
+      "step": "parse.end",
+      "at_ms": 102,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 2
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.21489999926416203,
+      "sequence": 7,
+      "kind": "debug",
+      "text_utf8_bytes": 106,
+      "text_sha256": "e2be00c15aea94d7bf397e9c6b4c5ebd204231c4f8bdabb6e7aaf63f4c23a2e9",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.22329999774228781,
+      "sequence": 8,
+      "step": "import.begin",
+      "at_ms": 103,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 3
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.23969999892869964,
+      "sequence": 9,
+      "kind": "debug",
+      "text_utf8_bytes": 104,
+      "text_sha256": "688b4132a39e90b14a2a892af3f8189ba1b3960b1e6ae466abcdb4ba32995dad",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.24850000045262277,
+      "sequence": 10,
+      "step": "import.end",
+      "at_ms": 104,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 4
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.2642999970703386,
+      "sequence": 11,
+      "kind": "debug",
+      "text_utf8_bytes": 117,
+      "text_sha256": "d6c67922ecb18894bfd3f6f7223dba05d469b108e7a5c55d1b211cf2477507df",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.27149999368702993,
+      "sequence": 12,
+      "step": "signature_compare.begin",
+      "at_ms": 105,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 5
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.31409999792231247,
+      "sequence": 13,
+      "kind": "debug",
+      "text_utf8_bytes": 115,
+      "text_sha256": "fea78373cbc5757b7c5e27252faabd0a9132b647a36154d4db856c85af068320",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.32169999758480117,
+      "sequence": 14,
+      "step": "signature_compare.end",
+      "at_ms": 106,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 6
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.33629999961704016,
+      "sequence": 15,
+      "kind": "debug",
+      "text_utf8_bytes": 108,
+      "text_sha256": "92dc741e24f3b391348e43fe2fea7f3bc25895ddd55300fdf921211f99a9e537",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.3431000004638918,
+      "sequence": 16,
+      "step": "dom_init.begin",
+      "at_ms": 107,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 7
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.35709999792743474,
+      "sequence": 17,
+      "kind": "debug",
+      "text_utf8_bytes": 106,
+      "text_sha256": "8da55d4ffc45cfe5952736a741eb5e491b091365b5edaa32f7d3d9974414f660",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.3633999949670397,
+      "sequence": 18,
+      "step": "dom_init.end",
+      "at_ms": 108,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 8
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.37659999361494556,
+      "sequence": 19,
+      "kind": "debug",
+      "text_utf8_bytes": 106,
+      "text_sha256": "b39c68b057896fc434a6d2b07f09fd2b8da32197bef23fe53a030bc269062c2f",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.3828999979305081,
+      "sequence": 20,
+      "step": "append.begin",
+      "at_ms": 109,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 9
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.396099996578414,
+      "sequence": 21,
+      "kind": "debug",
+      "text_utf8_bytes": 104,
+      "text_sha256": "a8ae5d43a3b320df428387f2af81538eb835418cdc42d5a511a82d02bfa8abf4",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.40249999437946826,
+      "sequence": 22,
+      "step": "append.end",
+      "at_ms": 110,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 10
+    },
+    {
+      "event": "console",
+      "elapsed_ms": 0.41799999598879367,
+      "sequence": 23,
+      "kind": "debug",
+      "text_utf8_bytes": 102,
+      "text_sha256": "186450922d36626b3922de958e234491aa3433138d73cd1b0cfe349e4f685bdf",
+      "known_error": "UNCLASSIFIED"
+    },
+    {
+      "event": "install.marker",
+      "elapsed_ms": 0.42639999446691945,
+      "sequence": 24,
+      "step": "complete",
+      "at_ms": 111,
+      "ready_state": "complete",
+      "body_present": true,
+      "browser_delta_ms": 1,
+      "browser_since_first_marker_ms": 11
+    },
+    {
+      "event": "await.begin",
+      "elapsed_ms": 1.8456999969203025,
+      "sequence": 25,
+      "label": "TEST_ONLY_AWAIT"
+    },
+    {
+      "event": "await.end",
+      "elapsed_ms": 1.8809999965014867,
+      "sequence": 26,
+      "label": "TEST_ONLY_AWAIT",
+      "status": "RETURNED",
+      "duration_ms": 0.03500000457279384
+    },
+    {
+      "event": "await.begin",
+      "elapsed_ms": 1.8856999959098175,
+      "sequence": 27,
+      "label": "TEST_ONLY_CANCEL"
+    },
+    {
+      "event": "exception",
+      "elapsed_ms": 2.1830999976373278,
+      "sequence": 28,
+      "label": "TEST_ONLY_CANCEL",
+      "chain": [
+        {
+          "type": "CancelledError",
+          "message_utf8_bytes": 34,
+          "message_sha256": "e60362699917739d28dbf514aca87714c1872e0cad91c289985d34a7e8e10501",
+          "known_error": "UNCLASSIFIED",
+          "cancelled": true,
+          "timeout": false
+        }
+      ]
+    },
+    {
+      "event": "await.end",
+      "elapsed_ms": 2.190299994254019,
+      "sequence": 29,
+      "label": "TEST_ONLY_CANCEL",
+      "status": "CANCELLED",
+      "duration_ms": 0.30390000029001385
+    },
+    {
+      "event": "diagnostics.end",
+      "elapsed_ms": 2.685599996766541,
+      "sequence": 30,
+      "last_install_step": "complete",
+      "last_ready_state": "complete",
+      "dropped_events": 0,
+      "sink_errors": 0,
+      "timing_scope": "HOST_EVALUATE_AGGREGATE_AND_JS_MARKERS_NOT_TRANSPORT_CONTEXT_SPLIT"
+    }
+  ]
+}

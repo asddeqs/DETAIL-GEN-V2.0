@@ -104,6 +104,180 @@ def _geometry(box, advance, allowed, protected, previous):
     _require(not any(_overlap(box, area) for area in previous), "TEXT_COLLISION")
 
 
+# R03 diagnostics are local, bounded and content-free; never drive the page.
+_INSTALL_PREFIX = "C03_INSTALL_MARKER="
+_INSTALL_STEPS = frozenset(("start", "parse.begin", "parse.end", "import.begin", "import.end",
+    "signature_compare.begin", "signature_compare.end", "dom_init.begin", "dom_init.end",
+    "append.begin", "append.end", "complete"))
+
+
+def _diagnostic_error_code(text):
+    # Only fixed categories leave the process; never arbitrary exception text.
+    for code in ("COMPOSITION_MISMATCH", "DOM_MISMATCH", "FONT_NOT_VERIFIED", "EXECUTION_TIMEOUT"):
+        if code in text:
+            return code
+    if "Content Security Policy" in text:
+        return "CSP_REPORTED"
+    if "Execution context was destroyed" in text:
+        return "CONTEXT_DESTROYED_REPORTED"
+    if "Target page, context or browser has been closed" in text:
+        return "TARGET_CLOSED_REPORTED"
+    return "UNCLASSIFIED"
+
+
+def _diagnostic_json_summary(value):
+    """Semantic compact UTF-8 JSON, NOT Playwright's wire serialization."""
+    h = hashlib.sha256()
+    size = 0
+    for piece in json.JSONEncoder(ensure_ascii=False, sort_keys=True,
+            separators=(",", ":"), allow_nan=False).iterencode(value):
+        data = piece.encode("utf-8")
+        size += len(data)
+        h.update(data)
+    return {"semantic_json_utf8_bytes": size, "semantic_json_sha256": h.hexdigest(),
+            "format": "SEMANTIC_JSON_NOT_WIRE_PAYLOAD"}
+
+
+class _DocumentTrace:
+    """Per-call diagnostic recorder only. No tasks, service, IPC or page calls."""
+    def __init__(self, sink=None):
+        self._sink = sink or self._print
+        self.started = time.monotonic()
+        self.emitted = 0
+        self.dropped = 0
+        self.sink_errors = 0
+        self.last_ready_state = None
+        self.first_js_at = None
+        self.last_js_at = None
+        self.last_step = None
+        self.listeners = []
+
+    @staticmethod
+    def _print(row):
+        print("C03_DOCUMENT_DIAG=" + json.dumps(row, ensure_ascii=True,
+              allow_nan=False, separators=(",", ":")), file=sys.stderr, flush=True)
+
+    def event(self, name, **fields):
+        if self.emitted >= 128 and name != "diagnostics.end":
+            self.dropped += 1
+            return
+        row = {"event": name, "elapsed_ms": (time.monotonic() - self.started) * 1000,
+               "sequence": self.emitted, **fields}
+        self.emitted += 1
+        try:
+            self._sink(row)
+        except Exception:
+            self.sink_errors += 1
+
+    @staticmethod
+    def error_summary(exc):
+        chain, seen = [], set()
+        while exc is not None and id(exc) not in seen and len(chain) < 8:
+            seen.add(id(exc))
+            message = str(exc).encode("utf-8", errors="replace")
+            name = type(exc).__name__
+            chain.append({"type": name if re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,63}", name) else "OTHER_EXCEPTION",
+                          "message_utf8_bytes": len(message), "message_sha256": _sha(message),
+                          "known_error": _diagnostic_error_code(message.decode("utf-8")),
+                          "cancelled": isinstance(exc, asyncio.CancelledError),
+                          "timeout": isinstance(exc, TimeoutError)})
+            exc = exc.__cause__ or exc.__context__
+        return chain
+
+    def failure(self, label, exc):
+        # Failure of diagnostics must never replace the original exception.
+        try:
+            self.event("exception", label=label, chain=self.error_summary(exc))
+        except Exception:
+            self.sink_errors += 1
+
+    async def observe(self, awaitable, label, *, deadline):
+        started = time.monotonic()
+        self.event("await.begin", label=label)
+        status = "FAILED"
+        try:
+            value = await asyncio.wait_for(awaitable, timeout=max(0, deadline - time.monotonic()))
+            status = "RETURNED"
+            return value
+        except BaseException as exc:
+            status = "CANCELLED" if isinstance(exc, asyncio.CancelledError) else "FAILED"
+            self.failure(label, exc)
+            raise
+        finally:
+            self.event("await.end", label=label, status=status,
+                       duration_ms=(time.monotonic() - started) * 1000)
+
+    def parameters(self, svg, expected):
+        started = time.monotonic()
+        try:
+            summary = _diagnostic_json_summary([svg, expected])
+            source_bytes = svg.encode("utf-8")
+            self.event("parameters", **summary, source_utf8_bytes=len(source_bytes),
+                       source_sha256=_sha(source_bytes),
+                       python_summary_ms=(time.monotonic() - started) * 1000,
+                       protocol_transfer_ms=None, execution_context_wait_ms=None,
+                       missing_timing_reason="PUBLIC_EVALUATE_DOES_NOT_SEPARATE_TRANSPORT_AND_CONTEXT")
+        except Exception as exc:
+            self.failure("parameter_summary_only", exc)
+
+    def console(self, message):
+        try:
+            text = message.text
+            data = text.encode("utf-8", errors="replace")
+            # Arbitrary console text is always hashed, never printed verbatim.
+            kind = message.type
+            self.event("console", kind=kind if kind in ("debug", "log", "info", "warning", "error") else "other",
+                       text_utf8_bytes=len(data), text_sha256=_sha(data), known_error=_diagnostic_error_code(text))
+            if not text.startswith(_INSTALL_PREFIX) or len(text) > 512:
+                return
+            row = json.loads(text[len(_INSTALL_PREFIX):])
+            if type(row) is not dict or set(row) != {"step", "at_ms", "ready_state", "body_present"}:
+                return
+            if (row["step"] not in _INSTALL_STEPS or row["ready_state"] not in ("loading", "interactive", "complete")
+                    or type(row["body_present"]) is not bool or type(row["at_ms"]) not in (int, float)
+                    or not math.isfinite(row["at_ms"]) or row["at_ms"] < 0):
+                return
+            if self.last_js_at is not None and row["at_ms"] < self.last_js_at:
+                return
+            delta = None if self.last_js_at is None else row["at_ms"] - self.last_js_at
+            if self.first_js_at is None:
+                self.first_js_at = row["at_ms"]
+            self.last_js_at = row["at_ms"]
+            self.last_ready_state = row["ready_state"]
+            self.last_step = row["step"]
+            self.event("install.marker", **row, browser_delta_ms=delta,
+                       browser_since_first_marker_ms=row["at_ms"] - self.first_js_at)
+        except Exception:
+            self.sink_errors += 1
+
+    def attach(self, page):
+        handlers = (("console", self.console),
+                    ("pageerror", lambda exc: self.failure("pageerror", exc)),
+                    ("framenavigated", lambda frame: self.event("frame.navigation")),
+                    ("close", lambda: self.event("page.close")),
+                    ("crash", lambda: self.event("page.crash")))
+        for name, handler in handlers:
+            try:
+                page.on(name, handler)
+                self.listeners.append((page, name, handler))
+            except Exception as exc:
+                self.failure("event_listener_registration", exc)
+
+    def finish(self):
+        # Only remove listeners; never evaluate a timed-out/closed page.
+        for page, name, handler in self.listeners:
+            try:
+                page.remove_listener(name, handler)
+            except Exception:
+                self.sink_errors += 1
+        self.listeners.clear()
+        self.event("diagnostics.end", last_install_step=self.last_step,
+                   last_ready_state=self.last_ready_state, dropped_events=self.dropped,
+                   sink_errors=self.sink_errors,
+                   timing_scope="HOST_EVALUATE_AGGREGATE_AND_JS_MARKERS_NOT_TRANSPORT_CONTEXT_SPLIT")
+
+
+
 def _svg_structure(payload):
     """Deterministic semantic XML: expanded names, sorted attributes, ordered children.
 
@@ -138,8 +312,13 @@ def _svg_structure(payload):
 
 
 _INSTALL = r"""([source, expected])=>{
+ const mark=step=>{try{console.debug('C03_INSTALL_MARKER='+JSON.stringify({step,
+   at_ms:performance.now(),ready_state:document.readyState,body_present:!!document.body}));}catch{}};
+ mark('start');
+ mark('parse.begin');
  const d=new DOMParser().parseFromString(source,'image/svg+xml');
  if(d.querySelector('parsererror'))throw Error('COMPOSITION_MISMATCH');
+ mark('parse.end');
  window.__svgSignature=function signature(n){
    if(n.nodeType===1){const attrs=[...n.attributes]
      .map(a=>[a.namespaceURI||'',a.localName,a.value]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:a[1]>b[1]?1:0);
@@ -151,13 +330,22 @@ _INSTALL = r"""([source, expected])=>{
    if(n.nodeType===7)return ['pi',n.target,n.data];
    throw Error('DOM_MISMATCH');
  };
+ mark('import.begin');
  const root=document.importNode(d.documentElement,true);
+ mark('import.end');
+ mark('signature_compare.begin');
  if(JSON.stringify(window.__svgSignature(root))!==JSON.stringify(expected))throw Error('DOM_MISMATCH');
+ mark('signature_compare.end');
+ mark('dom_init.begin');
  window.__mutations=0;window.__renderEvents=[];
  window.__observer=new MutationObserver(ms=>window.__mutations+=ms.length);
  window.__observer.observe(root,{subtree:true,attributes:true,childList:true,characterData:true});
  document.fonts.addEventListener('loadingerror',()=>window.__renderEvents.push('font-error'));
+ mark('dom_init.end');
+ mark('append.begin');
  document.body.append(root);
+ mark('append.end');
+ mark('complete');
 }"""
 
 
@@ -354,17 +542,28 @@ async def _render(composition, profile, raw, resources, protected):
     stage = "launch"
     primary = None
     result = None
+    diagnostics = _DocumentTrace()
+    preparation_started = time.monotonic()
     expected_dom = _svg_structure(composition.svg_bytes)
+    diagnostics.event("python.prepare", part="expected_dom",
+                      duration_ms=(time.monotonic() - preparation_started) * 1000)
     budget_stage = None
     stage_deadline = deadline
 
-    async def budget(awaitable, limit):
+    async def budget(awaitable, limit, *, label=None):
         nonlocal budget_stage, stage_deadline
         if budget_stage != stage:
             budget_stage = stage
             stage_deadline = min(deadline, time.monotonic() + limit / 1000)
         remaining = min(stage_deadline, deadline) - time.monotonic()
-        return await asyncio.wait_for(awaitable, timeout=max(0, remaining))
+        if label is None:
+            return await asyncio.wait_for(awaitable, timeout=max(0, remaining))
+        diagnostics.event("budget", label=label, stage=stage,
+                          limit_ms=limit, remaining_ms=max(0, remaining) * 1000)
+        # Diagnostic preparation/logging consumes the SAME absolute deadline.
+        # Observe directly awaits wait_for(original), so timeout=0 still closes
+        # the original coroutine and cannot orphan an unawaited inner coroutine.
+        return await diagnostics.observe(awaitable, label, deadline=min(stage_deadline, deadline))
 
     try:
         runtime = await budget(async_playwright().start(), profile.launch_timeout_ms)
@@ -390,18 +589,24 @@ async def _render(composition, profile, raw, resources, protected):
 
         await budget(context.route("**/*", guard), profile.launch_timeout_ms)
         page = context.pages[0]
+        diagnostics.attach(page)
         stage = "document"
         csp = "default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; script-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'"
+        preparation_started = time.monotonic()
         svg = re.sub(r"^\s*<\?xml[^>]*\?>", "", raw)
+        diagnostics.event("python.prepare", part="svg_parameter",
+                          duration_ms=(time.monotonic() - preparation_started) * 1000)
         await budget(page.set_content('<!doctype html><meta http-equiv="Content-Security-Policy" content="'
                      + csp + '"><style>html,body{margin:0;padding:0}</style>',
-                     wait_until="load", timeout=profile.document_timeout_ms), profile.document_timeout_ms)
+                     wait_until="load", timeout=profile.document_timeout_ms), profile.document_timeout_ms, label="document.set_content")
         # XMLParser keeps namespace-prefixed ElementTree output as real SVG.
         # HTML string insertion would misinterpret ns0:svg as an HTML element.
-        await budget(page.evaluate(_INSTALL, [svg, expected_dom]), profile.document_timeout_ms)
-        await budget(_verify_dom(page, composition, expected_dom), profile.document_timeout_ms)
+        diagnostics.parameters(svg, expected_dom)
+        await budget(page.evaluate(_INSTALL, [svg, expected_dom]), profile.document_timeout_ms,
+                     label="document.install_evaluate")
+        await budget(_verify_dom(page, composition, expected_dom), profile.document_timeout_ms, label="document.verify_dom")
         stage = "resources"
-        await budget(_load_resources(page), profile.resource_timeout_ms)
+        await budget(_load_resources(page), profile.resource_timeout_ms, label="resources.fonts_and_images")
         await budget(_verify_dom(page, composition, expected_dom), profile.resource_timeout_ms)
         cdp = await budget(context.new_cdp_session(page), profile.resource_timeout_ms)
         await budget(cdp.send("DOM.enable"), profile.resource_timeout_ms)
@@ -442,6 +647,8 @@ async def _render(composition, profile, raw, resources, protected):
                    "EXECUTION_TIMEOUT" if isinstance(exc, TimeoutError) else "BROWSER_ERROR", ()))
         primary.__cause__ = exc
     finally:
+        if primary is not None:
+            diagnostics.failure("renderer.original", primary)
         try:
             cleanup_errors = await _cleanup(context, runtime, profile_path)
         except Exception as exc:
@@ -453,6 +660,7 @@ async def _render(composition, profile, raw, resources, protected):
                 primary.add_note("cleanup_errors=" + repr(cleanup_errors))
         elif cleanup_errors:
             primary = RenderExecutionError("cleanup", "CLEANUP_FAILED", cleanup_errors)
+        diagnostics.finish()
     if primary is not None:
         raise primary
     png, frames, post, info = result

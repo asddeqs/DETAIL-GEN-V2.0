@@ -1,0 +1,22 @@
+{
+  "batch": "MAIN-C03-R03",
+  "branch": "codex/main-c03-r03-diagnostics",
+  "owner_development_authorized": true,
+  "authorization_source": "Current explicit user message MAIN-C03-R03 文档安装阶段最小诊断增强",
+  "approved_implementation_files": [
+    "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py",
+    "02_代码骨架/tests/adapter/test_main_c03.py"
+  ],
+  "normal": "48/48",
+  "optimized": "48/48",
+  "component_status": "COMPONENT_PASS",
+  "independent_review_status": "REQUESTED_NOT_PERFORMED",
+  "real_integration_status": "NOT_AUTHORIZED_NOT_EXECUTED",
+  "EDGE_COMPATIBILITY": "UNDETERMINED",
+  "P01_FINAL": "BLOCKED",
+  "new_task_created": false,
+  "new_run_created": false,
+  "browser_started": false,
+  "png_created": false,
+  "runtime_admission_note": "New renderer SHA requires a new independent review and owner runtime Grant. Existing frozen runtime and grants remain untouched."
+}

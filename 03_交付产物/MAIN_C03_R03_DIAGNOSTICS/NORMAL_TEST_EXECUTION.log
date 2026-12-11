@@ -1,0 +1,53 @@
+test_bounded_events_keep_final_summary (test_main_c03.DocumentDiagnosticTests.test_bounded_events_keep_final_summary) ... ok
+test_cancelled_error_preserved (test_main_c03.DocumentDiagnosticTests.test_cancelled_error_preserved) ... ok
+test_console_raw_payload_is_hashed (test_main_c03.DocumentDiagnosticTests.test_console_raw_payload_is_hashed) ... ok
+test_csp_console_category_without_private_url (test_main_c03.DocumentDiagnosticTests.test_csp_console_category_without_private_url) ... ok
+test_diagnostics_do_not_change_install_semantics (test_main_c03.DocumentDiagnosticTests.test_diagnostics_do_not_change_install_semantics) ... ok
+test_event_handlers_have_no_page_evaluate (test_main_c03.DocumentDiagnosticTests.test_event_handlers_have_no_page_evaluate) ... ok
+test_expired_deadline_does_not_run_operation (test_main_c03.DocumentDiagnosticTests.test_expired_deadline_does_not_run_operation) ... ok
+test_install_marker_ready_state_and_delta (test_main_c03.DocumentDiagnosticTests.test_install_marker_ready_state_and_delta) ... ok
+test_known_page_error_code_is_readable_without_payload (test_main_c03.DocumentDiagnosticTests.test_known_page_error_code_is_readable_without_payload) ... ok
+test_marker_clock_regression_rejected (test_main_c03.DocumentDiagnosticTests.test_marker_clock_regression_rejected) ... ok
+test_marker_invalid_ready_state_rejected (test_main_c03.DocumentDiagnosticTests.test_marker_invalid_ready_state_rejected) ... ok
+test_marker_nonfinite_timestamp_rejected (test_main_c03.DocumentDiagnosticTests.test_marker_nonfinite_timestamp_rejected) ... ok
+test_marker_unknown_fields_not_forwarded (test_main_c03.DocumentDiagnosticTests.test_marker_unknown_fields_not_forwarded) ... ok
+test_marker_unknown_step_rejected (test_main_c03.DocumentDiagnosticTests.test_marker_unknown_step_rejected) ... ok
+test_no_extra_evaluate_probe_or_algorithm_change (test_main_c03.DocumentDiagnosticTests.test_no_extra_evaluate_probe_or_algorithm_change) ... ok
+test_observe_success_and_host_duration (test_main_c03.DocumentDiagnosticTests.test_observe_success_and_host_duration) ... ok
+test_original_exception_object_and_cause_preserved (test_main_c03.DocumentDiagnosticTests.test_original_exception_object_and_cause_preserved) ... ok
+test_oversized_console_marker_not_parsed (test_main_c03.DocumentDiagnosticTests.test_oversized_console_marker_not_parsed) ... ok
+test_parameter_contents_never_emitted (test_main_c03.DocumentDiagnosticTests.test_parameter_contents_never_emitted) ... ok
+test_parameter_summary_error_is_diagnostic_only (test_main_c03.DocumentDiagnosticTests.test_parameter_summary_error_is_diagnostic_only) ... ok
+test_semantic_parameter_size_and_sha (test_main_c03.DocumentDiagnosticTests.test_semantic_parameter_size_and_sha) ... ok
+test_sink_failure_does_not_mask_original (test_main_c03.DocumentDiagnosticTests.test_sink_failure_does_not_mask_original) ... ok
+test_timeout_chain_and_no_late_page_probe (test_main_c03.DocumentDiagnosticTests.test_timeout_chain_and_no_late_page_probe) ... ok
+test_changed_review_rejected (test_main_c03.AdmissionTests.test_changed_review_rejected) ... ok
+test_existing_target_not_overwritten (test_main_c03.AdmissionTests.test_existing_target_not_overwritten) ... ok
+test_expired_grant (test_main_c03.AdmissionTests.test_expired_grant) ... ok
+test_integer_not_boolean_grant (test_main_c03.AdmissionTests.test_integer_not_boolean_grant) ... ok
+test_missing_grant_no_execution (test_main_c03.AdmissionTests.test_missing_grant_no_execution) ... ok
+test_missing_review (test_main_c03.AdmissionTests.test_missing_review) ... ok
+test_production_forbidden (test_main_c03.AdmissionTests.test_production_forbidden) ... ok
+test_profile_cannot_disable_sandbox (test_main_c03.AdmissionTests.test_profile_cannot_disable_sandbox) ... ok
+test_profile_missing_field (test_main_c03.AdmissionTests.test_profile_missing_field) ... ok
+test_renderer_sha (test_main_c03.AdmissionTests.test_renderer_sha) ... ok
+test_request_hash_changes_with_text (test_main_c03.AdmissionTests.test_request_hash_changes_with_text) ... ok
+test_retry_forbidden (test_main_c03.AdmissionTests.test_retry_forbidden) ... ok
+test_schema_only_admission_no_worker_or_asset (test_main_c03.AdmissionTests.test_schema_only_admission_no_worker_or_asset) ... ok
+test_wrong_image_sha_rejected (test_main_c03.AdmissionTests.test_wrong_image_sha_rejected) ... ok
+test_wrong_product_rejected (test_main_c03.AdmissionTests.test_wrong_product_rejected) ... ok
+test_wrong_task (test_main_c03.AdmissionTests.test_wrong_task) ... ok
+test_assembled_seven_original_bytes (test_main_c03.SourceAssemblyTests.test_assembled_seven_original_bytes) ... ok
+test_existing_partial_snapshot_not_repaired (test_main_c03.SourceAssemblyTests.test_existing_partial_snapshot_not_repaired) ... ok
+test_extra_import_shadow_rejected (test_main_c03.SourceAssemblyTests.test_extra_import_shadow_rejected) ... ok
+test_import_origin_only_no_pipeline (test_main_c03.SourceAssemblyTests.test_import_origin_only_no_pipeline) ... ok
+test_launch_call_and_sandbox_unchanged (test_main_c03.SourceAssemblyTests.test_launch_call_and_sandbox_unchanged) ... ok
+test_original_extra_records_not_copied_or_executed (test_main_c03.SourceAssemblyTests.test_original_extra_records_not_copied_or_executed) ... ok
+test_original_never_overwritten (test_main_c03.SourceAssemblyTests.test_original_never_overwritten) ... ok
+test_renderer_mature_algorithms_unchanged (test_main_c03.SourceAssemblyTests.test_renderer_mature_algorithms_unchanged) ... ok
+test_source_sha_mismatch (test_main_c03.SourceAssemblyTests.test_source_sha_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 6.462s
+
+OK

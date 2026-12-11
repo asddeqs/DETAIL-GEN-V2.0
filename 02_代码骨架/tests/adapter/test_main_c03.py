@@ -239,3 +239,156 @@ class PngGuardTests(unittest.TestCase):
         x=bytearray(png_fixture());x[20]^=1
         with self.assertRaises(Edge61Error) as e:self.check(bytes(x))
         self.assertEqual(e.exception.code,'PNG_INVALID')
+
+
+class DocumentDiagnosticTests(unittest.TestCase):
+    """Pure diagnostics/fake events only. No browser/renderer/pipeline execution."""
+    def setUp(self):
+        import asyncio, math, re, time
+        tree=ast.parse(c03.RENDERER.read_bytes())
+        selected=[]
+        for node in tree.body:
+            if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('_INSTALL_PREFIX','_INSTALL_STEPS') for t in node.targets):
+                selected.append(node)
+            if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)) and (node.name=='_sha' or node.name.startswith('_diagnostic_')):
+                selected.append(node)
+            if isinstance(node,ast.ClassDef) and node.name=='_DocumentTrace':selected.append(node)
+        self.ns=dict(asyncio=asyncio,math=math,re=re,time=time,hashlib=hashlib,json=json,sys=sys)
+        exec(compile(ast.Module(body=selected,type_ignores=[]),'<C03_R03_HELPERS_ONLY>','exec'),self.ns)
+        self.records=[];self.trace=self.ns['_DocumentTrace'](sink=self.records.append)
+    def marker(self,step='start',at=1,**extra):
+        row=dict(step=step,at_ms=at,ready_state='complete',body_present=True);row.update(extra)
+        return type('ConsoleFixture',(),{'type':'debug','text':'C03_INSTALL_MARKER='+json.dumps(row)})()
+    def run_async(self,fn):
+        import asyncio
+        return asyncio.run(fn() if callable(fn) else fn)
+    def test_semantic_parameter_size_and_sha(self):
+        payload=['TEST_ONLY_SVG',['text','技术']]
+        raw=json.dumps(payload,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+        result=self.ns['_diagnostic_json_summary'](payload)
+        self.assertEqual(result['semantic_json_utf8_bytes'],len(raw));self.assertEqual(result['semantic_json_sha256'],hashlib.sha256(raw).hexdigest())
+        self.assertEqual(result['format'],'SEMANTIC_JSON_NOT_WIRE_PAYLOAD')
+    def test_parameter_contents_never_emitted(self):
+        private='C:\\PRIVATE_ACCOUNT\\secret.ttf data:font/ttf;base64,PRIVATE_FONT'
+        self.trace.parameters(private,['text',private])
+        logged=json.dumps(self.records);self.assertNotIn(private,logged);self.assertNotIn('PRIVATE_FONT',logged)
+        self.assertIsNone(self.records[0]['protocol_transfer_ms']);self.assertIsNone(self.records[0]['execution_context_wait_ms'])
+    def test_parameter_summary_error_is_diagnostic_only(self):
+        self.trace.parameters('TEST_ONLY',float('nan'))
+        self.assertEqual(self.records[-1]['event'],'exception')
+    def test_install_marker_ready_state_and_delta(self):
+        self.trace.console(self.marker(at=10));self.trace.console(self.marker('parse.begin',at=12))
+        markers=[r for r in self.records if r['event']=='install.marker']
+        self.assertEqual(markers[-1]['browser_delta_ms'],2);self.assertEqual(markers[-1]['ready_state'],'complete')
+        self.assertTrue(markers[-1]['body_present'])
+    def test_console_raw_payload_is_hashed(self):
+        text='C:\\PRIVATE_ACCOUNT\\image.png data:image/png;base64,PRIVATE_IMAGE'
+        self.trace.console(type('Fixture',(),{'text':text,'type':'error'})())
+        self.assertNotIn(text,json.dumps(self.records));self.assertEqual(self.records[0]['text_sha256'],hashlib.sha256(text.encode()).hexdigest())
+    def test_marker_unknown_fields_not_forwarded(self):
+        self.trace.console(self.marker(private_path='DO_NOT_LOG'))
+        self.assertFalse(any(r['event']=='install.marker' for r in self.records));self.assertNotIn('DO_NOT_LOG',json.dumps(self.records))
+    def test_marker_unknown_step_rejected(self):
+        self.trace.console(self.marker(step='PRIVATE_CONTENT'))
+        self.assertFalse(any(r['event']=='install.marker' for r in self.records))
+    def test_marker_nonfinite_timestamp_rejected(self):
+        self.trace.console(self.marker(at=float('inf')))
+        self.assertIsNone(self.trace.last_js_at)
+    def test_marker_clock_regression_rejected(self):
+        self.trace.console(self.marker(at=10));self.trace.console(self.marker('parse.begin',at=9))
+        self.assertEqual(self.trace.last_step,'start')
+    def test_marker_invalid_ready_state_rejected(self):
+        self.trace.console(self.marker(ready_state='PRIVATE_PATH'))
+        self.assertIsNone(self.trace.last_ready_state)
+    def test_oversized_console_marker_not_parsed(self):
+        msg=self.marker();msg.text+=' '*600
+        self.trace.console(msg);self.assertIsNone(self.trace.last_step)
+    def test_bounded_events_keep_final_summary(self):
+        for _ in range(300):self.trace.event('TEST_ONLY')
+        self.trace.finish();self.assertEqual(len(self.records),129)
+        self.assertEqual(self.records[-1]['event'],'diagnostics.end');self.assertEqual(self.records[-1]['dropped_events'],172)
+    def test_sink_failure_does_not_mask_original(self):
+        def fail(row):raise OSError('TEST_ONLY_SINK_FAILURE')
+        trace=self.ns['_DocumentTrace'](sink=fail)
+        trace.failure('TEST_ONLY',ValueError('TEST_ONLY_ORIGINAL'));trace.finish()
+        self.assertGreater(trace.sink_errors,0)
+    def test_observe_success_and_host_duration(self):
+        import time
+        async def scenario():
+            async def op():return 'TEST_ONLY'
+            return await self.trace.observe(op(),'TEST_ONLY',deadline=time.monotonic()+1)
+        self.assertEqual(self.run_async(scenario),'TEST_ONLY')
+        self.assertEqual(self.records[-1]['status'],'RETURNED');self.assertGreaterEqual(self.records[-1]['duration_ms'],0)
+    def test_original_exception_object_and_cause_preserved(self):
+        import time
+        primary=ValueError('PRIVATE_PATH C:\\PRIVATE_ACCOUNT');cause=RuntimeError('TEST_ONLY_CAUSE');primary.__cause__=cause
+        async def scenario():
+            async def op():raise primary
+            with self.assertRaises(ValueError) as caught:
+                await self.trace.observe(op(),'TEST_ONLY',deadline=time.monotonic()+1)
+            self.assertIs(caught.exception,primary);self.assertIs(caught.exception.__cause__,cause)
+        self.run_async(scenario());self.assertNotIn('PRIVATE_ACCOUNT',json.dumps(self.records))
+    def test_timeout_chain_and_no_late_page_probe(self):
+        import asyncio,time
+        calls=[]
+        async def scenario():
+            async def op():calls.append('entered');await asyncio.sleep(1)
+            with self.assertRaises(TimeoutError):await self.trace.observe(op(),'INSTALL',deadline=time.monotonic()+.01)
+        self.run_async(scenario());self.trace.finish()
+        chain=next(r['chain'] for r in self.records if r['event']=='exception')
+        self.assertTrue(any(x['timeout'] for x in chain));self.assertTrue(any(x['cancelled'] for x in chain));self.assertEqual(calls,['entered'])
+    def test_cancelled_error_preserved(self):
+        import asyncio,time
+        primary=asyncio.CancelledError('PRIVATE_CANCEL_REASON')
+        async def scenario():
+            async def op():raise primary
+            with self.assertRaises(asyncio.CancelledError) as caught:
+                await self.trace.observe(op(),'TEST_ONLY',deadline=time.monotonic()+1)
+            self.assertIs(caught.exception,primary)
+        self.run_async(scenario());self.assertNotIn('PRIVATE_CANCEL_REASON',json.dumps(self.records))
+        self.assertTrue(next(r for r in self.records if r['event']=='exception')['chain'][0]['cancelled'])
+    def test_expired_deadline_does_not_run_operation(self):
+        import time
+        calls=[]
+        async def scenario():
+            async def op():calls.append('MUST_NOT_RUN')
+            with self.assertRaises(TimeoutError):await self.trace.observe(op(),'INSTALL',deadline=time.monotonic()-1)
+        self.run_async(scenario());self.assertEqual(calls,[])
+    def test_event_handlers_have_no_page_evaluate(self):
+        class PageEventsOnly:
+            def __init__(self):self.handlers={}
+            def on(self,name,handler):self.handlers[name]=handler
+            def remove_listener(self,name,handler):self.assert_handler=name;self.handlers.pop(name)
+        page=PageEventsOnly();self.trace.attach(page)
+        self.assertEqual(set(page.handlers),{'console','pageerror','framenavigated','close','crash'})
+        page.handlers['pageerror'](RuntimeError('C:\\PRIVATE_ACCOUNT\\private.png'))
+        page.handlers['framenavigated'](object());page.handlers['close']();page.handlers['crash']()
+        self.trace.finish();self.assertEqual(page.handlers,{})
+        self.assertNotIn('PRIVATE_ACCOUNT',json.dumps(self.records))
+    def test_diagnostics_do_not_change_install_semantics(self):
+        def literal(path):
+            tree=ast.parse(path.read_bytes())
+            return next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='_INSTALL' for t in n.targets))
+        old=literal(REPO/'02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py')
+        new=literal(c03.RENDERER)
+        stripped='\n'.join(line for line in new.splitlines() if not line.lstrip().startswith(('const mark=step=>','at_ms:performance.now()',"mark('")))
+        self.assertEqual(stripped,old)
+        for step in self.ns['_INSTALL_STEPS']:self.assertIn("mark('"+step+"')",new)
+    def test_no_extra_evaluate_probe_or_algorithm_change(self):
+        tree=ast.parse(c03.RENDERER.read_bytes())
+        render=next(x for x in tree.body if isinstance(x,ast.AsyncFunctionDef) and x.name=='_render')
+        evaluates=[x for x in ast.walk(render) if isinstance(x,ast.Call) and isinstance(x.func,ast.Attribute) and x.func.attr=='evaluate']
+        self.assertEqual(len(evaluates),3) # Existing INSTALL and two mutation-count checks.
+        self.assertFalse(any(isinstance(x,ast.Attribute) and x.attr=='wait_for_timeout' for x in ast.walk(tree)))
+        trace=next(x for x in tree.body if isinstance(x,ast.ClassDef) and x.name=='_DocumentTrace')
+        self.assertFalse(any(isinstance(x,ast.Attribute) and x.attr in ('evaluate','new_cdp_session','create_task') for x in ast.walk(trace)))
+
+    def test_known_page_error_code_is_readable_without_payload(self):
+        self.trace.failure('pageerror',RuntimeError('DOM_MISMATCH C:\\PRIVATE_ACCOUNT\\image.png'))
+        self.assertEqual(self.records[0]['chain'][0]['known_error'],'DOM_MISMATCH')
+        self.assertNotIn('PRIVATE_ACCOUNT',json.dumps(self.records))
+    def test_csp_console_category_without_private_url(self):
+        text='Content Security Policy blocked C:\\PRIVATE_ACCOUNT\\image.png'
+        self.trace.console(type('Fixture',(),{'text':text,'type':'error'})())
+        self.assertEqual(self.records[0]['known_error'],'CSP_REPORTED')
+        self.assertNotIn('PRIVATE_ACCOUNT',json.dumps(self.records))

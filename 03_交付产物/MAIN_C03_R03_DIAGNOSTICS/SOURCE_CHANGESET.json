@@ -1,0 +1,27 @@
+{
+  "batch": "MAIN-C03-R03",
+  "base_commit": "724e013979b31cd21c10562ca12a2851a52acce6",
+  "source_files": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py",
+      "before_sha256": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+      "after_sha256": "d3af9a02b2d2279dd6c78c929a763c4b7656f564b5f82b99a1719f0909986740"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_c03.py",
+      "before_sha256": "44c5e61b210036829c5165ad38673dbe1f4d95b05e322be4bb40d4edcbeaa0c5",
+      "after_sha256": "068d08d6150945974d5a2eb17a308b09da07bd6181276e8651afa7efb2d8fb7f"
+    }
+  ],
+  "implementation_files": 2,
+  "new_services": 0,
+  "new_ipc": 0,
+  "new_databases": 0,
+  "profile_changed": false,
+  "render_and_cleanup_algorithms_changed": false,
+  "original_runtime_and_state_seal_paths_verified": 19,
+  "old_unknown_reset_or_retried": false,
+  "runtime_directory_updated": false,
+  "runtime_grant_issued": false,
+  "source": "Explicit owner MAIN-C03-R03 authorization; diagnostics-only edits based on fixed C03 code 357647f and evidence 724e013"
+}
