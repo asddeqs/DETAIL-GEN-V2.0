@@ -18,3 +18,9 @@
 02_代码骨架/tools/b023_install_renderer.py text eol=lf
 03_交付产物/B02_3_M02/*.schema.json text eol=lf
 03_交付产物/B02_3_M02/负责人正式决议_R02.md text eol=lf
+
+# B03.1 new assessment evidence SHA must survive Windows checkout.
+02_代码骨架/tools/b031_intake_assessment.py text eol=lf
+02_代码骨架/tests/service/test_b031_intake_assessment.py text eol=lf
+03_交付产物/B03_1_M02/*.json text eol=lf
+03_交付产物/B03_1_M02/*.md text eol=lf

@@ -1,0 +1,58 @@
+{
+  "batch": "B03.1",
+  "command": "python -X utf8 -B -m unittest discover -s 02_代码骨架/tests/service -p test_b031_intake_assessment.py -v",
+  "tests": 9,
+  "passed": 9,
+  "failed": 0,
+  "coverage": "Assessment integrity, tampering, derivative rejection, cross-product/SKU identity, historical source preservation and no-authority artifact states. Does not validate a new real TaskPlan or real product quality.",
+  "raw_log_sha256": "2b1e02d8012cb4f2c0a9ecbdc29ac3a62f9fd9fb89937a67b9e6b7cf3b32b0a5",
+  "reproduction": [
+    {
+      "file": "code_native_locks.json",
+      "identical": true
+    },
+    {
+      "file": "product_facts.json",
+      "identical": true
+    },
+    {
+      "file": "real_photo_index.json",
+      "identical": true
+    },
+    {
+      "file": "review_readiness.json",
+      "identical": true
+    },
+    {
+      "file": "sources.json",
+      "identical": true
+    },
+    {
+      "file": "source_relations.json",
+      "identical": true
+    },
+    {
+      "file": "three_slot_binding_candidates.json",
+      "identical": true
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "FAILED",
+      "reason": "B01.1 snapshot has no scene_gate.py; no native execution attempted"
+    },
+    {
+      "attempt": 2,
+      "result": "PASS_ASSESSMENT_ONLY",
+      "resolution": "Reuse existing B02.3 run_R07 full native snapshot and original B02.3 source pins"
+    },
+    {
+      "attempt": 3,
+      "result": "PASS_REPRODUCTION",
+      "resolution": "Added explicit product/SKU identity checks; identical generated source and candidate indexes"
+    }
+  ],
+  "final_run_after_review_hardening": "9 passed; path containment and explicit original/native pin rejection added; no original or authority data overwritten",
+  "final_run_after_LF_normalization": "9 tests PASS"
+}
