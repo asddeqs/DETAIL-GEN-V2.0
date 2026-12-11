@@ -1,0 +1,13 @@
+{
+  "stage": "LOCAL_WRAPPER_FIXED_CODE_CHECK_BEFORE_GRANT",
+  "cause": "Wrapper compared raw Git blob to CRLF checkout of historical runtime_binding.py; verified only existing Git line-ending conversion",
+  "runtime_binding_checkout_bytes": 3908,
+  "runtime_binding_fixed_commit_bytes": 3834,
+  "newline_only": true,
+  "grant_issued": false,
+  "entry_called": false,
+  "worker_started": false,
+  "browser_started": false,
+  "state_run_reserved": false,
+  "action": "Use existing Git attribute clean comparison for imported repository helpers; all C03, engine, Profile and EXE byte-SHA pins remain strict. Preserve this failure record."
+}

@@ -1,0 +1,176 @@
+{
+  "job_id": "3735605c-5f1c-4ee7-9833-2c4b85019f35",
+  "worker_pid": 8252,
+  "worker_create_time": 134414604107852828,
+  "descendant_processes": [
+    {
+      "pid": 1816,
+      "create_time": 134414604191302208
+    },
+    {
+      "pid": 2100,
+      "create_time": 134414604193217584
+    },
+    {
+      "pid": 2984,
+      "create_time": 134414604177884172
+    },
+    {
+      "pid": 5884,
+      "create_time": 134414604218357101
+    },
+    {
+      "pid": 9396,
+      "create_time": 134414604193212878
+    },
+    {
+      "pid": 9408,
+      "create_time": 134414604215372790
+    },
+    {
+      "pid": 10072,
+      "create_time": 134414604190278006
+    },
+    {
+      "pid": 10228,
+      "create_time": 134414604222962242
+    },
+    {
+      "pid": 11488,
+      "create_time": 134414604180075935
+    },
+    {
+      "pid": 11852,
+      "create_time": 134414604220591997
+    },
+    {
+      "pid": 14544,
+      "create_time": 134414604222800120
+    },
+    {
+      "pid": 15560,
+      "create_time": 134414604222141631
+    },
+    {
+      "pid": 17424,
+      "create_time": 134414604165319239
+    },
+    {
+      "pid": 17720,
+      "create_time": 134414604190274257
+    },
+    {
+      "pid": 20132,
+      "create_time": 134414604108428978
+    }
+  ],
+  "job_members": [],
+  "exit_status": {
+    "state": "NORMAL",
+    "worker_returncode": 0
+  },
+  "cleanup_started_at": "2026-12-11T11:00:30.208533+00:00",
+  "cleanup_finished_at": "2026-12-11T11:00:30.211040+00:00",
+  "cleanup_result": "VERIFIED_EMPTY",
+  "cleanup_errors": [],
+  "manual_reconciliation_required": true,
+  "job_created": true,
+  "job_assigned": true,
+  "worker_resumed": true,
+  "worker_exit_verified": true,
+  "api_errors": [],
+  "observed_job_members": [
+    {
+      "pid": 1816,
+      "create_time": 134414604191302208
+    },
+    {
+      "pid": 2100,
+      "create_time": 134414604193217584
+    },
+    {
+      "pid": 2984,
+      "create_time": 134414604177884172
+    },
+    {
+      "pid": 5884,
+      "create_time": 134414604218357101
+    },
+    {
+      "pid": 8252,
+      "create_time": 134414604107852828
+    },
+    {
+      "pid": 9396,
+      "create_time": 134414604193212878
+    },
+    {
+      "pid": 9408,
+      "create_time": 134414604215372790
+    },
+    {
+      "pid": 10072,
+      "create_time": 134414604190278006
+    },
+    {
+      "pid": 10228,
+      "create_time": 134414604222962242
+    },
+    {
+      "pid": 11488,
+      "create_time": 134414604180075935
+    },
+    {
+      "pid": 11852,
+      "create_time": 134414604220591997
+    },
+    {
+      "pid": 14544,
+      "create_time": 134414604222800120
+    },
+    {
+      "pid": 15560,
+      "create_time": 134414604222141631
+    },
+    {
+      "pid": 17424,
+      "create_time": 134414604165319239
+    },
+    {
+      "pid": 17720,
+      "create_time": 134414604190274257
+    },
+    {
+      "pid": 20132,
+      "create_time": 134414604108428978
+    }
+  ],
+  "primary_error": null,
+  "postcondition_status": "ENGINE_FAILURE",
+  "cleanup_budget_seconds": 5,
+  "cleanup_verify_reserve_seconds": 0.5,
+  "cleanup_calls_count": 4100,
+  "cleanup_call_counts": {
+    "CloseHandle": 4098,
+    "TerminateJobObject": 1,
+    "DeleteProcThreadAttributeList": 1
+  },
+  "cleanup_call_failures": [],
+  "complete_raw_job_audit_sha256": "1bac97a343084d88c00dfe1f33e6eefba1ccee035df8cfb514d3d86ca0fe730b",
+  "browser_close": {
+    "steps": [
+      [
+        "context",
+        "completed"
+      ],
+      [
+        "driver",
+        "completed"
+      ]
+    ],
+    "errors": [],
+    "profile": "<LOCAL_EVIDENCE_ROOT>\\MAIN_C03_ONCE_AUTH_REQUEST_R01\\TEMP\\main-c03-tech-r01\\main-gen-render-wivxr95w",
+    "profile_disposition": "RETAINED_FOR_PARENT_JOB_EXIT_CHECK"
+  },
+  "cleanup_pass_does_not_resolve_unknown": true
+}

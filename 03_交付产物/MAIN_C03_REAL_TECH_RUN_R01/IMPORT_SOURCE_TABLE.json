@@ -1,0 +1,104 @@
+{
+  "code_commit": "357647fba5025df51625b4b5d8fb09a84574b16c",
+  "sources": [
+    {
+      "relative_path": "api.py",
+      "sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "origin": "ONE_APPROVED_C03_RUNTIME_ROOT",
+      "import_origin_check_completed_before_pipeline": true
+    },
+    {
+      "relative_path": "functions.py",
+      "sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "origin": "ONE_APPROVED_C03_RUNTIME_ROOT",
+      "import_origin_check_completed_before_pipeline": true
+    },
+    {
+      "relative_path": "modules/template_io.py",
+      "sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "origin": "ONE_APPROVED_C03_RUNTIME_ROOT",
+      "import_origin_check_completed_before_pipeline": true
+    },
+    {
+      "relative_path": "modules/image_fill.py",
+      "sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "origin": "ONE_APPROVED_C03_RUNTIME_ROOT",
+      "import_origin_check_completed_before_pipeline": true
+    },
+    {
+      "relative_path": "modules/text_fill.py",
+      "sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "origin": "ONE_APPROVED_C03_RUNTIME_ROOT",
+      "import_origin_check_completed_before_pipeline": true
+    },
+    {
+      "relative_path": "modules/composition.py",
+      "sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "origin": "ONE_APPROVED_C03_RUNTIME_ROOT",
+      "import_origin_check_completed_before_pipeline": true
+    },
+    {
+      "relative_path": "modules/browser_render.py",
+      "sha256": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+      "origin": "ONE_APPROVED_C03_RUNTIME_ROOT",
+      "import_origin_check_completed_before_pipeline": true
+    },
+    {
+      "relative_path": "modules/png_output.py",
+      "sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "origin": "ONE_APPROVED_C03_RUNTIME_ROOT",
+      "import_origin_check_completed_before_pipeline": true
+    }
+  ],
+  "fixed_repository_imports": {
+    "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/runtime_binding.py": {
+      "disk_sha256": "b5eb72776229d8f600db233a5a478bca1be10381ef38facd951c4698b76ec613",
+      "fixed_commit_blob_oid": "1782feafe22d75a4a84234666581fb212bb1a581",
+      "raw_bytes_equal": false,
+      "existing_git_attributes_match": true
+    },
+    "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/source_pins.py": {
+      "disk_sha256": "8166a1c977adbe16899aac2a3c8c83fe35e349721cfdf54f56425dbfae93efa2",
+      "fixed_commit_blob_oid": "101b62dbd98395b0f8c6ac79fdd6d0124226ccfe",
+      "raw_bytes_equal": false,
+      "existing_git_attributes_match": true
+    },
+    "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py": {
+      "disk_sha256": "ed09bf36058b3e4fd9294cafe8ca81d214c058794a1b9061c3e03278b330fac9",
+      "fixed_commit_blob_oid": "a6a033d63f54b0348c41d28654eba81c926ef089",
+      "raw_bytes_equal": false,
+      "existing_git_attributes_match": true
+    },
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py": {
+      "disk_sha256": "bf1961c2d91adc2467fdbd7980e4a3c77f49ca2c9e7c8a38d0f7dcaa04258791",
+      "fixed_commit_blob_oid": "7094e324a35e76194328b0a11d8bc073eba56de5",
+      "raw_bytes_equal": true,
+      "existing_git_attributes_match": true
+    },
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_state.py": {
+      "disk_sha256": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389",
+      "fixed_commit_blob_oid": "41a655b4a022d8ffada15f17220dd559278bca5e",
+      "raw_bytes_equal": true,
+      "existing_git_attributes_match": true
+    },
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py": {
+      "disk_sha256": "4aa40fafe2e1476ad13bfe1161670ee2c7b995e3c70846d2a001a46dc1dfee63",
+      "fixed_commit_blob_oid": "def85422d8a70be5bd5a5376585c7d0cfe93821d",
+      "raw_bytes_equal": true,
+      "existing_git_attributes_match": true
+    },
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py": {
+      "disk_sha256": "eaf2bfb3c736e6b89a36a14b27815fb53f8b10d6d393b3198b9fffa9a6faf85c",
+      "fixed_commit_blob_oid": "983c32315de407587e1a69f0649b53d94bb6a7d3",
+      "raw_bytes_equal": true,
+      "existing_git_attributes_match": true
+    },
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_c03.py": {
+      "disk_sha256": "a79f195be703a3673c3d7d97d1c6071f3b4889c81da0270651ffcf0df8334725",
+      "fixed_commit_blob_oid": "996527d3e438a4759d8ae9966573792540e7b5fe",
+      "raw_bytes_equal": true,
+      "existing_git_attributes_match": true
+    }
+  },
+  "source_import_proof_scope": "Worker verifies find_spec origins and source set before pipeline. Failure occurred before the success-only post-pipeline import scan."
+}
