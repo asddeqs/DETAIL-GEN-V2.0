@@ -36,5 +36,16 @@
     "baseline_overwritten": false
   },
   "prior_changes": "existing .gitignore, test_path_resolver and unrelated untracked batches retained, not staged",
-  "runtime_tests": "NOT_EXECUTED; only 50 static checks; no repeats of historical tests"
+  "runtime_tests": "NOT_EXECUTED; only 50 static checks; no repeats of historical tests",
+  "followup_review": {
+    "files": [
+      "README.md",
+      "10_文件清单与SHA256.json",
+      "12_提交前范围与敏感信息检查.json",
+      "13_提交与推送状态.json"
+    ],
+    "reason": "Record failed network/connector publication and explicit NOT_VERIFIED; no contract or production changes",
+    "findings": [],
+    "sensitive_scan": "all current G0.2 files reviewed; no private keys, known token formats or credential assignments found"
+  }
 }

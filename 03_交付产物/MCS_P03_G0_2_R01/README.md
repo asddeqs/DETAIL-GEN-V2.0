@@ -6,7 +6,7 @@
 |---|---|
 |DOCUMENT_COMPLETE|四图契约、映射、绑定矩阵、状态/对账/交付和接口需求已编写|
 |SYNTHETIC_SPEC_COMPLETE|4组离线夹具、96交叉串绑规格、26场景；不是测试执行通过|
-|GIT_PUSH_VERIFIED|提交前尚未核验；远端核验结果由后续推送回执单独记录|
+|GIT_PUSH_VERIFIED|NOT_VERIFIED：命令行网络失败；连接器写入403，见13|
 |OWNER_APPROVAL_PENDING|负责人尚未审核批准；不冻结为正式合同|
 
 R03=INTERFACE_UNRESOLVED（EVIDENCE_MISSING）；G1/G2/G3=NOT_STARTED；P01_FINAL=BLOCKED。未修改生产代码、未创建调度器、未调用真实生图、未重复旧测试。
@@ -19,3 +19,5 @@ R03=INTERFACE_UNRESOLVED（EVIDENCE_MISSING）；G1/G2/G3=NOT_STARTED；P01_FINA
 - 10～12：提交前文件清单、SHA、Git Diff、敏感信息及范围检查。
 
 没有R03真实签名则不填造；没有当前商品审批则不搬用历史批准。合成规格完成不代表G1获开发授权。请负责人审核本候选版本及其SHA；下一阶段需另行授权。
+
+发布结果：本地提交已完成，远端推送未完成。13记录网络及GitHub连接器权限阻断；此状态不能合并为PASS。
