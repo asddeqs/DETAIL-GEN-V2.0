@@ -1,0 +1,44 @@
+test_01_correct_dimensions_and_report (__main__.UnifiedQATests.test_01_correct_dimensions_and_report) ... ok
+test_02_wrong_dimensions (__main__.UnifiedQATests.test_02_wrong_dimensions) ... ok
+test_03_wrong_aspect_independent_of_size (__main__.UnifiedQATests.test_03_wrong_aspect_independent_of_size) ... ok
+test_04_low_resolution (__main__.UnifiedQATests.test_04_low_resolution) ... ok
+test_05_missing_file (__main__.UnifiedQATests.test_05_missing_file) ... ok
+test_06_corrupt_image (__main__.UnifiedQATests.test_06_corrupt_image) ... ok
+test_07_sha_mismatch (__main__.UnifiedQATests.test_07_sha_mismatch) ... ok
+test_08_bad_name (__main__.UnifiedQATests.test_08_bad_name) ... ok
+test_09_missing_product (__main__.UnifiedQATests.test_09_missing_product) ... ok
+test_10_sku_mismatch (__main__.UnifiedQATests.test_10_sku_mismatch) ... ok
+test_11_required_rule_failure (__main__.UnifiedQATests.test_11_required_rule_failure) ... ok
+test_12_warning_rule (__main__.UnifiedQATests.test_12_warning_rule) ... ok
+test_13_no_detector_never_passes (__main__.UnifiedQATests.test_13_no_detector_never_passes) ... ok
+test_14_profiles_isolated (__main__.UnifiedQATests.test_14_profiles_isolated) ... ok
+test_15_report_counts_and_unique_publication (__main__.UnifiedQATests.test_15_report_counts_and_unique_publication) ... ok
+test_16_old_qa_invalid_after_image_change (__main__.UnifiedQATests.test_16_old_qa_invalid_after_image_change) ... ok
+test_17_old_qa_invalid_after_context_profile_or_plan_change (__main__.UnifiedQATests.test_17_old_qa_invalid_after_context_profile_or_plan_change) ... ok
+test_18_quantity_order_and_asset_ids (__main__.UnifiedQATests.test_18_quantity_order_and_asset_ids) ... ok
+test_19_product_mismatch_and_slot_binding (__main__.UnifiedQATests.test_19_product_mismatch_and_slot_binding) ... ok
+test_20_detail_width_and_height_range (__main__.UnifiedQATests.test_20_detail_width_and_height_range) ... ok
+test_21_directory_and_extension (__main__.UnifiedQATests.test_21_directory_and_extension) ... ok
+test_22_blocking_rule (__main__.UnifiedQATests.test_22_blocking_rule) ... ok
+test_23_detector_receipt_cross_binding_rejected (__main__.UnifiedQATests.test_23_detector_receipt_cross_binding_rejected) ... ok
+test_24_product_detector_requires_formal_facts (__main__.UnifiedQATests.test_24_product_detector_requires_formal_facts) ... ok
+test_25_detector_exception_and_non_json_evidence (__main__.UnifiedQATests.test_25_detector_exception_and_non_json_evidence) ... ok
+test_26_file_modified_by_detector_is_rejected (__main__.UnifiedQATests.test_26_file_modified_by_detector_is_rejected) ... ok
+test_27_atomic_write_failure_blocks_and_leaves_no_report (__main__.UnifiedQATests.test_27_atomic_write_failure_blocks_and_leaves_no_report) ... ok
+test_28_missing_config_and_critical_downgrade (__main__.UnifiedQATests.test_28_missing_config_and_critical_downgrade) ... ok
+test_29_pixel_and_file_limits (__main__.UnifiedQATests.test_29_pixel_and_file_limits) ... ok
+test_30_dpi_and_declared_regions_are_not_visual_checks (__main__.UnifiedQATests.test_30_dpi_and_declared_regions_are_not_visual_checks) ... ok
+test_31_reused_decoder_png_and_jpeg (__main__.UnifiedQATests.test_31_reused_decoder_png_and_jpeg) ... ok
+test_32_reused_decoder_rejects_truncation_and_appended_bytes (__main__.UnifiedQATests.test_32_reused_decoder_rejects_truncation_and_appended_bytes) ... ok
+test_33_reused_decoder_rejects_animated_single_frame_apng_and_exif (__main__.UnifiedQATests.test_33_reused_decoder_rejects_animated_single_frame_apng_and_exif) ... ok
+test_34_decoder_global_setting_not_modified (__main__.UnifiedQATests.test_34_decoder_global_setting_not_modified) ... ok
+test_35_unsupported_format_and_missing_expected_sha (__main__.UnifiedQATests.test_35_unsupported_format_and_missing_expected_sha) ... ok
+test_36_mutable_profile_change_during_detector_is_rejected (__main__.UnifiedQATests.test_36_mutable_profile_change_during_detector_is_rejected) ... ok
+test_37_empty_assets_and_invalid_paths_cannot_pass (__main__.UnifiedQATests.test_37_empty_assets_and_invalid_paths_cannot_pass) ... ok
+test_38_detector_not_called_on_identity_mismatch (__main__.UnifiedQATests.test_38_detector_not_called_on_identity_mismatch) ... ok
+test_39_saved_json_can_be_verified_and_missing_image_invalidates (__main__.UnifiedQATests.test_39_saved_json_can_be_verified_and_missing_image_invalidates) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 4.485s
+
+OK

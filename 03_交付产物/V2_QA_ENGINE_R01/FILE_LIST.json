@@ -1,0 +1,175 @@
+{
+  "scope": "Only new isolated QA package, synthetic test and its scoped Git attributes, and review packet",
+  "base_commit": "33858772b85f026f53a53f59e6b954d3d884114c",
+  "existing_files_modified": 0,
+  "files": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/.gitattributes",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "QA implementation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/__init__.py",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "QA implementation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/core.py",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "QA implementation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/detectors.py",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "QA implementation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/legacy_image_details.py",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "QA implementation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/profiles.py",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "QA implementation"
+    },
+    {
+      "path": "02_代码骨架/tests/service/.gitattributes",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "synthetic boundary tests / scoped byte preservation"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_qa_engine_r01.py",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "synthetic boundary tests / scoped byte preservation"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/.gitattributes",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/01_REUSE_AND_GAPS.md",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/02_ARCHITECTURE_AND_API.md",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/03_TEST_COVERAGE.md",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/API_SYMBOLS.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/FILE_LIST.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/GIT_DIFF.patch",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/GIT_REVIEW.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/MIGRATION_INVENTORY.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/ORIGINAL_WORKSPACE_BEFORE.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/PROTECTED_BASELINE.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/PROTECTION_REPORT.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/README.md",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/REUSE_PROVENANCE.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/SENSITIVE_INFORMATION_CHECK.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/SHA256_MANIFEST.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/SOURCE_INTEGRITY.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/TEST_NORMAL.log",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/TEST_OPTIMIZED.log",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/TEST_RESULTS.json",
+      "before": "ABSENT",
+      "change": "ADD",
+      "purpose": "review evidence / documentation / derived integrity artifact"
+    }
+  ]
+}

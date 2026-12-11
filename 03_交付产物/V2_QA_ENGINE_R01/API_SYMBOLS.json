@@ -1,0 +1,188 @@
+[
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/__init__.py",
+    "symbols": []
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/core.py",
+    "symbols": [
+      {
+        "symbol": "QAConfigError",
+        "line": 23,
+        "end_line": 24,
+        "signature": "class"
+      },
+      {
+        "symbol": "canonical",
+        "line": 27,
+        "end_line": 28,
+        "signature": "value"
+      },
+      {
+        "symbol": "sha",
+        "line": 31,
+        "end_line": 32,
+        "signature": "value"
+      },
+      {
+        "symbol": "_valid_sha",
+        "line": 35,
+        "end_line": 36,
+        "signature": "value"
+      },
+      {
+        "symbol": "_positive",
+        "line": 39,
+        "end_line": 40,
+        "signature": "value"
+      },
+      {
+        "symbol": "_validate_profile",
+        "line": 43,
+        "end_line": 76,
+        "signature": "p"
+      },
+      {
+        "symbol": "_read",
+        "line": 79,
+        "end_line": 90,
+        "signature": "path, max_bytes"
+      },
+      {
+        "symbol": "_snapshot",
+        "line": 93,
+        "end_line": 120,
+        "signature": "asset, p"
+      },
+      {
+        "symbol": "_facts",
+        "line": 123,
+        "end_line": 132,
+        "signature": "ctx"
+      },
+      {
+        "symbol": "_result",
+        "line": 135,
+        "end_line": 146,
+        "signature": "rule, state, code, reason, p, snap=None, evidence=None"
+      },
+      {
+        "symbol": "_technical",
+        "line": 149,
+        "end_line": 213,
+        "signature": "rule, ctx, asset, s, p"
+      },
+      {
+        "symbol": "_visual",
+        "line": 216,
+        "end_line": 238,
+        "signature": "rule, ctx, snap, p, binding"
+      },
+      {
+        "symbol": "_summary",
+        "line": 241,
+        "end_line": 246,
+        "signature": "rules"
+      },
+      {
+        "symbol": "_bindings",
+        "line": 249,
+        "end_line": 251,
+        "signature": "ctx, assets, profile, snapshots"
+      },
+      {
+        "symbol": "run_qa",
+        "line": 254,
+        "end_line": 319,
+        "signature": "task_context, image_assets, qa_profile"
+      },
+      {
+        "symbol": "is_report_current",
+        "line": 322,
+        "end_line": 335,
+        "signature": "report, task_context, image_assets, qa_profile"
+      },
+      {
+        "symbol": "verdict",
+        "line": 150,
+        "end_line": 151,
+        "signature": "ok, code, reason, evidence=None"
+      },
+      {
+        "symbol": "missing",
+        "line": 152,
+        "end_line": 152,
+        "signature": "code, reason"
+      },
+      {
+        "symbol": "seal",
+        "line": 299,
+        "end_line": 301,
+        "signature": ""
+      }
+    ]
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/detectors.py",
+    "symbols": [
+      {
+        "symbol": "Detector",
+        "line": 5,
+        "end_line": 19,
+        "signature": "class"
+      },
+      {
+        "symbol": "descriptor",
+        "line": 7,
+        "end_line": 9,
+        "signature": "self"
+      },
+      {
+        "symbol": "check",
+        "line": 11,
+        "end_line": 19,
+        "signature": "self, rule_id: str, snapshot: dict[str, Any], task_context: dict[str, Any], binding: dict[str, str]"
+      }
+    ]
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/legacy_image_details.py",
+    "symbols": [
+      {
+        "symbol": "_image_details",
+        "line": 7,
+        "end_line": 35,
+        "signature": "payload"
+      }
+    ]
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/profiles.py",
+    "symbols": [
+      {
+        "symbol": "QAProfile",
+        "line": 17,
+        "end_line": 59,
+        "signature": "class"
+      },
+      {
+        "symbol": "__post_init__",
+        "line": 39,
+        "end_line": 43,
+        "signature": "self"
+      },
+      {
+        "symbol": "rule_modes",
+        "line": 45,
+        "end_line": 52,
+        "signature": "self"
+      },
+      {
+        "symbol": "descriptor",
+        "line": 54,
+        "end_line": 59,
+        "signature": "self"
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "branch": "codex/v2-qa-engine-r01",
+  "head": "33858772b85f026f53a53f59e6b954d3d884114c",
+  "base_commit": "33858772b85f026f53a53f59e6b954d3d884114c",
+  "origin": "https://github.com/asddeqs/DETAIL-GEN-V2.0.git",
+  "independent_clone": true,
+  "git_object_alternates_present": false,
+  "allowed_paths": [
+    "02_代码骨架/src/ecommerce_visual/quality/engine_r01/",
+    "02_代码骨架/tests/service/test_qa_engine_r01.py",
+    "02_代码骨架/tests/service/.gitattributes",
+    "03_交付产物/V2_QA_ENGINE_R01/"
+  ],
+  "existing_tracked_files_modified": 0,
+  "source_workspace_write_operations": 0,
+  "commit_created": false,
+  "push_performed": false,
+  "stage_purpose": "Reviewable diff in isolated index; original workspace index not touched",
+  "patch_scope": "All added files except GIT_DIFF.patch and SHA256_MANIFEST.json, excluded to avoid recursion; both are in ZIP",
+  "expected_final_file_count": 28,
+  "status": "DIFF_AND_PATCH_CHECKS_VERIFIED",
+  "patch_check": "git apply --cached --check against separate temporary baseline index, exit 0",
+  "whitespace_check": "git diff --cached --check with cr-at-eol, exit 0; raw Windows logs preserved",
+  "line_endings": "Scoped new attributes preserve all raw delivery bytes; no existing attributes changed"
+}

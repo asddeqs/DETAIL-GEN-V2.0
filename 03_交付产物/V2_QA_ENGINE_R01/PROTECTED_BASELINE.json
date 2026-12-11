@@ -1,0 +1,2367 @@
+{
+  "baseline_commit": "33858772b85f026f53a53f59e6b954d3d884114c",
+  "captured_at": "2026-12-11T06:44:55.859432+00:00",
+  "scope": "All pre-existing tracked files in independent clone; source authority workspace is read-only",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256_before": "bd16fcc8d0ee8d03eefb4ae385a23876b9dbe1509d50671d8a21507e1e44d19a"
+    },
+    {
+      "path": ".gitignore",
+      "sha256_before": "8e78f10e0cda2aec83189dd280b15eb5a460e6c8bbb54190be5ccdbc8a78918e"
+    },
+    {
+      "path": "01_项目骨架/00_项目管理/使用说明书/常见问题/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/00_项目管理/开发规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/00_项目管理/更新记录/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/00_项目管理/架构决策/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/00_项目管理/版本管理/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/00_项目管理/项目架构/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/00_项目管理/项目说明/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/01_商品与品牌资料库/READY资料/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/01_商品与品牌资料库/SKU资料/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/01_商品与品牌资料库/包装规格/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/01_商品与品牌资料库/品牌规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/01_商品与品牌资料库/商品主档/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/01_商品与品牌资料库/商品事实/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/01_商品与品牌资料库/商品参数/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/01_商品与品牌资料库/商品约束/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/02_产品素材库/产品包装/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/02_产品素材库/产品参考图/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/02_产品素材库/产品实拍/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/02_产品素材库/产品材质/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/02_产品素材库/产品穿戴/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/02_产品素材库/产品细节/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/02_产品素材库/产品结构/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/03_人物与场景素材库/人物库/人物体型/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/03_人物与场景素材库/人物库/人物外观/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/03_人物与场景素材库/人物库/人物服装/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/03_人物与场景素材库/人物库/人物身份档案/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/03_人物与场景素材库/光影参考/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/03_人物与场景素材库/动作库/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/03_人物与场景素材库/场景库/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/03_人物与场景素材库/构图参考/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/03_人物与场景素材库/环境库/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/04_风格与视觉知识库/人物真实感/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/04_风格与视觉知识库/光影规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/04_风格与视觉知识库/场景真实感/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/04_风格与视觉知识库/摄影语言/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/04_风格与视觉知识库/构图规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/04_风格与视觉知识库/色彩体系/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/04_风格与视觉知识库/风格分类/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/04_风格与视觉知识库/风格方案/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/04_风格与视觉知识库/风格组合/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/SKU模板/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/SVG组件/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/主图模板/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/图标资源/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/字体资源/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/槽位定义/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/模板版本/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/版式规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/详情页模板/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/05_模板资源库/轮播图模板/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/06_视觉策划体系/人群分析/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/06_视觉策划体系/商品卖点/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/06_视觉策划体系/图片表达策略/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/06_视觉策划体系/场景策略/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/06_视觉策划体系/文案策略/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/06_视觉策划体系/用户买点/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/06_视觉策划体系/用户痛点/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/06_视觉策划体系/用户需求/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/BadCase知识/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/Prompt Profile/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/人物视觉规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/全局视觉规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/八槽规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/商品视觉规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/四线生产规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/场景视觉规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/文案排版规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/生成经验/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/负面约束规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/07_视觉生产知识与规则中心/风格规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/SKU生产/SKU事实规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/SKU生产/包装规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/SKU生产/模板配置/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/SKU生产/质量标准/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/主图生产/槽位配置/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/主图生产/模板配置/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/主图生产/生产规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/主图生产/质量标准/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/详情页生产/POST规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/详情页生产/PRE规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/详情页生产/专用审批规则/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/详情页生产/摄影规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/详情页生产/模块规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/详情页生产/模板配置/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/轮播图生产/多图关系/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/轮播图生产/模板配置/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/轮播图生产/生产规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/08_四大生产系统/轮播图生产/质量标准/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/09_公共生产能力/PNG发布规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/09_公共生产能力/SVG处理规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/09_公共生产能力/任务调度规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/09_公共生产能力/参考图管理规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/09_公共生产能力/图片处理规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/09_公共生产能力/生图调用规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/09_公共生产能力/素材检索规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/10_质量管理体系/BadCase记录/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/10_质量管理体系/人物质量/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/10_质量管理体系/商品质量/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/10_质量管理体系/场景质量/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/10_质量管理体系/技术质量/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/10_质量管理体系/文案质量/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/10_质量管理体系/模板质量/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/11_任务与交付体系/交付规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/11_任务与交付体系/任务规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/11_任务与交付体系/任务记录/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/11_任务与交付体系/版本记录/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/11_任务与交付体系/生产产物/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/11_任务与交付体系/生产报告/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/Prompt编译日志/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/QA审核日志/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/任务日志规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/异常日志/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/性能统计/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/日志归档规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/模板调用日志/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/生图调用日志/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/系统日志规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/12_运行监控与日志管理/素材调用日志/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/依赖版本/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/公司电脑/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/公司电脑/device.company.example.json",
+      "sha256_before": "003adb12e0840fea3f4ad23ae00e80c12c053777c6dbb3de56bcb4a7f6084d41"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/冲突处理/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/家庭电脑/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/家庭电脑/device.home.example.json",
+      "sha256_before": "c457c6151a50c2c48816dc844151b56ff966ba8d415000db265ec932a3708bcc"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/数据完整性校验/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/环境验收/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/资源同步规范/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/13_跨设备与运行环境/逻辑路径映射/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/14_V1复用与迁移管理/SHA校验/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/14_V1复用与迁移管理/V1资产总清单/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/14_V1复用与迁移管理/专用保护/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/14_V1复用与迁移管理/新开发/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/14_V1复用与迁移管理/权威来源/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/14_V1复用与迁移管理/直接复用/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/14_V1复用与迁移管理/迁移验收/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01_项目骨架/14_V1复用与迁移管理/适配复用/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/api.py",
+      "sha256_before": "dfdaf5bec32c136c49f750367c80bd4ebd370ea6169bd7d825eea08561aeac90"
+    },
+    {
+      "path": "02_代码骨架/functions.py",
+      "sha256_before": "597eff125100a4a6eabcbdc413c6d298e1c63454fc505eb5b90997fbb4fbde80"
+    },
+    {
+      "path": "02_代码骨架/migration/fixtures/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/migration/manifests/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/migration/reports/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/migration/sha_records/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/modules/detail.py",
+      "sha256_before": "cabe2d2692f935cc78a408a598c34e68c20888a27681ff3c48def4268998000d"
+    },
+    {
+      "path": "02_代码骨架/scripts/maintenance/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/scripts/migration/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/scripts/setup/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/scripts/validation/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/data/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/image_generation/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/adapter.py",
+      "sha256_before": "87a4917ab4742b436e04136cdb03d3e22deb0769963925952b9e744dafb5d075"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+      "sha256_before": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native_read_bridge.py",
+      "sha256_before": "bc1a01a630dd9ef7129da566c65854b62225b8b98094fe8668f954dbee1bc7cc"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/read_model.py",
+      "sha256_before": "fc423eab02accde286df411c171dd2472dd171a8e5458497cddb26292b847922"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/source_pins.py",
+      "sha256_before": "8166a1c977adbe16899aac2a3c8c83fe35e349721cfdf54f56425dbfae93efa2"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/prompt/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/r03/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/r04/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/r10/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/registry/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/production/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/rendering/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/resources/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/compilers/context_builder/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/compilers/eight_slot/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/compilers/prompt/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/compilers/rule_resolver/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/compilers/template/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/asset/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/common/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/delivery/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/logging/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/product/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/production/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/prompt/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/quality/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/ready/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/reference/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/style/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/task/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/contracts/template/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/core/domain_services/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/core/entities/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/core/exceptions/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/core/policies/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/core/value_objects/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/entrypoints/cli/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/execution/asset_engine/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/execution/image_generation/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/execution/orchestrator/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/execution/pipeline/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/execution/postprocessor/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/execution/preprocessor/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/execution/prompt_engine/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/execution/reference_manager/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/execution/scheduler/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/infrastructure/configuration/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/infrastructure/environment/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/infrastructure/external_services/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/infrastructure/filesystem/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/infrastructure/paths/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/infrastructure/paths/path_resolver.py",
+      "sha256_before": "3cdb742de4971a8aca617f4fa2db17f411c2e85454d9c32e0ea8162a9263ca35"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/infrastructure/process/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/logging/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/asset/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/asset/asset_model.py",
+      "sha256_before": "48c4d492eee9a54f05358d64b8df51746d4447f59d9c7bca115a063a506852cf"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/people/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/product/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/production/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/prompt/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/scene/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/style/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/task/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/models/template/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/monitoring/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py",
+      "sha256_before": "ed09bf36058b3e4fd9294cafe8ca81d214c058794a1b9061c3e03278b330fac9"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/carousel/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/carousel/builders/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/carousel/domain/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/carousel/services/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/carousel/validators/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/carousel/workflows/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/builders/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/domain/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/m02_test_gate.py",
+      "sha256_before": "0d8beb6a1cfe9c74b350281c7a1d09d575a50002686b7dca1dcfe7c5c32c5951"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/receipt_integration_r01.py",
+      "sha256_before": "f69e8bf87b711feca5b0c2a7fbfa2392283fe88e78d9f959dc3fa2595c31ee94"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py",
+      "sha256_before": "d6bb191667f9b942c909e3efd858469e5da0e127c10e4c895ec7b37285446fe3"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/services/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/validators/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/workflows/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/main/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/main/builders/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/main/domain/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/main/services/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/main/validators/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/main/workflows/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/sku/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/sku/builders/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/sku/domain/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/sku/services/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/sku/validators/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/sku/workflows/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/badcases/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/copywriting/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/people/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/product/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/scene/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/technical/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/template/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/rendering/browser/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/rendering/composition/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/rendering/image/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/rendering/measurement/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/rendering/png/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/rendering/svg/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/rendering/text/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/rendering/typography/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/asset/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/interfaces/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/people/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/product/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/prompt/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/ready/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/scene/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/style/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/task/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/repositories/template/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/asset/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/asset/registry.v2.schema.json",
+      "sha256_before": "d0f64ec17e4e910eebcd4207b2ce2343f559ddba3d0037b04f357c7c2d240bc7"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/delivery/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/product/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/production/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/prompt/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/ready/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/reference/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/task/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/schemas/template/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/services/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/shared/constants/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/shared/enums/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/shared/exceptions/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/shared/utilities/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/tasks/artifacts/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/tasks/delivery/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/tasks/lifecycle/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/tasks/reports/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/tasks/tracking/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/validators/asset/registry_validator.py",
+      "sha256_before": "cde0d0d85d7270062dbf1a9de2ae93aceba62f36edfc8d9e75506e26333e2236"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_detail_adapter.py",
+      "sha256_before": "d2f541a362f0c9033286a9954f2e7444eafa839729bdce44dc5a31efc7de6f35"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_detail_api.py",
+      "sha256_before": "132934e07fe0ec96a900ffa261c982113ff1f567cbe48bcd113cc77fa8de8caa"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_detail_functions.py",
+      "sha256_before": "78a4f2a2615807e21e63ca77e3263bd27f6f77737e1a98e879f282af820174f4"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_detail_native_read_bridge.py",
+      "sha256_before": "29aa8cf2303f49f6590eb30ebc96855b4bf8c4f7e475473a43221134d98d3d11"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_detail_native_reader_e2e.py",
+      "sha256_before": "9c4972799e6f9b0341a4fbb370f64d85e160b5cdcaec24cc9ec799b385d42cae"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_detail_native_reader_standalone.py",
+      "sha256_before": "c25be1473fbc9675fee1f758d8fad5ecfe0eae8a314baa4c1b0c60bf3656dc53"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_detail_read_model.py",
+      "sha256_before": "7e50a7e633d336f694b7428a1eb15003d13d30907cfe4c2fbc35a8f34c25ac0d"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_source_pins.py",
+      "sha256_before": "488ab8886d54ffb3ae70cf836a2a1934157e999c73403b2db75f3074551b08b5"
+    },
+    {
+      "path": "02_代码骨架/tests/contract/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/e2e/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/integration/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/production/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/regression/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/repository/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/schema/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/schema/test_registry_schema.py",
+      "sha256_before": "eb58960543851b713b655dd860e1fdf9c79cbbb028fc9552abe170a2c95d8cfb"
+    },
+    {
+      "path": "02_代码骨架/tests/service/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_b011_m02_dependencies.py",
+      "sha256_before": "78e0d55d537dd26d1702f97a61fa264725f0dfc6cf06035a8f5f5de0efeed435"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_b012_read_fixtures.ps1",
+      "sha256_before": "9004ccd27beba8e22f5cd16bb13ee3d5ee622d773c85531b2cb6f436959ad359"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_b013_m02_contract_probe.py",
+      "sha256_before": "55ea3e3f8ac7e7aa7ab8ddc7480b9d12e2099751553a2bad5516c157380d525a"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_detail_runtime_profile.py",
+      "sha256_before": "a58d19f62d0ce87b097b76194d2a4ccf22e14ce815a40f43a6433c4e6cc5df00"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_m02_recovery.py",
+      "sha256_before": "1cf29dbb622da548654f1dca7408d79b0c636f96d1794d5e13146121ea32ae4c"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_m02_test_gate.py",
+      "sha256_before": "daf5140d48331b5502802ac6887c022f699c90702171a32d818ea1e3e02d62d0"
+    },
+    {
+      "path": "02_代码骨架/tests/unit/.gitkeep",
+      "sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "02_代码骨架/tests/unit/test_asset_model.py",
+      "sha256_before": "35b54f04093c98b90bba1e12e6e69e9bf204d44530c6f39cb649def8f6441ca2"
+    },
+    {
+      "path": "02_代码骨架/tests/unit/test_mcs_identity.py",
+      "sha256_before": "cba7c7aa4cb49709a2aa8de0cf78f0307d3a255adf3f113b48961a651fae5ef7"
+    },
+    {
+      "path": "02_代码骨架/tests/unit/test_path_resolver.py",
+      "sha256_before": "c74990c514d476a8ed06f106c7fe813405838138105f9329e750c604f349c62c"
+    },
+    {
+      "path": "02_代码骨架/tests/unit/test_registry_validator.py",
+      "sha256_before": "b4b1849d121e122ae195672e882a104a97b835768c9f6a28e15dfc349b9aa297"
+    },
+    {
+      "path": "02_代码骨架/tools/b011_m02_environment.py",
+      "sha256_before": "5550fbcab54860f1f705aec6bd6139f68d26e09552a86b80e701940dd7e7067c"
+    },
+    {
+      "path": "02_代码骨架/tools/b011_m02_find_exact.py",
+      "sha256_before": "6e198cc1491e33ce2850e859a3b77c62b2b1c48c82a8d518e6be0291a02074f4"
+    },
+    {
+      "path": "02_代码骨架/tools/b012_read_fixtures.ps1",
+      "sha256_before": "246e9f5d7f44b8c590db0229f6bcce5a7205db5aa02f4157dd1bf116513e52ea"
+    },
+    {
+      "path": "02_代码骨架/tools/b013_m02_contract_probe.py",
+      "sha256_before": "e9969c39a44f31bca62afd08fcafc5b5c05546c79d614e5fbe48f386f984f16f"
+    },
+    {
+      "path": "02_代码骨架/tools/b013_scene_schema_probe.ps1",
+      "sha256_before": "594eeef2b5a9d4558e3945530c8ea7c0d511dd929c058e4d53960071e6d574c4"
+    },
+    {
+      "path": "02_代码骨架/tools/b014_prdprefill_probe.ps1",
+      "sha256_before": "8a2c51ceea26426a630d57715a5b878b22ab5ff7033b057636b4e2d467ab01ef"
+    },
+    {
+      "path": "02_代码骨架/tools/b015_m02_r02_prepare.py",
+      "sha256_before": "f1d2f99b2f248a98dd1bb2591e8fb3812342d8075e55f4e441bd6b15f44f2e88"
+    },
+    {
+      "path": "02_代码骨架/tools/b015_schema_cases.ps1",
+      "sha256_before": "61b5f4c941edbc182e8b85699343d1ca6547fddf1763b9905e7a2e2855cc3915"
+    },
+    {
+      "path": "02_代码骨架/tools/b01_m02_recover.py",
+      "sha256_before": "889c3e724a3473901cde53f4df184fa389e58de8f6446f8d84b8fb5050c68f2e"
+    },
+    {
+      "path": "02_代码骨架/tools/b021_receipt_trial.py",
+      "sha256_before": "45106195cb2dd0951c7ae7259f9dea53b0a7d93cb0bcbd9f0f182053726e2bf9"
+    },
+    {
+      "path": "02_代码骨架/tools/b022_contract_probe.py",
+      "sha256_before": "8968e4d1948988c634827f593d804178e16fec8655e5dee3226fc05122ccb4eb"
+    },
+    {
+      "path": "02_代码骨架/tools/b023_execution.py",
+      "sha256_before": "3afb0f5b3196972c38aab6ba1f229e5e2194ea488c361784de4f3632d5caf507"
+    },
+    {
+      "path": "02_代码骨架/tools/b023_install_renderer.py",
+      "sha256_before": "b873fb014744a0b1fbe17249fd217d377c885be5234d65df3227987ff13688d8"
+    },
+    {
+      "path": "02_代码骨架/tools/b02_m02_stage1.py",
+      "sha256_before": "327626982ad61d6a290677ef5181bdf562873da9c289a2a5942ff4d6d48246e1"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/DETAIL-GEN_V2.0_M02精确依赖恢复报告_B01.1.md",
+      "sha256_before": "9fd433ffe776228a9de5010f6d3b4e175b0b316d7ae068e08fdd6a2927bbd47b"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/authority_sources.json",
+      "sha256_before": "67801d2689f4447a0e41534c22f7412456c490df0f1cce6c1ae0537ad71400b1"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/download_sources.json",
+      "sha256_before": "07dba511c1191c5011e9c04c7172b719838abc4eedb03eec02378971aee70918"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/environment.actual.json",
+      "sha256_before": "79460a8e97516a7f2cae0c16cbb5072b9e38a128924558eeaff7957025a585aa"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/exact_dependency_ledger.json",
+      "sha256_before": "f3cca9534692ed659e3caf3448fa25e7f2cb1e50691aae674f1685f0ece5dda7"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/gate.actual.json",
+      "sha256_before": "940432608220ad293791b1df2e11ef019dbb7b1ba02d4a357f396c624fb67260"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/native_read.actual.json",
+      "sha256_before": "50a2b9f7c4234aaa7e68fc00b812f932372f110cdccddf7cb428f3249bb71705"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/rar_coverage.json",
+      "sha256_before": "ff26fa13431a21c5fb7b91e6a31973de73917ee64f72854574a7afb33a463618"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/reference_graph.json",
+      "sha256_before": "04b2912650f7879fb2f60929f472886641c0ba0a1355699d7a1d10c26cb13c20"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/renamed_json_coverage.json",
+      "sha256_before": "9a64d8410acbf9aed0bd75f6f102121f9cbd76ebf277f7eeab6632740b5a31d3"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/review.json",
+      "sha256_before": "35c6982037852c56e46d403895434ef6af5e2a7b3be271a011ec42a635314101"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/runtime_file_sha256.json",
+      "sha256_before": "3c76ae7556ecf4e1874eb3281685b9e12a4e6f6713dc6c3a60ec75f994cf95ad"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/search_coverage.json",
+      "sha256_before": "bdd1491018144944775f34ad751fa2ef10bc210d35cf58c0421fb9882f2ecbfa"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_b011_m02_dependencies.normal.txt",
+      "sha256_before": "f36bb79b27832ced1a1d03a3412d5ad778929024de919a59afe8c8d3e7be7b6f"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_b011_m02_dependencies.optimized.txt",
+      "sha256_before": "8f8c4ef517d75de273ffa3482df8aebd5e8deeaab0a77f02739bee262a6cd315"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_detail_adapter.normal.txt",
+      "sha256_before": "35f682cc02a8e9660306fa9332dbde440d6d4c6fbfd0eec6d54005f44b2f98cc"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_detail_adapter.optimized.txt",
+      "sha256_before": "35f682cc02a8e9660306fa9332dbde440d6d4c6fbfd0eec6d54005f44b2f98cc"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_detail_api.normal.txt",
+      "sha256_before": "fd407e1522f48aff042564c5b2bb284db8ddb9bba8dbe39221bbac078af223b7"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_detail_api.optimized.txt",
+      "sha256_before": "975f6fef8648432c022e3bc499ad572cf130df07a82f613c2311948a13c8f738"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_detail_functions.normal.txt",
+      "sha256_before": "b3664ecf579b293902a9637fcc8aceb0715029dc1185169c32a41c9cb6652fdc"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_detail_functions.optimized.txt",
+      "sha256_before": "68f8f5700bfce72ff871887877d13e207f2eb4d122c31fe8c6d2bd30c3a3388e"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_detail_read_model.normal.txt",
+      "sha256_before": "12801090f12abf3ee6e5e4e3e832c4daf124bf4d1b37fcf3931963980479dd1b"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_detail_read_model.optimized.txt",
+      "sha256_before": "364507ea901b03a58d0c274ee180a318754cd686306fa9d6add41abe55447d84"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_m02_recovery.normal.txt",
+      "sha256_before": "c58708a297886c35553a01b6f6072e1d04a5a82c9ebf9126eb9b23ee05660b96"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_m02_recovery.optimized.txt",
+      "sha256_before": "476d2b95a2a724ca7ebf61ef939eac3b79f3f01a0357ceab5c4706da384cff27"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_m02_test_gate.normal.txt",
+      "sha256_before": "f429e6e3f6ed2ff2de193b093612bc26415cd3af9f7511d557994b2149d9361b"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/test_m02_test_gate.optimized.txt",
+      "sha256_before": "c498536c2cad9fbc4ed4547ebaa606b76d7e68c6b539782e12829dde73cd1e00"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/tests.normal.json",
+      "sha256_before": "a36d0ef15ddaa4fb73d4d40c84cd80b238f51ef9a668170301cd0b2f518e67a4"
+    },
+    {
+      "path": "03_交付产物/B01_1_M02/tests.optimized.json",
+      "sha256_before": "a36d0ef15ddaa4fb73d4d40c84cd80b238f51ef9a668170301cd0b2f518e67a4"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/DETAIL-GEN_V2.0_M02七项Fixtures恢复报告_B01.2.md",
+      "sha256_before": "3e5429d65f76e88e665d298f28beaf38c17877e632c519e5faea93e34cb3d998"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/administrator_read.json",
+      "sha256_before": "5d20606e93ae4fdb33c58d9cbe041e1acc48f6dd05a140a4151c7c74b7dedeaa"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/downstream_checks.json",
+      "sha256_before": "529fd750a2dd1c7fea403546a181a7bdf6e6c1ee653564654df687b061bcc58a"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/environment.json",
+      "sha256_before": "f7f7d8a379e5bbdb51ebdfffe80f46b10ed52043b833138151b9002447626369"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/file_sha256.json",
+      "sha256_before": "46f8232b83bd21ac53c75bb8f98b5fadee29935301cb72c1bc888943cdc65076"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/fixture_ledger.json",
+      "sha256_before": "b69df96e3038148f109c2f39893561767b021423cb92ea24499811b4b254ab48"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/helper_tests.json",
+      "sha256_before": "db452a9a67453d59d4ab7cbd8bfa8d239d763c1e6e5f9249076060eac5b7a593"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/nested_archive_check.json",
+      "sha256_before": "e564866537486c747a27d62f730d4683543add542f7e1595e5af2e8ca55a15b1"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/remaining_materials.json",
+      "sha256_before": "08dd9bc34fe8ce7bbfdf8e7fd5f19c8ceb2943106f9e9a2c1be4a3b9a3b3004f"
+    },
+    {
+      "path": "03_交付产物/B01_2_M02/review.json",
+      "sha256_before": "48cfc37a31ae1695366c4dc5615ad0923d56147076b4c26b330933b589dd6990"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/DETAIL-GEN_V2.0_M02新版TEST_ONLYFixtures与集成报告_B01.3.md",
+      "sha256_before": "5087674a5aae02fa723d6df35f78654a7f35392b7960545c311522770ec5e4f6"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/contract_verification.json",
+      "sha256_before": "c4b7cddcb92323e746d444e33c18a92ca91f17210ef27c661a7d415a4a35fa6b"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/dependency_probe_results.json",
+      "sha256_before": "75e0c92a55428549b937c297360dd253815350e05c4836c18c29e4240b979a85"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/environment.json",
+      "sha256_before": "7a7e288a51a7fea92266dc9fddba36cd049d63c1df16fa9218dc49fd221ab1ce"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/file_sha256.json",
+      "sha256_before": "fd2c4bb98bc779d23fe5e2b910014457b2467c39c72905f9c233718bb95cc373"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/fixture_design.R01.json",
+      "sha256_before": "a3647ecdd826c988f4bea319ca67e1a2eeae0440cf63b2c9b1165ff41dd08b2b"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/assets/test_product.png",
+      "sha256_before": "429a4a72692f37201bc9a0be4056a7f4e8bef757b6ea506a6fb170f49ac3d863"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/dataset_manifest.json",
+      "sha256_before": "0ee140cb0dd792a2174e907d3bbbcc261ce222e249068266a82fedc8d6f5eb95"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/registry_probes/invalid_permission_enum.json",
+      "sha256_before": "cd2222755d83a6536d2696a4afc738863b07edebc0038ab7930e876078487d71"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/registry_probes/invalid_real_calendar.json",
+      "sha256_before": "ae8a55c686a9b7f5e2b193dde047c97909e63d762f4b47a5b33d0646cb5c5d72"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/registry_probes/unknown_root_field.json",
+      "sha256_before": "08043ef330ac1d8f1bb9b29f55a29554e6c55fc746fde9cfa44fa930b098c369"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/registry_probes/valid_denied_registry.json",
+      "sha256_before": "519c3bd93985c02935c3dc37200286745c03ee9e8b5b7dfc4925e6bd46cdc125"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_input.json",
+      "sha256_before": "bd4c0361d4d5d2d71e4df0a6e876912a0ea5f52fc6608dfa441810bb1781bc12"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_inventory_overflow.json",
+      "sha256_before": "55257956608c4a5e45ec07ab41b3ea050c20bb6e6574ec974979973665e11150"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_marker_missing.json",
+      "sha256_before": "fd2decbe80d23cfc29e5809585abd2215359b7296d552c3cc1341db0f51c0e74"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_policy_sha_mismatch.json",
+      "sha256_before": "347d44a0b13d3bcf81e72d43230c6ba4b99243cb97ddbd90f688b6718af24b3f"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_snapshot.json",
+      "sha256_before": "a2fbd46879b161879408c43f02efecc46b1f69e0aced874304575aa135a151fd"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/history_protection.json",
+      "sha256_before": "b2b2b514f0e65628b727ff8367c6bbcc9b2dbcb84f9fbabb48dddfa1b8b90b17"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/integration_gate.json",
+      "sha256_before": "5de50fe744b1d3036694b60c7b2f3e1673568746051a4fe083f641fc42073d70"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/native_backend.json",
+      "sha256_before": "805f294c304f735030e0e67dae2f3ddba9d3635fccb2e3d1844e5d09950bcbbe"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/review.json",
+      "sha256_before": "d985dc14e1b04ebdf7b5ab388811e303795f11ff235c5fc8407e5bffd2811678"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/unit.normal.json",
+      "sha256_before": "b4cf02240662166dd1abfd5c3b314fcdf305681732b42b63b856d67ae80f615e"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/unit.normal.txt",
+      "sha256_before": "fbec0512fdb9f896b95a2d0ced77bb003db629075f14e4bd5cac2bf43e1f0f4f"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/unit.optimized.json",
+      "sha256_before": "b4cf02240662166dd1abfd5c3b314fcdf305681732b42b63b856d67ae80f615e"
+    },
+    {
+      "path": "03_交付产物/B01_3_M02/unit.optimized.txt",
+      "sha256_before": "fbec0512fdb9f896b95a2d0ced77bb003db629075f14e4bd5cac2bf43e1f0f4f"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/DETAIL-GEN_V2.0_M02原生合同核验报告_B01.4.md",
+      "sha256_before": "d30a55f27485a695c09122738a504d2b1b155b914f000e369d0d38f360e5a430"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/contract_matrix.json",
+      "sha256_before": "8e02a589c07e1e03d5e272a7d050f113b1ff739988201273bec2395d4a417689"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/environment.json",
+      "sha256_before": "7a297771c12373ee4e3e9a2a8d99a2e7a4631f98be0b306566f457ae2ec72b7a"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/file_sha256.json",
+      "sha256_before": "21f5dcfc406ee907a15c75cb2646a63053accf2925cc1a0a2ee16beecd27e3ca"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/guard_execution.json",
+      "sha256_before": "639d7f975a0879ec74c753cb9b5b12bc9c64a20dc0ad5de6763b34db87788bbc"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/guard_tests.json",
+      "sha256_before": "f12078f829291748312734291db05b3f9f40a9a48d3a23124ed6469f95ee1162"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/historical_route_check.json",
+      "sha256_before": "72bcef681218d91c52fa4f80807956951b4e2c0b482791b0025d5358c90caa8f"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/history_protection.json",
+      "sha256_before": "b61e35657f77900ad0fadc7655c5188e6076fa11141df66c947f9bf2d580d6bf"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/integration_gate.json",
+      "sha256_before": "302e9fed8b198f845fba46d692f1628888ee9b5e5fbf12ba420331006b88c886"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/owner_decisions.json",
+      "sha256_before": "c0922471a9d2592ab3a22c34a276eabafd2fc9ecb723105fcdfbfecf2b10eb28"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/powershell_parse.json",
+      "sha256_before": "625f8c3fdfe11fe22464cb47f727eb7ca4dcc26010ba3f440d34122f1a26f638"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/prdprefill_identity.json",
+      "sha256_before": "e990d5156bbf65733fe20922a44de15fd859de73f87724052295775d3cd726c2"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/prdprefill_native_probes.json",
+      "sha256_before": "ab758d944c64665ab655614e7d8e8ee798c22e2a069b5a092ce6f435c3ad5e53"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/review.json",
+      "sha256_before": "f4df85e3137a7437c468a4756307f12bf842d62aaa4d464c81054559ed496953"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/scope_and_sources.json",
+      "sha256_before": "ebf46c5ee6e8309cd0462fd90cccaefa718682de65b995376b67524dd844b377"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/semantic_review_boundary.json",
+      "sha256_before": "b46b206ccc73ca6b3dc1a0f7eff7be8b338178cf6c8aa9f19c0f05fbde84af5b"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/source_evidence.json",
+      "sha256_before": "ffd58a97ec242517af480b289928e5f68c75cef5a23042d3cc86e81abd45c66b"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/traceability.json",
+      "sha256_before": "599188c46cabf0e8d14f6068b65bb2f898cfff3e7f7016f409ba7ae3479f24e6"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/verification.json",
+      "sha256_before": "c944e577cc0c448048500cb8fbd000869b31d279361674c2a011fd9cdbfca4ff"
+    },
+    {
+      "path": "03_交付产物/B01_4_M02/负责人待确认事项_B01.4.md",
+      "sha256_before": "58bd704a4c67150a765f497f9bd3552005755fd41af23204bc352a10ae663e25"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/DETAIL-GEN_V2.0_M02正式合同落地与R02集成准备报告_B01.5.md",
+      "sha256_before": "44302368a69f7af62c16a56e0b0e7c99ec9deafad3324afce44de242015e1b22"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/attempt_history.json",
+      "sha256_before": "800f36f1a71344f0b02c2eee9c4b835d61f5e230fb5c4ade0c4bf52cbf08eab1"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/contract/M02_TEST_ONLY_SUBSET_DRAFT_R01.schema.json",
+      "sha256_before": "8fbf1a7d43a32171ebd7b77819fc99778e18b6731c47d2fe4996726f1747948c"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/contract_validation.json",
+      "sha256_before": "2f6e5c6e0acfd31b7c01db90c55ae851fea4d26f792d1749a18bca98588965a6"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/environment.json",
+      "sha256_before": "4cfad9715224afac3864323a1f1e0368b7b946eb3e8c5db31183c214c9158b9d"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/field_rules.json",
+      "sha256_before": "65f824a760649f42e89a90ccdedb354fba27700bdae7357198d04851ed976070"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/file_sha256.json",
+      "sha256_before": "6cf0fa51417e84dfab3951ff76448098aefc1a1366be8fa80634fc4bf4bb3181"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/dataset_manifest.json",
+      "sha256_before": "6e28ac9ce8df4f58f0c3309bab036d4a2ca57faf04e9291c2cfcaae5e0981277"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/binding.json",
+      "sha256_before": "3d048c3d6255ecc5970407acaf4f89aa96199fc9ce2700d57c7f117a192fedae"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/input.json",
+      "sha256_before": "e370575afab607e15052b89f63b9067e3ec1877ab3126dc724d3da7f58e4d3be"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/manifest.json",
+      "sha256_before": "8bb0f6c883042aa95c77de4c3adb8c42bc8a0072fbfb74af17a5fda3a2226c0b"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/product_master.json",
+      "sha256_before": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/request.json",
+      "sha256_before": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/requests/projection.json",
+      "sha256_before": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/requests/scene_input.json",
+      "sha256_before": "22cf6a99a1bd8acaee61890b76ffba941a223a1a9faf0980fbe20ce0f0530965"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/requests/scene_snapshot.json",
+      "sha256_before": "901a38ba9d450fb7eddd273b709cf9a48eff3849f71a049903f1a98bf419795e"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/requests/slots.json",
+      "sha256_before": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/evidence/copy_separation.json",
+      "sha256_before": "fa8d157dd2c76cd0d1d7229e6b0d2c2e29039ab54e3e3e0868625f254a8f5e60"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/evidence/facts.json",
+      "sha256_before": "6cbafc89117dde89d97aeca68607c27b7952ffbe5f4a01907cda0171d16e7989"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/evidence/image_geometry.json",
+      "sha256_before": "9b8604652240fb4e9c76eca8f8b4e03a91e71ea487b8b6cd17f0e5b8a5d47634"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/evidence/reference_roles.json",
+      "sha256_before": "213c03ed0ab513a33c013364afad0d91d9d131ede4bf0059d5561f5520e5ca7a"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/semantic_review.json",
+      "sha256_before": "839a618531f60ebf8d6b0c1f6059fcab28e4a5a782bcbc4a4b07aed86a431fc7"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/selector.json",
+      "sha256_before": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/task.json",
+      "sha256_before": "8e7b56770dffc688f5d31563184d1c94158c0d4448a5a0957235d92ce6ed90c6"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/task_data.json",
+      "sha256_before": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/text_mapping.json",
+      "sha256_before": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/registry/asset_hash_index.B015.json",
+      "sha256_before": "1901bf3cd5ff7f2d97fc8ce13c7729b3769cba05074859bb06c26c84ef0e5898"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/registry/test_registry.v1.json",
+      "sha256_before": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/registry/test_registry.v2.json",
+      "sha256_before": "f76a8070177202df25d1405f45206bc63a220023dd5a0f6a0f238caceefdda53"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/generated_test_only/R02/sources/test_source_refs.B015.json",
+      "sha256_before": "5453a8fe787c70b1846a7396e0f22cbfb7b2d8110f41e9401705f3df35ca414c"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/github_delivery_status.B015.R01.json",
+      "sha256_before": "af343a0548ac6ee94ddcb0e0fbc96d296884a548e94d2d91f0d65641913d7e70"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/history_protection.json",
+      "sha256_before": "fa2ccc2055fe188de4f52e432df66b93009cd5e6f8c282de03e17f46c02f0af5"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/integration_gate.json",
+      "sha256_before": "ffa67f506d5f4d4de17cf61d5d62360fb159f5a435c9528895df891e469eb5ef"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/native_checks.json",
+      "sha256_before": "86d92c432d91a2e895f9872c48fed74d61cb7e6fc5f614be4e2e85de8b1ceaf9"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/negative_results.json",
+      "sha256_before": "86b2a06ef66c7c484275903468914fba506c1008d7f02a1909638226bd7ab8f9"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/overlay_mapping.json",
+      "sha256_before": "993ce8a2b0cb0f7ed958fe68f4a824ed304417483888d44b73d7dc67664d5ef4"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/overwrite_guard.json",
+      "sha256_before": "a44fce0abdbea81bf7837decb66a6b3131134dab93bd74de3a755cd8dee92e6e"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/owner_decisions.B015.R01.json",
+      "sha256_before": "fb7a5795ae69b5f2bf840d8347d835902aa317a9a5a85c5c1a950b5758832334"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/powershell_parse.json",
+      "sha256_before": "7991e27b3e2ec2d5b06de48f931044f9359e433b0b7c9b10a02f20acf2cfdd57"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/reference_graph.json",
+      "sha256_before": "9e68eba6c6cf147688cecc9f516ab5d28e77533ba6f37a2481779db406d2eab3"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/review.json",
+      "sha256_before": "e78eab658391adbb6b0ffec5a9fd5efd524c330dd9dff96c9e63d24a1a064b97"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/rule_native_mapping.json",
+      "sha256_before": "12eb803f085bceaef6a0d3668604b9132be4cf51e5a846422986554faff7ca8c"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/scene_schema_validation.json",
+      "sha256_before": "8563821810b611109c5824d1e4f698db2080378870a19df6104bb7fe028d3a5d"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/taskplan_result.json",
+      "sha256_before": "0c9a52513ec7eb03ebc3e97f7fd3a00f87c4079eebf0fd117a49b40a20751dae"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/test_execution_inventory.json",
+      "sha256_before": "e8723b4aaead6f4a3eba4f218d46fd1f34a4b6f9f9963c7182489e86a1ba5a6d"
+    },
+    {
+      "path": "03_交付产物/B01_5_M02/v1_registry_validation.json",
+      "sha256_before": "5ce7845c9a161ccf18a7baf786db4f55344a4684f85c099f244b2a2784e89353"
+    },
+    {
+      "path": "03_交付产物/B01_M02/DETAIL-GEN_V2.0_M02集成开发报告_B01.md",
+      "sha256_before": "a9a43a8de2ab31a65c17028f3bc9781be5056c76e619670671a7b5519b2fa6a5"
+    },
+    {
+      "path": "03_交付产物/B01_M02/environment.json",
+      "sha256_before": "50bee0be35c7a817f3f5b9b98d4aabdf97b69f851d3edac57f277f103debcb6f"
+    },
+    {
+      "path": "03_交付产物/B01_M02/gate.actual.json",
+      "sha256_before": "5ee721775c16b851afd57eb99b97d5aa5a2fcee70e4b64dadfa1549252c0fe4e"
+    },
+    {
+      "path": "03_交付产物/B01_M02/recovery.inventory.json",
+      "sha256_before": "388d41883707568bfe0666ccddb0d9de0a3108fc8f50b4a49b4a5475467e0cb1"
+    },
+    {
+      "path": "03_交付产物/B01_M02/review.json",
+      "sha256_before": "a895b9f1bcfa3a256c40996fe646703b15859246d8f42333f36fe1d3d9e6cfa2"
+    },
+    {
+      "path": "03_交付产物/B01_M02/source_integrity.json",
+      "sha256_before": "0b5fe6325d37b0edfdc9f9e171f628980892f32cb11e05b0652f416c7c74665c"
+    },
+    {
+      "path": "03_交付产物/B01_M02/supplemental_inventory.json",
+      "sha256_before": "08660edf1a20d77154449c5c4230531a4464263f7d80b90eeb7c32e6436a153e"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_detail_adapter.normal.txt",
+      "sha256_before": "9ac260e7385f41b73b993c0d3808875ddd9a5d638258526f2d64248756b3e2de"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_detail_adapter.optimized.txt",
+      "sha256_before": "3546b1c6642cd3ee653f23d2b99d43e2382e8a72c6d3e1ef8f96a2350e5a1a41"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_detail_api.normal.txt",
+      "sha256_before": "28a61f380d58b7b4514d62815479bb49f2e15008e89e81209d54673907f29fe9"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_detail_api.optimized.txt",
+      "sha256_before": "bb85a3591a479098f775688ac7fc188f4258e4e284e9e8369b5a8ee0c5bbfbb1"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_detail_functions.normal.txt",
+      "sha256_before": "6c66d64e9b3a6a51476a7895d9fb5f1a3a62401aabb1821ab3833bfe964b1723"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_detail_functions.optimized.txt",
+      "sha256_before": "c405b981a35c9b76d235325c3f82e7d3825673759e64f4019d1d09f91c539022"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_detail_read_model.normal.txt",
+      "sha256_before": "d1a6c6dc42ec4a284b22b36cf15b92a35a0254fe14b9c068f8c872db6e991e45"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_detail_read_model.optimized.txt",
+      "sha256_before": "605c4a0cc02af3b553529247cdf10c22ab4e50a9ac593a10a1e659a03fda662b"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_m02_recovery.normal.txt",
+      "sha256_before": "b4ada968cedfec25799b36e10c64cb82fa2ed586519f338b86f3c5e87df97fbb"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_m02_recovery.optimized.txt",
+      "sha256_before": "9d7881a44f3fd5a3abb894149702a5f283aef2efed01cfe1532362bd8273a1ea"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_m02_test_gate.normal.txt",
+      "sha256_before": "6ed6a1e617799ccdcc076693ed130a1a1535a9bfdb7a422ee838a89aa7f38c8c"
+    },
+    {
+      "path": "03_交付产物/B01_M02/test_m02_test_gate.optimized.txt",
+      "sha256_before": "440fff327afeff6ac69b27c8b6fa13fe9189dccad70ce573f71617ed281ab5c2"
+    },
+    {
+      "path": "03_交付产物/B01_M02/tests.normal.json",
+      "sha256_before": "08bb35fac34ff630385dc914ddfc0c70367a82d0dd4441b700a750bc397f344a"
+    },
+    {
+      "path": "03_交付产物/B01_M02/tests.optimized.json",
+      "sha256_before": "08bb35fac34ff630385dc914ddfc0c70367a82d0dd4441b700a750bc397f344a"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/DETAIL-GEN_V2.0_M02验证回执接入与门禁集成报告_B02.1.md",
+      "sha256_before": "4f061d5ed853c8610f57b4bbdb07dd72073dafab06b9fe651012c347d80620da"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/code_trace.json",
+      "sha256_before": "4d3d3cb178664d7e897310c8b2fc394fa499faec0f60f3f4b491574dadfa9725"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/execution_log.json",
+      "sha256_before": "5c4ee0b18a8f91484ce5816442e358f5fa11217b17a13316e2e670d15d2e4516"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/file_sha256.json",
+      "sha256_before": "e0bf2119ceda9defdfb37044e9644ac809de742ea1a56c4a57faaa6ee0777b22"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/history_protection.json",
+      "sha256_before": "62b8ed49c6abe39112b4af3e202a8c22f2aade906d2c876c9493746e1c0b504d"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/integration.json",
+      "sha256_before": "e4747eb8a639876f0194ca3605c355d694e6f4559006ddee73a25cef5967f13b"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/protection.json",
+      "sha256_before": "521016aa5248877bff67d96300be36647517b689adde53343dca749a35401a93"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/receipts/output.audit.json",
+      "sha256_before": "42fec1bbf637b0e20ea500acbc1c31305d4a89b38bd591fa0ad80da380196e3a"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/receipts/prdprefill.audit.json",
+      "sha256_before": "149aae2058e17c81626e8344d788b6b846ed86739d94461050d989979bd9ce68"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/receipts/registry.audit.json",
+      "sha256_before": "3fabe6f97b878bc31c3878a695c813d8f64dcbfed30e50b8c942ecb1ea1f1df2"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/receipts/scene.audit.json",
+      "sha256_before": "6b478ba45768024a8c5bc411259fb338098454422590ffb16638f3151de60711"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/receipts/task_contract.audit.json",
+      "sha256_before": "ef71cbb113ac61e26613e9c6254da78896f82458d8df4a10e74613585b54ebc3"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/review.json",
+      "sha256_before": "41e6951bc8a922811d933f51fb68552562fa1780559e7ff6a7a14c721b585026"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/tests.json",
+      "sha256_before": "b63bc33e5cbd7124ba88d0341f9ba9f8a7a0a9c248f61f6317a40fad5d2b8266"
+    },
+    {
+      "path": "03_交付产物/B02_1_M02/接入方案_R01.md",
+      "sha256_before": "facddec9ae97711fc8b750b7e153caa34af176391a7ff2e5ddb8d9e33705c06d"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/DETAIL-GEN_V2.0_M02剩余原生合同解除与执行准备报告_B02.2.md",
+      "sha256_before": "36c4d22fa1e99aa419b068ae884645d0b7c70254c3bf16d27dde22e3d4d7ff36"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/code_sources.json",
+      "sha256_before": "e7ad0aec8fc592b51193e4d4ccfb4e068cbc0d0cb54808e3cf12c4d9d4273451"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/code_trace.json",
+      "sha256_before": "6a1ab5a13f8beb4c1b58d6b2f45dd93558c392aa63d74ee73da0b16d6194ed82"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/execution_log.json",
+      "sha256_before": "f3f19601f878ca350a21e6fc5d7ceebaf6005b1988b231f8eba6f7d1ee805140"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/file_sha256.json",
+      "sha256_before": "bec7c9f4521ed2f17bab9099f85b7dc99ac77c04eb0c7725b78ee5802a0b35f4"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/history_protection.json",
+      "sha256_before": "df401f460594faec441616614f292d6863bc140cbc2b944465019182c7076409"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/phase_dependencies.json",
+      "sha256_before": "c7f250c1195ab5c99e52df9be063ad305210bea199d11c4aba2f17d980788c10"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/prd_identity.json",
+      "sha256_before": "e3882d568127c215f784f0b40a97a22814767f388e04054deab567be7104a5c4"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/receipt_integration.json",
+      "sha256_before": "398c3078ea9d88aaca722b43d65604b3a2d94154a2ae938e5b25e713bb715a41"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/receipts/output.audit.json",
+      "sha256_before": "f3974ae47b8ba8f07bf6bda675ab525278dfcef37334da90f3a076c937c202ee"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/receipts/prdprefill.audit.json",
+      "sha256_before": "9c2531866bf957dabc966a3fc3e735e2f3e19ca56967595c2d3bc48fb99b9117"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/receipts/registry.audit.json",
+      "sha256_before": "e7b5a8ee7881348bd8402e0aefc46acfaee1e25bb632549598f8c3a44b8b3e4f"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/receipts/scene.audit.json",
+      "sha256_before": "9e90cc69db6fd574a5377447718db12e1233fa34f1510d102b463be85da5d5fb"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/receipts/task_contract.audit.json",
+      "sha256_before": "4b058ef744543619587fcc8ca817a50c568707756af3950ae88c4764768f4123"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/review.json",
+      "sha256_before": "ae733da72db758bba021dca6ab76e17df8e8ec4a2c7dae42ae6bb39657256922"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/targeted_lookup_scope.json",
+      "sha256_before": "8f7e2216f2724568ec9cd4a0ae2087ef3a7271f9357334d5dad56bf5e9b10c66"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/tests.json",
+      "sha256_before": "fc67314f469b09af3f7020b6652578ad9a47306446279ce14ebf38a3e6c601a9"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/three_slot_checks.json",
+      "sha256_before": "c1361d9ec5d0558ef62eac6dee85f581876b27b3ba06803458af1e32243acfa9"
+    },
+    {
+      "path": "03_交付产物/B02_2_M02/负责人待批准事项_B02.2_R01.md",
+      "sha256_before": "3facb5ca9e0072c4239c0b434ee3ea88bb01413e370fa68554d4885949e1d878"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/DETAIL-GEN_V2.0_M02三图位完整TEST_ONLY_PRE_POST集成报告_B02.3.md",
+      "sha256_before": "4034c2f32717809dc8a7fe64c0d5e809654131739ed924e5cd7b25709be123bf"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/M02_THREE_SLOT_TEST_ONLY_CONTRACT_R01.md",
+      "sha256_before": "10f91b224d7de4d069118d53cbbd816e0ca3939e140115eb6611b37cbd675f0b"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/M02_THREE_SLOT_TEST_ONLY_CONTRACT_R01.schema.json",
+      "sha256_before": "a37c9e0516fb7a53d67f207c0e0960d772dc34b9f7af9070c9f05c9711d49338"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/POST.json",
+      "sha256_before": "f85bd92908fdfa49205b4fe71faf0186b8c9ac464321e2085de6b72ec479ea49"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/PRE.json",
+      "sha256_before": "321dd64abbce19f273364c38b0e751a07702c08ad4ff02bf7913ca8982ac25da"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/acceptance.json",
+      "sha256_before": "2166cecc29f0f93286c981456f25a3326b21dc83413f3570fb8dec4087bdb8e4"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/additional_schema_negative.json",
+      "sha256_before": "dbaa2b8fa952503b0179e71ea22c3e6f3a667c1a32a0b6221be18bf43d007868"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/contract_freeze.json",
+      "sha256_before": "7c6785d7bc6a7f63c49e9bf29e710427b88f98fe0b94effe23aa589e93e5e052"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/environment_and_protection.json",
+      "sha256_before": "87f74610a99d08f5a36a33c7e9b4142375c50b0d7233b8a02749d379d01c7b67"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/execution_log.json",
+      "sha256_before": "d157c901808fd6654a8956967fb5d367342bc7dd28eb4ca7fa86d17674b53f98"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/field_native_mapping.json",
+      "sha256_before": "214d9a048c62d8c5115706b2d9c66de854b96d5ec87f21218ee7f88349067750"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/file_sha256.json",
+      "sha256_before": "6bff50dd2404bf6807678163611715a6d93a66594df087767c1e7f7bc47a873a"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/gate.json",
+      "sha256_before": "d2dba83db279c4a6556f1d5c1c90f5d97af1ecee5b1329d16ef83952db6df68f"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/history_protection.json",
+      "sha256_before": "95668e1f260c1c64feb00a4098e2e916cc1b2375ab396985df6ba41e35d9ed93"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/input_output_sha.json",
+      "sha256_before": "d51f519f34f953a78dadf7fb84e5486ec529fad966eec32be549fea8bcf89954"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/native_calls.json",
+      "sha256_before": "10d014c88fecb7b0c2bb87108b72f8733f38d8c7ef8c35c13d38b0f12d3e221e"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/negative.json",
+      "sha256_before": "91fa514f2db9f9661ca4b94e7e9bc35b1ea2960218eb8d33317142bed10857cc"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/outputs_summary.json",
+      "sha256_before": "34fdd0bf5d7f120d41bde3f5a95ef68b016915b72a6b277d247626268f6e34bd"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/quality.json",
+      "sha256_before": "49494700ed2dda179a25df70c1c491bc483fcded920250ed0b486d3183fb2b7c"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/receipts/output.audit.json",
+      "sha256_before": "6be5b4fd5e9d102aa1dc9ea1523b465dcf14cb1c201516b4a0ded1e30375b481"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/receipts/prdprefill.audit.json",
+      "sha256_before": "e43c746b26e9ad085845d624f9c735832e308e08e1f7a0bb7e95609cddd287cf"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/receipts/registry.audit.json",
+      "sha256_before": "b7f44cd3f03eab3fc1d4435b2da994f7ae909a12861253e081ff1300d4a7900b"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/receipts/scene.audit.json",
+      "sha256_before": "a3f78dc02a22c7b3686ec12a7021173336b9e6a4715ae0e68859a277815a2f80"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/receipts/task_contract.audit.json",
+      "sha256_before": "bdd6ed0a775e45e086db8c363499efe5210341d863f82d3a8c4a3371881ab2bb"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/render.json",
+      "sha256_before": "e8ed65361484e5c281f9477369bb64b199ccbbf4c52b55aa461fea792c39d50e"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/render_dependencies.lock.json",
+      "sha256_before": "9c072ecd3f89589b787b70f23d457f6c94ed1e4c22f255c2ffb9573b45f26345"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/review.json",
+      "sha256_before": "f1fa2d35470ea2c2fb022bc241f06ab05f9afd357c76d01b77f8f451429a8031"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/source_locks.json",
+      "sha256_before": "d8343ee9687ecfcaa69bf4a5cf5f022fbc25e42b2723d15b8712f521e1c6ba54"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/负责人正式决议_R02.md",
+      "sha256_before": "0f1f79993698c248cc7557c84ac69aab7b1d77c979113f7b72ccc0cc623f38a6"
+    },
+    {
+      "path": "03_交付产物/B02_M02/DETAIL-GEN_V2.0_M02原生PRE_POST_TEST_ONLY集成报告_B02.md",
+      "sha256_before": "b4f2134fe61e9f6830b0e890843ce77034d215a638dd8ac57763f1accf4abb58"
+    },
+    {
+      "path": "03_交付产物/B02_M02/attempts.json",
+      "sha256_before": "544b1b843cd841b99494193d8593cc83170ca48035d57782075fcc4c21a2413a"
+    },
+    {
+      "path": "03_交付产物/B02_M02/bridge.json",
+      "sha256_before": "199230bb504dd528db788e189f3a0eb2fb49b79674801bfd59988e811fc4aefc"
+    },
+    {
+      "path": "03_交付产物/B02_M02/code_trace.json",
+      "sha256_before": "0a28cf961081059336cd867768dc60ffadad29ce91d8c44309f52feae0a89a09"
+    },
+    {
+      "path": "03_交付产物/B02_M02/dependency_receipts.json",
+      "sha256_before": "ca36146e8255176864a9e19245d673c244ba5d314ad2628291f946740314ba9d"
+    },
+    {
+      "path": "03_交付产物/B02_M02/file_sha256.json",
+      "sha256_before": "b6cc8833ec4522de07acf00cae07ceedb9fd955b115ce3a291976d4ca7ef063d"
+    },
+    {
+      "path": "03_交付产物/B02_M02/git_B015_recovery.json",
+      "sha256_before": "c9541a804dd70a7545146f7b1693121f5edad227804e8577fe6cc2419cb57170"
+    },
+    {
+      "path": "03_交付产物/B02_M02/history_protection.json",
+      "sha256_before": "735a1a338750ae0c9c5e390628e1930f80f5c4ebcbdfd1ba0477f838cf0cc5fb"
+    },
+    {
+      "path": "03_交付产物/B02_M02/integrity.json",
+      "sha256_before": "cf7b685bcca09c57938b018acf8d480c00154500ea8f4762455f6299dbe03544"
+    },
+    {
+      "path": "03_交付产物/B02_M02/negative_evidence_tests.json",
+      "sha256_before": "c1296247072ed41bb4293f1189f49ec800db486e0ebfc01062be0dba2104182f"
+    },
+    {
+      "path": "03_交付产物/B02_M02/owner_decisions.B02.R01.json",
+      "sha256_before": "ddfece2f417ab171acab4ad7d60d29414e06c6c8d7830c57a6c0f0d342d42706"
+    },
+    {
+      "path": "03_交付产物/B02_M02/packet_index.json",
+      "sha256_before": "65e813dd87571517f7a745ba7005d12a2963269b191e5149700ce0227324b9f0"
+    },
+    {
+      "path": "03_交付产物/B02_M02/review.json",
+      "sha256_before": "825ae048c954a79787299a28ca9d68715a4f51d481993c04f7e316b1e9407d50"
+    },
+    {
+      "path": "03_交付产物/B02_M02/reviews.json",
+      "sha256_before": "5cedcaf66c6ff60bb8ecefaae87b1265ad01d81df650d095356beb27fca6d5dd"
+    },
+    {
+      "path": "03_交付产物/B02_M02/shared_source_invalidation.json",
+      "sha256_before": "ac590fc00884aaa54ec1d33aed179819c9bb22fb09c3aeab70600aea3fe9feb5"
+    },
+    {
+      "path": "03_交付产物/B02_M02/stage_results.json",
+      "sha256_before": "9c0a48023916bf0e336080c4e853ca39407282c70a9d348d27e635289090ca17"
+    },
+    {
+      "path": "03_交付产物/B02_M02/taskplan.json",
+      "sha256_before": "ab98c0e01bea47d0540a8e6f3bd37d48dc42953034943407947271a83fed6f8b"
+    },
+    {
+      "path": "03_交付产物/MCS_01/component-normal.txt",
+      "sha256_before": "6b31d303af94811d8364bb20e0428c302601fc8e8274b3ae2c96838bcb82ca69"
+    },
+    {
+      "path": "03_交付产物/MCS_01/component-optimized.txt",
+      "sha256_before": "fcfa47193a2a6a71c8972e018931ccdd938f0f91ea8a9488f8e542c0aefab5b6"
+    },
+    {
+      "path": "03_交付产物/MCS_01/files.json",
+      "sha256_before": "29571eec0f065461b88021828dfd938858990907f080ce3f100857969e837bc9"
+    },
+    {
+      "path": "03_交付产物/MCS_01/regression-normal.txt",
+      "sha256_before": "6480398f7833ff29749e68e0db3513c462db6fe64aec1d66acdc2dd9e7a4160a"
+    },
+    {
+      "path": "03_交付产物/MCS_01/regression-optimized.txt",
+      "sha256_before": "06e565f1860f29d67112cce017b6bd1edb23542748643a038960ccb5b1b0ffc4"
+    },
+    {
+      "path": "03_交付产物/MCS_01/批次记录.md",
+      "sha256_before": "6f9b43fbe60db4f9806e4fb852b4ee549702c06ed3d2e4109c7e8210906311d4"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/00_既有工作区状态.json",
+      "sha256_before": "aef3d2a8ee8f2e6638384e70a0cf285e7454d465a56e5bdd6bbf2f8e00b617cd"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/01_定向复核证据.json",
+      "sha256_before": "32ecb3dc181312c4b7d8d4de93d01c94cbba1dcfb8dd69fb42f80e61ebe37611"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/02_四图独立任务数据契约.md",
+      "sha256_before": "ad1a1426205c923e886e141db8b86f4c5519409917c2e1a78f731348f3c4cdcd"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/03_身份映射与绑定矩阵.md",
+      "sha256_before": "9a480bf57f1abd06ba7e5d53f4af3fd8dc5677404c4cc04e8c1e4f6b3d1c5819"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/04_四图合成夹具.json",
+      "sha256_before": "78910fbd949c7a5b5f5452a9823bc574dfaa03819efbdb28f19de20ece218b28"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/05_合成验证用例.json",
+      "sha256_before": "34871ff29aeee188420f5aca6df86910ab330108e2160bc7df90ebbfbd2d321b"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/06_失败隔离与恢复验收规格.md",
+      "sha256_before": "21c0630c4242061c372492199a86a2690c301831b30f25e436082300ddc90e74"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/07_状态转换与UNKNOWN_EXECUTION.md",
+      "sha256_before": "266d34ab6cda7cd89c6a279ad1b6c0512fa11d1fddb1e81067ddfe45d0795797"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/08_G1-G3接口需求与R03交接缺口.md",
+      "sha256_before": "6e1b9e5fa439e5dc8536b2894dcab4bff9dbc7f4848b2bd1ed296fc102a4aadc"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/09_静态检查报告.json",
+      "sha256_before": "f43d0128c430d6cfc7a6ade494c948ec2101beb370653c00dffa732c25db8431"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/10_文件清单与SHA256.json",
+      "sha256_before": "a05a0497551373f4a0727b9c5cb330c538e8e309012b01ec1d15603b58553f65"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/11_提交前GitDiff.patch",
+      "sha256_before": "60a3e51911a29648349a50d1ff1c60dc9103a740cebb463036b06931ce394a56"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/12_提交前范围与敏感信息检查.json",
+      "sha256_before": "68f2994108560391915969fd876aa4df66d06e499e403b8d826fe8e8e18c6b2b"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/13_提交与推送状态.json",
+      "sha256_before": "b500055dc24d4225bc38b3bd80da92d61ecc6a1dcc7e230dce409b024d2df5cf"
+    },
+    {
+      "path": "03_交付产物/MCS_P03_G0_2_R01/README.md",
+      "sha256_before": "f7fbc439fed46309f2d8064705464010d4c640a4303b815359932b3675bc223b"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256_before": "dd0a7f88dddbd852b2671aaa760a56d581c0763da4fc86476fef0953d7a8c1b5"
+    },
+    {
+      "path": "README.md",
+      "sha256_before": "34b1c2053c81c4fee03d3e1ed159b209a816a9b277c2bd216f26fbaacaa5adf2"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "sha256_before": "5e2a5e715e26d2fa8034ff43ee10ee901b1be8ffe829b295454ef1a8f44ef126"
+    }
+  ]
+}
