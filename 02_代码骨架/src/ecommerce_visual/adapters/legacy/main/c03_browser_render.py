@@ -24,7 +24,7 @@ from xml.dom import minidom, Node
 from importlib.metadata import version
 
 from PIL import Image
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 
 from api import (BrowserFrameEvidence, BrowserTextEvidence, CompositionResult,
                  PlatformFontUsage, RenderedPngResult, RenderExecutionError, RenderProfile)
@@ -180,7 +180,10 @@ class _DocumentTrace:
                           "message_utf8_bytes": len(message), "message_sha256": _sha(message),
                           "known_error": _diagnostic_error_code(message.decode("utf-8")),
                           "cancelled": isinstance(exc, asyncio.CancelledError),
-                          "timeout": isinstance(exc, TimeoutError)})
+                          "type_module": type(exc).__module__,
+                          "timeout_source": ("PLAYWRIGHT" if isinstance(exc, PlaywrightTimeoutError)
+                                             else "PYTHON_BUILTIN" if isinstance(exc, TimeoutError) else None),
+                          "timeout": isinstance(exc, (TimeoutError, PlaywrightTimeoutError))})
             exc = exc.__cause__ or exc.__context__
         return chain
 

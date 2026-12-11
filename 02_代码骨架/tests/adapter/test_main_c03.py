@@ -245,6 +245,7 @@ class DocumentDiagnosticTests(unittest.TestCase):
     """Pure diagnostics/fake events only. No browser/renderer/pipeline execution."""
     def setUp(self):
         import asyncio, math, re, time
+        from playwright.async_api import TimeoutError as PlaywrightTimeoutError
         tree=ast.parse(c03.RENDERER.read_bytes())
         selected=[]
         for node in tree.body:
@@ -253,7 +254,7 @@ class DocumentDiagnosticTests(unittest.TestCase):
             if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)) and (node.name=='_sha' or node.name.startswith('_diagnostic_')):
                 selected.append(node)
             if isinstance(node,ast.ClassDef) and node.name=='_DocumentTrace':selected.append(node)
-        self.ns=dict(asyncio=asyncio,math=math,re=re,time=time,hashlib=hashlib,json=json,sys=sys)
+        self.ns=dict(asyncio=asyncio,math=math,re=re,time=time,hashlib=hashlib,json=json,sys=sys,PlaywrightTimeoutError=PlaywrightTimeoutError)
         exec(compile(ast.Module(body=selected,type_ignores=[]),'<C03_R03_HELPERS_ONLY>','exec'),self.ns)
         self.records=[];self.trace=self.ns['_DocumentTrace'](sink=self.records.append)
     def marker(self,step='start',at=1,**extra):
@@ -392,3 +393,106 @@ class DocumentDiagnosticTests(unittest.TestCase):
         self.trace.console(type('Fixture',(),{'text':text,'type':'error'})())
         self.assertEqual(self.records[0]['known_error'],'CSP_REPORTED')
         self.assertNotIn('PRIVATE_ACCOUNT',json.dumps(self.records))
+
+    def test_r04_1_builtin_timeout_identity_and_source(self):
+        exc=TimeoutError('TEST_ONLY_BUILTIN_TIMEOUT')
+        row=self.trace.error_summary(exc)[0]
+        self.assertTrue(row['timeout']);self.assertFalse(row['cancelled'])
+        self.assertEqual(row['timeout_source'],'PYTHON_BUILTIN')
+        self.assertEqual(row['type'],'TimeoutError');self.assertEqual(row['type_module'],'builtins')
+        self.assertEqual(row['message_sha256'],hashlib.sha256(str(exc).encode()).hexdigest())
+
+    def test_r04_1_real_playwright_timeout_identity_and_source(self):
+        from playwright.async_api import TimeoutError as ActualPlaywrightTimeoutError
+        exc=ActualPlaywrightTimeoutError('Page.set_content: Timeout 10000ms exceeded.')
+        self.assertIs(self.ns['PlaywrightTimeoutError'],ActualPlaywrightTimeoutError)
+        row=self.trace.error_summary(exc)[0]
+        self.assertTrue(row['timeout']);self.assertFalse(row['cancelled'])
+        self.assertEqual(row['timeout_source'],'PLAYWRIGHT')
+        self.assertEqual(row['type'],type(exc).__name__);self.assertEqual(row['type_module'],type(exc).__module__)
+        self.assertEqual(row['message_sha256'],hashlib.sha256(str(exc).encode()).hexdigest())
+
+    def test_r04_1_exception_name_or_message_is_not_type_evidence(self):
+        impostor=type('TimeoutError',(Exception,),{})
+        for exc in (Exception('TimeoutError EXECUTION_TIMEOUT'),RuntimeError('Timeout 10000ms exceeded.'),impostor('TEST_ONLY')):
+            with self.subTest(actual_type=type(exc)):
+                row=self.trace.error_summary(exc)[0]
+                self.assertFalse(row['timeout']);self.assertIsNone(row['timeout_source'])
+                self.assertEqual(row['type_module'],type(exc).__module__)
+
+    def test_r04_1_cancelled_error_remains_cancellation(self):
+        import asyncio
+        exc=asyncio.CancelledError('TEST_ONLY_CANCEL')
+        row=self.trace.error_summary(exc)[0]
+        self.assertTrue(row['cancelled']);self.assertFalse(row['timeout'])
+        self.assertIsNone(row['timeout_source']);self.assertEqual(row['type_module'],type(exc).__module__)
+
+    def test_r04_1_mixed_cause_chain_keeps_order_and_categories(self):
+        import asyncio
+        from playwright.async_api import TimeoutError as ActualPlaywrightTimeoutError
+        cancel=asyncio.CancelledError('TEST_ONLY_CANCEL')
+        inner=TimeoutError('TEST_ONLY_BUILTIN');inner.__cause__=cancel
+        outer=ActualPlaywrightTimeoutError('TEST_ONLY_PLAYWRIGHT');outer.__cause__=inner
+        rows=self.trace.error_summary(outer)
+        self.assertEqual([x['timeout_source'] for x in rows],['PLAYWRIGHT','PYTHON_BUILTIN',None])
+        self.assertEqual([x['cancelled'] for x in rows],[False,False,True])
+        self.assertEqual([x['message_sha256'] for x in rows],[hashlib.sha256(str(x).encode()).hexdigest() for x in (outer,inner,cancel)])
+        self.assertIs(outer.__cause__,inner);self.assertIs(inner.__cause__,cancel)
+
+    def test_r04_1_original_playwright_traceback_and_object_survive(self):
+        import time,traceback
+        from playwright.async_api import TimeoutError as ActualPlaywrightTimeoutError
+        primary=ActualPlaywrightTimeoutError('TEST_ONLY_ORIGINAL_TIMEOUT')
+        # Capture the traceback inside the except block: assertRaises clears it.
+        async def capture():
+            async def original_raise_site():raise primary
+            try:await self.trace.observe(original_raise_site(),'TEST_ONLY',deadline=time.monotonic()+1)
+            except ActualPlaywrightTimeoutError as exc:
+                self.assertIs(exc,primary);tb=exc.__traceback__
+                self.assertIn('original_raise_site',[f.name for f in traceback.extract_tb(tb)])
+                summary=self.trace.error_summary(exc)
+                self.assertIs(exc.__traceback__,tb);self.assertTrue(summary[0]['timeout'])
+                return True
+            return False
+        self.assertTrue(self.run_async(capture))
+
+    def test_r04_1_original_renderer_finally_keeps_timeout_on_cleanup_failure(self):
+        from playwright.async_api import TimeoutError as ActualPlaywrightTimeoutError
+        tree=ast.parse(c03.RENDERER.read_bytes())
+        render=next(n for n in tree.body if isinstance(n,ast.AsyncFunctionDef) and n.name=='_render')
+        original_try=next(n for n in render.body if isinstance(n,ast.Try) and n.finalbody)
+        # Execute only the unchanged finally AST, with a failing cleanup fixture.
+        # No renderer body, page, browser, profile, pipeline or PNG is executed.
+        wrapper=ast.parse('async def cleanup_boundary(primary):\n    pass').body[0]
+        wrapper.body=copy.deepcopy(original_try.finalbody)+[ast.Raise(exc=ast.Name(id='primary',ctx=ast.Load()),cause=None)]
+        namespace=dict(diagnostics=self.trace,context=None,runtime=None,profile_path=None,
+                       RenderExecutionError=type('RenderExecutionErrorFixture',(RuntimeError,),{}))
+        async def failed_cleanup(*args):raise RuntimeError('TEST_ONLY_CLEANUP_FAILURE')
+        namespace['_cleanup']=failed_cleanup
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[wrapper],type_ignores=[])),
+                     '<UNCHANGED_RENDERER_FINALLY_ONLY>','exec'),namespace)
+        for timeout_type in (TimeoutError,ActualPlaywrightTimeoutError):
+            with self.subTest(timeout_type=timeout_type):
+                primary=timeout_type('TEST_ONLY_ORIGINAL_TIMEOUT')
+                async def scenario():
+                    try:await namespace['cleanup_boundary'](primary)
+                    except timeout_type as exc:
+                        self.assertIs(exc,primary)
+                        self.assertTrue(any('TEST_ONLY_CLEANUP_FAILURE' in note for note in exc.__notes__))
+                        self.assertTrue(self.trace.error_summary(exc)[0]['timeout'])
+                        return True
+                    return False
+                self.assertTrue(self.run_async(scenario))
+
+    def test_r04_1_only_exception_summary_and_import_changed(self):
+        before=ast.parse(subprocess.check_output(['git','show','efc03c27ab51479892e907c392547277eb76f949:'+
+            '02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py'],cwd=REPO))
+        after=ast.parse(c03.RENDERER.read_bytes())
+        def functions(tree):return {n.name:ast.dump(n) for n in tree.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
+        self.assertEqual(functions(before),functions(after)) # Includes entire _render, budgets, resources and cleanup.
+        self.assertEqual([ast.dump(n) for n in before.body if isinstance(n,ast.Assign)],
+                         [ast.dump(n) for n in after.body if isinstance(n,ast.Assign)]) # Includes Profile and INSTALL.
+        def trace_methods(tree):
+            c=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='_DocumentTrace')
+            return {n.name:ast.dump(n) for n in c.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name!='error_summary'}
+        self.assertEqual(trace_methods(before),trace_methods(after))
