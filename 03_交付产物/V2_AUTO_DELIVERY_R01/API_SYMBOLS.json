@@ -1,0 +1,595 @@
+[
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/__init__.py",
+    "symbols": []
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/archive_tools.py",
+    "symbols": [
+      {
+        "symbol": "build_zip",
+        "line": 9,
+        "end_line": 14,
+        "signature": "path, root, records"
+      },
+      {
+        "symbol": "verify_zip",
+        "line": 17,
+        "end_line": 39,
+        "signature": "path, records"
+      }
+    ]
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/core.py",
+    "symbols": [
+      {
+        "symbol": "DeliveryError",
+        "line": 23,
+        "end_line": 26,
+        "signature": "class"
+      },
+      {
+        "symbol": "canonical",
+        "line": 29,
+        "end_line": 30,
+        "signature": "value"
+      },
+      {
+        "symbol": "hash_value",
+        "line": 33,
+        "end_line": 34,
+        "signature": "value"
+      },
+      {
+        "symbol": "_need",
+        "line": 37,
+        "end_line": 39,
+        "signature": "ok, code, reason"
+      },
+      {
+        "symbol": "_sha",
+        "line": 42,
+        "end_line": 43,
+        "signature": "value"
+      },
+      {
+        "symbol": "_leaf",
+        "line": 46,
+        "end_line": 52,
+        "signature": "value"
+      },
+      {
+        "symbol": "_absolute",
+        "line": 55,
+        "end_line": 57,
+        "signature": "value"
+      },
+      {
+        "symbol": "_guard",
+        "line": 60,
+        "end_line": 70,
+        "signature": "path"
+      },
+      {
+        "symbol": "_contained",
+        "line": 73,
+        "end_line": 78,
+        "signature": "root, relative"
+      },
+      {
+        "symbol": "_read",
+        "line": 81,
+        "end_line": 93,
+        "signature": "path, limit"
+      },
+      {
+        "symbol": "_profile",
+        "line": 96,
+        "end_line": 125,
+        "signature": "p"
+      },
+      {
+        "symbol": "_rule_status",
+        "line": 128,
+        "end_line": 136,
+        "signature": "rules, allow_warnings"
+      },
+      {
+        "symbol": "_check_counts",
+        "line": 139,
+        "end_line": 146,
+        "signature": "report, rules"
+      },
+      {
+        "symbol": "_qa",
+        "line": 149,
+        "end_line": 206,
+        "signature": "ctx, assets, reports, p"
+      },
+      {
+        "symbol": "_build",
+        "line": 209,
+        "end_line": 297,
+        "signature": "ctx, assets, qa, profile"
+      },
+      {
+        "symbol": "_base",
+        "line": 300,
+        "end_line": 308,
+        "signature": "ctx"
+      },
+      {
+        "symbol": "prepare_delivery",
+        "line": 311,
+        "end_line": 323,
+        "signature": "task_context, assets, qa_results, delivery_profile"
+      },
+      {
+        "symbol": "_authorize",
+        "line": 326,
+        "end_line": 339,
+        "signature": "plan"
+      },
+      {
+        "symbol": "_write_new",
+        "line": 342,
+        "end_line": 349,
+        "signature": "path, data"
+      },
+      {
+        "symbol": "_record",
+        "line": 352,
+        "end_line": 355,
+        "signature": "attempt, phase, value"
+      },
+      {
+        "symbol": "_verify_tree_exact",
+        "line": 358,
+        "end_line": 367,
+        "signature": "root, records"
+      },
+      {
+        "symbol": "_source_recheck",
+        "line": 370,
+        "end_line": 375,
+        "signature": "plan"
+      },
+      {
+        "symbol": "_publish",
+        "line": 378,
+        "end_line": 381,
+        "signature": "candidate, target"
+      },
+      {
+        "symbol": "_failure",
+        "line": 384,
+        "end_line": 388,
+        "signature": "plan, exc, status='BLOCKED', diagnostic=None"
+      },
+      {
+        "symbol": "_payload_spec",
+        "line": 391,
+        "end_line": 413,
+        "signature": "plan"
+      },
+      {
+        "symbol": "commit_delivery",
+        "line": 416,
+        "end_line": 502,
+        "signature": "delivery_plan"
+      },
+      {
+        "symbol": "inspect_delivery",
+        "line": 505,
+        "end_line": 540,
+        "signature": "delivery_plan"
+      },
+      {
+        "symbol": "__init__",
+        "line": 24,
+        "end_line": 26,
+        "signature": "self, code, reason"
+      },
+      {
+        "symbol": "add",
+        "line": 397,
+        "end_line": 400,
+        "signature": "relative, value"
+      }
+    ]
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/legacy_files.py",
+    "symbols": [
+      {
+        "symbol": "BaselineError",
+        "line": 6,
+        "end_line": 7,
+        "signature": "class"
+      },
+      {
+        "symbol": "digest",
+        "line": 10,
+        "end_line": 11,
+        "signature": "path"
+      },
+      {
+        "symbol": "relative_name",
+        "line": 14,
+        "end_line": 20,
+        "signature": "value"
+      },
+      {
+        "symbol": "verify_tree",
+        "line": 23,
+        "end_line": 40,
+        "signature": "tree, baseline, *, allowed_changes=()"
+      }
+    ]
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/profiles.py",
+    "symbols": [
+      {
+        "symbol": "DeliveryProfile",
+        "line": 9,
+        "end_line": 27,
+        "signature": "class"
+      },
+      {
+        "symbol": "descriptor",
+        "line": 26,
+        "end_line": 27,
+        "signature": "self"
+      }
+    ]
+  },
+  {
+    "path": "02_代码骨架/tests/service/test_auto_delivery_r01.py",
+    "symbols": [
+      {
+        "symbol": "sha",
+        "line": 26,
+        "end_line": 27,
+        "signature": "path"
+      },
+      {
+        "symbol": "AutoDeliveryTests",
+        "line": 30,
+        "end_line": 583,
+        "signature": "class"
+      },
+      {
+        "symbol": "setUpClass",
+        "line": 32,
+        "end_line": 39,
+        "signature": "cls"
+      },
+      {
+        "symbol": "setUp",
+        "line": 41,
+        "end_line": 57,
+        "signature": "self"
+      },
+      {
+        "symbol": "add_image",
+        "line": 59,
+        "end_line": 69,
+        "signature": "self, slot, sequence, sku=None"
+      },
+      {
+        "symbol": "rebuild_qa",
+        "line": 71,
+        "end_line": 99,
+        "signature": "self, *, warning=False, blocked=False, failure=False"
+      },
+      {
+        "symbol": "plan",
+        "line": 101,
+        "end_line": 102,
+        "signature": "self, profile=None"
+      },
+      {
+        "symbol": "authorized",
+        "line": 104,
+        "end_line": 110,
+        "signature": "self, plan=None"
+      },
+      {
+        "symbol": "rejected",
+        "line": 112,
+        "end_line": 115,
+        "signature": "self, plan"
+      },
+      {
+        "symbol": "test_01_normal_single_product",
+        "line": 117,
+        "end_line": 126,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_02_multiple_skus",
+        "line": 128,
+        "end_line": 139,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_03_carousel_order",
+        "line": 141,
+        "end_line": 157,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_04_product_mix_blocked",
+        "line": 159,
+        "end_line": 161,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_05_sku_mix_blocked",
+        "line": 163,
+        "end_line": 167,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_06_missing_file",
+        "line": 169,
+        "end_line": 171,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_07_duplicate_content_and_source",
+        "line": 173,
+        "end_line": 181,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_08_source_sha_mismatch",
+        "line": 183,
+        "end_line": 185,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_09_real_qa_fail_and_blocked",
+        "line": 187,
+        "end_line": 193,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_10_warning_policy",
+        "line": 195,
+        "end_line": 204,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_11_path_escape_and_device_names",
+        "line": 206,
+        "end_line": 215,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_12_history_overwrite_blocked",
+        "line": 217,
+        "end_line": 224,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_13_zip_crc_detects_corruption",
+        "line": 226,
+        "end_line": 244,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_14_zip_member_sha_verified",
+        "line": 246,
+        "end_line": 252,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_15_manifest_complete",
+        "line": 254,
+        "end_line": 267,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_16_midway_failure_diagnostics_retained",
+        "line": 269,
+        "end_line": 278,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_17_repeat_idempotence_and_new_version_retry",
+        "line": 280,
+        "end_line": 294,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_18_prepare_commit_authorization_isolation",
+        "line": 296,
+        "end_line": 304,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_19_unapproved_extra_asset_blocked_and_unlisted_file_not_collected",
+        "line": 306,
+        "end_line": 317,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_20_qa_report_context_profile_and_missing_pins",
+        "line": 319,
+        "end_line": 334,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_21_source_changes_after_prepare",
+        "line": 336,
+        "end_line": 342,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_22_source_changes_during_zip",
+        "line": 344,
+        "end_line": 354,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_23_staged_file_tamper_blocks_promotion",
+        "line": 356,
+        "end_line": 366,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_24_unregistered_zip_member_is_rejected",
+        "line": 368,
+        "end_line": 378,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_25_old_qa_cannot_bind_new_bytes",
+        "line": 380,
+        "end_line": 386,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_26_plan_and_authorization_tamper",
+        "line": 388,
+        "end_line": 398,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_27_concurrent_same_version_only_one_commit",
+        "line": 400,
+        "end_line": 407,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_28_read_only_reconciliation_uses_immutable_delivered_copy",
+        "line": 409,
+        "end_line": 416,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_29_corrupt_final_zip_blocks_reconciliation",
+        "line": 418,
+        "end_line": 426,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_30_extra_final_file_blocks_reconciliation",
+        "line": 428,
+        "end_line": 436,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_31_unsafe_and_duplicate_zip_names_rejected",
+        "line": 438,
+        "end_line": 446,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_32_windows_reparse_path_rejected_before_resolution",
+        "line": 448,
+        "end_line": 459,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_33_related_document_requires_approval",
+        "line": 461,
+        "end_line": 475,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_34_line_configuration_and_default_required_product_check",
+        "line": 477,
+        "end_line": 492,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_35_limits_and_naming_contract",
+        "line": 494,
+        "end_line": 499,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_36_history_appearing_at_promotion_is_not_overwritten",
+        "line": 501,
+        "end_line": 511,
+        "signature": "self"
+      },
+      {
+        "symbol": "crash_child",
+        "line": 513,
+        "end_line": 532,
+        "signature": "self, plan, after_rename"
+      },
+      {
+        "symbol": "test_37_process_interruption_before_promotion_blocks_replay",
+        "line": 534,
+        "end_line": 542,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_38_process_interruption_after_promotion_reconciles_committed",
+        "line": 544,
+        "end_line": 551,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_39_malformed_inputs_fail_closed",
+        "line": 553,
+        "end_line": 557,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_40_recomputed_receipt_checksum_cannot_change_product_or_inventory",
+        "line": 559,
+        "end_line": 571,
+        "signature": "self"
+      },
+      {
+        "symbol": "test_41_reserved_namespace_case_sku_and_duplicate_slot",
+        "line": 573,
+        "end_line": 583,
+        "signature": "self"
+      },
+      {
+        "symbol": "corrupt",
+        "line": 230,
+        "end_line": 239,
+        "signature": "path, root, records"
+      },
+      {
+        "symbol": "change",
+        "line": 346,
+        "end_line": 348,
+        "signature": "path, root, records"
+      },
+      {
+        "symbol": "change",
+        "line": 358,
+        "end_line": 360,
+        "signature": "path, root, records"
+      },
+      {
+        "symbol": "extra",
+        "line": 370,
+        "end_line": 373,
+        "signature": "path, root, records"
+      },
+      {
+        "symbol": "reparse",
+        "line": 451,
+        "end_line": 455,
+        "signature": "path, *args, **kwargs"
+      },
+      {
+        "symbol": "competing",
+        "line": 503,
+        "end_line": 506,
+        "signature": "candidate, target"
+      }
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+test_01_normal_single_product (__main__.AutoDeliveryTests.test_01_normal_single_product) ... ok
+test_02_multiple_skus (__main__.AutoDeliveryTests.test_02_multiple_skus) ... ok
+test_03_carousel_order (__main__.AutoDeliveryTests.test_03_carousel_order) ... ok
+test_04_product_mix_blocked (__main__.AutoDeliveryTests.test_04_product_mix_blocked) ... ok
+test_05_sku_mix_blocked (__main__.AutoDeliveryTests.test_05_sku_mix_blocked) ... ok
+test_06_missing_file (__main__.AutoDeliveryTests.test_06_missing_file) ... ok
+test_07_duplicate_content_and_source (__main__.AutoDeliveryTests.test_07_duplicate_content_and_source) ... ok
+test_08_source_sha_mismatch (__main__.AutoDeliveryTests.test_08_source_sha_mismatch) ... ok
+test_09_real_qa_fail_and_blocked (__main__.AutoDeliveryTests.test_09_real_qa_fail_and_blocked) ... ok
+test_10_warning_policy (__main__.AutoDeliveryTests.test_10_warning_policy) ... ok
+test_11_path_escape_and_device_names (__main__.AutoDeliveryTests.test_11_path_escape_and_device_names) ... ok
+test_12_history_overwrite_blocked (__main__.AutoDeliveryTests.test_12_history_overwrite_blocked) ... ok
+test_13_zip_crc_detects_corruption (__main__.AutoDeliveryTests.test_13_zip_crc_detects_corruption) ... ok
+test_14_zip_member_sha_verified (__main__.AutoDeliveryTests.test_14_zip_member_sha_verified) ... ok
+test_15_manifest_complete (__main__.AutoDeliveryTests.test_15_manifest_complete) ... ok
+test_16_midway_failure_diagnostics_retained (__main__.AutoDeliveryTests.test_16_midway_failure_diagnostics_retained) ... ok
+test_17_repeat_idempotence_and_new_version_retry (__main__.AutoDeliveryTests.test_17_repeat_idempotence_and_new_version_retry) ... ok
+test_18_prepare_commit_authorization_isolation (__main__.AutoDeliveryTests.test_18_prepare_commit_authorization_isolation) ... ok
+test_19_unapproved_extra_asset_blocked_and_unlisted_file_not_collected (__main__.AutoDeliveryTests.test_19_unapproved_extra_asset_blocked_and_unlisted_file_not_collected) ... ok
+test_20_qa_report_context_profile_and_missing_pins (__main__.AutoDeliveryTests.test_20_qa_report_context_profile_and_missing_pins) ... ok
+test_21_source_changes_after_prepare (__main__.AutoDeliveryTests.test_21_source_changes_after_prepare) ... ok
+test_22_source_changes_during_zip (__main__.AutoDeliveryTests.test_22_source_changes_during_zip) ... ok
+test_23_staged_file_tamper_blocks_promotion (__main__.AutoDeliveryTests.test_23_staged_file_tamper_blocks_promotion) ... ok
+test_24_unregistered_zip_member_is_rejected (__main__.AutoDeliveryTests.test_24_unregistered_zip_member_is_rejected) ... ok
+test_25_old_qa_cannot_bind_new_bytes (__main__.AutoDeliveryTests.test_25_old_qa_cannot_bind_new_bytes) ... ok
+test_26_plan_and_authorization_tamper (__main__.AutoDeliveryTests.test_26_plan_and_authorization_tamper) ... ok
+test_27_concurrent_same_version_only_one_commit (__main__.AutoDeliveryTests.test_27_concurrent_same_version_only_one_commit) ... ok
+test_28_read_only_reconciliation_uses_immutable_delivered_copy (__main__.AutoDeliveryTests.test_28_read_only_reconciliation_uses_immutable_delivered_copy) ... ok
+test_29_corrupt_final_zip_blocks_reconciliation (__main__.AutoDeliveryTests.test_29_corrupt_final_zip_blocks_reconciliation) ... ok
+test_30_extra_final_file_blocks_reconciliation (__main__.AutoDeliveryTests.test_30_extra_final_file_blocks_reconciliation) ... ok
+test_31_unsafe_and_duplicate_zip_names_rejected (__main__.AutoDeliveryTests.test_31_unsafe_and_duplicate_zip_names_rejected) ... ok
+test_32_windows_reparse_path_rejected_before_resolution (__main__.AutoDeliveryTests.test_32_windows_reparse_path_rejected_before_resolution) ... ok
+test_33_related_document_requires_approval (__main__.AutoDeliveryTests.test_33_related_document_requires_approval) ... ok
+test_34_line_configuration_and_default_required_product_check (__main__.AutoDeliveryTests.test_34_line_configuration_and_default_required_product_check) ... ok
+test_35_limits_and_naming_contract (__main__.AutoDeliveryTests.test_35_limits_and_naming_contract) ... ok
+test_36_history_appearing_at_promotion_is_not_overwritten (__main__.AutoDeliveryTests.test_36_history_appearing_at_promotion_is_not_overwritten) ... ok
+test_37_process_interruption_before_promotion_blocks_replay (__main__.AutoDeliveryTests.test_37_process_interruption_before_promotion_blocks_replay) ... ok
+test_38_process_interruption_after_promotion_reconciles_committed (__main__.AutoDeliveryTests.test_38_process_interruption_after_promotion_reconciles_committed) ... ok
+test_39_malformed_inputs_fail_closed (__main__.AutoDeliveryTests.test_39_malformed_inputs_fail_closed) ... ok
+test_40_recomputed_receipt_checksum_cannot_change_product_or_inventory (__main__.AutoDeliveryTests.test_40_recomputed_receipt_checksum_cannot_change_product_or_inventory) ... ok
+test_41_reserved_namespace_case_sku_and_duplicate_slot (__main__.AutoDeliveryTests.test_41_reserved_namespace_case_sku_and_duplicate_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 14.949s
+
+OK

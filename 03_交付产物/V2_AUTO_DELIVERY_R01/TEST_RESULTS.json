@@ -1,0 +1,101 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "runtime_dependency": "Python standard library only",
+  "test_dependencies": {
+    "pillow": "13.0.0",
+    "qa_package": "C:\\Users\\admin\\.codex\\visualizations\\2026\\12\\11\\01a262f0-b572-7321-81e0-a381c05d92c0\\V2_QA_ENGINE_R01\\DETAIL-GEN-V2.0\\02_代码骨架\\src\\ecommerce_visual\\quality\\engine_r01",
+    "qa_version": "v2-qa-engine-candidate/0.1.0",
+    "source_policy": "Actual QA source loaded read-only through configured env var; not copied or modified",
+    "qa_delivery_artifact": {
+      "path": "C:\\Users\\admin\\.codex\\visualizations\\2026\\12\\11\\01a262f0-b572-7321-81e0-a381c05d92c0\\V2_QA_ENGINE_R01\\V2_QA_ENGINE_R01_DELIVERY.zip",
+      "sha256": "7b995d6d5e4885bb0da4be05edd685b15733147d942744a054615e8facb62652",
+      "copied_into_this_package": false
+    }
+  },
+  "environment": {
+    "V2_QA_ENGINE_PACKAGE": "C:\\Users\\admin\\.codex\\visualizations\\2026\\12\\11\\01a262f0-b572-7321-81e0-a381c05d92c0\\V2_QA_ENGINE_R01\\DETAIL-GEN-V2.0\\02_代码骨架\\src\\ecommerce_visual\\quality\\engine_r01",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "dependencies_installed_or_updated": false,
+  "external_service_calls": 0,
+  "real_product_files_used": false,
+  "scope": "Synthetic Pillow images, actual QA technical checks with explicit product_structure optional test profile, explicit synthetic delivery authorizations; not production approval",
+  "results": [
+    {
+      "mode": "normal",
+      "command": [
+        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "02_代码骨架/tests/service/test_auto_delivery_r01.py"
+      ],
+      "exit_code": 0,
+      "tests": 41,
+      "summary_verified": true,
+      "log": "TEST_NORMAL.log",
+      "log_sha256": "d83fe29a58e0d4128780939d8712361d033016191e233c31a36e0fe469ced6a2"
+    },
+    {
+      "mode": "optimized",
+      "command": [
+        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-O",
+        "02_代码骨架/tests/service/test_auto_delivery_r01.py"
+      ],
+      "exit_code": 0,
+      "tests": 41,
+      "summary_verified": true,
+      "log": "TEST_OPTIMIZED.log",
+      "log_sha256": "a266f3f8d6d3f4c2a16fe52cb8330715f67a8c4b61341a65af3b6e4195cdedfd"
+    }
+  ],
+  "tested_files": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/__init__.py",
+      "sha256": "eea7e529a7abe9f7bce72059be2b4901053db9c3df37c1557e2f62afcc98427a"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/archive_tools.py",
+      "sha256": "dbf00d2ac1e14cc6dc4bbe7c976366b7f32999335d5234d768bdace6a7ee6990"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/core.py",
+      "sha256": "a8459add26b9bc034ca6afe5ec28fa01108272161a792ad65795fabeb5d6810b"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/legacy_files.py",
+      "sha256": "9e73550936be98219e4c6e636acfd61d7ec39d8f8207a5e33c4398576d98436d"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/profiles.py",
+      "sha256": "8563641540fa07b9cb1a48a223794c7c8246c67c9086edd3ef03376f924ac410"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_auto_delivery_r01.py",
+      "sha256": "9d06cec5ccb4608b6d1717c9951592bcad8a35a996835b16bcef6777a1752a56"
+    }
+  ],
+  "qa_source_files": [
+    {
+      "path": "__init__.py",
+      "sha256": "7192cee3e538c81017877c568a5d8ccfb94767f0fb136c5c61d1930eeef7eba1"
+    },
+    {
+      "path": "core.py",
+      "sha256": "3274c28658538d950336f662bdeeccddd0f886f069068d916a535499f34cb501"
+    },
+    {
+      "path": "detectors.py",
+      "sha256": "3ce4edb4877490039c8aa959c972ae9d2667f704a237691ba2826129934a65b5"
+    },
+    {
+      "path": "legacy_image_details.py",
+      "sha256": "b8ea14022ba6ad268c51af37105d4fc9dc843f2793eb2dcbecde9cebcdb3f2e9"
+    },
+    {
+      "path": "profiles.py",
+      "sha256": "7431da172658f37f7760e9a147ebba12bf57d45674d593acb85aa5b692f93c3e"
+    }
+  ]
+}

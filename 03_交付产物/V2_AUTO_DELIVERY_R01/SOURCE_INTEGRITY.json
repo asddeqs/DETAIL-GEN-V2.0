@@ -1,0 +1,33 @@
+{
+  "archives": [
+    {
+      "name": "08_迁移包_R01.zip",
+      "sha256": "806dabe62811a1f66a099e7b937c26a878928227bfaef2fedfc9b04ea7ba54e2",
+      "bytes": 5574871695,
+      "size_mtime_stable_during_read": true,
+      "write_operations": 0
+    },
+    {
+      "name": "08_DETAIL_TMT优先准备集_R01.zip",
+      "sha256": "18e6bae8a40bf4c20472ed262a5e283be989ae2bbfff9a408a3347ae780e0f5f",
+      "bytes": 98918681,
+      "size_mtime_stable_during_read": true,
+      "write_operations": 0
+    }
+  ],
+  "archive_hash_scope": "Current observed raw-byte SHA; stable metadata while hashing, no invented pre-task archive hash",
+  "verbatim_reuse": [
+    {
+      "symbol": "digest",
+      "verbatim_equal": true
+    },
+    {
+      "symbol": "relative_name",
+      "verbatim_equal": true
+    },
+    {
+      "symbol": "verify_tree",
+      "verbatim_equal": true
+    }
+  ]
+}
