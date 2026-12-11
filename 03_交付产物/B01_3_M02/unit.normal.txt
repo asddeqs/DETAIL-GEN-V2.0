@@ -1,0 +1,14 @@
+test_changed_authority_stops_before_output_or_subprocess (test_b013_m02_contract_probe.ContractProbeTests.test_changed_authority_stops_before_output_or_subprocess) ... ok
+test_claimed_passes_are_never_execution_permission (test_b013_m02_contract_probe.ContractProbeTests.test_claimed_passes_are_never_execution_permission) ... ok
+test_existing_dataset_is_never_overwritten (test_b013_m02_contract_probe.ContractProbeTests.test_existing_dataset_is_never_overwritten) ... ok
+test_missing_contracts_cannot_open_integration (test_b013_m02_contract_probe.ContractProbeTests.test_missing_contracts_cannot_open_integration) ... ok
+test_new_file_writer_refuses_overwrite (test_b013_m02_contract_probe.ContractProbeTests.test_new_file_writer_refuses_overwrite) ... ok
+test_new_registry_denies_use_and_has_distinct_origin (test_b013_m02_contract_probe.ContractProbeTests.test_new_registry_denies_use_and_has_distinct_origin) ... ok
+test_scene_is_explicitly_synthetic_and_unsent (test_b013_m02_contract_probe.ContractProbeTests.test_scene_is_explicitly_synthetic_and_unsent) ... ok
+test_unknown_check_cannot_substitute_required_contract (test_b013_m02_contract_probe.ContractProbeTests.test_unknown_check_cannot_substitute_required_contract) ... ok
+test_unverified_contract_cannot_open_integration (test_b013_m02_contract_probe.ContractProbeTests.test_unverified_contract_cannot_open_integration) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.028s
+
+OK

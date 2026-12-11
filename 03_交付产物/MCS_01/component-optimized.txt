@@ -1,0 +1,10 @@
+test_four_independent_carousel_slots (test_mcs_identity.IdentityTests.test_four_independent_carousel_slots) ... ok
+test_module_and_slot_boundaries (test_mcs_identity.IdentityTests.test_module_and_slot_boundaries) ... ok
+test_return_correlates_all_identity_fields_without_claiming_authentication (test_mcs_identity.IdentityTests.test_return_correlates_all_identity_fields_without_claiming_authentication) ... ok
+test_sku_identity_is_explicit (test_mcs_identity.IdentityTests.test_sku_identity_is_explicit) ... ok
+test_snapshot_owns_inputs_and_checks_corruption (test_mcs_identity.IdentityTests.test_snapshot_owns_inputs_and_checks_corruption) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

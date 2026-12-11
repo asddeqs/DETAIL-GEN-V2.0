@@ -1,0 +1,58 @@
+[
+  {
+    "edge": "lock.product_master",
+    "source_id": "S001",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "lock.effective_structure",
+    "source_id": "S003",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "lock.mandatory_override",
+    "source_id": "S004",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "lock.references.AST-929bee13-183c-478a-b168-d6e372138382",
+    "source_id": "S009",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "lock.references.AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+    "source_id": "S010",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "lock.references.AST-e9395902-a2cd-5b4c-bd42-a16ca3a7309c",
+    "source_id": "S011",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "lock.references.AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+    "source_id": "S012",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "selector.worn_primary",
+    "source_id": "S009",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "selector.bent_side",
+    "source_id": "S011",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "selector.off_leg_front",
+    "source_id": "S010",
+    "status": "EXACT_SHA_MATCH"
+  },
+  {
+    "edge": "selector.baseline_release",
+    "source_id": "S007",
+    "status": "BLOCKED_DERIVATIVE_NOT_ORIGINAL",
+    "required_sha256": "a3e2395ca469fc54cadacbaca07bbfbe87ec5172c998db73dc7d2434ca0493e6"
+  }
+]

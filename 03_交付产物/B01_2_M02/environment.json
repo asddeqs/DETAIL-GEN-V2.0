@@ -1,0 +1,9 @@
+{
+  "read_script_shell": "PowerShell 7.7.0",
+  "read_script_execution_policy": "RemoteSigned (unchanged)",
+  "initial_Windows_PowerShell_5_attempt": "No result; normal-session reproduction showed script policy rejection",
+  "existing_B011_python": "3.14.7",
+  "existing_B011_pillow": "12.3.0",
+  "native_PRE_POST_executed": false,
+  "generation_calls": 0
+}

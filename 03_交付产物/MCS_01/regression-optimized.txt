@@ -1,0 +1,128 @@
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_broken_link_loop_and_missing_parent", "params": {"scenario": 34}, "status": "SKIP", "reason": "Real symlink environment restriction: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpj0ata108\\\\root\\\\no_target' -> 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpj0ata108\\\\root\\\\broken'"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_broken_link_loop_and_missing_parent", "params": {"scenario": 35}, "status": "SKIP", "reason": "Real symlink environment restriction: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpj0ata108\\\\root\\\\loop2' -> 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpj0ata108\\\\root\\\\loop1'"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_broken_link_loop_and_missing_parent", "params": {"scenario": 36}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_broken_link_loop_and_missing_parent", "status": "PASS_WITH_SKIPS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 1}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 2, "root": "PROJECT_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 3, "root": "PROJECT_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 2, "root": "RESOURCE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 3, "root": "RESOURCE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 2, "root": "PRODUCT_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 3, "root": "PRODUCT_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 2, "root": "TEMPLATE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 3, "root": "TEMPLATE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 2, "root": "RULE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 3, "root": "RULE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 2, "root": "WORKSPACE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 3, "root": "WORKSPACE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 2, "root": "OUTPUT_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 3, "root": "OUTPUT_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 2, "root": "LOG_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 3, "root": "LOG_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 2, "root": "CACHE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "params": {"scenario": 3, "root": "CACHE_ROOT"}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_config_complete_and_each_missing_root", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_has_no_cwd_or_environment_fallback", "params": {"scenario": 13}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_has_no_cwd_or_environment_fallback", "params": {"scenario": 14}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_config_has_no_cwd_or_environment_fallback", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_invalid_shapes", "params": {"scenario": 7}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_invalid_shapes", "params": {"scenario": 8}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_invalid_shapes", "params": {"scenario": 9}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_invalid_shapes", "params": {"scenario": 10}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_invalid_shapes", "params": {"scenario": 11}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_config_invalid_shapes", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_unknown_and_duplicate_keys", "params": {"scenario": 4}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_unknown_and_duplicate_keys", "params": {"scenario": 5}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_unknown_and_duplicate_keys", "params": {"scenario": 6, "raw": "{\"device_id\":\"home\",\"device_id\":\"company\"}"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_config_unknown_and_duplicate_keys", "params": {"scenario": 6, "raw": "{\"roots\":{\"RESOURCE_ROOT\":\"a\",\"RESOURCE_ROOT\":\"b\"}}"}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_config_unknown_and_duplicate_keys", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 51}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 52}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 53}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 54}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 55}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 56}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 57}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 58}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 59}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "params": {"scenario": 60}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_input_and_side_effects", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 21}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 22, "value": ""}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 23, "value": null}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 24, "value": "/absolute/a"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 25, "value": "C:/a"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 26, "value": "C:a"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 27, "value": "//server/share/a"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 28, "value": "\\rooted"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 29, "value": "a/../file.bin"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 30, "value": "a//b"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 30, "value": "NUL.png"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 30, "value": "a/CON"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 30, "value": "a\\b"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "params": {"scenario": 30, "value": "a?b"}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_lexical_relative_path_scenarios", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_missing_target_escape_and_sibling_prefix", "params": {"scenario": 37}, "status": "SKIP", "reason": "Real symlink environment restriction: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmp1ab6wcux\\\\outside' -> 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmp1ab6wcux\\\\root\\\\link37'"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_missing_target_escape_and_sibling_prefix", "params": {"scenario": 38}, "status": "SKIP", "reason": "Real symlink environment restriction: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmp1ab6wcux\\\\root-other' -> 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmp1ab6wcux\\\\root\\\\link38'"}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_missing_target_escape_and_sibling_prefix", "status": "PASS_WITH_SKIPS"}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_network_roots_rejected_without_probe", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 15, "root": "PROJECT_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 15, "root": "RESOURCE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 15, "root": "PRODUCT_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 15, "root": "TEMPLATE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 15, "root": "RULE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 15, "root": "WORKSPACE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 15, "root": "OUTPUT_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 15, "root": "LOG_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 15, "root": "CACHE_ROOT"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 16}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 17}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 18}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 19}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "params": {"scenario": 20}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_nine_roots_and_request_configuration", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_p2_local_fixed_root_regression", "params": {"p2": "P2-3", "evidence": "REAL_LOCAL_TEMP_DIRECTORY"}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_p2_local_fixed_root_regression", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_p2_original_network_rejection_regression", "params": {"p2": "P2-5", "evidence": "LEXICAL_REJECTION_NO_NETWORK"}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_p2_original_network_rejection_regression", "status": "PASS"}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_p2_real_local_junction_regression", "status": "ERROR"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_p2_resolved_remote_drive_rejected_before_stat", "params": {"p2": "P2-1", "evidence": "CONTROLLED_BRANCH_NO_NETWORK"}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_p2_resolved_remote_drive_rejected_before_stat", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_p2_resolved_unc_rejected_before_stat", "params": {"p2": "P2-2", "evidence": "CONTROLLED_ANCHOR_NO_NETWORK"}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_p2_resolved_unc_rejected_before_stat", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_real_links_inside_and_outside", "params": {"scenario": 31}, "status": "SKIP", "reason": "Real symlink environment restriction: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpf9wmb5tn\\\\root\\\\inside' -> 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpf9wmb5tn\\\\root\\\\inside_link'"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_real_links_inside_and_outside", "params": {"scenario": 32}, "status": "SKIP", "reason": "Real symlink environment restriction: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpf9wmb5tn\\\\outside' -> 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpf9wmb5tn\\\\root\\\\out32'"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_real_links_inside_and_outside", "params": {"scenario": 33}, "status": "SKIP", "reason": "Real symlink environment restriction: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpf9wmb5tn\\\\outside' -> 'C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Packages\\\\OpenAI.Codex_2p2nqsd0c76g0\\\\AC\\\\#!sandbox.{6aa5e5d6-ffbb-4a78-8496-ff7343446dee}\\\\Temp\\\\tmpf9wmb5tn\\\\root\\\\out33'"}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_real_links_inside_and_outside", "status": "PASS_WITH_SKIPS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_target_states_and_injected_io_errors", "params": {"scenario": 39}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_target_states_and_injected_io_errors", "params": {"scenario": 40}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_target_states_and_injected_io_errors", "params": {"scenario": 41}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_target_states_and_injected_io_errors", "params": {"scenario": 42, "evidence": "INJECTED_BRANCH_NOT_REAL_ACL"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_target_states_and_injected_io_errors", "params": {"scenario": 43, "evidence": "INJECTED_BRANCH_NOT_REAL_ACL"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_target_states_and_injected_io_errors", "params": {"scenario": 44}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_target_states_and_injected_io_errors", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_templates_and_placeholders", "params": {"scenario": 12, "device": "company"}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_templates_and_placeholders", "params": {"scenario": 12, "device": "home"}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_templates_and_placeholders", "status": "PASS"}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_two_device_simulation_no_registry_edits", "params": {"scenario": 45}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_two_device_simulation_no_registry_edits", "params": {"scenario": 46}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_two_device_simulation_no_registry_edits", "params": {"scenario": 47}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_two_device_simulation_no_registry_edits", "params": {"scenario": 48}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_two_device_simulation_no_registry_edits", "params": {"scenario": 49}, "status": "PASS", "reason": null}
+CASE_JSON {"test": "test_path_resolver.PathResolverTests.test_two_device_simulation_no_registry_edits", "params": {"scenario": 50}, "status": "PASS", "reason": null}
+METHOD_JSON {"test": "test_path_resolver.PathResolverTests.test_two_device_simulation_no_registry_edits", "status": "PASS"}
+..............................ss......ss....E..sss............................
+======================================================================
+ERROR: test_p2_real_local_junction_regression (test_path_resolver.PathResolverTests.test_p2_real_local_junction_regression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\admin\Desktop\DETAIL-GEN-V2.0\02_����Ǽ�\tests\unit\test_path_resolver.py", line 321, in test_p2_real_local_junction_regression
+    workspace.mkdir()
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [WinError 3] ϵͳ�Ҳ���ָ����·����: 'C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\03_��������\\20261209_01B-4_PathResolver_�о��޸�_R04\\junction_r04_94b7f786d87243459a8b12acb155ffd3'
+
+----------------------------------------------------------------------
+Ran 74 tests in 0.900s
+
+FAILED (errors=1, skipped=7)

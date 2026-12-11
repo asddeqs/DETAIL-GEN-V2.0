@@ -1,0 +1,158 @@
+{
+  "batch": "B01.3-M02",
+  "branch": "codex/b01-3-m02-test-fixtures",
+  "base_commit": "bec8634e179864cb09b2ce0c6ec3a7ebacd0cee7",
+  "self_review": "Independent dependency probes and blocked seven-file design; no complete native contract or production acceptance",
+  "native_dependency_cases": 11,
+  "unit_cases_per_mode": 9,
+  "findings": [],
+  "portable_input_index_sha_verified": 10,
+  "native_seven_fixtures_created": false,
+  "files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 589,
+      "index_sha256": "8b48b2b3de3597bfd5d7cf35c01cbe4a604cd3e056bb10342ac3a0f11c283737"
+    },
+    {
+      "file": ".gitignore",
+      "bytes": 640,
+      "index_sha256": "a63301c821c8057f98ec9f324b10d97fedef6ebc1f5883970e09037918210f84"
+    },
+    {
+      "file": "02_代码骨架/tests/service/test_b013_m02_contract_probe.py",
+      "bytes": 4322,
+      "index_sha256": "2789ff42ab071edd1bbf0a3030981ec4920f01b7caa14bb6339771b67d199d18"
+    },
+    {
+      "file": "02_代码骨架/tools/b013_m02_contract_probe.py",
+      "bytes": 11522,
+      "index_sha256": "1a7c8f356c2e8ec89c212f65d4b27eefdb677742d096a953a612414a0ded6494"
+    },
+    {
+      "file": "02_代码骨架/tools/b013_scene_schema_probe.ps1",
+      "bytes": 679,
+      "index_sha256": "da79817684502e3df62b74b8ad4bc2f872a35438d8f1eda2d79470cee64fbd93"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/DETAIL-GEN_V2.0_M02新版TEST_ONLYFixtures与集成报告_B01.3.md",
+      "bytes": 12993,
+      "index_sha256": "3112df0beffe345b1835dfb464114d6c45eca6e0444b13c80d80f941f08507b5"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/contract_verification.json",
+      "bytes": 1390,
+      "index_sha256": "eb3ccfc41ad1df1b6803b26606ad10600912fbfa9a4e4a42950fe7da8a0877bc"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/dependency_probe_results.json",
+      "bytes": 1741,
+      "index_sha256": "776f8f21843292256bbe7e3fdd7f55cae820871eeef9bddabbed5c8c82d00448"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/environment.json",
+      "bytes": 301,
+      "index_sha256": "b22ceb9f97f4bef8f9ceefa1de1a36bb88978f804db202603ede20e2dce2b1d1"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/file_sha256.json",
+      "bytes": 4119,
+      "index_sha256": "33661289d8ba90e6b2ec9975b20fe59ffbee8ae69ff645496954c13b1594e2ab"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/fixture_design.R01.json",
+      "bytes": 9857,
+      "index_sha256": "0fc1492c080023894f085d1b88b4e323f86914c3804f39e85bd92a91b1df19f6"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/assets/test_product.png",
+      "bytes": 185,
+      "index_sha256": "429a4a72692f37201bc9a0be4056a7f4e8bef757b6ea506a6fb170f49ac3d863"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/dataset_manifest.json",
+      "bytes": 4314,
+      "index_sha256": "0ee140cb0dd792a2174e907d3bbbcc261ce222e249068266a82fedc8d6f5eb95"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/registry_probes/invalid_permission_enum.json",
+      "bytes": 1134,
+      "index_sha256": "cd2222755d83a6536d2696a4afc738863b07edebc0038ab7930e876078487d71"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/registry_probes/invalid_real_calendar.json",
+      "bytes": 1102,
+      "index_sha256": "ae8a55c686a9b7f5e2b193dde047c97909e63d762f4b47a5b33d0646cb5c5d72"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/registry_probes/unknown_root_field.json",
+      "bytes": 1154,
+      "index_sha256": "08043ef330ac1d8f1bb9b29f55a29554e6c55fc746fde9cfa44fa930b098c369"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/registry_probes/valid_denied_registry.json",
+      "bytes": 1117,
+      "index_sha256": "519c3bd93985c02935c3dc37200286745c03ee9e8b5b7dfc4925e6bd46cdc125"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_input.json",
+      "bytes": 1155,
+      "index_sha256": "bd4c0361d4d5d2d71e4df0a6e876912a0ea5f52fc6608dfa441810bb1781bc12"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_inventory_overflow.json",
+      "bytes": 1155,
+      "index_sha256": "55257956608c4a5e45ec07ab41b3ea050c20bb6e6574ec974979973665e11150"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_marker_missing.json",
+      "bytes": 1161,
+      "index_sha256": "fd2decbe80d23cfc29e5809585abd2215359b7296d552c3cc1341db0f51c0e74"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_policy_sha_mismatch.json",
+      "bytes": 1155,
+      "index_sha256": "347d44a0b13d3bcf81e72d43230c6ba4b99243cb97ddbd90f688b6718af24b3f"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/generated_test_only/R01/scene_probes/scene_snapshot.json",
+      "bytes": 4339,
+      "index_sha256": "a2fbd46879b161879408c43f02efecc46b1f69e0aced874304575aa135a151fd"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/history_protection.json",
+      "bytes": 735,
+      "index_sha256": "2f1e7579b1eaefa095bbf3fdcb7d2d7e4d84dc2dd17d8e49e9362f77d7f0bf35"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/integration_gate.json",
+      "bytes": 416,
+      "index_sha256": "f25865e5b70034446849bdf5de4269dbfdb34aa7b156c263f5cf7536df589b7b"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/native_backend.json",
+      "bytes": 392,
+      "index_sha256": "dd0f63f2aebfbcb1e46b9f8c2da31847b3348367c4648f3e494cda214f9e256d"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/unit.normal.json",
+      "bytes": 64,
+      "index_sha256": "5aa229e3c621f27400e6dfa6e14fe0be2ee853fbb744d977c535d4ba46888961"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/unit.normal.txt",
+      "bytes": 1491,
+      "index_sha256": "4ad028a5a033f4b69a77320ad5cf2727692e5e5d59bfe3d6b7b6983c76057343"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/unit.optimized.json",
+      "bytes": 64,
+      "index_sha256": "5aa229e3c621f27400e6dfa6e14fe0be2ee853fbb744d977c535d4ba46888961"
+    },
+    {
+      "file": "03_交付产物/B01_3_M02/unit.optimized.txt",
+      "bytes": 1491,
+      "index_sha256": "4ad028a5a033f4b69a77320ad5cf2727692e5e5d59bfe3d6b7b6983c76057343"
+    }
+  ]
+}

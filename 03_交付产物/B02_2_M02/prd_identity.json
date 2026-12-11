@@ -1,0 +1,46 @@
+{
+  "common_sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+  "reader_sha256": "54dcd15e6f06bc6cc784a6fcb01575fe6cc3374ef0ee15449e5f802d3852cdf9",
+  "sources": [
+    {
+      "member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/prefill-config.json",
+      "original_sha256": "4e49e737e6776a6075ef6e7991590184a1f045e9e9958e477f5b7b7a34478cf7",
+      "actual_package_sha256": "4e49e737e6776a6075ef6e7991590184a1f045e9e9958e477f5b7b7a34478cf7",
+      "copy_status": "EXACT_COPY",
+      "bytes": 394,
+      "local_copy": "local/run_R02/local/prd_sources/0/prefill-config.json"
+    },
+    {
+      "member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/prompt-engine/template-version.json",
+      "original_sha256": "7222e1a6226036fe10c2212e69456414586320e849da41df8b424c3010cad672",
+      "actual_package_sha256": "7222e1a6226036fe10c2212e69456414586320e849da41df8b424c3010cad672",
+      "copy_status": "EXACT_COPY",
+      "bytes": 21706,
+      "local_copy": "local/run_R02/local/prd_sources/1/template-version.json"
+    },
+    {
+      "member": "portable_review/V1_DATA/05-Prompt引擎/阶段A候选/PRD_FRAMEWORK_V1.0_current.md",
+      "original_sha256": "36542952c1775383a5abca8c6c27f15c12ee989e09560fea2c39b0e7a540b158",
+      "actual_package_sha256": "c7455e5564e01ebaf73415ef30c6c40a765c715f706765f5955bd3a7c57cecb0",
+      "copy_status": "SANITIZED_DERIVATIVE",
+      "bytes": 204386,
+      "local_copy": "local/run_R02/local/prd_sources/2/PRD_FRAMEWORK_V1.0_current.md"
+    },
+    {
+      "member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/docs/PRD_FRAMEWORK_V1.0.md",
+      "original_sha256": "cfc403ba5d7f68393db08e87ab3fad97f2e345f2f972c9d8090c8bf0fc2999ad",
+      "actual_package_sha256": "cfc403ba5d7f68393db08e87ab3fad97f2e345f2f972c9d8090c8bf0fc2999ad",
+      "copy_status": "EXACT_COPY",
+      "bytes": 6345,
+      "local_copy": "local/run_R02/local/prd_sources/3/PRD_FRAMEWORK_V1.0.md"
+    }
+  ],
+  "expected_current_template_sha256": "36542952c1775383a5abca8c6c27f15c12ee989e09560fea2c39b0e7a540b158",
+  "version_record_sha256": "36542952c1775383a5abca8c6c27f15c12ee989e09560fea2c39b0e7a540b158",
+  "mother_original_bytes_verified": false,
+  "mechanism_review_status": "待人工审核",
+  "gate0_definition": null,
+  "version_registration_status": "ISOLATED_CANDIDATE_NOT_PRODUCTION_SWITCH",
+  "priority_package_exact_filename_matches": [],
+  "old_docs_mother_is_not_configured_current": true
+}

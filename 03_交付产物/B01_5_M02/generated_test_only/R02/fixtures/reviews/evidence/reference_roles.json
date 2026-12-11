@@ -1,0 +1,9 @@
+{
+  "check": "reference_roles",
+  "machine_test": true,
+  "decision": "BLOCKED_PENDING_S02",
+  "structural_observation": true,
+  "observations": [
+    "Zero asset/reference uses; no production permissions inherited"
+  ]
+}

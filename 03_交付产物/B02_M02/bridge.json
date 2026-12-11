@@ -1,0 +1,65 @@
+{
+  "status": "READY_FOR_IMPORT",
+  "eligible_for_native_execution": true,
+  "scope": "PINNED_NATIVE_READER_ONLY_NOT_PRODUCTION_AUTHORIZATION",
+  "authority_status": "BLOCKED_AUTHORITY_UNVERIFIED",
+  "sources": [
+    {
+      "name": "m01_data_R02.py",
+      "expected_sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+      "path": "<WORKSPACE>\\03_交付产物\\B02_M02\\local\\run_R02\\local\\runtime_v1\\engine\\m01_data_R02.py",
+      "observed_sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+      "status": "MATCH_RECORDED_SHA_STATIC_ONLY",
+      "top_level_imports": [
+        "import argparse, base64, contextlib, hashlib, json, os, re, shutil, tempfile, uuid, subprocess, functools",
+        "from pathlib import Path",
+        "from datetime import datetime, timezone",
+        "import xml.etree.ElementTree as ET",
+        "from PIL import Image",
+        "import m01_photography_R02 as photo"
+      ]
+    },
+    {
+      "name": "m01_photography_R02.py",
+      "expected_sha256": "f1ca218beaa7598133c7d0977a24d1491c1a92065ec4cf843d83d3b36a760d6e",
+      "path": "<WORKSPACE>\\03_交付产物\\B02_M02\\local\\run_R02\\local\\runtime_v1\\engine\\m01_photography_R02.py",
+      "observed_sha256": "f1ca218beaa7598133c7d0977a24d1491c1a92065ec4cf843d83d3b36a760d6e",
+      "status": "MATCH_RECORDED_SHA_STATIC_ONLY",
+      "top_level_imports": [
+        "import argparse, copy, hashlib, importlib.util, json, math, shutil",
+        "from pathlib import Path",
+        "import xml.etree.ElementTree as ET",
+        "from PIL import Image",
+        "import m01_photography as legacy"
+      ]
+    },
+    {
+      "name": "m01_photography.py",
+      "expected_sha256": "95212a12b1d1c063c1a622b4d237b34b6abed66907d3d5f22828383aac5b5a03",
+      "path": "<WORKSPACE>\\03_交付产物\\B02_M02\\local\\run_R02\\local\\runtime_v1\\engine\\m01_photography.py",
+      "observed_sha256": "95212a12b1d1c063c1a622b4d237b34b6abed66907d3d5f22828383aac5b5a03",
+      "status": "MATCH_RECORDED_SHA_STATIC_ONLY",
+      "top_level_imports": [
+        "import argparse, base64, hashlib, importlib.util, json, shutil, subprocess, tempfile",
+        "from pathlib import Path",
+        "import xml.etree.ElementTree as ET",
+        "from PIL import Image"
+      ]
+    }
+  ],
+  "pillow": {
+    "version": "12.3.0",
+    "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\python314_R01\\Lib\\site-packages\\PIL",
+    "status": "METADATA_ONLY_NOT_IMPORTED"
+  },
+  "runtime": {
+    "executable": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\python314_R01\\python.exe",
+    "version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "stdlib": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\python314_R01\\Lib",
+    "bytecode_disabled": true
+  },
+  "blockers": [],
+  "native_imported": false,
+  "native_read_calls": 0,
+  "strict_json_equivalence": "NOT_TESTED"
+}

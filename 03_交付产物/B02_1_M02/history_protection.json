@@ -1,0 +1,21 @@
+{
+  "base": "67324e531b7840e209a8e9d3d1220c38d059a253",
+  "protected_paths": [
+    "01_项目骨架",
+    "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py",
+    "02_代码骨架/src/ecommerce_visual/adapters",
+    "02_代码骨架/tools/b02_m02_stage1.py",
+    "03_交付产物/B01_M02",
+    "03_交付产物/B01_1_M02",
+    "03_交付产物/B01_2_M02",
+    "03_交付产物/B01_3_M02",
+    "03_交付产物/B01_4_M02",
+    "03_交付产物/B01_5_M02",
+    "03_交付产物/B02_M02"
+  ],
+  "protected_tracked_diff_empty": true,
+  "B02_auditor_sha256": "327626982ad61d6a290677ef5181bdf562873da9c289a2a5942ff4d6d48246e1",
+  "B02_original_runtime_bytes_unchanged": true,
+  "M09_modified": false,
+  "main_modified": false
+}

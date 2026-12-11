@@ -1,0 +1,560 @@
+{
+  "scope": "NEW_RESTRICTED_TEST_ONLY_DRAFT_NOT_HISTORICAL_OR_PRODUCTION_SCHEMA",
+  "rules": [
+    {
+      "id": "T01",
+      "input": "原生任务和图位输入",
+      "output": "局部合同结果与保留阻断的TaskPlan",
+      "validation": "编译与prepare原件保留；复用Reader、task_context、check_task_prerequisites、check_request及TaskPlan；不执行compile_task/prepare的完整PRE/POST",
+      "sources": [
+        "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/compile_task.py",
+        "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+        "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_data_R02.py",
+        "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "T02",
+      "input": "schema中全部$defs对象与嵌套数组",
+      "output": "类型/必填/null/未知字段错误或通过",
+      "validation": "封闭单图位子集；所有声明字段必填；sku_id/depends_on_photo_index显式null；不宣称覆盖完整生产Task",
+      "sources": [
+        "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_data_R02.py",
+        "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "B01",
+      "input": "任务、主档、selector、Registry和全部path/SHA引用",
+      "output": "29条引用边及原生绑定核验",
+      "validation": "逐字节SHA、商品/task/template/对象身份；零素材消费、空权限仓；两种Registry分别调用对应Validator",
+      "sources": [
+        "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+        "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "B02",
+      "input": "可移植相对引用和显式本机运行根",
+      "output": "独立native overlay及映射前后SHA",
+      "validation": "原生checked_ref空roots要求绝对路径；仅新隔离overlay物化，保留portable文件字节；不改原生resolve",
+      "sources": [
+        "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_data_R02.py",
+        "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "M01",
+      "input": "R04模板与scene-photo-1任务",
+      "output": "一图位TaskPlan步骤",
+      "validation": "模板保留三个摄影对象，当前仅第一图位，完整三图验收未执行",
+      "sources": [
+        "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+        "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "M02",
+      "input": "Manifest模板/Binding/TaskData/TextMapping引用",
+      "output": "版本/路径/SHA和文本source pointer一致",
+      "validation": "封闭Manifest；既有模板R04及SHA；原生pointer对照文本；无calls等扩展",
+      "sources": [
+        "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+        "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "P01",
+      "input": "slots与projection.photography_slots",
+      "output": "八槽非空字符串与用途记录",
+      "validation": "Schema封闭八键；原生prompt_slots解析、check_request检查投影/身份/几何/角色/顺序",
+      "sources": [
+        "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "S01",
+      "input": "合成主档、空引用、测试槽、模板坐标",
+      "output": "四份机器结构观察记录",
+      "validation": "machine_test=true；各自新SHA；独立类别唯一；decision及review.checks均BLOCKED_PENDING_S02，无人工或生产批准",
+      "sources": [
+        "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "PR01",
+      "input": "Common原件SHA与B01.4调用边界",
+      "output": "精确依赖身份保持",
+      "validation": "Common e2d9c30c…复制前后核验；不调用M09专用字段审批",
+      "sources": [
+        "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "PR02",
+      "input": "封闭子集字段和实际执行函数记录",
+      "output": "仅本批结构准备路径不消费PRD的有限结论",
+      "validation": "未执行的M02 PRE/POST范围不外推；RuntimeProfile PrdPrefill校验和UNVERIFIED阻断原样保留",
+      "sources": [
+        "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py"
+      ],
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "P02",
+      "input": "模板/Projection坐标",
+      "output": "继续严格相等；容差验收BLOCKED",
+      "validation": "原生image_box精确比较；错误几何输入被拒绝；不引入新数值、单位或容差",
+      "sources": [
+        "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py"
+      ],
+      "status": "BLOCKED_PENDING_OWNER_CONFIRMATION"
+    },
+    {
+      "id": "S02",
+      "input": "四项独立机器证据与review.checks",
+      "output": "原生check_request实际阻断",
+      "validation": "缺正式证据认定规则；四项都保留BLOCKED_PENDING_S02；不生成四项PASS",
+      "sources": [
+        "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py"
+      ],
+      "status": "BLOCKED_PENDING_OWNER_CONFIRMATION"
+    }
+  ],
+  "source_locations": {
+    "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py": {
+      "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+      "functions": {
+        "reference_decision": [
+          16,
+          89
+        ],
+        "selected_records": [
+          92,
+          108
+        ],
+        "select_task_dependencies": [
+          110,
+          128
+        ],
+        "consumed": [
+          130,
+          145
+        ],
+        "task_context": [
+          147,
+          193
+        ],
+        "prompt_slots": [
+          196,
+          203
+        ],
+        "check_request": [
+          205,
+          228
+        ],
+        "effective": [
+          230,
+          252
+        ],
+        "review_catalog": [
+          254,
+          269
+        ],
+        "validate_reference_source": [
+          271,
+          305
+        ],
+        "scoped_approval": [
+          307,
+          319
+        ],
+        "approval_context": [
+          321,
+          323
+        ],
+        "approved_parent": [
+          325,
+          345
+        ],
+        "check_responsibility": [
+          347,
+          372
+        ],
+        "check_reference": [
+          374,
+          405
+        ],
+        "photo_authorization": [
+          407,
+          455
+        ],
+        "check_commercial_photos": [
+          458,
+          535
+        ],
+        "check_reuse": [
+          537,
+          582
+        ],
+        "pointer": [
+          584,
+          587
+        ],
+        "resolve": [
+          589,
+          591
+        ],
+        "registry_metadata": [
+          593,
+          595
+        ],
+        "bound_photo_task": [
+          597,
+          603
+        ],
+        "photo_environment": [
+          605,
+          610
+        ],
+        "check_task_prerequisites": [
+          612,
+          669
+        ],
+        "check_current_photo_request": [
+          671,
+          696
+        ],
+        "prepare": [
+          699,
+          794
+        ],
+        "selection_cli": [
+          795,
+          810
+        ]
+      }
+    },
+    "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py": {
+      "sha256": "d6bb191667f9b942c909e3efd858469e5da0e127c10e4c895ec7b37285446fe3",
+      "functions": {
+        "RuntimeProfileError": [
+          21,
+          27
+        ],
+        "_require": [
+          30,
+          32
+        ],
+        "_freeze": [
+          35,
+          40
+        ],
+        "_plain": [
+          43,
+          50
+        ],
+        "_digest": [
+          53,
+          55
+        ],
+        "_sha": [
+          58,
+          61
+        ],
+        "_anchor": [
+          64,
+          74
+        ],
+        "_inside": [
+          77,
+          95
+        ],
+        "FileReference": [
+          99,
+          118
+        ],
+        "_ref": [
+          121,
+          125
+        ],
+        "Issue": [
+          129,
+          132
+        ],
+        "_issue": [
+          135,
+          137
+        ],
+        "RuntimeProfile": [
+          141,
+          177
+        ],
+        "load_runtime_profile": [
+          180,
+          341
+        ],
+        "TaskStep": [
+          345,
+          356
+        ],
+        "TaskPlan": [
+          360,
+          369
+        ],
+        "_identity": [
+          372,
+          375
+        ],
+        "build_task_plan": [
+          378,
+          510
+        ]
+      }
+    },
+    "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/compile_task.py": {
+      "sha256": "34da061b281e874e0007818ee108d9fcad880777e7a4f6e0055465ab19ad6897",
+      "functions": {
+        "current_routing": [
+          12,
+          15
+        ],
+        "_same_template": [
+          18,
+          20
+        ],
+        "_run_root": [
+          23,
+          32
+        ],
+        "compile_current_task": [
+          35,
+          88
+        ],
+        "compile_task": [
+          91,
+          192
+        ]
+      }
+    },
+    "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_data_R02.py": {
+      "sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+      "functions": {
+        "DataError": [
+          10,
+          10
+        ],
+        "require": [
+          11,
+          12
+        ],
+        "fields": [
+          13,
+          17
+        ],
+        "pairs": [
+          18,
+          21
+        ],
+        "read": [
+          22,
+          24
+        ],
+        "canonical": [
+          25,
+          25
+        ],
+        "digest": [
+          26,
+          26
+        ],
+        "sha": [
+          27,
+          27
+        ],
+        "now": [
+          28,
+          28
+        ],
+        "install_new": [
+          29,
+          32
+        ],
+        "atomic_bytes": [
+          33,
+          40
+        ],
+        "write": [
+          41,
+          41
+        ],
+        "once_matching": [
+          42,
+          44
+        ],
+        "project_json_path": [
+          55,
+          62
+        ],
+        "resolve": [
+          64,
+          70
+        ],
+        "file_ref": [
+          71,
+          71
+        ],
+        "checked_ref": [
+          72,
+          73
+        ],
+        "_registry_schema_result": [
+          75,
+          90
+        ],
+        "validate_registry_contract": [
+          92,
+          100
+        ],
+        "load_entry": [
+          102,
+          118
+        ],
+        "image_info": [
+          119,
+          126
+        ],
+        "validate_request": [
+          127,
+          132
+        ],
+        "references": [
+          133,
+          142
+        ],
+        "validate_config": [
+          143,
+          153
+        ],
+        "compiled": [
+          154,
+          157
+        ],
+        "bundle": [
+          158,
+          170
+        ],
+        "locked": [
+          174,
+          179
+        ],
+        "event": [
+          180,
+          182
+        ],
+        "failure": [
+          183,
+          184
+        ],
+        "init_run": [
+          185,
+          197
+        ],
+        "historical_init_run": [
+          199,
+          216
+        ],
+        "verify_run": [
+          217,
+          236
+        ],
+        "begin_attempt": [
+          237,
+          246
+        ],
+        "check_attempt": [
+          247,
+          252
+        ],
+        "record_return": [
+          253,
+          266
+        ],
+        "receive": [
+          267,
+          280
+        ],
+        "verify_output": [
+          281,
+          282
+        ],
+        "compose": [
+          283,
+          292
+        ],
+        "release": [
+          293,
+          306
+        ],
+        "main": [
+          307,
+          314
+        ]
+      }
+    },
+    "02_代码骨架/tools/b015_m02_r02_prepare.py": {
+      "sha256": "f1d2f99b2f248a98dd1bb2591e8fb3812342d8075e55f4e441bd6b15f44f2e88",
+      "functions": {
+        "sha": [
+          33,
+          34
+        ],
+        "encode": [
+          37,
+          38
+        ],
+        "save": [
+          41,
+          45
+        ],
+        "read": [
+          48,
+          49
+        ],
+        "need": [
+          52,
+          54
+        ],
+        "obj": [
+          57,
+          59
+        ],
+        "schema": [
+          62,
+          118
+        ],
+        "import_file": [
+          121,
+          125
+        ],
+        "check_graph": [
+          128,
+          144
+        ],
+        "run": [
+          147,
+          457
+        ]
+      }
+    }
+  }
+}

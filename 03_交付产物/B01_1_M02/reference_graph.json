@@ -1,0 +1,20 @@
+{
+  "status": "REVIEW_RELATIONSHIP_ONLY_NOT_RUNTIME_VALIDATION",
+  "input_task_equals_exact_task": true,
+  "manifest_binding_sha": "971daabf7774994f9b02b147f2ff984fd9deb84571e99e68441dcae9fa706e1d",
+  "binding_task_sha": "8425ac27a1c865b81f175f26d408d647f41d028ff03fe2ce5927dada30266125",
+  "exact_task_sha": "8425ac27a1c865b81f175f26d408d647f41d028ff03fe2ce5927dada30266125",
+  "manifest_template_sha": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+  "exact_template_sha": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+  "runtime_missing_files": [
+    "fixtures/binding.json",
+    "fixtures/input.json",
+    "fixtures/manifest.json",
+    "fixtures/requests/projection.json",
+    "fixtures/reviews/semantic_review.json",
+    "fixtures/task_data.json",
+    "fixtures/text_mapping.json"
+  ],
+  "overlay_complete": false,
+  "production_authorized": false
+}

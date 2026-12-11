@@ -1,0 +1,13 @@
+{
+  "name": "M02_THREE_SLOT_TEST_ONLY_CONTRACT_R01",
+  "status": "TECHNICAL_TEST_ONLY_FREEZE_AFTER_SELF_REVIEW_AND_ACTUAL_EXECUTION",
+  "owner_decision_sha256": "0f1f79993698c248cc7557c84ac69aab7b1d77c979113f7b72ccc0cc623f38a6",
+  "schema_sha256": "a37c9e0516fb7a53d67f207c0e0960d772dc34b9f7af9070c9f05c9711d49338",
+  "scope_verifier_sha256": "3afb0f5b3196972c38aab6ba1f229e5e2194ea488c361784de4f3632d5caf507",
+  "schema_alone_not_sufficient": true,
+  "optional_fields": "NONE_IN_REGISTERED_PACKET",
+  "nullable": "ONLY_SCHEMA_TYPE_NULL; missing/null/non-null types distinct",
+  "production_authorized": false,
+  "source_versions": "source_locks.json",
+  "mapping": "field_native_mapping.json"
+}

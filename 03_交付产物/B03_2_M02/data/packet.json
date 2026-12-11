@@ -1,0 +1,18 @@
+{
+  "contract_id": "M02_REAL_TASK_READ_ONLY_CONTRACT_R01_CANDIDATE",
+  "task": {
+    "root": "B032_DATA",
+    "path": "task.json",
+    "sha256": "3ff44cb0c21bb52966fb1addb9bb9fb631e2193cd844649bc86b29b0c85f9ed7"
+  },
+  "binding": {
+    "root": "B032_DATA",
+    "path": "binding.json",
+    "sha256": "28e8ddd8a3d596157603b1ae3533913a0a75af66db90168223e2526071b7fd52"
+  },
+  "manifest": {
+    "root": "B032_DATA",
+    "path": "manifest.json",
+    "sha256": "3641530c0eabb0809506cc7fbf6684fdbf5f6380218f6108169f560030b6f4aa"
+  }
+}

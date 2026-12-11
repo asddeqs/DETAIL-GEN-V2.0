@@ -1,0 +1,8 @@
+{
+  "first_attempt": "local/run_R01",
+  "first_failure": "RUNTIME_DIRECTORY_MISSING: new work directory absent; no PRE/POST calls",
+  "resolution": "Create work under new runtime; original input/dependency bytes unchanged",
+  "final_attempt": "local/run_R02",
+  "final_downstream_stop": "TaskPlan status BLOCKED",
+  "old_attempt_preserved": true
+}

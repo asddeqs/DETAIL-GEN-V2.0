@@ -1,0 +1,9 @@
+{
+  "file": "02_\u4ee3\u7801\u9aa8\u67b6/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+  "before_sha256": "9df6eda84c27e236d2363506615d93779dd99f86f20b183435de5ff816e44761",
+  "after_sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+  "authority_sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+  "source_member": "assets/DETAIL_V1/05-Codex\u751f\u6210\u6267\u884c\u6587\u6863/04-\u6570\u636e\u4ea4\u63a5/m02_m04_prepare.py",
+  "change": "CRLF to LF only; exact archive authority bytes; pin unchanged",
+  "backup": "local/m02_m04_prepare.before.bin"
+}

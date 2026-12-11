@@ -1,0 +1,32 @@
+{
+  "task_id": "GENERATED_TEST_ONLY_M02_B013_R01",
+  "product_id": "GENERATED_TEST_ONLY_M02_R01",
+  "page_id": "M02_T01",
+  "base_prompt": "GENERATED_TEST_ONLY: unsent scene-gate dependency probe only.",
+  "scene_binding": {
+    "policy_path": "11-全局前置约束/11_全局场景约束.json",
+    "policy_version": "1.0.0",
+    "policy_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "applicable": true,
+    "scene_kind": "LIFESTYLE",
+    "scene_id": "GENERATED_TEST_ONLY_SCENE",
+    "audience_id": "GENERATED_TEST_ONLY_AUDIENCE",
+    "audience_description": "Synthetic test audience, not a commercial targeting decision",
+    "place": "Synthetic room",
+    "activity": "Synthetic sitting scenario",
+    "identity_explanation": "Test chair supports the declared sitting scenario; no inferred occupation",
+    "objects": [
+      {
+        "object_id": "TEST_CHAIR",
+        "name": "Synthetic chair",
+        "purpose": "Support sitting",
+        "placement": "Under the synthetic seated position",
+        "category": "FURNITURE",
+        "quantity": 1
+      }
+    ],
+    "marker_ids": [
+      "TEST_CHAIR"
+    ]
+  }
+}

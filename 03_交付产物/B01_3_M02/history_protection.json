@@ -1,0 +1,21 @@
+{
+  "check": "Git tracked diff against B01.2 base",
+  "protected_diff_empty": true,
+  "old_seven_sha_count": 7,
+  "new_json_historical_sha_overlap": [],
+  "historical_search_performed": false,
+  "historical_ledgers": [
+    {
+      "file": "03_交付产物/B01_M02/recovery.inventory.json",
+      "current_sha256": "388d41883707568bfe0666ccddb0d9de0a3108fc8f50b4a49b4a5475467e0cb1"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/exact_dependency_ledger.json",
+      "current_sha256": "f3cca9534692ed659e3caf3448fa25e7f2cb1e50691aae674f1685f0ece5dda7"
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/fixture_ledger.json",
+      "current_sha256": "b69df96e3038148f109c2f39893561767b021423cb92ea24499811b4b254ab48"
+    }
+  ]
+}

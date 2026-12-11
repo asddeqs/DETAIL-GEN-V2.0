@@ -1,0 +1,46 @@
+{
+  "self_excluded": true,
+  "review_excluded": true,
+  "files": [
+    {
+      "file": "administrator_read.json",
+      "bytes": 1048,
+      "sha256": "5d20606e93ae4fdb33c58d9cbe041e1acc48f6dd05a140a4151c7c74b7dedeaa"
+    },
+    {
+      "file": "DETAIL-GEN_V2.0_M02七项Fixtures恢复报告_B01.2.md",
+      "bytes": 10127,
+      "sha256": "ebaa1976c7fdf154f008889127fdcda1e7427d5b0d654d23141e12268b0cc771"
+    },
+    {
+      "file": "downstream_checks.json",
+      "bytes": 1232,
+      "sha256": "529fd750a2dd1c7fea403546a181a7bdf6e6c1ee653564654df687b061bcc58a"
+    },
+    {
+      "file": "environment.json",
+      "bytes": 364,
+      "sha256": "f7f7d8a379e5bbdb51ebdfffe80f46b10ed52043b833138151b9002447626369"
+    },
+    {
+      "file": "fixture_ledger.json",
+      "bytes": 4660,
+      "sha256": "b69df96e3038148f109c2f39893561767b021423cb92ea24499811b4b254ab48"
+    },
+    {
+      "file": "helper_tests.json",
+      "bytes": 1002,
+      "sha256": "db452a9a67453d59d4ab7cbd8bfa8d239d763c1e6e5f9249076060eac5b7a593"
+    },
+    {
+      "file": "nested_archive_check.json",
+      "bytes": 295,
+      "sha256": "e564866537486c747a27d62f730d4683543add542f7e1595e5af2e8ca55a15b1"
+    },
+    {
+      "file": "remaining_materials.json",
+      "bytes": 983,
+      "sha256": "08dd9bc34fe8ce7bbfdf8e7fd5f19c8ceb2943106f9e9a2c1be4a3b9a3b3004f"
+    }
+  ]
+}

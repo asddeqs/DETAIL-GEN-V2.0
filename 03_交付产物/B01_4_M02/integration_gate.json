@@ -1,0 +1,31 @@
+{
+  "batch": "B01.4-M02",
+  "result": "BLOCKED_PENDING_OWNER_CONTRACT_CONFIRMATION",
+  "contract_results": "contract_matrix.json",
+  "pending_decisions": [
+    "T01",
+    "T02",
+    "B01",
+    "B02",
+    "M01",
+    "M02",
+    "P01",
+    "P02",
+    "S01",
+    "S02",
+    "PR01",
+    "PR02"
+  ],
+  "R02_native_seven_fixtures": "NOT_CREATED",
+  "complete_overlay": "NOT_CREATED",
+  "full_seven_file_reference_validation": "NOT_EXECUTED",
+  "TaskPlan": "NOT_EXECUTED",
+  "native_PRE": "NOT_EXECUTED",
+  "native_POST": "NOT_EXECUTED",
+  "SVG_output": null,
+  "PNG_output": null,
+  "full_contract_negative_tests": "NOT_EXECUTED_CONTRACT_UNCONFIRMED",
+  "production_authorized": false,
+  "ApprovalStore_apply_called": false,
+  "model_calls": 0
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "before": "ABSENT",
+    "after": "60E7DCC6909D5A486B08EFF8052747A880CEA6D040D716F43E144CFBA50ADCD7",
+    "path": "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py"
+  },
+  {
+    "before": "ABSENT",
+    "after": "D46CB3C7CA0D510ADC9D939E4464B22B7E4B9C8301CC6EA9EF0094C313914EE6",
+    "path": "02_代码骨架/tests/unit/test_mcs_identity.py"
+  }
+]

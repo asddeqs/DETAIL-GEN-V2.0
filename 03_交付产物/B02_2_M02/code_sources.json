@@ -1,0 +1,76 @@
+[
+  {
+    "file": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/compile_task.py",
+    "sha256": "34da061b281e874e0007818ee108d9fcad880777e7a4f6e0055465ab19ad6897",
+    "functions": {
+      "compile_task": [
+        91,
+        192
+      ]
+    }
+  },
+  {
+    "file": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m02_m04_prepare.py",
+    "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+    "functions": {
+      "task_context": [
+        147,
+        193
+      ],
+      "check_request": [
+        205,
+        228
+      ],
+      "check_commercial_photos": [
+        458,
+        535
+      ],
+      "check_task_prerequisites": [
+        612,
+        669
+      ],
+      "prepare": [
+        699,
+        794
+      ]
+    }
+  },
+  {
+    "file": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/approval_store.py",
+    "sha256": "9ca1e24eda88a9753f4ce0c0847863b068a5a270d7eb0c089b85845cf6d071e6",
+    "functions": {
+      "validate_grant": [
+        44,
+        85
+      ],
+      "apply": [
+        147,
+        170
+      ]
+    }
+  },
+  {
+    "file": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/product_field_approval.py",
+    "sha256": "6819c9b7bdb2db651fb08dd36bb7bc9dd22f7ad23dd1d411653a54ccd3ebb54a",
+    "functions": {
+      "prd_source": [
+        126,
+        159
+      ],
+      "check_grant": [
+        161,
+        184
+      ]
+    }
+  },
+  {
+    "file": "03_交付产物/B01_1_M02/local/runtime_R01/runtime_v1/engine/m01_data_R02.py",
+    "sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+    "functions": {
+      "read": [
+        22,
+        24
+      ]
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "batch": "B01.4-M02",
+  "branch": "codex/b01-4-m02-contracts",
+  "base_commit": "eea2b5bcbb019f45d089ae96464ff5f80d9d78c2",
+  "review_type": "LOCAL_SELF_REVIEW_NOT_INDEPENDENT_OWNER_ACCEPTANCE",
+  "scope_approved_for_commit": "Contract audit documents and isolated helper only; full native contract and integration remain BLOCKED",
+  "reviewed_items": [
+    "No business source/M09/historical ledger changes",
+    "Helper pins exact Common SHA before loading, refuses existing output, uses CreateNew",
+    "No approval registration/model service/PRE/POST calls",
+    "Actual six native helper cases and two guard cases pass; parser has zero errors",
+    "Twelve explicit owner decisions; no invented Schema or full-contract PASS",
+    "Original and sanitized sources, historical/latest routes, raw/Git byte SHAs distinguished",
+    "Local original sources excluded; no unrelated dirty files staged"
+  ],
+  "sensitive_pattern_findings": [],
+  "findings": [],
+  "remaining_blockers": [
+    "Full native Task/Binding/Manifest/Projection/Semantic Review contracts",
+    "PrdPrefill current M02 applicability/version combination"
+  ],
+  "file_index": "file_sha256.json",
+  "code_test_pass_scope": "STANDALONE_HELPER_ONLY",
+  "complete_TEST_ONLY_integration_accepted": false
+}

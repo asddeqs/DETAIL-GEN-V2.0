@@ -1,0 +1,13 @@
+test_approval_instructions_not_consumed (test_m02_test_gate.M02GateTests.test_approval_instructions_not_consumed) ... ok
+test_changed_input_hash_is_blocked (test_m02_test_gate.M02GateTests.test_changed_input_hash_is_blocked) ... ok
+test_escape_is_blocked (test_m02_test_gate.M02GateTests.test_escape_is_blocked) ... ok
+test_missing_dependencies_block_without_execution (test_m02_test_gate.M02GateTests.test_missing_dependencies_block_without_execution) ... ok
+test_non_mock_input_cannot_be_authorized (test_m02_test_gate.M02GateTests.test_non_mock_input_cannot_be_authorized) ... ok
+test_other_modules_rejected_before_io (test_m02_test_gate.M02GateTests.test_other_modules_rejected_before_io) ... ok
+test_task_binding_reference_tampering_is_blocked (test_m02_test_gate.M02GateTests.test_task_binding_reference_tampering_is_blocked) ... ok
+test_wrong_module_binding_is_blocked (test_m02_test_gate.M02GateTests.test_wrong_module_binding_is_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.693s
+
+OK

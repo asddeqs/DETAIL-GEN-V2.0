@@ -1,0 +1,9 @@
+{
+  "check": "facts",
+  "machine_test": true,
+  "decision": "BLOCKED_PENDING_S02",
+  "structural_observation": true,
+  "observations": [
+    "Synthetic identity only; no product fact authority or PRD fields"
+  ]
+}

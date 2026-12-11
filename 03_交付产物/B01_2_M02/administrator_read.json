@@ -1,0 +1,34 @@
+{
+  "source_root": "D:\\Users\\Administrator",
+  "execution": {
+    "shell": "7.7.0",
+    "policy": "RemoteSigned",
+    "source": "D:\\Users\\Administrator",
+    "acl_changed": false,
+    "owner_changed": false,
+    "security_settings_changed": false,
+    "status": "SCRIPT_RETURNED"
+  },
+  "counts": {
+    "directories": 14233,
+    "archive_candidates": 0,
+    "skipped_reparse": 35,
+    "archives": 632,
+    "candidates": 233
+  },
+  "recovered_count": 0,
+  "matches": [],
+  "error_count": 2,
+  "error_classes": [
+    "INVALID_OLD_APPLICATION_DUMP_ZIP",
+    "INVALID_OLD_APPLICATION_DUMP_ZIP"
+  ],
+  "raw_local_result": "local/admin_read_R02/read-result.json",
+  "raw_result_sha256": "875eeff5a94ade9d2a6010e931e202ce1630331c46249836387dc3119954f905",
+  "script_sha256": "246e9f5d7f44b8c590db0229f6bcce5a7205db5aa02f4157dd1bf116513e52ea",
+  "limitations": [
+    "Reparse points not followed",
+    "Two old application dump ZIPs could not be parsed",
+    "Canonical target file names and ZIP members searched"
+  ]
+}

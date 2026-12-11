@@ -1,0 +1,115 @@
+{
+  "boundary": "Independent device-local configuration only; no absolute paths in portable dataset",
+  "files": [
+    {
+      "path": "fixtures/product_master.json",
+      "portable_sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8",
+      "native_overlay_sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+    },
+    {
+      "path": "fixtures/selector.json",
+      "portable_sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6",
+      "native_overlay_sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+    },
+    {
+      "path": "fixtures/task.json",
+      "portable_sha256": "8e7b56770dffc688f5d31563184d1c94158c0d4448a5a0957235d92ce6ed90c6",
+      "native_overlay_sha256": "8e7b56770dffc688f5d31563184d1c94158c0d4448a5a0957235d92ce6ed90c6"
+    },
+    {
+      "path": "fixtures/task_data.json",
+      "portable_sha256": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095",
+      "native_overlay_sha256": "2b2d103e702682476e55dfc3aa47fd90a16737c505659730aa8a404668d1a97c"
+    },
+    {
+      "path": "fixtures/text_mapping.json",
+      "portable_sha256": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde",
+      "native_overlay_sha256": "a86c04b3b6a7f253f4cd54e72d328ff8ad21b7a614e83edfea2093aa6e9f53f8"
+    },
+    {
+      "path": "fixtures/requests/slots.json",
+      "portable_sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+      "native_overlay_sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+    },
+    {
+      "path": "fixtures/request.json",
+      "portable_sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+      "native_overlay_sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+    },
+    {
+      "path": "fixtures/requests/scene_input.json",
+      "portable_sha256": "22cf6a99a1bd8acaee61890b76ffba941a223a1a9faf0980fbe20ce0f0530965",
+      "native_overlay_sha256": "22cf6a99a1bd8acaee61890b76ffba941a223a1a9faf0980fbe20ce0f0530965"
+    },
+    {
+      "path": "fixtures/requests/scene_snapshot.json",
+      "portable_sha256": "901a38ba9d450fb7eddd273b709cf9a48eff3849f71a049903f1a98bf419795e",
+      "native_overlay_sha256": "901a38ba9d450fb7eddd273b709cf9a48eff3849f71a049903f1a98bf419795e"
+    },
+    {
+      "path": "fixtures/requests/projection.json",
+      "portable_sha256": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5",
+      "native_overlay_sha256": "b3572cad2ec8dab3aa69539e3b64b60b62922c52b3b5aa4e97a2b029e13d044a"
+    },
+    {
+      "path": "fixtures/reviews/evidence/facts.json",
+      "portable_sha256": "6cbafc89117dde89d97aeca68607c27b7952ffbe5f4a01907cda0171d16e7989",
+      "native_overlay_sha256": "6cbafc89117dde89d97aeca68607c27b7952ffbe5f4a01907cda0171d16e7989"
+    },
+    {
+      "path": "fixtures/reviews/evidence/reference_roles.json",
+      "portable_sha256": "213c03ed0ab513a33c013364afad0d91d9d131ede4bf0059d5561f5520e5ca7a",
+      "native_overlay_sha256": "213c03ed0ab513a33c013364afad0d91d9d131ede4bf0059d5561f5520e5ca7a"
+    },
+    {
+      "path": "fixtures/reviews/evidence/copy_separation.json",
+      "portable_sha256": "fa8d157dd2c76cd0d1d7229e6b0d2c2e29039ab54e3e3e0868625f254a8f5e60",
+      "native_overlay_sha256": "fa8d157dd2c76cd0d1d7229e6b0d2c2e29039ab54e3e3e0868625f254a8f5e60"
+    },
+    {
+      "path": "fixtures/reviews/evidence/image_geometry.json",
+      "portable_sha256": "9b8604652240fb4e9c76eca8f8b4e03a91e71ea487b8b6cd17f0e5b8a5d47634",
+      "native_overlay_sha256": "9b8604652240fb4e9c76eca8f8b4e03a91e71ea487b8b6cd17f0e5b8a5d47634"
+    },
+    {
+      "path": "fixtures/reviews/semantic_review.json",
+      "portable_sha256": "839a618531f60ebf8d6b0c1f6059fcab28e4a5a782bcbc4a4b07aed86a431fc7",
+      "native_overlay_sha256": "8dffbf29ff304c329a96c6a40c7c9cc9b5ad59bb862df6d74f99d6353b9a0c18"
+    },
+    {
+      "path": "registry/asset_hash_index.B015.json",
+      "portable_sha256": "1901bf3cd5ff7f2d97fc8ce13c7729b3769cba05074859bb06c26c84ef0e5898",
+      "native_overlay_sha256": "1901bf3cd5ff7f2d97fc8ce13c7729b3769cba05074859bb06c26c84ef0e5898"
+    },
+    {
+      "path": "registry/test_registry.v1.json",
+      "portable_sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d",
+      "native_overlay_sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d"
+    },
+    {
+      "path": "registry/test_registry.v2.json",
+      "portable_sha256": "f76a8070177202df25d1405f45206bc63a220023dd5a0f6a0f238caceefdda53",
+      "native_overlay_sha256": "f76a8070177202df25d1405f45206bc63a220023dd5a0f6a0f238caceefdda53"
+    },
+    {
+      "path": "sources/test_source_refs.B015.json",
+      "portable_sha256": "5453a8fe787c70b1846a7396e0f22cbfb7b2d8110f41e9401705f3df35ca414c",
+      "native_overlay_sha256": "5453a8fe787c70b1846a7396e0f22cbfb7b2d8110f41e9401705f3df35ca414c"
+    },
+    {
+      "path": "fixtures/binding.json",
+      "portable_sha256": "3d048c3d6255ecc5970407acaf4f89aa96199fc9ce2700d57c7f117a192fedae",
+      "native_overlay_sha256": "7c5234eb4b846cd3a4b6379565979d5b175382360aa8d33a2d753a7c90f82a4d"
+    },
+    {
+      "path": "fixtures/manifest.json",
+      "portable_sha256": "8bb0f6c883042aa95c77de4c3adb8c42bc8a0072fbfb74af17a5fda3a2226c0b",
+      "native_overlay_sha256": "2606463b09bf4abaf61f6172ff7c50eff98cbb0fe189df8e22311c864b061513"
+    },
+    {
+      "path": "fixtures/input.json",
+      "portable_sha256": "e370575afab607e15052b89f63b9067e3ec1877ab3126dc724d3da7f58e4d3be",
+      "native_overlay_sha256": "09168ce07fbe9d6bd9490d985343f445c5d00dcb767c4dbf21a565451072f716"
+    }
+  ]
+}

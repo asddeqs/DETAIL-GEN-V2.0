@@ -1,0 +1,44 @@
+[
+  {
+    "suite": "test_detail_adapter",
+    "total": 47,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  {
+    "suite": "test_detail_functions",
+    "total": 44,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  {
+    "suite": "test_detail_api",
+    "total": 59,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  {
+    "suite": "test_detail_read_model",
+    "total": 21,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  {
+    "suite": "test_m02_test_gate",
+    "total": 8,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  {
+    "suite": "test_m02_recovery",
+    "total": 4,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  }
+]

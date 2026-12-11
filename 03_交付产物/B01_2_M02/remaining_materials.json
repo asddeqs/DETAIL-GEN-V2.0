@@ -1,0 +1,22 @@
+{
+  "source": "D:\\Users\\Administrator",
+  "purpose": "Previously unrecorded reparse targets, non-ZIP containers and renamed fixture backups only",
+  "reparse_count": 35,
+  "reparse_target_root": "C:/Users/Administrator (old profile compatibility targets)",
+  "non_zip_count": 200,
+  "non_zip_extensions": {
+    ".gz": 192,
+    ".tar": 7,
+    ".7z": 1
+  },
+  "project_named_non_zip_archives": 0,
+  "renamed_backup_candidates": 1,
+  "backup_matches_locked_sha": 0,
+  "backup_classification": "Unrelated Edge webapp manifest; SHA not among seven locked values",
+  "listing_errors": 0,
+  "raw_local_record": "local/remaining-metadata.json",
+  "tar_or_7z_containers": 8,
+  "non_zip_classification": "192 application runtime gzip resources; 7 AliWorkbench application TAR packages; 1 WPS photo application 7z. Directory/filename classification only; not project backup qualification.",
+  "unknown_reparse_target_count": 8,
+  "old_profile_target_root_exists": false
+}

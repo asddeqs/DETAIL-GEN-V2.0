@@ -1,0 +1,42 @@
+{
+  "stages": [
+    {
+      "stage": "STRUCTURE",
+      "actual_execution": "Profile/TaskPlan/Reader/Adapter and native relationship checks",
+      "PRD_field_consumption": "NOT_OBSERVED_IN_CURRENT_PINNED_INPUTS",
+      "formal_requirement": "M02_SCOPE_NOT_YET_FROZEN",
+      "evidence": [
+        "three_slot_checks.json",
+        "receipt_integration.json"
+      ]
+    },
+    {
+      "stage": "PRE",
+      "actual_execution": "NOT_EXECUTED",
+      "static_path": "compile_task:91 approval_instructions -> guard.prepare:699(stage=pre)",
+      "PRD_field_consumption": "No direct PRD call in M02 prepare; shared approval dispatcher exists before stage branch",
+      "formal_requirement": "Cannot declare universal N/A. Candidate no-PRD case requires approved scope + empty approval_instructions + no PRD fields",
+      "evidence": [
+        "compile_task.py:91-98",
+        "m02_m04_prepare.py:699-744",
+        "approval_store.py:44-54,147-159"
+      ]
+    },
+    {
+      "stage": "POST",
+      "actual_execution": "NOT_EXECUTED",
+      "static_path": "compile_task(stage=post) -> prepare/check_commercial_photos",
+      "PRD_field_consumption": "No direct PRD in M02 composition; field approval reader is conditional shared dispatcher and M09-scoped",
+      "formal_requirement": "POST task-bound images/receipts/reviews missing; no general N/A or mandatory claim can be approved from code absence",
+      "evidence": [
+        "m02_m04_prepare.py:458-535,699-794",
+        "product_field_approval.py:126-169"
+      ]
+    }
+  ],
+  "M09_scope_transfer": false,
+  "Common_original_required_when": "Actual authorized PRD reader consumption; such M02 grant is not established",
+  "Reader_original_required_when": "PRD field source path invoked under its original approved scope",
+  "template_original_required_when": "Reader restores current PRD document against its configured template snapshot",
+  "universal_M02_PRD_applicability": "UNRESOLVED_AUTHORITY_REQUIRED"
+}
