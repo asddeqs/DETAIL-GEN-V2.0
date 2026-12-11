@@ -1,0 +1,216 @@
+{
+  "scope": "Static integrity checks plus pure helper and exception fixtures; no renderer, browser, pipeline, PNG, state API, full suite, or new runtime Grant.",
+  "commit": "efc03c27ab51479892e907c392547277eb76f949",
+  "base_commit": "724e013979b31cd21c10562ca12a2851a52acce6",
+  "head_matches": true,
+  "worktree_status_short": "",
+  "sources": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py",
+      "base_sha256": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+      "commit_sha256": "d3af9a02b2d2279dd6c78c929a763c4b7656f564b5f82b99a1719f0909986740",
+      "worktree_sha256": "d3af9a02b2d2279dd6c78c929a763c4b7656f564b5f82b99a1719f0909986740",
+      "declared_matches": true
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_c03.py",
+      "base_sha256": "44c5e61b210036829c5165ad38673dbe1f4d95b05e322be4bb40d4edcbeaa0c5",
+      "commit_sha256": "068d08d6150945974d5a2eb17a308b09da07bd6181276e8651afa7efb2d8fb7f",
+      "worktree_sha256": "068d08d6150945974d5a2eb17a308b09da07bd6181276e8651afa7efb2d8fb7f",
+      "declared_matches": true
+    }
+  ],
+  "changed_paths": [
+    "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py",
+    "02_代码骨架/tests/adapter/test_main_c03.py",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/C03_R03_EVIDENCE_ORIGINAL_BYTES.zip",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/C03_R03_EVIDENCE_ORIGINAL_BYTES.zip.sha256",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/DIAGNOSTIC_SAMPLES_TEST_ONLY.json",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/MAIN_C03_R03_开发记录及独立复审申请.md",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/NORMAL_TEST_EXECUTION.log",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/NORMAL_TEST_REPORT.json",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/OPTIMIZED_TEST_EXECUTION.log",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/OPTIMIZED_TEST_REPORT.json",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/OWNER_SCOPE_AND_REVIEW_REQUEST.json",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/SHA256SUMS.txt",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/SOURCE_CHANGESET.json",
+    "03_交付产物/MAIN_C03_R03_DIAGNOSTICS/TWO_FILE_DIFF.patch"
+  ],
+  "unchanged_existing_top_level_functions_except_render": {
+    "_sha": true,
+    "_digest": true,
+    "_require": true,
+    "_immutable": true,
+    "_box": true,
+    "_overlap": true,
+    "_geometry": true,
+    "_svg_structure": true,
+    "_verify_dom": true,
+    "_inputs": true,
+    "_take_samples": true,
+    "_frame": true,
+    "_cleanup": true,
+    "_load_resources": true,
+    "render_composition": true
+  },
+  "install_without_diagnostics_equals_base": true,
+  "profile_equals_base": true,
+  "r03_payload_manifest": [
+    {
+      "file": "DIAGNOSTIC_SAMPLES_TEST_ONLY.json",
+      "matches": true
+    },
+    {
+      "file": "MAIN_C03_R03_开发记录及独立复审申请.md",
+      "matches": true
+    },
+    {
+      "file": "NORMAL_TEST_EXECUTION.log",
+      "matches": true
+    },
+    {
+      "file": "NORMAL_TEST_REPORT.json",
+      "matches": true
+    },
+    {
+      "file": "OPTIMIZED_TEST_EXECUTION.log",
+      "matches": true
+    },
+    {
+      "file": "OPTIMIZED_TEST_REPORT.json",
+      "matches": true
+    },
+    {
+      "file": "OWNER_SCOPE_AND_REVIEW_REQUEST.json",
+      "matches": true
+    },
+    {
+      "file": "SOURCE_CHANGESET.json",
+      "matches": true
+    },
+    {
+      "file": "TWO_FILE_DIFF.patch",
+      "matches": true
+    }
+  ],
+  "archive_entries": [
+    {
+      "entry": "DIAGNOSTIC_SAMPLES_TEST_ONLY.json",
+      "matches_public_original": true
+    },
+    {
+      "entry": "MAIN_C03_R03_开发记录及独立复审申请.md",
+      "matches_public_original": true
+    },
+    {
+      "entry": "NORMAL_TEST_EXECUTION.log",
+      "matches_public_original": true
+    },
+    {
+      "entry": "NORMAL_TEST_REPORT.json",
+      "matches_public_original": true
+    },
+    {
+      "entry": "OPTIMIZED_TEST_EXECUTION.log",
+      "matches_public_original": true
+    },
+    {
+      "entry": "OPTIMIZED_TEST_REPORT.json",
+      "matches_public_original": true
+    },
+    {
+      "entry": "OWNER_SCOPE_AND_REVIEW_REQUEST.json",
+      "matches_public_original": true
+    },
+    {
+      "entry": "SHA256SUMS.txt",
+      "matches_public_original": true
+    },
+    {
+      "entry": "SOURCE_CHANGESET.json",
+      "matches_public_original": true
+    },
+    {
+      "entry": "TWO_FILE_DIFF.patch",
+      "matches_public_original": true
+    }
+  ],
+  "archive_sha256": "5603e256b359cb5248035beebfc086da5310be918fff13d1b5e2eb2b71f6b724",
+  "archive_sidecar_matches": true,
+  "r03_reports": [
+    {
+      "mode": "NORMAL",
+      "optimized_matches": true,
+      "tests_run": 48,
+      "new_tests": 23,
+      "affected_regressions": 25,
+      "success": true,
+      "unique_ids": 48,
+      "log_ok_lines": 48,
+      "log_has_48_and_OK": true,
+      "pins_match_commit": true,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "public_report_equals_local_release": true,
+      "public_log_equals_local_release": true,
+      "interpreter_sha_matches": true
+    },
+    {
+      "mode": "OPTIMIZED",
+      "optimized_matches": true,
+      "tests_run": 48,
+      "new_tests": 23,
+      "affected_regressions": 25,
+      "success": true,
+      "unique_ids": 48,
+      "log_ok_lines": 48,
+      "log_has_48_and_OK": true,
+      "pins_match_commit": true,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "public_report_equals_local_release": true,
+      "public_log_equals_local_release": true,
+      "interpreter_sha_matches": true
+    }
+  ],
+  "r03_runner_sha256": "d6b20a6b35861ff91e93a2b7f14cb91bb9f9ef5e63bfbf671fd461ec85b50a48",
+  "r03_runner_matches_packaging_receipt": true,
+  "r03_commands_have_expected_flags": true,
+  "supplemental_reproduction": {
+    "python_timeout_summary": [
+      {
+        "type": "TimeoutError",
+        "message_utf8_bytes": 17,
+        "message_sha256": "05b81ccbc68ca7b4b631eebdad2d583946e7585ee5ec241aa65bbe2730c29aa9",
+        "known_error": "UNCLASSIFIED",
+        "cancelled": false,
+        "timeout": true
+      }
+    ],
+    "playwright_timeout_summary": [
+      {
+        "type": "TimeoutError",
+        "message_utf8_bytes": 43,
+        "message_sha256": "a4caadffbe3a930e046ae53ef8ee408e744f6e23a9fc54d174babf1aada7ce02",
+        "known_error": "UNCLASSIFIED",
+        "cancelled": false,
+        "timeout": false
+      }
+    ],
+    "playwright_timeout_is_builtin_timeout": false,
+    "partial_install_final_summary": {
+      "event": "diagnostics.end",
+      "elapsed_ms": 0.17349999689031392,
+      "sequence": 8,
+      "last_install_step": "import.begin",
+      "last_ready_state": "complete",
+      "dropped_events": 0,
+      "sink_errors": 0,
+      "timing_scope": "HOST_EVALUATE_AGGREGATE_AND_JS_MARKERS_NOT_TRANSPORT_CONTEXT_SPLIT"
+    },
+    "last_completed_marker_still_in_event_history": true,
+    "last_step_means_last_observed_not_last_completed": true
+  }
+}

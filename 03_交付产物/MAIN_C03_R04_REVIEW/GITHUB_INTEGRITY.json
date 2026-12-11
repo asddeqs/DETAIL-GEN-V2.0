@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-11T19:45:16.715671+08:00",
+  "fixed_review_subject": "efc03c27ab51479892e907c392547277eb76f949",
+  "local_commit": "efc03c27ab51479892e907c392547277eb76f949",
+  "remote_output": "efc03c27ab51479892e907c392547277eb76f949\trefs/heads/codex/main-c03-r03-diagnostics\n",
+  "remote_command": "git -c http.sslBackend=openssl ls-remote origin refs/heads/codex/main-c03-r03-diagnostics",
+  "local_remote_match": true,
+  "worktree_clean": true,
+  "implementation_files_verified": 2,
+  "evidence_files_verified": 12,
+  "original_archive_bytes_verified": true,
+  "raw_logs_match_public_reports": true,
+  "test_set_same_normal_and_optimized": true,
+  "recorded_test_counts": {
+    "normal": 48,
+    "optimized": 48,
+    "new": 23,
+    "affected": 25
+  },
+  "source_pins": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py",
+      "before_sha256": "2fd4a97d3d1a0859a190dd302e30bf62ea858b6f47c71462a65285aa504fb941",
+      "after_sha256": "d3af9a02b2d2279dd6c78c929a763c4b7656f564b5f82b99a1719f0909986740"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_c03.py",
+      "before_sha256": "44c5e61b210036829c5165ad38673dbe1f4d95b05e322be4bb40d4edcbeaa0c5",
+      "after_sha256": "068d08d6150945974d5a2eb17a308b09da07bd6181276e8651afa7efb2d8fb7f"
+    }
+  ],
+  "tests_rerun_by_coordinator": false,
+  "source_modified": false,
+  "browser_started": false,
+  "pipeline_called": false,
+  "png_created": false,
+  "new_task_or_run_created": false,
+  "runtime_grant_created": false,
+  "not_an_independent_code_review_verdict": true,
+  "evidence_source": "Coordinator read-only Git receipt, independently read by reviewer; not developer code verdict.",
+  "original_receipt_sha256": "4c021485dbe1a10a8b6a49462d5e58d20011514ed913f9cc802900152d16c6e5"
+}

@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-11T19:50:23.851140+08:00",
+  "batch": "MAIN-C03-R04",
+  "fixed_review_subject": "efc03c27ab51479892e907c392547277eb76f949",
+  "independent_reviewer": "Fresh review agent c03_r04_independent_review; did not participate in R03 development",
+  "coordinator_role": "R03 developer only performed integrity coordination and byte-preserving archive; did not substitute review verdict",
+  "independent_public_manifest_sha256": "453a7ed9df4031bd883cfc603fbe0ccfb87085db7e283cf96018d31af7f5a9fc",
+  "independent_public_files": {
+    "GITHUB_INTEGRITY.json": "6e3bbb56e14ed87bd42a0bd5c4e31347dc40998d441987c1acfaeb6b1656fe7b",
+    "INDEPENDENT_CHECKS.json": "f7494304fcbe00798db9324a466d8c9307e26451f55f6c8cd76a2671a5571306",
+    "INDEPENDENT_REVIEW.md": "51d0dddf7f6ffd296fea68eeaf506330319ca4d08620ac78e62274376a8866d5",
+    "REVIEW_DECISION.json": "902b8758e0718c59c8a587eb3b53aca0d6a27e6044d37379a6878c6ca419910c",
+    "SHA256SUMS.txt": "453a7ed9df4031bd883cfc603fbe0ccfb87085db7e283cf96018d31af7f5a9fc"
+  },
+  "decision": "REVIEW_BLOCKED",
+  "blocking_finding": "R04-DIAG-01/P2",
+  "implementation_files_modified_during_review": 0,
+  "complete_test_suites_rerun": 0,
+  "browser_launches": 0,
+  "renderer_calls": 0,
+  "pipeline_calls": 0,
+  "png_created": 0,
+  "new_task_or_run_created": false,
+  "runtime_grant_created": false,
+  "existing_runtime_log_state_pins_unchanged": 19,
+  "source_branch_unchanged": true,
+  "EDGE_COMPATIBILITY": "UNDETERMINED",
+  "P01_FINAL": "BLOCKED",
+  "status": "STOPPED_AWAITING_OWNER_DECISION_NO_RUNTIME_AUTHORIZATION_REQUEST"
+}
