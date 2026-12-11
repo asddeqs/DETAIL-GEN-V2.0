@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-11T16:22:08.364539+08:00",
+  "batch": "MCS-P01-R08-G1",
+  "design": "READY_FOR_OWNER_REVIEW",
+  "implementation": "NOT_AUTHORIZED_NOT_STARTED",
+  "proposed_engine_id": "MAIN-GEN-EDGE61-C02",
+  "proposed_contract_id": "MAIN-EDGE61-CONTRACT-C02",
+  "profile_id_retained": "G2-06-A-EDGE61-C01",
+  "profile_sha256": "9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2",
+  "profile_fields": 36,
+  "EDGE_DOWNGRADE": "CANCELLED",
+  "EDGE_TARGET_VERSION": "158.0.4370.61",
+  "EDGE_COMPATIBILITY": "UNDETERMINED",
+  "P01_FINAL": "BLOCKED",
+  "old_run": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+  "old_run_historical_state": "UNKNOWN_EXECUTION",
+  "old_run_action": "NONE",
+  "Normal": "NOT_RUN_DESIGN_ONLY",
+  "Python_O": "NOT_RUN_DESIGN_ONLY",
+  "browser_started": false,
+  "png_generated": false
+}
