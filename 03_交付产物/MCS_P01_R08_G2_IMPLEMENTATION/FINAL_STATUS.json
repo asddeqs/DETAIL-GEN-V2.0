@@ -1,0 +1,45 @@
+{
+  "recorded_at": "2026-12-11T17:09:30.124724+08:00",
+  "engine_id": "MAIN-GEN-EDGE61-C02",
+  "version": "0.2.0-candidate",
+  "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+  "COMPONENT_PASS": "PASS",
+  "HARMLESS_JOB_INTEGRATION_PASS": "PASS",
+  "PERFORMANCE_SAMPLES_PASS": "PASS",
+  "INDEPENDENT_REVIEW": "AWAITING_REVIEW",
+  "REAL_ENGINE_INTEGRATION": "NOT_AUTHORIZED_NOT_RUN",
+  "EDGE_COMPATIBILITY": "UNDETERMINED",
+  "P01_FINAL": "BLOCKED",
+  "EDGE_DOWNGRADE": "CANCELLED",
+  "OLD_RUN": "UNKNOWN_EXECUTION_UNCHANGED",
+  "tests": {
+    "accepted_normal_all": {
+      "count": 55,
+      "success": true,
+      "optimize": 0,
+      "seconds": 93.9678883000015
+    },
+    "accepted_optimized_all": {
+      "count": 55,
+      "success": true,
+      "optimize": 1,
+      "seconds": 97.2543676000023
+    },
+    "final_normal_regression": {
+      "count": 56,
+      "success": true,
+      "optimize": 0,
+      "seconds": 9.587921099999221
+    },
+    "final_optimized_regression": {
+      "count": 56,
+      "success": true,
+      "optimize": 1,
+      "seconds": 9.976714000000356
+    }
+  },
+  "test_collection_normal_equals_optimized": true,
+  "real_browser_started": false,
+  "real_create_png_pipeline_called": false,
+  "png_generated": false
+}

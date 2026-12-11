@@ -1,0 +1,4861 @@
+{
+  "scope": "ACTUAL_HARMLESS_TEST_JOB_AUDITS_NOT_MAIN_ENGINE_EVIDENCE",
+  "examples": [
+    {
+      "job_id": "3305aaa3-f235-4ccf-81a4-0729f7606d10",
+      "worker_pid": 2276,
+      "worker_create_time": 134414531197988443,
+      "descendant_processes": [
+        {
+          "pid": 7396,
+          "create_time": 134414531198073416
+        },
+        {
+          "pid": 9624,
+          "create_time": 134414531180168562
+        },
+        {
+          "pid": 16656,
+          "create_time": 134414531180504003
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T08:58:40.469663+00:00",
+      "cleanup_finished_at": "2026-12-11T08:58:40.500766+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": false,
+      "job_created": true,
+      "job_assigned": true,
+      "worker_resumed": true,
+      "worker_exit_verified": true,
+      "api_errors": [],
+      "cleanup_calls": [
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "TerminateJobObject",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "DeleteProcThreadAttributeList",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        }
+      ],
+      "observer": {
+        "policy_id": "MAIN-JOB-OBSERVER-R01",
+        "state": "STOPPED",
+        "snapshots": [
+          {
+            "phase": "launch",
+            "started_monotonic": 24892.8400648,
+            "native_seconds": 0.0006851000034657773,
+            "ipc_seconds": 0.0842982000009738,
+            "cim_seconds": 0.059529900000000004,
+            "validation_seconds": 2.800000220304355e-05,
+            "broker_roundtrip_seconds": 0.1438281000009738,
+            "ok": true,
+            "sequence": 1,
+            "member_count": 4,
+            "finished_monotonic": 24892.984674,
+            "processes": [
+              {
+                "pid": 9624,
+                "created": 134414531180168562,
+                "image_path_redacted": {
+                  "sha256": "53dadc40bb276161fbb4864750877d9641ebe8a5dee5ce338d2554171eebc6d1",
+                  "encoded_byte_count": 57,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "powershell.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "2bac41c97be18864c9fe5b64c882f2619efe5334a346ce09cd7d0ea64f8aa656",
+                  "encoded_byte_count": 5973,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531180168560,
+                "in_job": true,
+                "alive": true,
+                "role": "BROKER"
+              },
+              {
+                "pid": 16656,
+                "created": 134414531180504003,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 9624,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531180504000,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              },
+              {
+                "pid": 2276,
+                "created": 134414531197988443,
+                "image_path_redacted": {
+                  "sha256": "5fe2327a2ddb29d06eecbe86a3e84bec9cc71262d8a4bb37170393f25fd8e75e",
+                  "encoded_byte_count": 116,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "python.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "432acc2535f1fc84af1eca6ccaee5631c7d5b96733395de6e51ea41ae76e33c7",
+                  "encoded_byte_count": 1166,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531197988440,
+                "in_job": true,
+                "alive": true,
+                "role": "WORKER"
+              },
+              {
+                "pid": 7396,
+                "created": 134414531198073416,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 2276,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531198073410,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              }
+            ],
+            "total_seconds": 0.1446222000013222,
+            "rpc_parent_seconds": 0.14712599999984377
+          },
+          {
+            "phase": "cleanup",
+            "started_monotonic": 24892.9898091,
+            "native_seconds": 0.000587699996685842,
+            "ipc_seconds": 0.0021136999985585866,
+            "cim_seconds": 0.048286100000000005,
+            "validation_seconds": 2.8399997972883284e-05,
+            "broker_roundtrip_seconds": 0.05039979999855859,
+            "ok": true,
+            "sequence": 2,
+            "member_count": 4,
+            "finished_monotonic": 24893.0409373,
+            "processes": [
+              {
+                "pid": 9624,
+                "created": 134414531180168562,
+                "image_path_redacted": {
+                  "sha256": "53dadc40bb276161fbb4864750877d9641ebe8a5dee5ce338d2554171eebc6d1",
+                  "encoded_byte_count": 57,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "powershell.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "2bac41c97be18864c9fe5b64c882f2619efe5334a346ce09cd7d0ea64f8aa656",
+                  "encoded_byte_count": 5973,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531180168560,
+                "in_job": true,
+                "alive": true,
+                "role": "BROKER"
+              },
+              {
+                "pid": 16656,
+                "created": 134414531180504003,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 9624,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531180504000,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              },
+              {
+                "pid": 2276,
+                "created": 134414531197988443,
+                "image_path_redacted": {
+                  "sha256": "5fe2327a2ddb29d06eecbe86a3e84bec9cc71262d8a4bb37170393f25fd8e75e",
+                  "encoded_byte_count": 116,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "python.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "432acc2535f1fc84af1eca6ccaee5631c7d5b96733395de6e51ea41ae76e33c7",
+                  "encoded_byte_count": 1166,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531197988440,
+                "in_job": true,
+                "alive": true,
+                "role": "WORKER"
+              },
+              {
+                "pid": 7396,
+                "created": 134414531198073416,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 2276,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531198073410,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              }
+            ],
+            "total_seconds": 0.051139399998646695,
+            "rpc_parent_seconds": 0.05356339999707416
+          }
+        ],
+        "role_ledger": [
+          {
+            "role": "BROKER",
+            "pid": 9624,
+            "created": 134414531180168562
+          },
+          {
+            "role": "WORKER",
+            "pid": 2276,
+            "created": 134414531197988443
+          }
+        ],
+        "cleanup_errors": [],
+        "timing": {
+          "directory_and_hash_seconds": 0.0013822999972035177,
+          "spawn_seconds": 0.021569299999100622,
+          "ready_ipc_wait_seconds": 1.7606427000027907,
+          "ready_seconds": 1.7848231999996642,
+          "bootstrap_ms": 753.8171,
+          "warmup_cim_ms": 219.6884,
+          "ready_validation_seconds": 1.3799999578623101e-05,
+          "ready_attempt_seconds": 1.7849022999980662,
+          "bootstrap_attempts": 1,
+          "cleanup_seconds": 0.030431099999987055
+        },
+        "peer_closed": true,
+        "returncode": 0
+      },
+      "cleanup_budget_seconds": 5,
+      "cleanup_verify_reserve_seconds": 0.5,
+      "observed_job_members": [
+        {
+          "pid": 2276,
+          "create_time": 134414531197988443
+        },
+        {
+          "pid": 7396,
+          "create_time": 134414531198073416
+        },
+        {
+          "pid": 9624,
+          "create_time": 134414531180168562
+        },
+        {
+          "pid": 16656,
+          "create_time": 134414531180504003
+        }
+      ],
+      "stdout_base64_redacted": {
+        "sha256": "a2f1a1d96ee21bb505a199445fd9158152f085039469d8edcd30d4c689252af3",
+        "encoded_byte_count": 1660,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "stderr_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "primary_error": null
+    },
+    {
+      "job_id": "8d95f9f5-11d4-4306-bb22-f6b01db3fad3",
+      "worker_pid": null,
+      "worker_create_time": null,
+      "descendant_processes": [],
+      "job_members": [],
+      "exit_status": {
+        "state": "OBSERVER_PIPE_BROKEN",
+        "worker_returncode": null
+      },
+      "cleanup_started_at": "2026-12-11T08:59:34.891325+00:00",
+      "cleanup_finished_at": "2026-12-11T08:59:34.891492+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "observer_cleanup",
+          "error": "BROKER_EXIT_FAILED"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "job_created": true,
+      "job_assigned": false,
+      "worker_resumed": false,
+      "worker_exit_verified": false,
+      "api_errors": [],
+      "cleanup_calls": [
+        {
+          "operation": "TerminateJobObject",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        }
+      ],
+      "observer": {
+        "policy_id": "MAIN-JOB-OBSERVER-R01",
+        "state": "STOP_FAILED",
+        "snapshots": [],
+        "role_ledger": [
+          {
+            "role": "BROKER",
+            "pid": 8188,
+            "created": 134414531748644264
+          }
+        ],
+        "cleanup_errors": [
+          "BROKER_EXIT_FAILED"
+        ],
+        "timing": {
+          "directory_and_hash_seconds": 0.0013792999998258892,
+          "spawn_seconds": 0.007713699997111689,
+          "ready_attempt_seconds": 0.03131369999755407,
+          "bootstrap_attempts": 1,
+          "cleanup_seconds": 7.729999924777076e-05
+        },
+        "bootstrap_error": "OBSERVER_PIPE_BROKEN: [WinError 109] 管道已结束。",
+        "returncode": 77
+      },
+      "cleanup_budget_seconds": 5,
+      "cleanup_verify_reserve_seconds": 0.5,
+      "observed_job_members": [],
+      "stdout_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "stderr_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "primary_error": {
+        "type": "Edge61Error",
+        "code": "OBSERVER_PIPE_BROKEN",
+        "message": "OBSERVER_PIPE_BROKEN: [WinError 109] 管道已结束。",
+        "traceback": "Traceback (most recent call last):\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 428, in _run_supervised\n    result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,\n        output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit,observation=observation)\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 208, in _run_worker_impl\n    observer.start()\n    ~~~~~~~~~~~~~~^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 299, in start\n    try:self._start()\n        ~~~~~~~~~~~^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 325, in _start\n    clock=time.monotonic();response=self.broker.read(deadline,line=True)\n                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 136, in read\n    self.buffer.extend(self._read_some(deadline))\n                       ~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 114, in _read_some\n    raise Edge61Error('OBSERVER_PIPE_BROKEN',str(C.WinError(C.get_last_error())))\necommerce_visual.production.candidates.main_edge61_contract.Edge61Error: OBSERVER_PIPE_BROKEN: [WinError 109] 管道已结束。\n"
+      }
+    },
+    {
+      "job_id": "8eea7ecb-dce5-4dd4-8c6d-04e23ce71aa9",
+      "worker_pid": 5932,
+      "worker_create_time": 134414531764322385,
+      "descendant_processes": [
+        {
+          "pid": 3068,
+          "create_time": 134414531749086927
+        },
+        {
+          "pid": 5796,
+          "create_time": 134414531764399149
+        },
+        {
+          "pid": 17936,
+          "create_time": 134414531749152276
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T08:59:37.004893+00:00",
+      "cleanup_finished_at": "2026-12-11T08:59:37.034285+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "CloseHandle",
+          "error": "[WinError 0] 没有更多文件。"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "job_created": true,
+      "job_assigned": true,
+      "worker_resumed": true,
+      "worker_exit_verified": true,
+      "api_errors": [],
+      "cleanup_calls": [
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "TerminateJobObject",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "DeleteProcThreadAttributeList",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": false,
+          "error": "[WinError 0] 没有更多文件。"
+        }
+      ],
+      "observer": {
+        "policy_id": "MAIN-JOB-OBSERVER-R01",
+        "state": "STOPPED",
+        "snapshots": [
+          {
+            "phase": "launch",
+            "started_monotonic": 24949.4422001,
+            "native_seconds": 0.001232700000400655,
+            "ipc_seconds": 0.023738500000886432,
+            "cim_seconds": 0.0554358,
+            "validation_seconds": 2.7999998565064743e-05,
+            "broker_roundtrip_seconds": 0.07917430000088643,
+            "ok": true,
+            "sequence": 1,
+            "member_count": 4,
+            "finished_monotonic": 24949.5226987,
+            "processes": [
+              {
+                "pid": 3068,
+                "created": 134414531749086927,
+                "image_path_redacted": {
+                  "sha256": "53dadc40bb276161fbb4864750877d9641ebe8a5dee5ce338d2554171eebc6d1",
+                  "encoded_byte_count": 57,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "powershell.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "2bac41c97be18864c9fe5b64c882f2619efe5334a346ce09cd7d0ea64f8aa656",
+                  "encoded_byte_count": 5973,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531749086920,
+                "in_job": true,
+                "alive": true,
+                "role": "BROKER"
+              },
+              {
+                "pid": 17936,
+                "created": 134414531749152276,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 3068,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531749152270,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              },
+              {
+                "pid": 5932,
+                "created": 134414531764322385,
+                "image_path_redacted": {
+                  "sha256": "5fe2327a2ddb29d06eecbe86a3e84bec9cc71262d8a4bb37170393f25fd8e75e",
+                  "encoded_byte_count": 116,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "python.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "432acc2535f1fc84af1eca6ccaee5631c7d5b96733395de6e51ea41ae76e33c7",
+                  "encoded_byte_count": 1166,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531764322380,
+                "in_job": true,
+                "alive": true,
+                "role": "WORKER"
+              },
+              {
+                "pid": 5796,
+                "created": 134414531764399149,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 5932,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531764399140,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              }
+            ],
+            "total_seconds": 0.08051110000087647,
+            "rpc_parent_seconds": 0.08250960000077612
+          },
+          {
+            "phase": "cleanup",
+            "started_monotonic": 24949.5271499,
+            "native_seconds": 0.0007557999997516163,
+            "ipc_seconds": 0.0031967999999066785,
+            "cim_seconds": 0.0450255,
+            "validation_seconds": 4.410000110510737e-05,
+            "broker_roundtrip_seconds": 0.04822229999990668,
+            "ok": true,
+            "sequence": 2,
+            "member_count": 4,
+            "finished_monotonic": 24949.5762617,
+            "processes": [
+              {
+                "pid": 3068,
+                "created": 134414531749086927,
+                "image_path_redacted": {
+                  "sha256": "53dadc40bb276161fbb4864750877d9641ebe8a5dee5ce338d2554171eebc6d1",
+                  "encoded_byte_count": 57,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "powershell.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "2bac41c97be18864c9fe5b64c882f2619efe5334a346ce09cd7d0ea64f8aa656",
+                  "encoded_byte_count": 5973,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531749086920,
+                "in_job": true,
+                "alive": true,
+                "role": "BROKER"
+              },
+              {
+                "pid": 17936,
+                "created": 134414531749152276,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 3068,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531749152270,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              },
+              {
+                "pid": 5932,
+                "created": 134414531764322385,
+                "image_path_redacted": {
+                  "sha256": "5fe2327a2ddb29d06eecbe86a3e84bec9cc71262d8a4bb37170393f25fd8e75e",
+                  "encoded_byte_count": 116,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "python.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "432acc2535f1fc84af1eca6ccaee5631c7d5b96733395de6e51ea41ae76e33c7",
+                  "encoded_byte_count": 1166,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531764322380,
+                "in_job": true,
+                "alive": true,
+                "role": "WORKER"
+              },
+              {
+                "pid": 5796,
+                "created": 134414531764399149,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 5932,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531764399140,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              }
+            ],
+            "total_seconds": 0.04912739999781479,
+            "rpc_parent_seconds": 0.051562799999373965
+          }
+        ],
+        "role_ledger": [
+          {
+            "role": "BROKER",
+            "pid": 3068,
+            "created": 134414531749086927
+          },
+          {
+            "role": "WORKER",
+            "pid": 5932,
+            "created": 134414531764322385
+          }
+        ],
+        "cleanup_errors": [],
+        "timing": {
+          "directory_and_hash_seconds": 0.0014234999980544671,
+          "spawn_seconds": 0.004531300000962801,
+          "ready_ipc_wait_seconds": 1.5190985000008368,
+          "ready_seconds": 1.5252640999970026,
+          "bootstrap_ms": 498.9395,
+          "warmup_cim_ms": 134.4194,
+          "ready_validation_seconds": 2.2500000341096893e-05,
+          "ready_attempt_seconds": 1.5252832000005583,
+          "bootstrap_attempts": 1,
+          "cleanup_seconds": 0.028515099998912774
+        },
+        "peer_closed": true,
+        "returncode": 0
+      },
+      "cleanup_budget_seconds": 5,
+      "cleanup_verify_reserve_seconds": 0.5,
+      "observed_job_members": [
+        {
+          "pid": 3068,
+          "create_time": 134414531749086927
+        },
+        {
+          "pid": 5796,
+          "create_time": 134414531764399149
+        },
+        {
+          "pid": 5932,
+          "create_time": 134414531764322385
+        },
+        {
+          "pid": 17936,
+          "create_time": 134414531749152276
+        }
+      ],
+      "stdout_base64_redacted": {
+        "sha256": "e32086952271688900619d5a11dbca21b813a9da3a09bbe887b82e54632a716e",
+        "encoded_byte_count": 1660,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "stderr_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "primary_error": null
+    },
+    {
+      "job_id": "92a70b3f-5241-432e-8559-e228d12b112f",
+      "worker_pid": null,
+      "worker_create_time": null,
+      "descendant_processes": [],
+      "job_members": [],
+      "exit_status": {
+        "state": "OBSERVER_NATIVE_FAILED",
+        "worker_returncode": null
+      },
+      "cleanup_started_at": "2026-12-11T08:59:39.762444+00:00",
+      "cleanup_finished_at": "2026-12-11T08:59:39.763830+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "observer_cleanup",
+          "error": "BROKER_EXIT_FAILED"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "job_created": true,
+      "job_assigned": false,
+      "worker_resumed": false,
+      "worker_exit_verified": false,
+      "api_errors": [],
+      "cleanup_calls": [
+        {
+          "operation": "TerminateJobObject",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        }
+      ],
+      "observer": {
+        "policy_id": "MAIN-JOB-OBSERVER-R01",
+        "state": "STOP_FAILED",
+        "snapshots": [],
+        "role_ledger": [
+          {
+            "role": "BROKER",
+            "pid": 10444,
+            "created": 134414531797604591
+          }
+        ],
+        "cleanup_errors": [
+          "BROKER_EXIT_FAILED"
+        ],
+        "timing": {
+          "directory_and_hash_seconds": 0.0015536999999312684,
+          "ready_attempt_seconds": 0.004863499998464249,
+          "bootstrap_attempts": 1,
+          "cleanup_seconds": 0.0012631000026885886
+        },
+        "bootstrap_error": "OBSERVER_NATIVE_FAILED: Assign broker before resume: [WinError 0] 操作成功完成。",
+        "returncode": 126
+      },
+      "cleanup_budget_seconds": 5,
+      "cleanup_verify_reserve_seconds": 0.5,
+      "observed_job_members": [],
+      "stdout_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "stderr_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "primary_error": {
+        "type": "Edge61Error",
+        "code": "OBSERVER_NATIVE_FAILED",
+        "message": "OBSERVER_NATIVE_FAILED: Assign broker before resume: [WinError 0] 操作成功完成。",
+        "traceback": "Traceback (most recent call last):\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 428, in _run_supervised\n    result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,\n        output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit,observation=observation)\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 208, in _run_worker_impl\n    observer.start()\n    ~~~~~~~~~~~~~~^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 299, in start\n    try:self._start()\n        ~~~~~~~~~~~^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 321, in _start\n    clock=time.monotonic();r,w,err=self._spawn(command,home)\n                                   ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 284, in _spawn\n    self._check(self.k.AssignProcessToJobObject(self.job,process),'Assign broker before resume');assigned=True\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 254, in _check\n    require(bool(ok),'OBSERVER_NATIVE_FAILED',reason+': '+str(C.WinError(C.get_last_error())))\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_contract.py\", line 45, in require\n    raise Edge61Error(code, reason)\necommerce_visual.production.candidates.main_edge61_contract.Edge61Error: OBSERVER_NATIVE_FAILED: Assign broker before resume: [WinError 0] 操作成功完成。\n"
+      }
+    },
+    {
+      "job_id": "8501b4b5-0b91-4231-81fc-74b313c76ed0",
+      "worker_pid": 5100,
+      "worker_create_time": 134414531836141607,
+      "descendant_processes": [
+        {
+          "pid": 11304,
+          "create_time": 134414531820286319
+        },
+        {
+          "pid": 12664,
+          "create_time": 134414531820248267
+        },
+        {
+          "pid": 20248,
+          "create_time": 134414531836228222
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "OBSERVER_BINDING_INVALID",
+        "worker_returncode": 127
+      },
+      "cleanup_started_at": "2026-12-11T08:59:44.331132+00:00",
+      "cleanup_finished_at": "2026-12-11T08:59:44.373473+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "job_created": true,
+      "job_assigned": true,
+      "worker_resumed": true,
+      "worker_exit_verified": true,
+      "api_errors": [],
+      "cleanup_calls": [
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "TerminateJobObject",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "DeleteProcThreadAttributeList",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        }
+      ],
+      "observer": {
+        "policy_id": "MAIN-JOB-OBSERVER-R01",
+        "state": "STOPPED",
+        "snapshots": [],
+        "role_ledger": [
+          {
+            "role": "BROKER",
+            "pid": 12664,
+            "created": 134414531820248267
+          },
+          {
+            "role": "WORKER",
+            "pid": 5100,
+            "created": 134414531836141607
+          }
+        ],
+        "cleanup_errors": [],
+        "timing": {
+          "directory_and_hash_seconds": 0.0012725999986287206,
+          "spawn_seconds": 0.0034372000009170733,
+          "ready_ipc_wait_seconds": 1.5851309999998193,
+          "ready_seconds": 1.5900345999980345,
+          "bootstrap_ms": 557.6716,
+          "warmup_cim_ms": 194.3504,
+          "ready_validation_seconds": 1.5800000255694613e-05,
+          "ready_attempt_seconds": 1.5901467000003322,
+          "bootstrap_attempts": 1,
+          "cleanup_seconds": 0.03584539999792469
+        },
+        "server_error": "OBSERVER_BINDING_INVALID: Request binding/sequence mismatch",
+        "returncode": 0
+      },
+      "cleanup_budget_seconds": 5,
+      "cleanup_verify_reserve_seconds": 0.5,
+      "observed_job_members": [
+        {
+          "pid": 5100,
+          "create_time": 134414531836141607
+        },
+        {
+          "pid": 11304,
+          "create_time": 134414531820286319
+        },
+        {
+          "pid": 12664,
+          "create_time": 134414531820248267
+        },
+        {
+          "pid": 20248,
+          "create_time": 134414531836228222
+        }
+      ],
+      "stdout_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "stderr_base64_redacted": {
+        "sha256": "40ec08313409d8c81502e71d0f33b11a73e37d51b20fc0e5944a488e70ca7790",
+        "encoded_byte_count": 1264,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "primary_error": {
+        "type": "Edge61Error",
+        "code": "OBSERVER_BINDING_INVALID",
+        "message": "OBSERVER_BINDING_INVALID: OBSERVER_BINDING_INVALID: Request binding/sequence mismatch",
+        "traceback": "Traceback (most recent call last):\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 428, in _run_supervised\n    result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,\n        output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit,observation=observation)\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 274, in _run_worker_impl\n    raise Edge61Error(observer.fatal_error['code'],observer.fatal_error['message'])\necommerce_visual.production.candidates.main_edge61_contract.Edge61Error: OBSERVER_BINDING_INVALID: OBSERVER_BINDING_INVALID: Request binding/sequence mismatch\n"
+      }
+    },
+    {
+      "job_id": "f74ec251-0b73-4dfc-b5ab-4dc14d1ad30e",
+      "worker_pid": null,
+      "worker_create_time": null,
+      "descendant_processes": [],
+      "job_members": [],
+      "exit_status": {
+        "state": "OBSERVER_DEADLINE",
+        "worker_returncode": null
+      },
+      "cleanup_started_at": "2026-12-11T08:59:53.734550+00:00",
+      "cleanup_finished_at": "2026-12-11T08:59:58.746543+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "observer_cleanup",
+          "error": "BROKER_EXIT_UNVERIFIED"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "job_created": true,
+      "job_assigned": false,
+      "worker_resumed": false,
+      "worker_exit_verified": false,
+      "api_errors": [],
+      "cleanup_calls": [
+        {
+          "operation": "TerminateJobObject",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        }
+      ],
+      "observer": {
+        "policy_id": "MAIN-JOB-OBSERVER-R01",
+        "state": "STOP_FAILED",
+        "snapshots": [],
+        "role_ledger": [
+          {
+            "role": "BROKER",
+            "pid": 18036,
+            "created": 134414531887385081
+          }
+        ],
+        "cleanup_errors": [
+          "BROKER_EXIT_UNVERIFIED"
+        ],
+        "timing": {
+          "directory_and_hash_seconds": 0.0027159000019310042,
+          "spawn_seconds": 0.0036460000010265503,
+          "ready_attempt_seconds": 5.000427599999966,
+          "bootstrap_attempts": 1,
+          "cleanup_seconds": 5.011765499999456
+        },
+        "bootstrap_error": "OBSERVER_DEADLINE: IPC deadline or cancellation"
+      },
+      "cleanup_budget_seconds": 5,
+      "cleanup_verify_reserve_seconds": 0.5,
+      "observed_job_members": [],
+      "stdout_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "stderr_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "primary_error": {
+        "type": "Edge61Error",
+        "code": "OBSERVER_DEADLINE",
+        "message": "OBSERVER_DEADLINE: IPC deadline or cancellation",
+        "traceback": "Traceback (most recent call last):\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 428, in _run_supervised\n    result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,\n        output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit,observation=observation)\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 208, in _run_worker_impl\n    observer.start()\n    ~~~~~~~~~~~~~~^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 299, in start\n    try:self._start()\n        ~~~~~~~~~~~^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 325, in _start\n    clock=time.monotonic();response=self.broker.read(deadline,line=True)\n                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 136, in read\n    self.buffer.extend(self._read_some(deadline))\n                       ~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 111, in _read_some\n    self._remaining(deadline)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_job_observer.py\", line 107, in _remaining\n    raise Edge61Error('OBSERVER_DEADLINE','IPC deadline or cancellation')\necommerce_visual.production.candidates.main_edge61_contract.Edge61Error: OBSERVER_DEADLINE: IPC deadline or cancellation\n"
+      }
+    },
+    {
+      "job_id": "5cd82fea-d816-4e78-bb17-ed0ad60d890e",
+      "worker_pid": 7612,
+      "worker_create_time": 134414532015410529,
+      "descendant_processes": [
+        {
+          "pid": 4012,
+          "create_time": 134414532015467113
+        },
+        {
+          "pid": 4492,
+          "create_time": 134414531987903021
+        },
+        {
+          "pid": 18044,
+          "create_time": 134414531988110934
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "OSError",
+        "worker_returncode": 127
+      },
+      "cleanup_started_at": "2026-12-11T09:00:02.376897+00:00",
+      "cleanup_finished_at": "2026-12-11T09:00:02.459038+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "persist_final_job_audit",
+          "error": "TEST_ONLY_SNAPSHOT_AUDIT_FAILURE"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "job_created": true,
+      "job_assigned": true,
+      "worker_resumed": true,
+      "worker_exit_verified": true,
+      "api_errors": [],
+      "cleanup_calls": [
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "TerminateJobObject",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "DeleteProcThreadAttributeList",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        }
+      ],
+      "observer": {
+        "policy_id": "MAIN-JOB-OBSERVER-R01",
+        "state": "STOPPED",
+        "snapshots": [
+          {
+            "phase": "launch",
+            "started_monotonic": 24974.7363637,
+            "native_seconds": 0.0011712999985320494,
+            "ipc_seconds": 0.1599892999975189,
+            "cim_seconds": 0.10114290000000001,
+            "validation_seconds": 4.640000042854808e-05,
+            "broker_roundtrip_seconds": 0.2611321999975189,
+            "ok": true,
+            "sequence": 1,
+            "member_count": 4,
+            "finished_monotonic": 24974.9987924,
+            "processes": [
+              {
+                "pid": 4492,
+                "created": 134414531987903021,
+                "image_path_redacted": {
+                  "sha256": "53dadc40bb276161fbb4864750877d9641ebe8a5dee5ce338d2554171eebc6d1",
+                  "encoded_byte_count": 57,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "powershell.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "2bac41c97be18864c9fe5b64c882f2619efe5334a346ce09cd7d0ea64f8aa656",
+                  "encoded_byte_count": 5973,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531987903020,
+                "in_job": true,
+                "alive": true,
+                "role": "BROKER"
+              },
+              {
+                "pid": 18044,
+                "created": 134414531988110934,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 4492,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414531988110930,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              },
+              {
+                "pid": 7612,
+                "created": 134414532015410529,
+                "image_path_redacted": {
+                  "sha256": "5fe2327a2ddb29d06eecbe86a3e84bec9cc71262d8a4bb37170393f25fd8e75e",
+                  "encoded_byte_count": 116,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "python.exe"
+                },
+                "parent": 5740,
+                "command_redacted": {
+                  "sha256": "432acc2535f1fc84af1eca6ccaee5631c7d5b96733395de6e51ea41ae76e33c7",
+                  "encoded_byte_count": 1166,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414532015410520,
+                "in_job": true,
+                "alive": true,
+                "role": "WORKER"
+              },
+              {
+                "pid": 4012,
+                "created": 134414532015467113,
+                "image_path_redacted": {
+                  "sha256": "aa03be48d56288b3c3e98ea99e43843cdf93e54c1a37ba31c1ce8583eeef5222",
+                  "encoded_byte_count": 31,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE",
+                  "basename": "conhost.exe"
+                },
+                "parent": 7612,
+                "command_redacted": {
+                  "sha256": "417222c4a0ecb4d60a457ebe8e26fddf3d5406bffb16a5c59af8eeb241beca51",
+                  "encoded_byte_count": 39,
+                  "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+                },
+                "cim_created": 134414532015467110,
+                "in_job": true,
+                "alive": true,
+                "role": "DESCENDANT"
+              }
+            ],
+            "total_seconds": 0.26244519999818294
+          }
+        ],
+        "role_ledger": [
+          {
+            "role": "BROKER",
+            "pid": 4492,
+            "created": 134414531987903021
+          },
+          {
+            "role": "WORKER",
+            "pid": 7612,
+            "created": 134414532015410529
+          }
+        ],
+        "cleanup_errors": [],
+        "timing": {
+          "directory_and_hash_seconds": 0.01913599999897997,
+          "spawn_seconds": 0.03269689999797265,
+          "ready_ipc_wait_seconds": 2.7315674999990733,
+          "ready_seconds": 2.7837135000008857,
+          "bootstrap_ms": 968.1718000000001,
+          "warmup_cim_ms": 146.0953,
+          "ready_validation_seconds": 1.469999915570952e-05,
+          "ready_attempt_seconds": 2.783859199997096,
+          "bootstrap_attempts": 1,
+          "cleanup_seconds": 0.06696300000112387
+        },
+        "server_error": "TEST_ONLY_SNAPSHOT_AUDIT_FAILURE",
+        "returncode": 0
+      },
+      "cleanup_budget_seconds": 5,
+      "cleanup_verify_reserve_seconds": 0.5,
+      "observed_job_members": [
+        {
+          "pid": 4012,
+          "create_time": 134414532015467113
+        },
+        {
+          "pid": 4492,
+          "create_time": 134414531987903021
+        },
+        {
+          "pid": 7612,
+          "create_time": 134414532015410529
+        },
+        {
+          "pid": 18044,
+          "create_time": 134414531988110934
+        }
+      ],
+      "stdout_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "stderr_base64_redacted": {
+        "sha256": "96da6762d8a1c1c45dbb9058d2dc9595b58df3da75c72f5a7330f4585381aa06",
+        "encoded_byte_count": 1264,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "primary_error": {
+        "type": "Edge61Error",
+        "code": "OSError",
+        "message": "OSError: TEST_ONLY_SNAPSHOT_AUDIT_FAILURE",
+        "traceback": "Traceback (most recent call last):\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 428, in _run_supervised\n    result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,\n        output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit,observation=observation)\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 274, in _run_worker_impl\n    raise Edge61Error(observer.fatal_error['code'],observer.fatal_error['message'])\necommerce_visual.production.candidates.main_edge61_contract.Edge61Error: OSError: TEST_ONLY_SNAPSHOT_AUDIT_FAILURE\n"
+      }
+    },
+    {
+      "job_id": "92b25a48-66e2-439b-96f4-65a4bfe6be16",
+      "worker_pid": 9132,
+      "worker_create_time": 134414532044635077,
+      "descendant_processes": [],
+      "job_members": [],
+      "exit_status": {
+        "state": "OSError",
+        "worker_returncode": 126
+      },
+      "cleanup_started_at": "2026-12-11T09:00:04.470551+00:00",
+      "cleanup_finished_at": "2026-12-11T09:00:04.538106+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "persist_final_job_audit",
+          "error": "TEST_ONLY_PERSISTENCE_FAILURE"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "job_created": true,
+      "job_assigned": false,
+      "worker_resumed": false,
+      "worker_exit_verified": true,
+      "api_errors": [],
+      "cleanup_calls": [
+        {
+          "operation": "TerminateProcess",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "TerminateJobObject",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "DeleteProcThreadAttributeList",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        }
+      ],
+      "observer": {
+        "policy_id": "MAIN-JOB-OBSERVER-R01",
+        "state": "STOPPED",
+        "snapshots": [],
+        "role_ledger": [
+          {
+            "role": "BROKER",
+            "pid": 18256,
+            "created": 134414532024695486
+          }
+        ],
+        "cleanup_errors": [],
+        "timing": {
+          "directory_and_hash_seconds": 0.0034311000017623883,
+          "spawn_seconds": 0.018744799999694806,
+          "ready_ipc_wait_seconds": 1.9767893999996886,
+          "ready_seconds": 1.9993791000015335,
+          "bootstrap_ms": 557.8381,
+          "warmup_cim_ms": 109.3964,
+          "ready_validation_seconds": 1.8700000509852543e-05,
+          "ready_attempt_seconds": 1.9995477000011306,
+          "bootstrap_attempts": 1,
+          "cleanup_seconds": 0.06671869999991031
+        },
+        "returncode": 0
+      },
+      "cleanup_budget_seconds": 5,
+      "cleanup_verify_reserve_seconds": 0.5,
+      "observed_job_members": [],
+      "stdout_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "stderr_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "primary_error": {
+        "type": "OSError",
+        "code": null,
+        "message": "TEST_ONLY_PERSISTENCE_FAILURE",
+        "traceback": "Traceback (most recent call last):\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 428, in _run_supervised\n    result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,\n        output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit,observation=observation)\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 229, in _run_worker_impl\n    _checkpoint(_audit)\n    ~~~~~~~~~~~^^^^^^^^\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 480, in _checkpoint\n    sink(json.loads(json.dumps(snapshot,allow_nan=False)))\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"REPO\\02_代码骨架\\tests\\adapter\\test_main_observer_integration.py\", line 100, in sink\n    if audit.get('worker_pid'):raise OSError('TEST_ONLY_PERSISTENCE_FAILURE')\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: TEST_ONLY_PERSISTENCE_FAILURE\n"
+      }
+    },
+    {
+      "job_id": "081a35d1-80a8-4e8f-9d43-74a46f56c88e",
+      "worker_pid": 5728,
+      "worker_create_time": 134414532071582157,
+      "descendant_processes": [
+        {
+          "pid": 17936,
+          "create_time": 134414532045489074
+        },
+        {
+          "pid": 19696,
+          "create_time": 134414532045433283
+        },
+        {
+          "pid": 20260,
+          "create_time": 134414532071716603
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "OBSERVER_DEADLINE",
+        "worker_returncode": 127
+      },
+      "cleanup_started_at": "2026-12-11T09:00:09.548462+00:00",
+      "cleanup_finished_at": "2026-12-11T09:00:09.585361+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "job_created": true,
+      "job_assigned": true,
+      "worker_resumed": true,
+      "worker_exit_verified": true,
+      "api_errors": [],
+      "cleanup_calls": [
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "TerminateJobObject",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "DeleteProcThreadAttributeList",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        },
+        {
+          "operation": "CloseHandle",
+          "success": true,
+          "error": null
+        }
+      ],
+      "observer": {
+        "policy_id": "MAIN-JOB-OBSERVER-R01",
+        "state": "STOPPED",
+        "snapshots": [],
+        "role_ledger": [
+          {
+            "role": "BROKER",
+            "pid": 19696,
+            "created": 134414532045433283
+          },
+          {
+            "role": "WORKER",
+            "pid": 5728,
+            "created": 134414532071582157
+          }
+        ],
+        "cleanup_errors": [],
+        "timing": {
+          "directory_and_hash_seconds": 0.0014211999987310264,
+          "spawn_seconds": 0.0034754000007524155,
+          "ready_ipc_wait_seconds": 2.611718500000279,
+          "ready_seconds": 2.6168816999997944,
+          "bootstrap_ms": 1413.9372,
+          "warmup_cim_ms": 190.48860000000002,
+          "ready_validation_seconds": 1.2000000424450263e-05,
+          "ready_attempt_seconds": 2.6169521999981953,
+          "bootstrap_attempts": 1,
+          "cleanup_seconds": 0.02829290000227047
+        },
+        "server_error": "OBSERVER_DEADLINE: IPC deadline or cancellation",
+        "returncode": 0
+      },
+      "cleanup_budget_seconds": 1,
+      "cleanup_verify_reserve_seconds": 0.5,
+      "observed_job_members": [
+        {
+          "pid": 5728,
+          "create_time": 134414532071582157
+        },
+        {
+          "pid": 17936,
+          "create_time": 134414532045489074
+        },
+        {
+          "pid": 19696,
+          "create_time": 134414532045433283
+        },
+        {
+          "pid": 20260,
+          "create_time": 134414532071716603
+        }
+      ],
+      "stdout_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "stderr_base64_redacted": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoded_byte_count": 0,
+        "raw_ref": "LOCAL_PROTECTED_TEST_EVIDENCE"
+      },
+      "primary_error": {
+        "type": "Edge61Error",
+        "code": "OBSERVER_DEADLINE",
+        "message": "OBSERVER_DEADLINE: OBSERVER_DEADLINE: IPC deadline or cancellation",
+        "traceback": "Traceback (most recent call last):\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 428, in _run_supervised\n    result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,\n        output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit,observation=observation)\n  File \"REPO\\02_代码骨架\\src\\ecommerce_visual\\production\\candidates\\main_edge61_supervisor.py\", line 274, in _run_worker_impl\n    raise Edge61Error(observer.fatal_error['code'],observer.fatal_error['message'])\necommerce_visual.production.candidates.main_edge61_contract.Edge61Error: OBSERVER_DEADLINE: OBSERVER_DEADLINE: IPC deadline or cancellation\n"
+      }
+    }
+  ]
+}

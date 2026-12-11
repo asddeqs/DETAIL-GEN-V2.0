@@ -1,0 +1,111 @@
+{
+  "policy": "Earlier failures are retained, never replaced with final PASS",
+  "iterations": [
+    {
+      "source": "accepted_normal_all.json",
+      "raw_sha256": "51e1111a58cb256766dd9be3eac310f6a9c3ef7801112a9d0ed87bf13cd8c187",
+      "tests_run": 55,
+      "success": true,
+      "failure_test_ids": [],
+      "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+      "manifest_pin_origin": "Runner captured pin"
+    },
+    {
+      "source": "accepted_optimized_all.json",
+      "raw_sha256": "f91a4dac601c16e53205e66f64ee7562031c20c6ebea4e8a0952d60e035d47c9",
+      "tests_run": 55,
+      "success": true,
+      "failure_test_ids": [],
+      "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+      "manifest_pin_origin": "Runner captured pin"
+    },
+    {
+      "source": "final2_normal_all.json",
+      "raw_sha256": "ce6ff26679ac95e8bb82dca66aac483313b6bf6805af622fbfbe4618566b861f",
+      "tests_run": 55,
+      "success": true,
+      "failure_test_ids": [],
+      "manifest_sha256": "bfce2f760f93ab1b10f4f3cb68bdbec90bb769a89d49987fb297810bf876caa5",
+      "manifest_pin_origin": "Recorded build command stdout; early runner did not embed the pin"
+    },
+    {
+      "source": "final_normal_all.json",
+      "raw_sha256": "af7e37bff30c82afbd3d656d3b3ee86dc9645d8f9baabd5f79067de98cf62917",
+      "tests_run": 53,
+      "success": false,
+      "failure_test_ids": [
+        "test_main_observer_integration.ObservationPerformanceTests.test_twenty_cold_runs"
+      ],
+      "manifest_sha256": "da1b189e0d599faa4b5181f4bb274f4ab353162b3100e2eff8861b557212cf88",
+      "manifest_pin_origin": "Recorded build command stdout; early runner did not embed the pin"
+    },
+    {
+      "source": "final_normal_regression.json",
+      "raw_sha256": "7a19e14b05515a366c507490f50e5e1c223a5dc90bd0c86f814847ba881a1e5b",
+      "tests_run": 56,
+      "success": true,
+      "failure_test_ids": [],
+      "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+      "manifest_pin_origin": "Runner captured pin"
+    },
+    {
+      "source": "final_optimized_regression.json",
+      "raw_sha256": "3cdd5004fe007b06ab9667de6aebdfddeecfe18ef1183fcb286134cdc0dcc411",
+      "tests_run": 56,
+      "success": true,
+      "failure_test_ids": [],
+      "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+      "manifest_pin_origin": "Runner captured pin"
+    },
+    {
+      "source": "initial_smoke.json",
+      "raw_sha256": "840bdb13871923d48ea54c211f3e485c0e1a323bd793dbdd21f4aefaa3fedfe3",
+      "tests_run": 1,
+      "success": true,
+      "failure_test_ids": [],
+      "manifest_sha256": "409419955128e4e5765201ce8e5d2829fb91e8c1f60a9a3eeefb54300a71962e",
+      "manifest_pin_origin": "Recorded build command stdout; early runner did not embed the pin"
+    },
+    {
+      "source": "initial_unit.json",
+      "raw_sha256": "9c57bb6d46089c993889dbcb4054df366a6db40be1f23907555f664f8e8f5caf",
+      "tests_run": 30,
+      "success": true,
+      "failure_test_ids": [],
+      "manifest_sha256": "409419955128e4e5765201ce8e5d2829fb91e8c1f60a9a3eeefb54300a71962e",
+      "manifest_pin_origin": "Recorded build command stdout; early runner did not embed the pin"
+    },
+    {
+      "source": "normal_all.json",
+      "raw_sha256": "8aecff5f5ebe620660f67ef094183145bdb9fb556325258e66a2c95b561833fa",
+      "tests_run": 52,
+      "success": true,
+      "failure_test_ids": [],
+      "manifest_sha256": "1f0e48368beb61e0c8a643140b8d72504157750e33584d47e4f3011ec5fce341",
+      "manifest_pin_origin": "Recorded build command stdout; early runner did not embed the pin"
+    },
+    {
+      "source": "normal_regression.json",
+      "raw_sha256": "cc956a4291346fadb58c838a4ac94534436a6c2edeaef73259cd7b0ca0118809",
+      "tests_run": 56,
+      "success": false,
+      "failure_test_ids": [
+        "test_main_edge61_contract.NativeJobBoundaryTests.test_hard_timeout_reaps_descendants_without_touching_unrelated_process",
+        "test_main_edge61_contract.NativeJobBoundaryTests.test_orphaned_descendant_is_owned_and_reaped",
+        "test_main_edge61_p1p2.StructuredJobAuditTests.test_hard_timeout_cleans_only_owned_descendants"
+      ],
+      "manifest_sha256": "bfce2f760f93ab1b10f4f3cb68bdbec90bb769a89d49987fb297810bf876caa5",
+      "manifest_pin_origin": "Runner captured pin"
+    }
+  ],
+  "known_previous_failures": [
+    {
+      "source": "final_normal_all.json",
+      "cause": "One of 20 READY cold samples exceeded 5 seconds; cause not uniquely identified; safe block; budget unchanged"
+    },
+    {
+      "source": "normal_regression.json",
+      "cause": "Three cleanup regressions: shared budget exhausted before I/O drain; fixed by reserving time inside the same deadline"
+    }
+  ]
+}

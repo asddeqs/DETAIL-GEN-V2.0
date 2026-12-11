@@ -1,4 +1,4 @@
-"""Independent C01 bridge. Runtime authorization is DENIED by default.
+"""Independent C02 bridge. Runtime authorization is DENIED by default.
 
 Reuses the source engine's compose/render/save chain; never a substitute renderer.
 Full typed evidence is returned without serializing private SVG/image payloads.
@@ -99,6 +99,8 @@ from dataclasses import asdict,is_dataclass
 from importlib.metadata import version
 request=json.load(sys.stdin)
 cancel=Path(request.pop('cancel_file'))
+transport=request.pop('process_observer_transport',None)
+observer=None
 def canon(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode('utf-8')
 stop=threading.Event()
 def watch():
@@ -123,6 +125,8 @@ try:
         s=importlib.util.find_spec(mod)
         if not s or Path(s.origin).resolve()!=root/name:raise ImportError('ENGINE_IMPORT_ORIGIN_MISMATCH: '+mod)
     import api,functions,PIL,greenlet,playwright
+    from modules.browser_render import ProcessObserver
+    observer=ProcessObserver(transport,{'identity':request['identity'],'attempt':request['state_attempt_id'],'request_sha256':request['request_sha256'],'manifest_sha256':request['manifest_sha256']})
     from PIL import features,Image
     from io import BytesIO
     env=dict(python='.'.join(map(str,sys.version_info[:3])),pillow=PIL.__version__,freetype=features.version_module('freetype2'),
@@ -138,7 +142,7 @@ try:
     with contextlib.redirect_stdout(sys.stderr):
         pipeline=functions.create_png_pipeline(root_bindings=config['root_bindings'],registered_identities=tuple(ident(x) for x in config['registered_identities']),
             font_bindings=fonts,approved_text_by_identity={ident(x['identity']):x['text'] for x in config['approved_text_by_identity']},
-            profile=api.RenderProfile(**request['profile']),output_root=Path(config['output_root']))
+            profile=api.RenderProfile(**request['profile']),output_root=Path(config['output_root']),process_observer=observer)
         saved=pipeline(ident(request['photo_identity']),image_bytes=base64.b64decode(request['image'],validate=True),image_sha256=request['image_sha256'],
             text_by_identity={ident(x['identity']):x['text'] for x in request['texts']},filename=request['filename'])
     sources()
@@ -157,13 +161,18 @@ try:
     result=dict(ok=True,identity=request['identity'],request_sha256=request['request_sha256'],target_path=str(saved.target_path),
         byte_count=saved.byte_count,width=saved.width,height=saved.height,disk_sha256=saved.disk_sha256,memory_sha256=saved.memory_sha256,
         output_sha256=hashlib.sha256(data).hexdigest(),png_decode_verified=(fmt=='PNG' and dimensions==[saved.width,saved.height]),
-        render_evidence=evidence,source_pins=request['pins'],environment=env)
+        render_evidence=evidence,source_pins=request['pins'],environment=env,observer_evidence=observer.evidence)
 except BaseException as exc:
     failure=getattr(exc,'evidence',None)
     result=dict(ok=False,error_type=type(exc).__module__+'.'+type(exc).__name__,message=str(exc),traceback=traceback.format_exc(),
         stage=getattr(exc,'stage',None),code=getattr(exc,'code',None),failure_evidence=asdict(failure) if is_dataclass(failure) else repr(failure),
         cleanup_errors=[repr(x) for x in getattr(exc,'cleanup_errors',())])
-finally:stop.set()
+finally:
+    stop.set()
+    if observer is not None:
+        errors=observer.close()
+        if errors:
+            result['ok']=False;result.setdefault('message','Observer cleanup failed');result.setdefault('cleanup_errors',[]).extend(errors)
 print(json.dumps(result,ensure_ascii=True,allow_nan=False))
 '''
 
@@ -300,12 +309,14 @@ def process_edge61(contract, *, python, dependency_lock_path, technical_approval
                             inputs['photo_identity'], inputs['texts'], inputs['image_sha256'])
     binding, _, browser_before = contract.binding(python=python, dependency_lock_path=dependency_lock_path)
     profile = data['profile']
+    require(type(timeout) in (int,float) and 0<timeout<=90 and type(cleanup_timeout) in (int,float) and 0<cleanup_timeout<=5,
+            'WORKER_TIMEOUT_INVALID','Fixed worker/cleanup bounds 90/5 seconds')
     require(timeout >= profile['total_timeout_ms']/1000 + profile['cleanup_timeout_ms']/1000,
             'WORKER_TIMEOUT_INVALID', 'Outer deadline must allow engine cleanup')
     request = dict(identity=identity.to_dict(), config=config, photo_identity=inputs['photo_identity'],
                    texts=inputs['texts'], filename=inputs['filename'],
                    image=base64.b64encode(inputs['image_bytes']).decode('ascii'), image_sha256=inputs['image_sha256'],
-                   pins=data['manifest']['source_pins'], profile=profile, environment=data['manifest']['environment'])
+                   pins=data['manifest']['source_pins'], profile=profile, environment=data['manifest']['environment'],manifest_sha256=contract.manifest_sha256)
     state_request_sha256=digest(canonical(request))
     def operation(ticket):
         request['state_attempt_id'] = ticket['attempt']
@@ -313,7 +324,9 @@ def process_edge61(contract, *, python, dependency_lock_path, technical_approval
         try:
             execution = run_worker([binding.python, '-I', '-B', '-c', WORKER, str(contract.root)], request,
                                    cwd=contract.root, timeout=timeout, cleanup_timeout=cleanup_timeout,
-                                   audit_sink=lambda audit:state_store.record_job_audit(ticket,audit))
+                                   audit_sink=lambda audit:state_store.record_job_audit(ticket,audit),
+                                   observation={'identity':identity.to_dict(),'attempt':ticket['attempt'],'request_sha256':request['request_sha256'],
+                                                'manifest_sha256':contract.manifest_sha256,'policy':data['manifest']['observation_policy']})
         except Exception as exc:
             raise Edge61Error('UNKNOWN_EXECUTION', 'Supervision failed; reconcile possible output before retry',
                               {'error_type': type(exc).__name__, 'code': getattr(exc, 'code', None),
@@ -326,6 +339,10 @@ def process_edge61(contract, *, python, dependency_lock_path, technical_approval
                     'RETURN_PATH_MISMATCH', 'Publication target differs')
             require(result.get('source_pins') == data['manifest']['source_pins'],
                     'SOURCE_SHA_MISMATCH', 'Child source evidence differs')
+            require(type(result.get('observer_evidence')) is list and len(result['observer_evidence'])>=3 and
+                    all(row.get('ok') is True for row in result['observer_evidence']) and
+                    result['observer_evidence'][-1].get('phase')=='cleanup',
+                    'OBSERVER_EVIDENCE_MISSING','Same-run launch/cleanup snapshots required')
             evidence = check_render_evidence(result, profile)
             png_sha256 = verify_png(target, result, profile)
             contract.verify()  # Source, Profile, manifest and development approval unchanged.

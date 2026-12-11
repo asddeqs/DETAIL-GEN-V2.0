@@ -1,0 +1,6 @@
+test_native_complete_metadata_and_fresh_cleanup (test_main_observer_integration.OwnedObserverTests.test_native_complete_metadata_and_fresh_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.578s
+
+OK

@@ -1,0 +1,112 @@
+{
+  "manifest_sha256": "15aa8a1fccc6d1f091b9288e1a67ba9099ee3fb383aa8361b2c42dab162373ac",
+  "scope": "HARMLESS_JOB_OBSERVER_ONLY_NO_EDGE",
+  "budgets": {
+    "policy_id": "MAIN-JOB-OBSERVER-R01",
+    "ready_seconds": 5,
+    "query_seconds": 2,
+    "cleanup_query_seconds": 1.5,
+    "worker_seconds": 90,
+    "cleanup_seconds": 5,
+    "max_frame": 8388608,
+    "max_members": 128,
+    "broker_script_sha256": "c1a781a84cf851ee2b20a03d4f416f073180fca9e9281c07fb90eb53a6f0f740",
+    "powershell_sha256": "95ce2acbc6cd9d7f4a22759d39a8d40fc2a53ceeecf068ef856849f0d2076961"
+  },
+  "results": {
+    "normal": {
+      "cold_samples": 20,
+      "hot_samples": 21,
+      "ready_seconds": {
+        "samples": 20,
+        "min": 1.2979526999988593,
+        "max": 2.3901852999988478,
+        "mean": 1.7282377350004026
+      },
+      "cold_query_total_seconds": {
+        "samples": 40,
+        "min": 0.04899189999923692,
+        "max": 0.19136219999927562,
+        "mean": 0.08041856249992634
+      },
+      "hot_query_total_seconds": {
+        "samples": 21,
+        "min": 0.08218189999752212,
+        "max": 0.22977379999792902,
+        "mean": 0.12238847142846983
+      },
+      "hot_rpc_client_seconds": {
+        "samples": 21,
+        "min": 0.08849390000250423,
+        "max": 0.25573939999958384,
+        "mean": 0.13523982380970015
+      },
+      "cim_seconds": {
+        "samples": 61,
+        "min": 0.044618500000000005,
+        "max": 0.2052725,
+        "mean": 0.07760102295081968
+      },
+      "cleanup_seconds": {
+        "samples": 20,
+        "min": 0.025072100001125364,
+        "max": 0.07579869999972288,
+        "mean": 0.034046609999859354
+      },
+      "observation": "Observed final samples only, not a guarantee against future OS cold-start outliers"
+    },
+    "optimized": {
+      "cold_samples": 20,
+      "hot_samples": 21,
+      "ready_seconds": {
+        "samples": 20,
+        "min": 1.3388226999995823,
+        "max": 2.8144804000003205,
+        "mean": 1.688854524999624
+      },
+      "cold_query_total_seconds": {
+        "samples": 40,
+        "min": 0.04574300000240328,
+        "max": 0.2358486000011908,
+        "mean": 0.07940609250008493
+      },
+      "hot_query_total_seconds": {
+        "samples": 21,
+        "min": 0.04599379999854136,
+        "max": 0.09373279999999795,
+        "mean": 0.05137812381006023
+      },
+      "hot_rpc_client_seconds": {
+        "samples": 21,
+        "min": 0.050094300000637304,
+        "max": 0.0990471000004618,
+        "mean": 0.05563353809477468
+      },
+      "cim_seconds": {
+        "samples": 61,
+        "min": 0.04276510000000001,
+        "max": 0.16422509999999998,
+        "mean": 0.0552721131147541
+      },
+      "cleanup_seconds": {
+        "samples": 20,
+        "min": 0.023422399997798493,
+        "max": 0.07158080000226619,
+        "mean": 0.03372433499953331
+      },
+      "observation": "Observed final samples only, not a guarantee against future OS cold-start outliers"
+    }
+  },
+  "earlier_ready_timeout_retained": true,
+  "browser_compatibility_assessed": false,
+  "timing_definitions": {
+    "ready_seconds": "Native directory/hash + process create + IPC READY + validation; <=5s",
+    "bootstrap_ms": "PowerShell fixed program module-load and warmup duration; nested in ready_seconds",
+    "ipc_seconds": "Broker roundtrip less broker-reported CIM duration; serialization/pipe overhead, nonnegative",
+    "broker_roundtrip_seconds": "Contains CIM and broker IPC; do not add CIM again",
+    "native_seconds": "Held-handle Job enumeration, image path and identity/liveness checks",
+    "validation_seconds": "Metadata merge and creation identity validation",
+    "rpc_client_seconds": "Full worker request/reply and evidence validation; includes parent audit callback before reply",
+    "cleanup_seconds": "Observer stop/pipe close/own service exit; native Job aggregate cleanup timestamps remain in audit"
+  }
+}

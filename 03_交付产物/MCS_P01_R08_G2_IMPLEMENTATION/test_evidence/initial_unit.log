@@ -1,0 +1,35 @@
+test_cim_identity_mismatch_fails (test_main_job_observer.MetadataBoundaryTests.test_cim_identity_mismatch_fails) ... ok
+test_complete_unicode_quoted_command (test_main_job_observer.MetadataBoundaryTests.test_complete_unicode_quoted_command) ... ok
+test_cross_job_pid_fails (test_main_job_observer.MetadataBoundaryTests.test_cross_job_pid_fails) ... ok
+test_duplicate_pid_fails (test_main_job_observer.MetadataBoundaryTests.test_duplicate_pid_fails) ... ok
+test_empty_command_fails (test_main_job_observer.MetadataBoundaryTests.test_empty_command_fails) ... ok
+test_exited_member_requires_fresh_capture (test_main_job_observer.MetadataBoundaryTests.test_exited_member_requires_fresh_capture) ... ok
+test_long_command_not_truncated (test_main_job_observer.MetadataBoundaryTests.test_long_command_not_truncated) ... ok
+test_missing_live_row_fails (test_main_job_observer.MetadataBoundaryTests.test_missing_live_row_fails) ... ok
+test_native_filetime_keeps_integer_precision (test_main_job_observer.MetadataBoundaryTests.test_native_filetime_keeps_integer_precision) ... ok
+test_new_member_requires_fresh_capture (test_main_job_observer.MetadataBoundaryTests.test_new_member_requires_fresh_capture) ... ok
+test_not_array_fails (test_main_job_observer.MetadataBoundaryTests.test_not_array_fails) ... ok
+test_null_command_fails (test_main_job_observer.MetadataBoundaryTests.test_null_command_fails) ... ok
+test_pid_reuse_fails (test_main_job_observer.MetadataBoundaryTests.test_pid_reuse_fails) ... ok
+test_backpressure_cancellation_evidence (test_main_job_observer.PipeBoundaryTests.test_backpressure_cancellation_evidence) ... ok
+test_oversize_frame_not_written (test_main_job_observer.PipeBoundaryTests.test_oversize_frame_not_written) ... ok
+test_read_timeout_is_bounded (test_main_job_observer.PipeBoundaryTests.test_read_timeout_is_bounded) ... ok
+test_round_trip (test_main_job_observer.PipeBoundaryTests.test_round_trip) ... ok
+test_zero_frame_rejected (test_main_job_observer.PipeBoundaryTests.test_zero_frame_rejected) ... ok
+test_arbitrary_pids_rejected (test_main_job_observer.ProtocolBoundaryTests.test_arbitrary_pids_rejected) ... ok
+test_arbitrary_script_rejected (test_main_job_observer.ProtocolBoundaryTests.test_arbitrary_script_rejected) ... ok
+test_cleanup_cap (test_main_job_observer.ProtocolBoundaryTests.test_cleanup_cap) ... ok
+test_nan_deadline (test_main_job_observer.ProtocolBoundaryTests.test_nan_deadline) ... ok
+test_observation_binding_valid (test_main_job_observer.ProtocolBoundaryTests.test_observation_binding_valid) ... ok
+test_observation_budget_cannot_increase (test_main_job_observer.ProtocolBoundaryTests.test_observation_budget_cannot_increase) ... ok
+test_observation_manifest_missing (test_main_job_observer.ProtocolBoundaryTests.test_observation_manifest_missing) ... ok
+test_stale_sequence (test_main_job_observer.ProtocolBoundaryTests.test_stale_sequence) ... ok
+test_unknown_operation (test_main_job_observer.ProtocolBoundaryTests.test_unknown_operation) ... ok
+test_unknown_phase (test_main_job_observer.ProtocolBoundaryTests.test_unknown_phase) ... ok
+test_valid_launch (test_main_job_observer.ProtocolBoundaryTests.test_valid_launch) ... ok
+test_wrong_binding (test_main_job_observer.ProtocolBoundaryTests.test_wrong_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.176s
+
+OK

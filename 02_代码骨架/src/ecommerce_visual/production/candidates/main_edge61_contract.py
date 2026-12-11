@@ -1,4 +1,4 @@
-"""Edge61 C01 candidate admission. No browser/engine execution on import.
+"""Edge61 C02 candidate admission. No browser/engine execution on import.
 
 Origin: R08-E owner-authorized implementation. Trust starts at a caller-pinned
 manifest digest and external approval reference, never a manifest trusting itself.
@@ -17,9 +17,9 @@ import subprocess
 from ecommerce_visual.adapters.legacy.main.runtime_binding import RuntimeBinding, FILES
 from ecommerce_visual.adapters.legacy.main.source_pins import SOURCE_PINS
 
-ENGINE_ID = "MAIN-GEN-EDGE61-C01"
-VERSION = "0.1.0-candidate"
-CONTRACT_ID = "MAIN-EDGE61-CONTRACT-C01"
+ENGINE_ID = "MAIN-GEN-EDGE61-C02"
+VERSION = "0.2.0-candidate"
+CONTRACT_ID = "MAIN-EDGE61-CONTRACT-C02"
 PROFILE_ID = "G2-06-A-EDGE61-C01"
 BASE_PINS = {p.relative_path: p.expected_sha256 for p in SOURCE_PINS if p.root_kind == "source"}
 CHANGES = (
@@ -28,6 +28,10 @@ CHANGES = (
     (b'browser_sha256="7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f"',
      b'browser_sha256="a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd"'),
 )
+
+
+C02_ENGINE_PINS = {'api.py': 'e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee', 'functions.py': '76fb0209f2e7314ebd204bc199a020a3237bd759e6f90bbe05ad7ea4a2a475b6', 'modules/template_io.py': 'c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba', 'modules/image_fill.py': '47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b', 'modules/text_fill.py': 'abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309', 'modules/composition.py': 'd97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57', 'modules/browser_render.py': 'bf922d4df54ea34ff86d33775dc3ec3971b38906ada6bb61e3b99fa403d5eb88', 'modules/png_output.py': 'e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d'}
+C01_ENGINE_PINS = {'api.py': 'e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee', 'functions.py': 'bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30', 'modules/template_io.py': 'c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba', 'modules/image_fill.py': '47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b', 'modules/text_fill.py': 'abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309', 'modules/composition.py': 'd97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57', 'modules/browser_render.py': 'a319c174bcbd72819c40d2de61c15a1ab26d762b1dc62e04294db70b1d38ca5f', 'modules/png_output.py': 'e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d'}
 
 
 class Edge61Error(RuntimeError):
@@ -145,7 +149,7 @@ def load_contract(root, *, manifest_sha256, approval_path):
                      'original_source_pins','source_pins','adapter_pins','profile_sha256',
                      'allowed_profile_changes','development_approval','dependency_lock',
                      'environment','technical_asset_approval','runtime_authorization','status',
-                     'candidate_revision','repair_approval','execution_state_policy'}
+                     'candidate_revision','repair_approval','execution_state_policy','c01_source_pins','approved_observer_delta','observation_policy'}
     require(set(manifest) == required_keys, 'MANIFEST_INVALID', 'Exact candidate manifest fields required')
     for name in ('source_origin','environment','dependency_lock','development_approval','technical_asset_approval'):
         require(type(manifest[name]) is dict, 'MANIFEST_INVALID', name)
@@ -156,15 +160,15 @@ def load_contract(root, *, manifest_sha256, approval_path):
     require(manifest['runtime_authorization'] == 'SEPARATE_INDEPENDENT_REVIEW_AND_OWNER_GRANT_REQUIRED' and
             manifest['status'] == 'CANDIDATE_NOT_INTEGRATION_APPROVED',
             'MANIFEST_INVALID', 'No implicit runtime/release admission')
-    adapter_names = {'main_edge61_contract.py','main_edge61_bridge.py','main_edge61_supervisor.py','main_edge61_state.py'}
+    adapter_names = {'main_edge61_contract.py','main_edge61_bridge.py','main_edge61_supervisor.py','main_edge61_state.py','main_edge61_job_observer.py'}
     require(type(manifest.get('adapter_pins')) is dict and set(manifest['adapter_pins']) == adapter_names,
-            'ADAPTER_SET_INVALID', 'Four independently pinned candidate adapters/state modules required')
+            'ADAPTER_SET_INVALID', 'Five independently pinned candidate adapters/state modules required')
     for name in adapter_names:
         require(sha(Path(__file__).resolve().parent / name) == manifest['adapter_pins'][name],
                 'ADAPTER_SHA_MISMATCH', name)
     require(all(manifest.get(k) == v for k, v in
                 {'engine_id': ENGINE_ID, 'version': VERSION, 'contract_id': CONTRACT_ID,
-                 'profile_id': PROFILE_ID, 'schema': 'main-edge61-candidate-manifest/1'}.items()),
+                 'profile_id': PROFILE_ID, 'schema': 'main-edge61-candidate-manifest/2'}.items()),
             "CONTRACT_VERSION_MISMATCH", "Exact candidate identities required")
     require(type(manifest.get('source_pins')) is dict, 'SOURCE_SET_INVALID', 'Pin mapping required')
     require(manifest.get('original_source_pins') == BASE_PINS and
@@ -187,38 +191,35 @@ def load_contract(root, *, manifest_sha256, approval_path):
                  'allow_browser': False, 'allow_real_engine': False, 'allow_png': False,
                  'allow_production': False}.items()),
             "DEVELOPMENT_APPROVAL_INVALID", "Development approval is not runtime approval")
-    require(manifest.get('candidate_revision')=='R08-E3-P1P2-R01' and
+    require(manifest.get('candidate_revision')=='R08-G2-OBSERVER-R01' and
             manifest.get('execution_state_policy')=='MAIN_C01_DURABLE_RUN_GATE_V1',
             'REPAIR_POLICY_MISMATCH','P1/P2 revision and persistent gate required')
     repair=manifest.get('repair_approval',{})
     require(type(repair) is dict and type(repair.get('sha256')) is str,
             'REPAIR_APPROVAL_INVALID','Pinned repair authorization required')
     repair_record=pinned_json(Path(approval_path).parent.parent/'MCS_P01_R08_E3_FIX'/'OWNER_REPAIR_AUTHORIZATION.json',repair['sha256'])
-    require(repair_record.get('engine_id')==ENGINE_ID and repair_record.get('contract_id')==CONTRACT_ID and
+    require(repair_record.get('engine_id')=='MAIN-GEN-EDGE61-C01' and repair_record.get('contract_id')=='MAIN-EDGE61-CONTRACT-C01' and
             repair_record.get('fixes')==['E2-F01','E2-F02'] and
             repair_record.get('allow_browser') is False and repair_record.get('allow_real_engine') is False and
             repair_record.get('allow_png') is False,'REPAIR_APPROVAL_INVALID','Repair scope differs')
-    restored = None
+    require(manifest['source_pins']==C02_ENGINE_PINS and manifest['c01_source_pins']==C01_ENGINE_PINS,
+            'DIFF_SCOPE_INVALID','Fixed independently reviewable C02/C01 bytes required')
+    require(manifest['approved_observer_delta']==['functions.py','modules/browser_render.py'],
+            'DIFF_SCOPE_INVALID','Only two observer dispatch/client source deltas')
+    from .main_edge61_job_observer import policy
+    require(manifest['observation_policy']==policy(),'OBSERVER_POLICY_INVALID','Pinned exact observation policy')
     for name in FILES:
-        raw = read_file(root / name)
-        require(digest(raw) == manifest['source_pins'][name], "SOURCE_SHA_MISMATCH", name)
-        if name == 'modules/browser_render.py':
-            restored = raw
-            for old, new in CHANGES:
-                require(restored.count(new) == 1, "DIFF_SCOPE_INVALID", name)
-                restored = restored.replace(new, old)
-            require(digest(restored) == BASE_PINS[name], "DIFF_SCOPE_INVALID", "Non-profile delta")
-        else:
-            require(digest(raw) == BASE_PINS[name], "DIFF_SCOPE_INVALID", name)
+        raw=read_file(root/name)
+        require(digest(raw)==C02_ENGINE_PINS[name],'SOURCE_SHA_MISMATCH',name)
+        if name not in manifest['approved_observer_delta']:
+            require(digest(raw)==BASE_PINS[name],'DIFF_SCOPE_INVALID','Six original source files remain byte-identical')
     profile = pinned_json(root / 'profile.json', manifest['profile_sha256'])
     expected = source_profile(read_file(root / 'modules/browser_render.py'))
     require(profile == expected and set(profile) == set(expected) and
             all(type(profile[k]) is type(expected[k]) for k in expected),
             "PROFILE_MISMATCH", "All 36 values and types must match candidate source")
-    original = source_profile(restored)
-    require({k for k in original if profile[k] != original[k]} ==
-            {'profile_id', 'browser_version', 'browser_sha256'},
-            "PROFILE_MISMATCH", "Unexpected profile delta")
+    require(manifest['profile_sha256']=='9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2',
+            'PROFILE_MISMATCH','C01 profile bytes must remain frozen')
     contract = Contract(root, manifest_sha256, Path(approval_path))
     return contract, {'manifest': manifest, 'profile': profile}
 

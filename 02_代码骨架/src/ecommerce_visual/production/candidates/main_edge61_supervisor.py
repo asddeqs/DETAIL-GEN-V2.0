@@ -102,6 +102,8 @@ def _kernel():
         'GetProcessTimes': ([W.HANDLE, C.POINTER(W.FILETIME), C.POINTER(W.FILETIME),
                              C.POINTER(W.FILETIME), C.POINTER(W.FILETIME)], W.BOOL),
         'IsProcessInJob': ([W.HANDLE, W.HANDLE, C.POINTER(W.BOOL)], W.BOOL),
+        'QueryFullProcessImageNameW': ([W.HANDLE,W.DWORD,W.LPWSTR,C.POINTER(W.DWORD)],W.BOOL),
+        'GetSystemDirectoryW': ([W.LPWSTR,W.UINT],W.UINT),
     }
     for name, (args, ret) in signatures.items():
         fn = getattr(k, name); fn.argtypes = args; fn.restype = ret
@@ -135,7 +137,7 @@ def _created(k, handle):
         handle, C.byref(a), C.byref(b), C.byref(c), C.byref(d)) else None
 
 
-def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_limit=16*1024*1024, _kernel_instance=None, _audit=None):
+def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_limit=16*1024*1024, _kernel_instance=None, _audit=None, observation=None):
     """Run a worker in an owned Job; timeout never retries or deletes published output.
 
     Generic boundary tests may use harmless Python workers. The real engine bridge
@@ -143,12 +145,14 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
     """
     require(type(command) is list and command and all(type(x) is str for x in command)
             and Path(command[0]).is_absolute(), 'WORKER_COMMAND_INVALID', 'Absolute executable required')
-    require(type(request) is dict and 'cancel_file' not in request,
+    require(type(request) is dict and not ({'cancel_file','process_observer_transport'} & set(request)),
             'WORKER_REQUEST_INVALID', 'Supervisor owns cancellation token')
     require(all(type(x) in (int, float) and math.isfinite(x) and x > 0
                 for x in (timeout, cleanup_timeout)), 'WORKER_TIMEOUT_INVALID', 'Positive finite deadlines required')
+    require(timeout<=90 and cleanup_timeout<=5,'WORKER_TIMEOUT_INVALID','Budgets cannot exceed 90/5 seconds')
     require(type(output_limit) is int and output_limit > 0, 'OUTPUT_LIMIT_INVALID', 'Positive bound required')
     k = _kernel_instance; handles = set(); attrs = None; process = None; thread = None
+    observer = None; observer_stopped = False
     job = None; threads = []; io_errors = []; buffers = [bytearray(), bytearray()]
     overflow = threading.Event(); seen = {}; resumed = False; started = time.monotonic()
     _audit['_seen'] = seen; _audit['_buffers'] = buffers
@@ -198,6 +202,11 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
         _checkpoint(_audit)
         limits = _EXTENDED(); limits.BasicLimitInformation.LimitFlags = 0x2000
         _check(k.SetInformationJobObject(job, 9, C.byref(limits), C.sizeof(limits)), 'Kill-on-close Job')
+        if observation is not None:
+            from .main_edge61_job_observer import JobObserver
+            observer=JobObserver(k.k,job,_audit,observation,started+timeout,_checkpoint)
+            observer.start()
+        extra_handles=observer.prepare_worker_handles() if observer else ()
         child_in, parent_in = pipe(); parent_out, child_out = pipe(); parent_err, child_err = pipe()
         for h in (parent_in, parent_out, parent_err):
             _check(k.SetHandleInformation(h, 1, 0), 'Noninherited parent pipe')
@@ -206,7 +215,7 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
         storage = C.create_string_buffer(size.value); candidate_attrs = C.cast(storage, C.c_void_p)
         _check(k.InitializeProcThreadAttributeList(candidate_attrs, 1, 0, C.byref(size)), 'Initialize handle list')
         attrs = candidate_attrs
-        inherited = (W.HANDLE * 3)(child_in, child_out, child_err)
+        inherited = (W.HANDLE * (3+len(extra_handles)))(child_in, child_out, child_err,*extra_handles)
         _check(k.UpdateProcThreadAttribute(attrs, 0, 0x20002, C.cast(inherited, C.c_void_p),
                                            C.sizeof(inherited), None, None), 'Restrict inherited handles')
         si = _SIX(); si.StartupInfo.cb = C.sizeof(si); si.StartupInfo.dwFlags = 0x100
@@ -229,7 +238,9 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
         close(child_in); close(child_out); close(child_err)
         with tempfile.TemporaryDirectory(prefix='main-edge61-control-') as control:
             cancel = Path(control) / 'cancel'
-            payload = json.dumps(dict(request, cancel_file=str(cancel)), allow_nan=False).encode('utf-8')
+            payload_request=dict(request,cancel_file=str(cancel))
+            if observer:payload_request['process_observer_transport']=observer.bind_worker(pi.dwProcessId,stamp)
+            payload = json.dumps(payload_request, allow_nan=False).encode('utf-8')
             import msvcrt
             def read_pipe(h, index):
                 try:
@@ -252,36 +263,41 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
                                 (parent_in, write_pipe, ())):
                 t = threading.Thread(target=fn, args=(h, *args), daemon=True)
                 t.start(); handles.discard(h); threads.append(t)
+            require(time.monotonic()<started+timeout,'WORKER_TIMEOUT_INVALID','Bootstrap exhausted outer deadline')
+            _checkpoint(_audit)
             require(k.ResumeThread(thread) != 0xFFFFFFFF, 'JOB_RESUME_FAILED', 'Cannot resume assigned worker')
             resumed = True; close(thread)
             reason = 'NORMAL'; forced = False; soft_at = None
             while True:
                 record()
+                if observer and observer.fatal_error:
+                    raise Edge61Error(observer.fatal_error['code'],observer.fatal_error['message'])
                 state = k.WaitForSingleObject(process, 25)
                 if state == 0: break
                 require(state == 258, 'JOB_WAIT_FAILED', 'Unexpected wait result')
                 elapsed = time.monotonic() - started
                 if overflow.is_set() and soft_at is None:
-                    reason = 'OUTPUT_LIMIT'; soft_at = time.monotonic(); cancel.touch(exist_ok=False)
+                    reason = 'OUTPUT_LIMIT'; soft_at = time.monotonic(); _begin_cleanup(_audit,cleanup_timeout); cancel.touch(exist_ok=False)
                 if elapsed >= timeout and soft_at is None:
-                    reason = 'TIMEOUT'; soft_at = time.monotonic(); cancel.touch(exist_ok=False)
-                if soft_at is not None and time.monotonic() - soft_at >= cleanup_timeout:
+                    reason = 'TIMEOUT'; soft_at = time.monotonic(); _begin_cleanup(_audit,cleanup_timeout); cancel.touch(exist_ok=False)
+                if soft_at is not None and time.monotonic() >= _reap_deadline(_audit,cleanup_timeout):
                     _check(k.TerminateJobObject(job, 124), 'Terminate owned Job only'); forced = True; break
             # Windows-owned console/runtime helpers can outlive the worker's
             # signaled handle briefly. Give OWNED descendants a bounded natural
             # cleanup interval; never equate a returned worker with an empty Job.
-            if _audit['cleanup_started_at'] is None: _audit['cleanup_started_at'] = _utc()
-            natural_deadline = time.monotonic() + cleanup_timeout
-            while record() and time.monotonic() < natural_deadline:
+            natural_deadline = _begin_cleanup(_audit,cleanup_timeout)
+            if observer:
+                observer.stop(_reap_deadline(_audit,cleanup_timeout));observer_stopped=True
+            while record() and time.monotonic() < _reap_deadline(_audit,cleanup_timeout):
                 time.sleep(0.02)
             remaining = record()
             if remaining:
                 if reason == 'NORMAL': reason = 'ORPHANED_DESCENDANTS'
                 _check(k.TerminateJobObject(job, 125), 'Reap owned descendants'); forced = True
-            deadline = time.monotonic() + cleanup_timeout
+            deadline = natural_deadline
             while record() and time.monotonic() < deadline: time.sleep(0.02)
             require(not record(), 'JOB_CLEANUP_UNVERIFIED', 'Owned Job still active')
-            for t in threads: t.join(cleanup_timeout)
+            for t in threads: t.join(max(0,natural_deadline-time.monotonic()))
             require(not any(t.is_alive() for t in threads) and not io_errors,
                     'WORKER_IO_FAILED', repr(io_errors))
             code = W.DWORD(); _check(k.GetExitCodeProcess(process, C.byref(code)), 'Read worker exit')
@@ -292,10 +308,13 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
                                 tuple({'pid': pid, 'created_filetime': stamp} for pid, stamp in sorted(seen.items())),
                                 forced, time.monotonic() - started)
     finally:
-        if _audit['cleanup_started_at'] is None: _audit['cleanup_started_at'] = _utc()
+        cleanup_deadline=_begin_cleanup(_audit,cleanup_timeout)
+        if observer and not observer_stopped:
+            try:observer.stop(cleanup_deadline)
+            except BaseException as error:_audit['cleanup_errors'].append({'step':'observer_finally','error':str(error)})
         # Even assignment failure cannot leave a suspended process behind.
         if process and not resumed:
-            k.TerminateProcess(process, 126); k.WaitForSingleObject(process, 5000)
+            k.TerminateProcess(process, 126); k.WaitForSingleObject(process, int(max(0,cleanup_deadline-time.monotonic())*1000))
         if job:
             k.TerminateJobObject(job, 127)  # This handle owns only our candidate Job.
         if attrs: k.DeleteProcThreadAttributeList(attrs)
@@ -321,7 +340,7 @@ class _AuditedKernel:
         self.audit['cleanup_errors'].append({'step':step,'error':str(error)})
 
     def _verify_job_empty(self):
-        deadline=time.monotonic()+self.cleanup_timeout
+        deadline=_begin_cleanup(self.audit,self.cleanup_timeout)
         while True:
             active=[]
             for pid in _job_ids(self.k,self.job):
@@ -359,7 +378,7 @@ class _AuditedKernel:
                     self.audit['job_members']=None;self._cleanup_error('verify_job_empty_before_close',exc)
             if name=='CloseHandle' and args[0]==self.process:
                 try:
-                    state=self.k.WaitForSingleObject(self.process,int(self.cleanup_timeout*1000))
+                    state=self.k.WaitForSingleObject(self.process,int(max(0,_begin_cleanup(self.audit,self.cleanup_timeout)-time.monotonic())*1000))
                     if state!=0:self._cleanup_error('worker_exit_wait',state)
                     else:self.audit['worker_exit_verified']=True
                     code=W.DWORD()
@@ -394,7 +413,7 @@ class _AuditedKernel:
 
 
 def _run_supervised(command,request,*,cwd,timeout=90,cleanup_timeout=5,
-                    output_limit=16*1024*1024,kernel_factory=_kernel,audit_sink=None):
+                    output_limit=16*1024*1024,kernel_factory=_kernel,audit_sink=None,observation=None):
     """Private explicit backend seam for targeted fault tests; no module monkey patch."""
     audit={'job_id':str(uuid.uuid4()),'worker_pid':None,'worker_create_time':None,
         'descendant_processes':[],'job_members':None,'exit_status':{'state':'NOT_STARTED','worker_returncode':None},
@@ -407,7 +426,7 @@ def _run_supervised(command,request,*,cwd,timeout=90,cleanup_timeout=5,
         _checkpoint(audit)
         native=kernel_factory()
         result=_run_worker_impl(command,request,cwd=cwd,timeout=timeout,cleanup_timeout=cleanup_timeout,
-            output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit)
+            output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit,observation=observation)
     except BaseException as exc:primary=exc
     finally:
         if audit['cleanup_started_at'] is None:audit['cleanup_started_at']=_utc()
@@ -445,10 +464,10 @@ def _run_supervised(command,request,*,cwd,timeout=90,cleanup_timeout=5,
     return replace(result,supervision=audit)
 
 
-def run_worker(command,request,*,cwd,timeout=90,cleanup_timeout=5,output_limit=16*1024*1024,audit_sink=None):
+def run_worker(command,request,*,cwd,timeout=90,cleanup_timeout=5,output_limit=16*1024*1024,audit_sink=None,observation=None):
     """Production entry always uses native Job APIs, not an injected backend."""
     return _run_supervised(command,request,cwd=cwd,timeout=timeout,
-        cleanup_timeout=cleanup_timeout,output_limit=output_limit,kernel_factory=_kernel,audit_sink=audit_sink)
+        cleanup_timeout=cleanup_timeout,output_limit=output_limit,kernel_factory=_kernel,audit_sink=audit_sink,observation=observation)
 
 
 def _checkpoint(audit):
@@ -459,3 +478,16 @@ def _checkpoint(audit):
     if seen is not None:
         snapshot['descendant_processes']=[{'pid':pid,'create_time':stamp} for pid,stamp in sorted(seen.items()) if pid!=audit['worker_pid']]
     sink(json.loads(json.dumps(snapshot,allow_nan=False)))
+
+
+def _begin_cleanup(audit,timeout):
+    if '_cleanup_deadline' not in audit:
+        audit['_cleanup_deadline']=time.monotonic()+timeout
+        audit['cleanup_started_at']=_utc()
+        audit['cleanup_budget_seconds']=timeout
+        audit['cleanup_verify_reserve_seconds']=min(.5,timeout/2)
+    return audit['_cleanup_deadline']
+
+
+def _reap_deadline(audit,timeout):
+    return _begin_cleanup(audit,timeout)-min(.5,timeout/2)

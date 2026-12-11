@@ -16,3 +16,9 @@
 "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_state.py" -text
 "02_代码骨架/tests/adapter/test_main_edge61_p1p2.py" -text
 "03_交付产物/MCS_P01_R08_E3_FIX/**" -text
+
+# R08-G2 approved C02 observation boundary byte pins.
+"02_代码骨架/engines/main_gen_edge61_c02/**" -text
+"02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_job_observer.py" -text
+"02_代码骨架/tests/adapter/test_main_job_observer.py" -text
+"02_代码骨架/tests/adapter/test_main_observer_integration.py" -text

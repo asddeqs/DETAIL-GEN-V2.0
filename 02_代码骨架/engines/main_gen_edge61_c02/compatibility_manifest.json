@@ -1,0 +1,102 @@
+{
+  "schema": "main-edge61-candidate-manifest/2",
+  "engine_id": "MAIN-GEN-EDGE61-C02",
+  "version": "0.2.0-candidate",
+  "contract_id": "MAIN-EDGE61-CONTRACT-C02",
+  "profile_id": "G2-06-A-EDGE61-C01",
+  "source_origin": {
+    "ref": "R06 原始运行件收件记录；B1 SOURCE_PINS",
+    "version": "G2-06-A-R02",
+    "parent_design_commit": "2b12687aa6168eafec5dc7b751ee1f831e966cf6",
+    "parent_candidate_commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e"
+  },
+  "original_source_pins": {
+    "api.py": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+    "functions.py": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+    "modules/template_io.py": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+    "modules/image_fill.py": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+    "modules/text_fill.py": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+    "modules/composition.py": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+    "modules/browser_render.py": "2b0aaf75314c808bea812790aba0723e020ba380021d14a4c047497a2d77dc1d",
+    "modules/png_output.py": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d"
+  },
+  "source_pins": {
+    "api.py": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+    "functions.py": "76fb0209f2e7314ebd204bc199a020a3237bd759e6f90bbe05ad7ea4a2a475b6",
+    "modules/template_io.py": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+    "modules/image_fill.py": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+    "modules/text_fill.py": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+    "modules/composition.py": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+    "modules/browser_render.py": "bf922d4df54ea34ff86d33775dc3ec3971b38906ada6bb61e3b99fa403d5eb88",
+    "modules/png_output.py": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d"
+  },
+  "profile_sha256": "9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2",
+  "allowed_profile_changes": [
+    "profile_id",
+    "browser_version",
+    "browser_sha256"
+  ],
+  "development_approval": {
+    "ref": "MCS_P01_R08_G2_IMPLEMENTATION/OWNER_DEVELOPMENT_AUTHORIZATION.json",
+    "sha256": "9b0e209bfad2dd713a6f26fd5cbf37de17200e84d0202c648ec2fc061d0d7241"
+  },
+  "dependency_lock": {
+    "ref": "MCS_P01_R07/candidate_requirements.lock",
+    "sha256": "18afcafa72c1124e457c81b567db1cb9437367722dbdf3c48c526c9254c3daf1",
+    "origin_status": "R07_CANDIDATE_LOCK_NOT_ORIGINAL_LOCK"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "pillow": "12.3.0",
+    "freetype": "2.14.3",
+    "raqm": false,
+    "playwright": "1.65.3",
+    "greenlet": "3.5.6",
+    "interpreter_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9"
+  },
+  "technical_asset_approval": {
+    "ref": "MCS_P01_R07/负责人技术联调批准记录_R07.json",
+    "sha256": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4"
+  },
+  "runtime_authorization": "SEPARATE_INDEPENDENT_REVIEW_AND_OWNER_GRANT_REQUIRED",
+  "status": "CANDIDATE_NOT_INTEGRATION_APPROVED",
+  "adapter_pins": {
+    "main_edge61_contract.py": "bf1961c2d91adc2467fdbd7980e4a3c77f49ca2c9e7c8a38d0f7dcaa04258791",
+    "main_edge61_bridge.py": "eaf2bfb3c736e6b89a36a14b27815fb53f8b10d6d393b3198b9fffa9a6faf85c",
+    "main_edge61_supervisor.py": "4aa40fafe2e1476ad13bfe1161670ee2c7b995e3c70846d2a001a46dc1dfee63",
+    "main_edge61_state.py": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389",
+    "main_edge61_job_observer.py": "5ad89774576aa9840d777235cc5078efac511c95bc534a808807d92ac517cac4"
+  },
+  "candidate_revision": "R08-G2-OBSERVER-R01",
+  "repair_approval": {
+    "ref": "MCS_P01_R08_E3_FIX/OWNER_REPAIR_AUTHORIZATION.json",
+    "sha256": "6fdc50f1a8d9e353fd633a0421cded9671082c013914816a07fc69c344a04c25"
+  },
+  "execution_state_policy": "MAIN_C01_DURABLE_RUN_GATE_V1",
+  "c01_source_pins": {
+    "api.py": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+    "functions.py": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+    "modules/template_io.py": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+    "modules/image_fill.py": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+    "modules/text_fill.py": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+    "modules/composition.py": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+    "modules/browser_render.py": "a319c174bcbd72819c40d2de61c15a1ab26d762b1dc62e04294db70b1d38ca5f",
+    "modules/png_output.py": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d"
+  },
+  "approved_observer_delta": [
+    "functions.py",
+    "modules/browser_render.py"
+  ],
+  "observation_policy": {
+    "policy_id": "MAIN-JOB-OBSERVER-R01",
+    "ready_seconds": 5,
+    "query_seconds": 2,
+    "cleanup_query_seconds": 1.5,
+    "worker_seconds": 90,
+    "cleanup_seconds": 5,
+    "max_frame": 8388608,
+    "max_members": 128,
+    "broker_script_sha256": "c1a781a84cf851ee2b20a03d4f416f073180fca9e9281c07fb90eb53a6f0f740",
+    "powershell_sha256": "95ce2acbc6cd9d7f4a22759d39a8d40fc2a53ceeecf068ef856849f0d2076961"
+  }
+}

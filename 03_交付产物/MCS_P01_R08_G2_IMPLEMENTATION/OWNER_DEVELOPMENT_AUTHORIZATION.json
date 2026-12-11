@@ -1,0 +1,46 @@
+{
+  "engine_id": "MAIN-GEN-EDGE61-C02",
+  "version": "0.2.0-candidate",
+  "contract_id": "MAIN-EDGE61-CONTRACT-C02",
+  "profile_id": "G2-06-A-EDGE61-C01",
+  "scope": "CANDIDATE_DEVELOPMENT_ONLY",
+  "allow_browser": false,
+  "allow_real_engine": false,
+  "allow_png": false,
+  "allow_production": false,
+  "allow_harmless_owned_job_tests": true,
+  "approval_source": "User explicit MCS-P01-R08-G1 owner development authorization in this chat",
+  "approved_design_commit": "2b12687aa6168eafec5dc7b751ee1f831e966cf6",
+  "implementation_branch": "codex/mcs-p01-r08-g2",
+  "approved_paths": [
+    "02_代码骨架/engines/main_gen_edge61_c02/api.py",
+    "02_代码骨架/engines/main_gen_edge61_c02/functions.py",
+    "02_代码骨架/engines/main_gen_edge61_c02/modules/template_io.py",
+    "02_代码骨架/engines/main_gen_edge61_c02/modules/image_fill.py",
+    "02_代码骨架/engines/main_gen_edge61_c02/modules/text_fill.py",
+    "02_代码骨架/engines/main_gen_edge61_c02/modules/composition.py",
+    "02_代码骨架/engines/main_gen_edge61_c02/modules/browser_render.py",
+    "02_代码骨架/engines/main_gen_edge61_c02/modules/png_output.py",
+    "02_代码骨架/engines/main_gen_edge61_c02/profile.json",
+    "02_代码骨架/engines/main_gen_edge61_c02/compatibility_manifest.json",
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py",
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_job_observer.py",
+    "02_代码骨架/tests/adapter/test_main_job_observer.py",
+    "02_代码骨架/tests/adapter/test_main_observer_integration.py",
+    ".gitattributes"
+  ],
+  "budget_seconds": {
+    "ready": 5,
+    "query": 2,
+    "cleanup_query": 1.5,
+    "worker": 90,
+    "cleanup_total": 5
+  },
+  "performance_minimum": {
+    "cold_start": 20,
+    "hot_query": 20
+  },
+  "old_unknown_run_action": "DO_NOT_RESET_OR_RETRY"
+}
