@@ -1,0 +1,1673 @@
+[
+  {
+    "error_id": "ERR-01",
+    "instance": "/assets/514/evidence_level",
+    "record_index": 514,
+    "asset_id": "AST-e9496191-91a5-4866-8e6e-4380c573f2de",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-02",
+    "instance": "/assets/514/status",
+    "record_index": 514,
+    "asset_id": "AST-e9496191-91a5-4866-8e6e-4380c573f2de",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-03",
+    "instance": "/assets/515/evidence_level",
+    "record_index": 515,
+    "asset_id": "AST-0593a02a-bf87-43d5-8ecd-958bdc775ee6",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-04",
+    "instance": "/assets/515/status",
+    "record_index": 515,
+    "asset_id": "AST-0593a02a-bf87-43d5-8ecd-958bdc775ee6",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-05",
+    "instance": "/assets/516/evidence_level",
+    "record_index": 516,
+    "asset_id": "AST-b64349f1-a861-41dd-9f11-7e4b9a1140dd",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-06",
+    "instance": "/assets/516/status",
+    "record_index": 516,
+    "asset_id": "AST-b64349f1-a861-41dd-9f11-7e4b9a1140dd",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-07",
+    "instance": "/assets/517/evidence_level",
+    "record_index": 517,
+    "asset_id": "AST-1db5135c-ad78-4fd3-a8fb-274ffaa0bc88",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-08",
+    "instance": "/assets/517/status",
+    "record_index": 517,
+    "asset_id": "AST-1db5135c-ad78-4fd3-a8fb-274ffaa0bc88",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-09",
+    "instance": "/assets/518/evidence_level",
+    "record_index": 518,
+    "asset_id": "AST-41d196e2-3f55-44de-a440-488ea53cc6e8",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-10",
+    "instance": "/assets/518/status",
+    "record_index": 518,
+    "asset_id": "AST-41d196e2-3f55-44de-a440-488ea53cc6e8",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-11",
+    "instance": "/assets/519/evidence_level",
+    "record_index": 519,
+    "asset_id": "AST-eb8e594d-8682-4803-bfd7-106eccb1e9de",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-12",
+    "instance": "/assets/519/status",
+    "record_index": 519,
+    "asset_id": "AST-eb8e594d-8682-4803-bfd7-106eccb1e9de",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-13",
+    "instance": "/assets/520/evidence_level",
+    "record_index": 520,
+    "asset_id": "AST-66c569d0-b772-434a-bc62-1b27ff8450aa",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-14",
+    "instance": "/assets/520/status",
+    "record_index": 520,
+    "asset_id": "AST-66c569d0-b772-434a-bc62-1b27ff8450aa",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-15",
+    "instance": "/assets/521/evidence_level",
+    "record_index": 521,
+    "asset_id": "AST-102569e1-ab94-420c-a14b-2ebe0988cab0",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-16",
+    "instance": "/assets/521/status",
+    "record_index": 521,
+    "asset_id": "AST-102569e1-ab94-420c-a14b-2ebe0988cab0",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-17",
+    "instance": "/assets/522/evidence_level",
+    "record_index": 522,
+    "asset_id": "AST-c614f28e-1e62-4ffc-ba60-57623871fdc0",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-18",
+    "instance": "/assets/522/status",
+    "record_index": 522,
+    "asset_id": "AST-c614f28e-1e62-4ffc-ba60-57623871fdc0",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-19",
+    "instance": "/assets/523/evidence_level",
+    "record_index": 523,
+    "asset_id": "AST-11a87cee-47f3-42ce-ae42-fd304bdde523",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-20",
+    "instance": "/assets/523/status",
+    "record_index": 523,
+    "asset_id": "AST-11a87cee-47f3-42ce-ae42-fd304bdde523",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-21",
+    "instance": "/assets/524/evidence_level",
+    "record_index": 524,
+    "asset_id": "AST-57d1377c-8c58-49a2-b599-729c127e8c7e",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-22",
+    "instance": "/assets/524/status",
+    "record_index": 524,
+    "asset_id": "AST-57d1377c-8c58-49a2-b599-729c127e8c7e",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-23",
+    "instance": "/assets/525/evidence_level",
+    "record_index": 525,
+    "asset_id": "AST-9dba91f3-40a8-4b9a-8325-afd2a71166f4",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-24",
+    "instance": "/assets/525/status",
+    "record_index": 525,
+    "asset_id": "AST-9dba91f3-40a8-4b9a-8325-afd2a71166f4",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-25",
+    "instance": "/assets/526/evidence_level",
+    "record_index": 526,
+    "asset_id": "AST-a564da80-ada5-4c79-8179-a06de8cec20a",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-26",
+    "instance": "/assets/526/status",
+    "record_index": 526,
+    "asset_id": "AST-a564da80-ada5-4c79-8179-a06de8cec20a",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-27",
+    "instance": "/assets/527/evidence_level",
+    "record_index": 527,
+    "asset_id": "AST-4c140deb-34d3-453c-9233-aa13ac868613",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-28",
+    "instance": "/assets/527/status",
+    "record_index": 527,
+    "asset_id": "AST-4c140deb-34d3-453c-9233-aa13ac868613",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-29",
+    "instance": "/assets/528/evidence_level",
+    "record_index": 528,
+    "asset_id": "AST-d089a27e-8389-492f-9ec7-860565c69191",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-30",
+    "instance": "/assets/528/status",
+    "record_index": 528,
+    "asset_id": "AST-d089a27e-8389-492f-9ec7-860565c69191",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-31",
+    "instance": "/assets/529/evidence_level",
+    "record_index": 529,
+    "asset_id": "AST-6f9b93ed-765f-43c0-86bc-543566b66dc8",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-32",
+    "instance": "/assets/529/status",
+    "record_index": 529,
+    "asset_id": "AST-6f9b93ed-765f-43c0-86bc-543566b66dc8",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-33",
+    "instance": "/assets/530/evidence_level",
+    "record_index": 530,
+    "asset_id": "AST-87e4aab8-ef17-4d68-90a9-03dbaf9ce8a5",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-34",
+    "instance": "/assets/530/status",
+    "record_index": 530,
+    "asset_id": "AST-87e4aab8-ef17-4d68-90a9-03dbaf9ce8a5",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-35",
+    "instance": "/assets/531/evidence_level",
+    "record_index": 531,
+    "asset_id": "AST-ddc68cc7-5ad2-49a1-a191-f1482ae4c5ef",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-36",
+    "instance": "/assets/531/status",
+    "record_index": 531,
+    "asset_id": "AST-ddc68cc7-5ad2-49a1-a191-f1482ae4c5ef",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-37",
+    "instance": "/assets/532/evidence_level",
+    "record_index": 532,
+    "asset_id": "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-38",
+    "instance": "/assets/532/status",
+    "record_index": 532,
+    "asset_id": "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-39",
+    "instance": "/assets/533/evidence_level",
+    "record_index": 533,
+    "asset_id": "AST-d08af6d3-b871-4fcb-a3b6-82e0186f19a5",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-40",
+    "instance": "/assets/533/status",
+    "record_index": 533,
+    "asset_id": "AST-d08af6d3-b871-4fcb-a3b6-82e0186f19a5",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-41",
+    "instance": "/assets/534/evidence_level",
+    "record_index": 534,
+    "asset_id": "AST-984c0639-2c63-47e8-83ae-16b907619e56",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-42",
+    "instance": "/assets/534/status",
+    "record_index": 534,
+    "asset_id": "AST-984c0639-2c63-47e8-83ae-16b907619e56",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-43",
+    "instance": "/assets/535/evidence_level",
+    "record_index": 535,
+    "asset_id": "AST-9799b972-afa1-4782-a931-3777b83e5264",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_PROVIDED_REFERENCE",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/evidence_level",
+    "required_constraint": {
+      "enum": [
+        "USER_CONFIRMED_SCOPE",
+        "DOCUMENTED_VISUAL",
+        "HISTORICAL_RECORD",
+        "UNVERIFIED"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-44",
+    "instance": "/assets/535/status",
+    "record_index": 535,
+    "asset_id": "AST-9799b972-afa1-4782-a931-3777b83e5264",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-45",
+    "instance": "/assets/560/status",
+    "record_index": 560,
+    "asset_id": "AST-baf19975-2291-495a-833e-cf4fa32932e8",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-46",
+    "instance": "/assets/561/evidence_level",
+    "record_index": 561,
+    "asset_id": "AST-976ddd54-0cca-4893-ab83-6eb15d2d8f9d",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_CONFIRMED_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/evidence_level",
+    "required_constraint": {
+      "const": "VISUAL_STYLE_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022VISUAL_STYLE_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-47",
+    "instance": "/assets/561/usage_permission",
+    "record_index": 561,
+    "asset_id": "AST-976ddd54-0cca-4893-ab83-6eb15d2d8f9d",
+    "product_id": "HX57",
+    "field": "usage_permission",
+    "actual_value": "ALLOW_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/usage_permission",
+    "required_constraint": {
+      "const": "APPROVED_REFERENCE_USE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_REFERENCE_USE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-48",
+    "instance": "/assets/561/status",
+    "record_index": 561,
+    "asset_id": "AST-976ddd54-0cca-4893-ab83-6eb15d2d8f9d",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/status",
+    "required_constraint": {
+      "const": "APPROVED_FOR_PRESENTATION_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_FOR_PRESENTATION_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-49",
+    "instance": "/assets/561/product_id",
+    "record_index": 561,
+    "asset_id": "AST-976ddd54-0cca-4893-ab83-6eb15d2d8f9d",
+    "product_id": "HX57",
+    "field": "product_id",
+    "actual_value": "HX57",
+    "error_type": "type",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/product_id",
+    "required_constraint": {
+      "type": "null"
+    },
+    "reason": "Value is \"string\" but should be \"null\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-50",
+    "instance": "/assets/562/evidence_level",
+    "record_index": 562,
+    "asset_id": "AST-948947a6-7bcd-4d24-8fe8-f5cbfa94b6b4",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_CONFIRMED_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/evidence_level",
+    "required_constraint": {
+      "const": "VISUAL_STYLE_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022VISUAL_STYLE_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-51",
+    "instance": "/assets/562/usage_permission",
+    "record_index": 562,
+    "asset_id": "AST-948947a6-7bcd-4d24-8fe8-f5cbfa94b6b4",
+    "product_id": "HX57",
+    "field": "usage_permission",
+    "actual_value": "ALLOW_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/usage_permission",
+    "required_constraint": {
+      "const": "APPROVED_REFERENCE_USE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_REFERENCE_USE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-52",
+    "instance": "/assets/562/status",
+    "record_index": 562,
+    "asset_id": "AST-948947a6-7bcd-4d24-8fe8-f5cbfa94b6b4",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/status",
+    "required_constraint": {
+      "const": "APPROVED_FOR_PRESENTATION_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_FOR_PRESENTATION_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-53",
+    "instance": "/assets/562/product_id",
+    "record_index": 562,
+    "asset_id": "AST-948947a6-7bcd-4d24-8fe8-f5cbfa94b6b4",
+    "product_id": "HX57",
+    "field": "product_id",
+    "actual_value": "HX57",
+    "error_type": "type",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/product_id",
+    "required_constraint": {
+      "type": "null"
+    },
+    "reason": "Value is \"string\" but should be \"null\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-54",
+    "instance": "/assets/563/evidence_level",
+    "record_index": 563,
+    "asset_id": "AST-40a56472-b848-4e51-a546-0ef19ae2a877",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_CONFIRMED_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/evidence_level",
+    "required_constraint": {
+      "const": "VISUAL_STYLE_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022VISUAL_STYLE_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-55",
+    "instance": "/assets/563/usage_permission",
+    "record_index": 563,
+    "asset_id": "AST-40a56472-b848-4e51-a546-0ef19ae2a877",
+    "product_id": "HX57",
+    "field": "usage_permission",
+    "actual_value": "ALLOW_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/usage_permission",
+    "required_constraint": {
+      "const": "APPROVED_REFERENCE_USE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_REFERENCE_USE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-56",
+    "instance": "/assets/563/status",
+    "record_index": 563,
+    "asset_id": "AST-40a56472-b848-4e51-a546-0ef19ae2a877",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/status",
+    "required_constraint": {
+      "const": "APPROVED_FOR_PRESENTATION_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_FOR_PRESENTATION_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-57",
+    "instance": "/assets/563/product_id",
+    "record_index": 563,
+    "asset_id": "AST-40a56472-b848-4e51-a546-0ef19ae2a877",
+    "product_id": "HX57",
+    "field": "product_id",
+    "actual_value": "HX57",
+    "error_type": "type",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/product_id",
+    "required_constraint": {
+      "type": "null"
+    },
+    "reason": "Value is \"string\" but should be \"null\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-58",
+    "instance": "/assets/564/status",
+    "record_index": 564,
+    "asset_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-59",
+    "instance": "/assets/565/status",
+    "record_index": 565,
+    "asset_id": "AST-ea26c049-07a3-459c-9a58-419d70d5486f",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-60",
+    "instance": "/assets/571/status",
+    "record_index": 571,
+    "asset_id": "AST-4d7bea01-860d-4c48-b2f2-1db512b1594b",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "enum",
+    "schema_location": "/properties/assets/items/allOf/6/then/properties/status",
+    "required_constraint": {
+      "enum": [
+        "APPROVED_SCOPE",
+        "CANDIDATE",
+        "HISTORICAL",
+        "DEFERRED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": "Value should match one of the values specified by the enum",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-61",
+    "instance": "/assets/572/evidence_level",
+    "record_index": 572,
+    "asset_id": "AST-542d1ef3-46cf-4364-86c1-4fcba4f7ba25",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_CONFIRMED_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/evidence_level",
+    "required_constraint": {
+      "const": "VISUAL_STYLE_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022VISUAL_STYLE_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-62",
+    "instance": "/assets/572/usage_permission",
+    "record_index": 572,
+    "asset_id": "AST-542d1ef3-46cf-4364-86c1-4fcba4f7ba25",
+    "product_id": "HX57",
+    "field": "usage_permission",
+    "actual_value": "ALLOW_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/usage_permission",
+    "required_constraint": {
+      "const": "APPROVED_REFERENCE_USE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_REFERENCE_USE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-63",
+    "instance": "/assets/572/status",
+    "record_index": 572,
+    "asset_id": "AST-542d1ef3-46cf-4364-86c1-4fcba4f7ba25",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/status",
+    "required_constraint": {
+      "const": "APPROVED_FOR_PRESENTATION_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_FOR_PRESENTATION_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-64",
+    "instance": "/assets/572/product_id",
+    "record_index": 572,
+    "asset_id": "AST-542d1ef3-46cf-4364-86c1-4fcba4f7ba25",
+    "product_id": "HX57",
+    "field": "product_id",
+    "actual_value": "HX57",
+    "error_type": "type",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/product_id",
+    "required_constraint": {
+      "type": "null"
+    },
+    "reason": "Value is \"string\" but should be \"null\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-65",
+    "instance": "/assets/573/evidence_level",
+    "record_index": 573,
+    "asset_id": "AST-96ac1f0b-6af3-4484-87fa-7c0cd3bb99e6",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_CONFIRMED_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/evidence_level",
+    "required_constraint": {
+      "const": "VISUAL_STYLE_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022VISUAL_STYLE_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-66",
+    "instance": "/assets/573/usage_permission",
+    "record_index": 573,
+    "asset_id": "AST-96ac1f0b-6af3-4484-87fa-7c0cd3bb99e6",
+    "product_id": "HX57",
+    "field": "usage_permission",
+    "actual_value": "ALLOW_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/usage_permission",
+    "required_constraint": {
+      "const": "APPROVED_REFERENCE_USE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_REFERENCE_USE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-67",
+    "instance": "/assets/573/status",
+    "record_index": 573,
+    "asset_id": "AST-96ac1f0b-6af3-4484-87fa-7c0cd3bb99e6",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/status",
+    "required_constraint": {
+      "const": "APPROVED_FOR_PRESENTATION_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_FOR_PRESENTATION_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-68",
+    "instance": "/assets/573/product_id",
+    "record_index": 573,
+    "asset_id": "AST-96ac1f0b-6af3-4484-87fa-7c0cd3bb99e6",
+    "product_id": "HX57",
+    "field": "product_id",
+    "actual_value": "HX57",
+    "error_type": "type",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/product_id",
+    "required_constraint": {
+      "type": "null"
+    },
+    "reason": "Value is \"string\" but should be \"null\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-69",
+    "instance": "/assets/574/evidence_level",
+    "record_index": 574,
+    "asset_id": "AST-d2d1311b-1206-49ef-bdb3-264f32987638",
+    "product_id": "HX57",
+    "field": "evidence_level",
+    "actual_value": "USER_CONFIRMED_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/evidence_level",
+    "required_constraint": {
+      "const": "VISUAL_STYLE_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022VISUAL_STYLE_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-70",
+    "instance": "/assets/574/usage_permission",
+    "record_index": 574,
+    "asset_id": "AST-d2d1311b-1206-49ef-bdb3-264f32987638",
+    "product_id": "HX57",
+    "field": "usage_permission",
+    "actual_value": "ALLOW_SCOPE",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/usage_permission",
+    "required_constraint": {
+      "const": "APPROVED_REFERENCE_USE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_REFERENCE_USE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-71",
+    "instance": "/assets/574/status",
+    "record_index": 574,
+    "asset_id": "AST-d2d1311b-1206-49ef-bdb3-264f32987638",
+    "product_id": "HX57",
+    "field": "status",
+    "actual_value": "REFERENCE_ONLY",
+    "error_type": "const",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/status",
+    "required_constraint": {
+      "const": "APPROVED_FOR_PRESENTATION_REFERENCE"
+    },
+    "reason": "Expected \"\\u0022APPROVED_FOR_PRESENTATION_REFERENCE\\u0022\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-72",
+    "instance": "/assets/574/product_id",
+    "record_index": 574,
+    "asset_id": "AST-d2d1311b-1206-49ef-bdb3-264f32987638",
+    "product_id": "HX57",
+    "field": "product_id",
+    "actual_value": "HX57",
+    "error_type": "type",
+    "schema_location": "/properties/assets/items/allOf/3/then/properties/product_id",
+    "required_constraint": {
+      "type": "null"
+    },
+    "reason": "Value is \"string\" but should be \"null\"",
+    "m02_direct_dependency": false,
+    "classification": "RECORD_TYPED_CONTRACT_CONFLICT",
+    "handling": "NO_AUTHORITY_CHANGE_OUTSIDE_M02_SCOPE",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-73",
+    "instance": "/updated_at",
+    "record_index": null,
+    "asset_id": null,
+    "product_id": null,
+    "field": "updated_at",
+    "actual_value": "12/04/2026 17:07:42",
+    "error_type": "format",
+    "schema_location": "/properties/updated_at",
+    "required_constraint": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reason": "Value does not match format \"date-time\"",
+    "m02_direct_dependency": false,
+    "classification": "AMBIGUOUS_LEGACY_TIMESTAMP_FORMAT_AND_OFFSET",
+    "handling": "SOURCE_TIME_UNCHANGED_NEW_DOCUMENT_TIMESTAMP_PROPOSAL_ONLY",
+    "owner_confirmation_required": true
+  },
+  {
+    "error_id": "ERR-74",
+    "instance": "/updated_at",
+    "record_index": null,
+    "asset_id": null,
+    "product_id": null,
+    "field": "updated_at",
+    "actual_value": "12/04/2026 17:07:42",
+    "error_type": "calendar",
+    "schema_location": "runtime/strict-calendar",
+    "required_constraint": null,
+    "reason": "Invalid real calendar date or explicit timezone",
+    "m02_direct_dependency": false,
+    "classification": "AMBIGUOUS_LEGACY_TIMESTAMP_FORMAT_AND_OFFSET",
+    "handling": "SOURCE_TIME_UNCHANGED_NEW_DOCUMENT_TIMESTAMP_PROPOSAL_ONLY",
+    "owner_confirmation_required": true
+  }
+]

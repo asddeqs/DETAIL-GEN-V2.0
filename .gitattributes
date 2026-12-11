@@ -40,3 +40,10 @@
 03_交付产物/B03_3_M02/*.md text eol=lf
 03_交付产物/B03_3_M02/data/*.json text eol=lf
 02_代码骨架/tools/b033_*.js text eol=lf
+
+# B03.4 new diagnostic and route-candidate evidence only.
+02_代码骨架/tools/b034_*.py text eol=lf
+02_代码骨架/tests/service/test_b034_*.py text eol=lf
+03_交付产物/B03_4_M02/*.json text eol=lf
+03_交付产物/B03_4_M02/*.csv text eol=lf
+03_交付产物/B03_4_M02/*.md text eol=lf

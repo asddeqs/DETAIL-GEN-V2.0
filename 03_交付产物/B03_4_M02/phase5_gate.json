@@ -1,0 +1,15 @@
+{
+  "registry_original_valid": false,
+  "permissions_verified": false,
+  "route_formally_released": false,
+  "phase5_allowed": false,
+  "new_contract_created": false,
+  "new_binding_created": false,
+  "new_manifest_created": false,
+  "new_projection_created": false,
+  "new_taskplan_built": false,
+  "taskplan_status": "NOT_REBUILT_PRECONDITIONS_FAILED",
+  "prior_b033_plan": "BLOCKED_UNCHANGED",
+  "production_authorized": false,
+  "native_PRE_POST_executed": false
+}

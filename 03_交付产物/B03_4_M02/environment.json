@@ -1,0 +1,16 @@
+{
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "python_executable_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "powershell_version": "7.7.0",
+  "powershell_executable_sha256": "f2833e07a5a7d59153ffc63db83bd6b62f6c63ffd8b5b5099a2feadf6b605336",
+  "native_validator_version": "Existing registry_schema_check.ps1 with locked SHA",
+  "browser_evidence": "route_validation.json",
+  "pipeline_calls": [
+    "Registry validator original and isolated candidate",
+    "ApprovalStore.snapshot/assert_record; no apply",
+    "Existing geometry reader and local Edge DOM measurement"
+  ],
+  "native_PRE_POST_calls": 0,
+  "model_calls": 0
+}

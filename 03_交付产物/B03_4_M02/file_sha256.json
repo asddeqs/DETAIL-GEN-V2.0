@@ -1,0 +1,98 @@
+{
+  "02_代码骨架/tools/b034_registry_permissions.py": {
+    "sha256": "62b8ef5a882239c6f78f3d6dc34d3dd47702af99ec09459fbad42e850fbe261e",
+    "bytes": 19708
+  },
+  "02_代码骨架/tests/service/test_b034_registry_permissions.py": {
+    "sha256": "ae8903f390a6d91d9a8d7599fdbeb9bd2ca72d3fb22cb1b26ff0b95e9b16e96a",
+    "bytes": 6516
+  },
+  "03_交付产物/B03_4_M02/authority_revocation_snapshot.json": {
+    "sha256": "c1429f3ee8e094fe9c2751fd6d60ed4a57789560a4584c306ee7fde6bed803ec",
+    "bytes": 3814
+  },
+  "03_交付产物/B03_4_M02/environment.json": {
+    "sha256": "bcf1623799d7d8d8e98c61344516dc017b619b8b9baab129336ce093c2253e8a",
+    "bytes": 757
+  },
+  "03_交付产物/B03_4_M02/errors_74.json": {
+    "sha256": "bb2f6a77336d1c7da6d28680df07e7ae0fe2ab81179c6fd045bc14f038449fc5",
+    "bytes": 56575
+  },
+  "03_交付产物/B03_4_M02/fixed_references_4.json": {
+    "sha256": "66cfebd68aac0277994c7934af34dd09d7b652e4fb7d84a3b4a2d4d0842dfef6",
+    "bytes": 3057
+  },
+  "03_交付产物/B03_4_M02/native_code_identity.json": {
+    "sha256": "0a45e11513105cba6d69cdda1d7e3d5837b93e133d324a6a7869e823de8371b4",
+    "bytes": 790
+  },
+  "03_交付产物/B03_4_M02/native_validation_results.json": {
+    "sha256": "da6f5a80d00c464ebdaaf5c2d52c1ceaf8d4dd7bfd16608fbb569fdcdb3c2220",
+    "bytes": 1609
+  },
+  "03_交付产物/B03_4_M02/permissions_15.json": {
+    "sha256": "6498432e501ad9e08e7df34a799a878c6d537f0096d28c9d0de68a00520dc501",
+    "bytes": 17130
+  },
+  "03_交付产物/B03_4_M02/permission_counts.json": {
+    "sha256": "08baeebec283b82e9906e90ff62885b1b2e0ad4ae99e79c3fadcb399f0532c19",
+    "bytes": 231
+  },
+  "03_交付产物/B03_4_M02/permission_requests_9.json": {
+    "sha256": "ce20d8e73f8c0bad65d7d280791b0201d11e38cf9c5557cb1869fcb8667fc0e0",
+    "bytes": 18756
+  },
+  "03_交付产物/B03_4_M02/phase5_gate.json": {
+    "sha256": "627156f576ba8a2a4ce5fe98c0e752d300d1a9db488bf489d1f6f62ea14ff3d3",
+    "bytes": 469
+  },
+  "03_交付产物/B03_4_M02/records_32.json": {
+    "sha256": "3ca24d6d0feef2cb75f0110f506671176de9f8a0a5e662ac65d71d8949379681",
+    "bytes": 28030
+  },
+  "03_交付产物/B03_4_M02/route_R06_candidate.json": {
+    "sha256": "8d0c080f8a68c18120e58fcfa49287ef683afd739b03cd4caaba80ff9d76124e",
+    "bytes": 3507
+  },
+  "03_交付产物/B03_4_M02/route_validation.json": {
+    "sha256": "28f8d2366c6bfd6b7a41acfd116fc82801ecaa1a6f9ab2ae5f518e250f7b8254",
+    "bytes": 2550
+  },
+  "03_交付产物/B03_4_M02/schema_snapshot_comparison.json": {
+    "sha256": "039f7c7bed4f51e626189da63aab4ac1b94aa7c690cdb34394015e423e4561c4",
+    "bytes": 703
+  },
+  "03_交付产物/B03_4_M02/semantic_and_crop_status.json": {
+    "sha256": "caf0bced95de2e76a03fe78b86c86dc8bf7dd5dee38e92d0d28edb28b7994c43",
+    "bytes": 707
+  },
+  "03_交付产物/B03_4_M02/source_protection.json": {
+    "sha256": "a54af914ae6515a60d1b52a5d3853e98bbb2379b1b091c28c9e1f113cf9cd335",
+    "bytes": 2515
+  },
+  "03_交付产物/B03_4_M02/tests_delta_final.json": {
+    "sha256": "646286fb8b66f6cf972b08b71d762fa000b1705c90b69cf43c7e02e2f9f88548",
+    "bytes": 535
+  },
+  "03_交付产物/B03_4_M02/timestamp_candidate_proposal.json": {
+    "sha256": "ef3df85f4355ad1f7d78463db814dd5981ad39a7bbfc9c5b0af04eca030395cb",
+    "bytes": 1083
+  },
+  "03_交付产物/B03_4_M02/DETAIL-GEN_V2.0_M02_Registry兼容性与素材权限专项报告_B03.4.md": {
+    "sha256": "d92c0a0b6b7fd92b87d6b86318191af984d7df74574a2070f871dfd04cd7e102",
+    "bytes": 13620
+  },
+  "03_交付产物/B03_4_M02/资料维护负责人待决事项_B03.4_R01.md": {
+    "sha256": "9363bebb02945f24f7bc03629cd2c29d4abbb5c24427641dc4a87f881fc4ca97",
+    "bytes": 3838
+  },
+  "03_交付产物/B03_4_M02/errors_74.csv": {
+    "sha256": "43a2778ebbfea8c60e50a953395531f460ecc9e69eae7ee8ced1be9f0e5c400a",
+    "bytes": 16144
+  },
+  "03_交付产物/B03_4_M02/review.json": {
+    "sha256": "dfffc85eca27ecfa4904b4e819c2763f51300e1aa3eb8feeb39a8468a5aca36e",
+    "bytes": 1194
+  }
+}

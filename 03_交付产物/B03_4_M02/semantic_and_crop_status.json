@@ -1,0 +1,14 @@
+{
+  "route_candidate_id": "M02_R06_EXPLICIT_ROUTE_CANDIDATE_R01",
+  "template_sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623",
+  "prior_crop_evidence": {
+    "root": "B033_PUBLIC",
+    "path": "data/crop_assessment.json",
+    "sha256": "52fbc267ef54e06edad3973fbe94789de43a22949cd6daf358170b68faf196ca"
+  },
+  "reference_inputs": "Full original file SHA and role retained; no preprocessing crop or model request performed",
+  "post_transform": "xMidYMid slice; apply only after task-bound image and product ROI checks",
+  "semantic_safe_area": "UNVERIFIED_NO_NEW_TASK_IMAGE_OR_ROI",
+  "historical_r06_outputs_not_new_task_approval": true,
+  "formal_template_acceptance": false
+}

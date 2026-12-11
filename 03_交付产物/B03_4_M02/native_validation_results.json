@@ -1,0 +1,48 @@
+[
+  {
+    "input_kind": "authority_original",
+    "registry_sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0",
+    "schema": {
+      "root": "V1_SCHEMA",
+      "path": "02-全局资产与数据/02-统一资产索引/asset_registry_schema.json",
+      "sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25"
+    },
+    "validator_sha256": "9394bd9b0c67259e782ea8ff71fa4f831517fd63dc81d181ef79e7ef4026cc61",
+    "exit_code": 0,
+    "native_valid": false,
+    "valid": false,
+    "error_count": 74,
+    "invalid_records": 32,
+    "keyword_counts": {
+      "enum": 48,
+      "const": 18,
+      "type": 6,
+      "format": 1,
+      "calendar": 1
+    },
+    "raw_log_sha256": "8916e18ec71ea29485632e2bb6173395b0924e5ff79bb38cabca1d598f258570",
+    "authority_applied": false
+  },
+  {
+    "input_kind": "isolated_timestamp_candidate",
+    "registry_sha256": "3561da1ba37811052f4b23d312caeaf4e402ee64238d9ff4e37ac05f7817e7eb",
+    "schema": {
+      "root": "V1_SCHEMA",
+      "path": "02-全局资产与数据/02-统一资产索引/asset_registry_schema.json",
+      "sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25"
+    },
+    "validator_sha256": "9394bd9b0c67259e782ea8ff71fa4f831517fd63dc81d181ef79e7ef4026cc61",
+    "exit_code": 0,
+    "native_valid": false,
+    "valid": false,
+    "error_count": 72,
+    "invalid_records": 32,
+    "keyword_counts": {
+      "enum": 48,
+      "const": 18,
+      "type": 6
+    },
+    "raw_log_sha256": "a897c886f4800bec3d84e53d6d8835874159d60ad015de1221538b9e2293f44d",
+    "authority_applied": false
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "asset_id": "AST-929bee13-183c-478a-b168-d6e372138382",
+    "sha256": "8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33",
+    "role": "可见穿戴全长比例、上下收口及正前织区结构",
+    "current_registry_status": "APPROVED_SCOPE",
+    "purpose": "当前及后续所有该固定产品测试：可见穿戴全长比例、上下收口及正前织区结构",
+    "approved_role": "可见穿戴全长比例、上下收口及正前织区结构",
+    "approved_kind": "STRUCTURE",
+    "record_digest_matches": true,
+    "decision_digest_in_route_pin": true,
+    "test_permission": "EXISTING_FIXED_PRODUCT_TEST_SCOPE_PRESERVED",
+    "new_production_permission": false,
+    "native_legacy_revoke_assert": "PASS_IN_ARCHIVED_STATE",
+    "live_revocation_verified": false
+  },
+  {
+    "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+    "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e",
+    "role": "可见正面细密织纹及椭圆织区结构",
+    "current_registry_status": "APPROVED_SCOPE",
+    "purpose": "当前及后续所有该固定产品测试：可见正面细密织纹及椭圆织区结构",
+    "approved_role": "可见正面细密织纹及椭圆织区结构",
+    "approved_kind": "STRUCTURE",
+    "record_digest_matches": true,
+    "decision_digest_in_route_pin": true,
+    "test_permission": "EXISTING_FIXED_PRODUCT_TEST_SCOPE_PRESERVED",
+    "new_production_permission": false,
+    "native_legacy_revoke_assert": "PASS_IN_ARCHIVED_STATE",
+    "live_revocation_verified": false
+  },
+  {
+    "asset_id": "AST-e9395902-a2cd-5b4c-bd42-a16ca3a7309c",
+    "sha256": "13302c8026447b796ca85fbe356565afd7e417a4fc355026c489ffa153e06c1d",
+    "role": "可见侧前弯膝透视及对应结构",
+    "current_registry_status": "APPROVED_SCOPE",
+    "purpose": "当前及后续所有该固定产品测试：可见侧前弯膝透视及对应结构",
+    "approved_role": "可见侧前弯膝透视及对应结构",
+    "approved_kind": "STRUCTURE",
+    "record_digest_matches": true,
+    "decision_digest_in_route_pin": true,
+    "test_permission": "EXISTING_FIXED_PRODUCT_TEST_SCOPE_PRESERVED",
+    "new_production_permission": false,
+    "native_legacy_revoke_assert": "PASS_IN_ARCHIVED_STATE",
+    "live_revocation_verified": false
+  },
+  {
+    "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+    "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+    "role": "仅黑色颜色和明暗，不提取结构",
+    "current_registry_status": "APPROVED_SCOPE",
+    "purpose": "当前及后续所有该固定产品测试：仅黑色颜色和明暗，不提取结构",
+    "approved_role": "仅黑色颜色和明暗，不提取结构",
+    "approved_kind": "COLOR",
+    "record_digest_matches": true,
+    "decision_digest_in_route_pin": true,
+    "test_permission": "EXISTING_FIXED_PRODUCT_TEST_SCOPE_PRESERVED",
+    "new_production_permission": false,
+    "native_legacy_revoke_assert": "PASS_IN_ARCHIVED_STATE",
+    "live_revocation_verified": false
+  }
+]

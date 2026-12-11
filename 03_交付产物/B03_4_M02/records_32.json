@@ -1,0 +1,586 @@
+[
+  {
+    "record_index": 514,
+    "asset_id": "AST-e9496191-91a5-4866-8e6e-4380c573f2de",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-01",
+      "ERR-02"
+    ],
+    "current_record_digest": "68ea8966f015967d23b21b10213be4798e88e32da5e5f6d893d3f8cb3dee79d7",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 515,
+    "asset_id": "AST-0593a02a-bf87-43d5-8ecd-958bdc775ee6",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-03",
+      "ERR-04"
+    ],
+    "current_record_digest": "855b69b202f1356699155b28dab36a8e395dfa3d7ad9450dccd7389b7b459a0f",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 516,
+    "asset_id": "AST-b64349f1-a861-41dd-9f11-7e4b9a1140dd",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-05",
+      "ERR-06"
+    ],
+    "current_record_digest": "ddaeea68a322878a55c68687b70f9e7175b5baa4e17e0a4bbc96c36decf8db6b",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 517,
+    "asset_id": "AST-1db5135c-ad78-4fd3-a8fb-274ffaa0bc88",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-07",
+      "ERR-08"
+    ],
+    "current_record_digest": "eb72e8cc81764ca54d6106b2aec7580cf264318adcab9e3faddd094ffdfc92eb",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 518,
+    "asset_id": "AST-41d196e2-3f55-44de-a440-488ea53cc6e8",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-09",
+      "ERR-10"
+    ],
+    "current_record_digest": "bfc0ea2cd3706cf29855d6de2ee0f1f69d1780d9d75e0e34915dd414836945b0",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 519,
+    "asset_id": "AST-eb8e594d-8682-4803-bfd7-106eccb1e9de",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-11",
+      "ERR-12"
+    ],
+    "current_record_digest": "e1e2c6c79ceb787d68b0cf76337ed3b79b2b6fd3ae483b907b5089b51cca12ed",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 520,
+    "asset_id": "AST-66c569d0-b772-434a-bc62-1b27ff8450aa",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-13",
+      "ERR-14"
+    ],
+    "current_record_digest": "07a88f63253d2479d842f287fab965b01ce31aae7486140a5c2635e51bcbc798",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 521,
+    "asset_id": "AST-102569e1-ab94-420c-a14b-2ebe0988cab0",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-15",
+      "ERR-16"
+    ],
+    "current_record_digest": "31ad68eb7f8268becf2502ef7c95726a772c78b3631aa034cc7918b0eb6f18ad",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 522,
+    "asset_id": "AST-c614f28e-1e62-4ffc-ba60-57623871fdc0",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-17",
+      "ERR-18"
+    ],
+    "current_record_digest": "9560525ef5ec644092a61077d18ca88755dac778d2037e812673e7cf4b5d75e5",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 523,
+    "asset_id": "AST-11a87cee-47f3-42ce-ae42-fd304bdde523",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-19",
+      "ERR-20"
+    ],
+    "current_record_digest": "a97e1a481f2c837f2cc21a6432d2dfe6b618200c64332d484a2ab73eba37ac3c",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 524,
+    "asset_id": "AST-57d1377c-8c58-49a2-b599-729c127e8c7e",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-21",
+      "ERR-22"
+    ],
+    "current_record_digest": "5d07510dcea4fd47a73479b1913c642ec37452a5c32c157f1964182e6b482cc8",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 525,
+    "asset_id": "AST-9dba91f3-40a8-4b9a-8325-afd2a71166f4",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-23",
+      "ERR-24"
+    ],
+    "current_record_digest": "5fb166b57c8cfa6c2170c0071b685a51e2cd5e304f8483eb2b77338ab5da9506",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 526,
+    "asset_id": "AST-a564da80-ada5-4c79-8179-a06de8cec20a",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-25",
+      "ERR-26"
+    ],
+    "current_record_digest": "6fb244d05ab9231118608887b57e0bd3fbabc38705a4ce884b95b98af46fa400",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 527,
+    "asset_id": "AST-4c140deb-34d3-453c-9233-aa13ac868613",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-27",
+      "ERR-28"
+    ],
+    "current_record_digest": "df4d562e1cc2f67b61cf7eabfabb930e901cc4dde6ebdc1593a5c9ec18581764",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 528,
+    "asset_id": "AST-d089a27e-8389-492f-9ec7-860565c69191",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-29",
+      "ERR-30"
+    ],
+    "current_record_digest": "699faf410556a520a157317cba4e438184f573f49b26de69df4e713aa8805af9",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 529,
+    "asset_id": "AST-6f9b93ed-765f-43c0-86bc-543566b66dc8",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-31",
+      "ERR-32"
+    ],
+    "current_record_digest": "ffaa886144d342e95e2817304d5dc0b330e8cdddb2d8bec202c8553fe72e406c",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 530,
+    "asset_id": "AST-87e4aab8-ef17-4d68-90a9-03dbaf9ce8a5",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-33",
+      "ERR-34"
+    ],
+    "current_record_digest": "e914d294aa5b878fe6660a9545c4694e3f2e6815cfc091aee3733b0427de02a0",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 531,
+    "asset_id": "AST-ddc68cc7-5ad2-49a1-a191-f1482ae4c5ef",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-35",
+      "ERR-36"
+    ],
+    "current_record_digest": "7358250d97417d0e2b63541b2dfa588053213ea7ee5177ee437f8103cd073042",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 532,
+    "asset_id": "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-37",
+      "ERR-38"
+    ],
+    "current_record_digest": "683bf9aa0a98a5045a97fb4d77d1d3046d15bfb9f91f3614eeca9b7b7bba5608",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 533,
+    "asset_id": "AST-d08af6d3-b871-4fcb-a3b6-82e0186f19a5",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-39",
+      "ERR-40"
+    ],
+    "current_record_digest": "86d13b46bad5daefa131f947da3751a911466620bbe3df360cb19d746aadbed4",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 534,
+    "asset_id": "AST-984c0639-2c63-47e8-83ae-16b907619e56",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-41",
+      "ERR-42"
+    ],
+    "current_record_digest": "02065502b7889ce2f2d05c3db94574a68a133e8956b1ec049baa629423ca751a",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 535,
+    "asset_id": "AST-9799b972-afa1-4782-a931-3777b83e5264",
+    "product_id": "HX57",
+    "asset_type": "REAL_PRODUCT_PHOTO",
+    "error_ids": [
+      "ERR-43",
+      "ERR-44"
+    ],
+    "current_record_digest": "caf96175a32edc2c5410a9acbef200c87fc1b3db03e41432ca2e92b9b59bb092",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 560,
+    "asset_id": "AST-baf19975-2291-495a-833e-cf4fa32932e8",
+    "product_id": "HX57",
+    "asset_type": "PRODUCT_CONSTRAINT",
+    "error_ids": [
+      "ERR-45"
+    ],
+    "current_record_digest": "2f8d6a93a874d984d89f6ca9e9269d81df45baa8244a6da6c5f6a404abea11df",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 561,
+    "asset_id": "AST-976ddd54-0cca-4893-ab83-6eb15d2d8f9d",
+    "product_id": "HX57",
+    "asset_type": "PRODUCT_PRESENTATION_REFERENCE",
+    "error_ids": [
+      "ERR-46",
+      "ERR-47",
+      "ERR-48",
+      "ERR-49"
+    ],
+    "current_record_digest": "6319ffe72af0a37ffb1366008c5bd689d02b4ffb00a8765f87a2fdcd5af5c640",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "PRESENTATION_REFERENCE_ROLE_MODEL_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 562,
+    "asset_id": "AST-948947a6-7bcd-4d24-8fe8-f5cbfa94b6b4",
+    "product_id": "HX57",
+    "asset_type": "PRODUCT_PRESENTATION_REFERENCE",
+    "error_ids": [
+      "ERR-50",
+      "ERR-51",
+      "ERR-52",
+      "ERR-53"
+    ],
+    "current_record_digest": "7da291a8b7a97452c0cd1b4fbc87d0e2a086a04dbbec9bd02eeee71d8e985772",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "PRESENTATION_REFERENCE_ROLE_MODEL_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 563,
+    "asset_id": "AST-40a56472-b848-4e51-a546-0ef19ae2a877",
+    "product_id": "HX57",
+    "asset_type": "PRODUCT_PRESENTATION_REFERENCE",
+    "error_ids": [
+      "ERR-54",
+      "ERR-55",
+      "ERR-56",
+      "ERR-57"
+    ],
+    "current_record_digest": "aa5b1213a3456cf26347655fdec795f584ce48e23e24bb0318d6d322840f5f31",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "PRESENTATION_REFERENCE_ROLE_MODEL_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 564,
+    "asset_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+    "product_id": "HX57",
+    "asset_type": "STYLE_REFERENCE",
+    "error_ids": [
+      "ERR-58"
+    ],
+    "current_record_digest": "51556d682586db624d5ca66e07093bd26b4b7d23fc105021a21cb307fa7479ee",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 565,
+    "asset_id": "AST-ea26c049-07a3-459c-9a58-419d70d5486f",
+    "product_id": "HX57",
+    "asset_type": "ACTION_REFERENCE",
+    "error_ids": [
+      "ERR-59"
+    ],
+    "current_record_digest": "8df4f4e0715e32449076b03fb8b751d0c3e2c8a1a3d46ee4d89647e2b5380c1d",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 571,
+    "asset_id": "AST-4d7bea01-860d-4c48-b2f2-1db512b1594b",
+    "product_id": "HX57",
+    "asset_type": "PRODUCT_CONSTRAINT",
+    "error_ids": [
+      "ERR-60"
+    ],
+    "current_record_digest": "94bb4db67ade245d71e9d487b3e203ca8faa3a8cbda9c3ef4efcb984e9cbf7fb",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "GENERIC_TYPE_CONDITIONAL_ENUM_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 572,
+    "asset_id": "AST-542d1ef3-46cf-4364-86c1-4fcba4f7ba25",
+    "product_id": "HX57",
+    "asset_type": "PRODUCT_PRESENTATION_REFERENCE",
+    "error_ids": [
+      "ERR-61",
+      "ERR-62",
+      "ERR-63",
+      "ERR-64"
+    ],
+    "current_record_digest": "391f5c777b757e8e683ca9a7f8c85e04a65d344e9d8845e5fbf17011715353b8",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "PRESENTATION_REFERENCE_ROLE_MODEL_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 573,
+    "asset_id": "AST-96ac1f0b-6af3-4484-87fa-7c0cd3bb99e6",
+    "product_id": "HX57",
+    "asset_type": "PRODUCT_PRESENTATION_REFERENCE",
+    "error_ids": [
+      "ERR-65",
+      "ERR-66",
+      "ERR-67",
+      "ERR-68"
+    ],
+    "current_record_digest": "4304f36581a90c3a8dcd67d1b73aa775b17ba2c028f29b8145c1104539798991",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "PRESENTATION_REFERENCE_ROLE_MODEL_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  },
+  {
+    "record_index": 574,
+    "asset_id": "AST-d2d1311b-1206-49ef-bdb3-264f32987638",
+    "product_id": "HX57",
+    "asset_type": "PRODUCT_PRESENTATION_REFERENCE",
+    "error_ids": [
+      "ERR-69",
+      "ERR-70",
+      "ERR-71",
+      "ERR-72"
+    ],
+    "current_record_digest": "c4d6eeb151c5d63538e3db6afd5581938c2d1d538994c97591abc91beb86eb36",
+    "m02_asset_id_overlap": false,
+    "m02_sha_overlap": false,
+    "classification": "PRESENTATION_REFERENCE_ROLE_MODEL_CONFLICT",
+    "version_mismatch_proven": false,
+    "historical_registration_evidence": "Registration provenance exists in record; not a compatible-schema release approval",
+    "handling": "PRESERVED_UNCHANGED_REFER_TO_DATA_MAINTAINER",
+    "recommended_decision": "Verify original registration authority and correct role/status/evidence semantics in a separate approved version; do not auto-promote approval or null product identity"
+  }
+]

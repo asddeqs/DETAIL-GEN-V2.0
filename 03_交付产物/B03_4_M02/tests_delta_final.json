@@ -1,0 +1,12 @@
+{
+  "batch": "B03.4",
+  "tests": 14,
+  "passed": 14,
+  "failed": 0,
+  "command": "python -X utf8 -B -m unittest discover -s 02_代码骨架/tests/service -p test_b034_registry_permissions.py -v",
+  "log_sha256": "98806c98769394b9922ad9bf289ad9c8638e83e5c215ebb98316d736aa8b0551",
+  "previous_b031_b032_b033_test_suites_rerun": false,
+  "validation_scope": "B03.4 error ledger/candidate integrity/permission snapshot/proposed route/phase5 stop only",
+  "does_not_mean_registry_pass": true,
+  "does_not_mean_permissions_granted": true
+}

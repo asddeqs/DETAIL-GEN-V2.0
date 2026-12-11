@@ -1,0 +1,27 @@
+{
+  "status": "ISOLATED_PROPOSAL_NOT_APPLIED",
+  "source_registry": {
+    "root": "V1_ORIGINAL",
+    "path": "02-全局资产与数据/02-统一资产索引/asset_registry.json",
+    "sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0"
+  },
+  "source_schema": {
+    "root": "V1_SCHEMA",
+    "path": "02-全局资产与数据/02-统一资产索引/asset_registry_schema.json",
+    "sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25"
+  },
+  "source_updated_at": "12/04/2026 17:07:42",
+  "candidate_updated_at": "2026-12-11T06:14:31.499039+00:00",
+  "meaning": "Creation time of this new isolated candidate document; not conversion/correction of the historical time",
+  "approval_required_for_adoption": true,
+  "asset_count": 577,
+  "records_value_identical": true,
+  "changed_fields": [
+    "/updated_at"
+  ],
+  "schema_unchanged": true,
+  "candidate_sha256": "3561da1ba37811052f4b23d312caeaf4e402ee64238d9ff4e37ac05f7817e7eb",
+  "current_authority_errors": 74,
+  "candidate_errors": 72,
+  "remaining_errors_outside_m02_scope": true
+}

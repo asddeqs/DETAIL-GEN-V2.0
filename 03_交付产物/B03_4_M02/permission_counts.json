@@ -1,0 +1,10 @@
+{
+  "historical_occurrences": 15,
+  "missing_registry_occurrences": 6,
+  "missing_registry_unique_sha": 5,
+  "candidate_occurrences": 3,
+  "request_occurrences": 9,
+  "request_unique_sha": 8,
+  "fixed_refs": 4,
+  "new_grants": 0
+}

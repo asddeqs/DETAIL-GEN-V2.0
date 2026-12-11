@@ -1,0 +1,380 @@
+[
+  {
+    "photo_id": "scene-photo-1",
+    "order": 1,
+    "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+    "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/04_离腿整体与手提结构参考/肤色_正面.png",
+      "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e"
+    },
+    "role": "正面可见结构",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "APPROVED_SCOPE",
+    "usage_permission": "ALLOW_SCOPE",
+    "usage_scope": [
+      "当前及后续所有该固定产品测试：可见正面细密织纹及椭圆织区结构"
+    ],
+    "registered_revoked_field": "NOT_DECLARED",
+    "legacy_authority_decisions": 1,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": false,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "FIXED_TEST_SCOPE_PRESERVED"
+  },
+  {
+    "photo_id": "scene-photo-1",
+    "order": 2,
+    "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+    "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+      "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+    },
+    "role": "仅黑色颜色",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "APPROVED_SCOPE",
+    "usage_permission": "ALLOW_SCOPE",
+    "usage_scope": [
+      "当前及后续所有该固定产品测试：仅黑色颜色和明暗，不提取结构"
+    ],
+    "registered_revoked_field": "NOT_DECLARED",
+    "legacy_authority_decisions": 1,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": false,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "FIXED_TEST_SCOPE_PRESERVED"
+  },
+  {
+    "photo_id": "scene-photo-1",
+    "order": 3,
+    "asset_id": null,
+    "sha256": "20c93a8ab1b980d340302e21fff39b119ec4ff07ecb552e4f764cf2d60461484",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/A_摄影取景参考.png",
+      "sha256": "20c93a8ab1b980d340302e21fff39b119ec4ff07ecb552e4f764cf2d60461484"
+    },
+    "role": "设计景别及主体关系，不取商品",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "UNREGISTERED",
+    "usage_permission": null,
+    "usage_scope": [],
+    "registered_revoked_field": "NOT_REGISTERED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "REGISTRATION_AND_SCOPE_REQUEST_PREPARED"
+  },
+  {
+    "photo_id": "scene-photo-1",
+    "order": 4,
+    "asset_id": null,
+    "sha256": "7e623747c6868af09a82d06ffa809a33728991bc1a62f792cc35042cd26940f9",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M04-T01_保暖双图测试_R01/TEST03_全局摄影镜头语言实测/TEST03_居家办公场景摄影.png",
+      "sha256": "7e623747c6868af09a82d06ffa809a33728991bc1a62f792cc35042cd26940f9"
+    },
+    "role": "TMT品牌光色",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "UNREGISTERED",
+    "usage_permission": null,
+    "usage_scope": [],
+    "registered_revoked_field": "NOT_REGISTERED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "REGISTRATION_AND_SCOPE_REQUEST_PREPARED"
+  },
+  {
+    "photo_id": "scene-photo-1",
+    "order": 5,
+    "asset_id": "AST-14f80cc6-b9ed-4280-acd7-a237f36eb117",
+    "sha256": "9896d658b8a924288b31b8eeab003c5ac271ddb9119aed5358c579717715e49d",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/行走动作.jpg",
+      "sha256": "9896d658b8a924288b31b8eeab003c5ac271ddb9119aed5358c579717715e49d"
+    },
+    "role": "动作几何ONLY，不取人物身份/衣着/背景/商品事实；本轮用户授权候选测试，注册状态不升级",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "CANDIDATE",
+    "usage_permission": "REVIEW_REQUIRED",
+    "usage_scope": [
+      "TMT_WARM_KNEE/DETAIL_PAGE_PLANNED_REFERENCE"
+    ],
+    "registered_revoked_field": "NOT_DECLARED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "CURRENT_SCOPE_REVIEW_REQUEST_PREPARED"
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "order": 1,
+    "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+    "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/04_离腿整体与手提结构参考/肤色_正面.png",
+      "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e"
+    },
+    "role": "对应可见结构",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "APPROVED_SCOPE",
+    "usage_permission": "ALLOW_SCOPE",
+    "usage_scope": [
+      "当前及后续所有该固定产品测试：可见正面细密织纹及椭圆织区结构"
+    ],
+    "registered_revoked_field": "NOT_DECLARED",
+    "legacy_authority_decisions": 1,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": false,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "FIXED_TEST_SCOPE_PRESERVED"
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "order": 2,
+    "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+    "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+      "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+    },
+    "role": "仅黑色颜色",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "APPROVED_SCOPE",
+    "usage_permission": "ALLOW_SCOPE",
+    "usage_scope": [
+      "当前及后续所有该固定产品测试：仅黑色颜色和明暗，不提取结构"
+    ],
+    "registered_revoked_field": "NOT_DECLARED",
+    "legacy_authority_decisions": 1,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": false,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "FIXED_TEST_SCOPE_PRESERVED"
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "order": 3,
+    "asset_id": null,
+    "sha256": "08d5a3c90b1a10c17cc868c3427e6e76f029af640ef65d6597709ccb1228daba",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/B_摄影取景参考.png",
+      "sha256": "08d5a3c90b1a10c17cc868c3427e6e76f029af640ef65d6597709ccb1228daba"
+    },
+    "role": "设计镜头/主体关系",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "UNREGISTERED",
+    "usage_permission": null,
+    "usage_scope": [],
+    "registered_revoked_field": "NOT_REGISTERED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "REGISTRATION_AND_SCOPE_REQUEST_PREPARED"
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "order": 4,
+    "asset_id": null,
+    "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/摄影A.png",
+      "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6"
+    },
+    "role": "本组A仅肤色衣物光色；不含结构、姿态、尺度、机位",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "UNREGISTERED",
+    "usage_permission": null,
+    "usage_scope": [],
+    "registered_revoked_field": "NOT_REGISTERED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "REGISTRATION_AND_SCOPE_REQUEST_PREPARED"
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "order": 5,
+    "asset_id": "AST-275b8eb5-415f-4a0e-8065-ac06b4ccdaa6",
+    "sha256": "27a3b1cf66ce92a2e5bb33cdd5269c131c851d2354dc9f9720273c6d2ba09338",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/居家动作.webp",
+      "sha256": "27a3b1cf66ce92a2e5bb33cdd5269c131c851d2354dc9f9720273c6d2ba09338"
+    },
+    "role": "动作几何ONLY，不取人物身份/衣着/背景/商品事实；本轮用户授权候选测试，注册状态不升级",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "CANDIDATE",
+    "usage_permission": "REVIEW_REQUIRED",
+    "usage_scope": [
+      "TMT_WARM_KNEE/DETAIL_PAGE_PLANNED_REFERENCE"
+    ],
+    "registered_revoked_field": "NOT_DECLARED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "CURRENT_SCOPE_REVIEW_REQUEST_PREPARED"
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "order": 1,
+    "asset_id": "AST-1060702d-4fd0-5e45-8dd8-a3c220e6df87",
+    "sha256": "13e8ae6b948a446275f8d53f0d41e8ff48a533b02d4a5d5bc484f04c6ab182bd",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/05_弯曲腿模侧面参考/03_肤色_膝尖朝右_侧前全腿.png",
+      "sha256": "13e8ae6b948a446275f8d53f0d41e8ff48a533b02d4a5d5bc484f04c6ab182bd"
+    },
+    "role": "对应可见结构",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "APPROVED_SCOPE",
+    "usage_permission": "ALLOW_SCOPE",
+    "usage_scope": [
+      "TMT黑色护膝生图：以肤色腿模实拍中可见外侧分区、斜纹方向、侧部衔接、上下口和弯曲外观为结构参考；颜色仍使用已指定黑色参考"
+    ],
+    "registered_revoked_field": "NOT_DECLARED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "REGISTRY_SCOPE_EXISTS_FORMAL_DECISION_BINDING_MISSING"
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "order": 2,
+    "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+    "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+      "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+    },
+    "role": "仅黑色颜色",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "APPROVED_SCOPE",
+    "usage_permission": "ALLOW_SCOPE",
+    "usage_scope": [
+      "当前及后续所有该固定产品测试：仅黑色颜色和明暗，不提取结构"
+    ],
+    "registered_revoked_field": "NOT_DECLARED",
+    "legacy_authority_decisions": 1,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": false,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "FIXED_TEST_SCOPE_PRESERVED"
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "order": 3,
+    "asset_id": null,
+    "sha256": "e19b1b06516b1583d85d63caf666308b12effd798fda7ebc2d94a534009c4984",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/C_摄影取景参考.png",
+      "sha256": "e19b1b06516b1583d85d63caf666308b12effd798fda7ebc2d94a534009c4984"
+    },
+    "role": "设计镜头/主体关系",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "UNREGISTERED",
+    "usage_permission": null,
+    "usage_scope": [],
+    "registered_revoked_field": "NOT_REGISTERED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "REGISTRATION_AND_SCOPE_REQUEST_PREPARED"
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "order": 4,
+    "asset_id": null,
+    "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/摄影A.png",
+      "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6"
+    },
+    "role": "本组A仅肤色衣物光色；不含结构、姿态、尺度、机位",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "UNREGISTERED",
+    "usage_permission": null,
+    "usage_scope": [],
+    "registered_revoked_field": "NOT_REGISTERED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "REGISTRATION_AND_SCOPE_REQUEST_PREPARED"
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "order": 5,
+    "asset_id": "AST-bf18eb6a-c7d2-48f6-8ad5-8f05a335b2ae",
+    "sha256": "13a544c43feb32effb23ff8868d1ed042ff6a34dbdcea656dde5f84a3012d1f0",
+    "source": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/弯腰动作.webp",
+      "sha256": "13a544c43feb32effb23ff8868d1ed042ff6a34dbdcea656dde5f84a3012d1f0"
+    },
+    "role": "动作几何ONLY，不取人物身份/衣着/背景/商品事实；本轮用户授权候选测试，注册状态不升级",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "registry_status": "CANDIDATE",
+    "usage_permission": "REVIEW_REQUIRED",
+    "usage_scope": [
+      "TMT_WARM_KNEE/DETAIL_PAGE_PLANNED_REFERENCE"
+    ],
+    "registered_revoked_field": "NOT_DECLARED",
+    "legacy_authority_decisions": 0,
+    "test_use": "Existing documented scope only; no new model request authorized by this assessment",
+    "requires_new_execution_scope_evidence": true,
+    "execution_permission_verified": false,
+    "live_revocation_verified": false,
+    "processing_result": "CURRENT_SCOPE_REVIEW_REQUEST_PREPARED"
+  }
+]

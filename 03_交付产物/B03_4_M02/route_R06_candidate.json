@@ -1,0 +1,127 @@
+{
+  "candidate_id": "M02_R06_EXPLICIT_ROUTE_CANDIDATE_R01",
+  "version": "R06-CANDIDATE-1.0",
+  "status": "CANDIDATE_NOT_RELEASED",
+  "module_id": "M02_T01",
+  "product_id": "TMT_WARM_KNEE",
+  "sku_id": null,
+  "active": false,
+  "production_authorized": false,
+  "execution_allowed": false,
+  "parent_route": {
+    "root": "ROUTE_READBACK",
+    "path": "当前显式任务执行入口_GLOBAL_R01.json",
+    "sha256": "4c64633d56ce337cb635e815e0d459778adbdaf8818cc45d0b95683608aa72fc"
+  },
+  "entry": {
+    "root": "NATIVE",
+    "path": "engine/compile_task.py",
+    "sha256": "34da061b281e874e0007818ee108d9fcad880777e7a4f6e0055465ab19ad6897"
+  },
+  "prepare": {
+    "root": "NATIVE",
+    "path": "engine/m02_m04_prepare.py",
+    "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0"
+  },
+  "template": {
+    "root": "B032_TEMPLATES",
+    "path": "R06.svg",
+    "sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623"
+  },
+  "previous_template": {
+    "root": "B032_TEMPLATES",
+    "path": "R04_blank.svg",
+    "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+  },
+  "photo_objects": [
+    {
+      "photo_id": "scene-photo-1",
+      "image_box": [
+        0.0,
+        536.0,
+        556.0,
+        808.0
+      ],
+      "clip_id": "scene-photo-1-clip",
+      "clip_box": [
+        0.0,
+        536.0,
+        556.0,
+        808.0
+      ],
+      "preserve_aspect_ratio": "xMidYMid slice",
+      "text_exclusion": [
+        438.7,
+        1292.7,
+        90.6,
+        29.6
+      ],
+      "semantic_safe_area": "UNVERIFIED_NO_NEW_TASK_IMAGE",
+      "crop_policy": "xMidYMid slice only after new product ROI/quality verification; no reference role transfer"
+    },
+    {
+      "photo_id": "scene-photo-2",
+      "image_box": [
+        568.0,
+        536.0,
+        556.0,
+        808.0
+      ],
+      "clip_id": "scene-photo-2-clip",
+      "clip_box": [
+        568.0,
+        536.0,
+        556.0,
+        808.0
+      ],
+      "preserve_aspect_ratio": "xMidYMid slice",
+      "text_exclusion": [
+        1006.7,
+        1292.7,
+        90.6,
+        29.6
+      ],
+      "semantic_safe_area": "UNVERIFIED_NO_NEW_TASK_IMAGE",
+      "crop_policy": "xMidYMid slice only after new product ROI/quality verification; no reference role transfer"
+    },
+    {
+      "photo_id": "scene-photo-3",
+      "image_box": [
+        0.0,
+        1356.0,
+        1124.0,
+        588.0
+      ],
+      "clip_id": "scene-photo-3-clip",
+      "clip_box": [
+        0.0,
+        1356.0,
+        1124.0,
+        588.0
+      ],
+      "preserve_aspect_ratio": "xMidYMid slice",
+      "text_exclusion": [
+        1006.7,
+        1892.7,
+        90.6,
+        29.6
+      ],
+      "semantic_safe_area": "UNVERIFIED_NO_NEW_TASK_IMAGE",
+      "crop_policy": "xMidYMid slice only after new product ROI/quality verification; no reference role transfer"
+    }
+  ],
+  "registry": {
+    "root": "V1_ORIGINAL",
+    "path": "02-全局资产与数据/02-统一资产索引/asset_registry.json",
+    "sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0"
+  },
+  "registry_compatibility": "BLOCKED_NATIVE_INVALID",
+  "reference_permissions": "BLOCKED_NEW_SCOPE_UNVERIFIED",
+  "release_requires": [
+    "compatible authoritative Registry/schema release",
+    "valid reference scopes/revocation evidence",
+    "semantic safe-area and crop acceptance",
+    "reviewed R06 route release"
+  ],
+  "scope": "M02_ONLY_ROUTE_PROPOSAL_NOT_NATIVE_ENTRY_REPLACEMENT"
+}

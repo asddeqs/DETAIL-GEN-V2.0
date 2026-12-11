@@ -1,0 +1,22 @@
+[
+  {
+    "source_alias": "RECOVERY_SCHEMA_SNAPSHOT_1",
+    "sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+    "matches_locked_schema": true
+  },
+  {
+    "source_alias": "RECOVERY_SCHEMA_SNAPSHOT_2",
+    "sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+    "matches_locked_schema": true
+  },
+  {
+    "source_alias": "RECOVERY_SCHEMA_SNAPSHOT_3",
+    "sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+    "matches_locked_schema": true
+  },
+  {
+    "source_alias": "RECOVERY_SCHEMA_SNAPSHOT_4",
+    "sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+    "matches_locked_schema": true
+  }
+]

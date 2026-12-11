@@ -1,0 +1,89 @@
+{
+  "route_candidate_id": "M02_R06_EXPLICIT_ROUTE_CANDIDATE_R01",
+  "technical_result": "TECHNICAL_REFERENCE_MATCH_ONLY_NOT_RELEASED",
+  "template_sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623",
+  "bbox_rows": [
+    {
+      "id": "scene-title-line-1",
+      "text": "穿进居家日常",
+      "x": 140,
+      "y": 217,
+      "width": 336,
+      "height": 74,
+      "fontFamily": "ModuleSans, sans-serif",
+      "fontSize": "56px",
+      "fontWeight": "600",
+      "strokeWidth": "1px"
+    },
+    {
+      "id": "scene-copy-line-1",
+      "text": "从晨起取衣到开窗通风",
+      "x": 140,
+      "y": 324,
+      "width": 280,
+      "height": 38,
+      "fontFamily": "ModuleSans, sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "500",
+      "strokeWidth": "1px"
+    },
+    {
+      "id": "scene-copy-line-2",
+      "text": "也陪伴整理家务的日常",
+      "x": 140,
+      "y": 372,
+      "width": 280,
+      "height": 38,
+      "fontFamily": "ModuleSans, sans-serif",
+      "fontSize": "28px",
+      "fontWeight": "500",
+      "strokeWidth": "1px"
+    },
+    {
+      "id": "scene-caption-1",
+      "text": "晨起取衣",
+      "x": 439,
+      "y": 1293,
+      "width": 90,
+      "height": 29,
+      "fontFamily": "ModuleSans, sans-serif",
+      "fontSize": "22px",
+      "fontWeight": "600",
+      "strokeWidth": "0.6px"
+    },
+    {
+      "id": "scene-caption-2",
+      "text": "开窗通风",
+      "x": 1007,
+      "y": 1293,
+      "width": 90,
+      "height": 29,
+      "fontFamily": "ModuleSans, sans-serif",
+      "fontSize": "22px",
+      "fontWeight": "600",
+      "strokeWidth": "0.6px"
+    },
+    {
+      "id": "scene-caption-3",
+      "text": "家务整理",
+      "x": 1007,
+      "y": 1893,
+      "width": 90,
+      "height": 29,
+      "fontFamily": "ModuleSans, sans-serif",
+      "fontSize": "22px",
+      "fontWeight": "600",
+      "strokeWidth": "0.6px"
+    }
+  ],
+  "bbox_matches_b033": true,
+  "fonts_loaded": true,
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "edge_executable_sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+  "measurement_js_sha256": "45cbb8ac5d9d76de42164bf79b88bec5154c0634fa04a9c2c9ab88e31c4481e4",
+  "dom_sha256": "5495f21bf70b94c1dcba27fe39c8e2b55ffb51f3cb730f09effdaa8c4439585c",
+  "geometry_exact": true,
+  "semantic_safe_area": "UNVERIFIED",
+  "crop": "NO_NEW_TASK_IMAGE_OR_PRODUCT_ROI",
+  "formal_release": false
+}
