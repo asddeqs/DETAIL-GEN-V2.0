@@ -1,2 +1,13 @@
 # Preserve the byte identity used by the existing DETAIL authority pin.
 02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py text eol=lf
+
+# R08-E candidate bytes are SHA-pinned; no text normalization or checkout conversion.
+# Exact paths below do not change any historical engine or other business module.
+"02_代码骨架/engines/main_gen_edge61_c01/**" -text
+"02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py" -text
+"02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py" -text
+"02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py" -text
+"02_代码骨架/tests/adapter/test_main_edge61_contract.py" -text
+"02_代码骨架/tests/integration/test_main_edge61_pipeline.py" -text
+"03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/**" -text
+/.gitattributes -text

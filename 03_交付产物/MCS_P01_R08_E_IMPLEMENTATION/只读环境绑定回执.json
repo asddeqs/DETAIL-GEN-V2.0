@@ -1,0 +1,18 @@
+{
+  "status": "COMPONENT_BINDING_PASS_NOT_ENGINE_INTEGRATION",
+  "environment": {
+    "python": "3.14.7",
+    "pillow": "12.3.0",
+    "freetype": "2.14.3",
+    "raqm": false
+  },
+  "browser_file_identity": {
+    "subject": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "signature": "Valid",
+    "file_version": "158.0.4370.61"
+  },
+  "manifest_sha256": "a00ea250769bf62a3c521e9c576284ddb1a456a476de356756f998645854eefa",
+  "original_chain_called": false,
+  "browser_started": false,
+  "png_generated": false
+}
