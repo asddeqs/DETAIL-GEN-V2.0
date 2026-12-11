@@ -8,11 +8,11 @@
   "binding": {
     "root": "B033_DATA",
     "path": "binding.json",
-    "sha256": "ce2dc1c0da2e11394e1c12f40b68a0947bb3d144ccf250f1207fb96a2a747ece"
+    "sha256": "6a81a0b58b74208ea79261edfba6c3892572d8a63b77fc052ba53a23a941778a"
   },
   "manifest": {
     "root": "B033_DATA",
     "path": "manifest.json",
-    "sha256": "067ef5df96919893ca238358ce64cb951d9a5945576ad960e5d5f3bda5fe0f66"
+    "sha256": "359d647ad254b35bd256752585adc0f4284a6996154b9e5b2c1fde53ddf24835"
   }
 }

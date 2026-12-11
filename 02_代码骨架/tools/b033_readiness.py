@@ -49,7 +49,14 @@ class ReadinessSessionR02(CandidateSession):
   regpath=self.roots['B033_LOCAL']/'registry_native_result.json';observed[str(regpath)]=sha(regpath);reg=read(regpath);route=read(self.roots['ROUTE_READBACK']/'当前显式任务执行入口_GLOBAL_R01.json')
   blockers=[]
   if not registry_pass(reg):blockers.append('V1_REAL_REGISTRY_NATIVE_INVALID')
-  if route['asset_source']['registry_ref']['sha256']!=manifest['registry_ref']['sha256']:blockers.append('ROUTE_REGISTRY_VERSION_TRANSITION_UNVERIFIED')
+  if route['asset_source']['registry_ref']['sha256']!=manifest['registry_ref']['sha256']:
+   previous=self.roots['ROUTE_REGISTRY_SNAPSHOT']/'asset_registry.json';need(sha(previous)==route['asset_source']['registry_ref']['sha256'],'HISTORICAL_REGISTRY_PIN_MISMATCH');observed[str(previous)]=sha(previous)
+   sys.path.insert(0,str(self.roots['NATIVE']/'engine'));import m02_m04_prepare as native_guard
+   observed[str(Path(native_guard.__file__).resolve())]=sha(native_guard.__file__)
+   before=read(previous);after=read(self.roots['V1_ORIGINAL']/'02-全局资产与数据/02-统一资产索引/asset_registry.json');left={r['asset_id']:r for r in before['assets']};right={r['asset_id']:r for r in after['assets']}
+   ids={r['asset_id'] for p in task['photos'] for r in p['references'] if r['asset_id']}|{r['asset_id'] for r in binding['fixed_reference_catalog']}
+   equal=native_guard.registry_metadata(before)==native_guard.registry_metadata(after) and all(i in left and i in right and all(left[i].get(k)==right[i].get(k) for k in native_guard.ASSET_FIELDS) for i in ids)
+   if not equal:blockers.append('ROUTE_REGISTRY_CONSUMED_DEPENDENCY_CHANGED')
   if route['production_routing']['modules']['M02_T01']['template']['sha256']!=manifest['template_ref']['sha256']:blockers.append('NATIVE_ROUTE_R04_VS_REQUESTED_R06_NOT_RELEASED')
   blockers+=['REFERENCE_RIGHTS_UNVERIFIED_FOR_NEW_TASK','PRODUCT_SEMANTIC_SAFE_AREA_UNVERIFIED','REAL_NATIVE_TASK_CONTRACT_UNVERIFIED','PRDPREFILL_REAL_PRE_POST_UNVERIFIED','REAL_REVIEWS_NOT_COMPLETE','PRODUCTION_NOT_AUTHORIZED']
   for p in [Path(__file__),Path(__file__).resolve().parents[1]/'src/ecommerce_visual/production/detail/m02_real_candidate_r01.py']:
@@ -59,7 +66,7 @@ class ReadinessSessionR02(CandidateSession):
 def run(recovery,b031,b032,native,out):
  recovery,b031,b032,native,out=map(lambda p:Path(p).resolve(),[recovery,b031,b032,native,out]);need(not (out/'data').exists(),'NEW_DATA_REQUIRED')
  raw=recovery/'home_r05_source_recovery_readback/关联证据/C/Users/admin';v1=recovery/'home_r05_original_inputs/整理副本-V1.0';code=raw/'Documents/ChatGPT/自动化生图/DETAIL-GEN_V2.0'
- roots=dict(B033_DATA=out/'data',B033_LOCAL=out/'local',B033_PUBLIC=out,B031_PUBLIC=b031,B031_ORIGINAL=b031/'local',B032_PUBLIC=b032,B032_TEMPLATES=b032/'local/templates',V1_ORIGINAL=v1,ROUTE_READBACK=code/'05-Codex生成执行文档/04-数据交接',V1_SCHEMA=recovery/'r06_r07_recovered/整理副本-V1.0',NATIVE=native)
+ roots=dict(B033_DATA=out/'data',B033_LOCAL=out/'local',B033_PUBLIC=out,B031_PUBLIC=b031,B031_ORIGINAL=b031/'local',B032_PUBLIC=b032,B032_TEMPLATES=b032/'local/templates',V1_ORIGINAL=v1,ROUTE_READBACK=code/'05-Codex生成执行文档/04-数据交接',ROUTE_REGISTRY_SNAPSHOT=code/'06-测试与质量审核/R04_04_S02_FINAL/candidate',V1_SCHEMA=recovery/'r06_r07_recovered/整理副本-V1.0',NATIVE=native)
  def ref(k,n):p=roots[k]/n;return dict(root=k,path=n,sha256=sha(p))
  def path(r):return roots[r['root']]/r['path']
  def data(n,v):save(out/'data'/n,v);return ref('B033_DATA',n)

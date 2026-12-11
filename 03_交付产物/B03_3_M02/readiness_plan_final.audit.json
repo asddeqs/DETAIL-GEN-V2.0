@@ -25,7 +25,7 @@
   "snapshots": [
     {
       "source": "B033_DATA/packet.json",
-      "sha256": "f2d9b3d217752909a8939fa023541fc42acb83864a903ba42a02f2e0f9650426"
+      "sha256": "09ae9b70c7485c436b0c4e26b47374372a08eff019e9cd27441c078607ae595a"
     },
     {
       "source": "B033_DATA/task.json",
@@ -137,7 +137,7 @@
     },
     {
       "source": "B033_DATA/binding.json",
-      "sha256": "ce2dc1c0da2e11394e1c12f40b68a0947bb3d144ccf250f1207fb96a2a747ece"
+      "sha256": "6a81a0b58b74208ea79261edfba6c3892572d8a63b77fc052ba53a23a941778a"
     },
     {
       "source": "B031_ORIGINAL/PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/01_商品主档/product.json",
@@ -209,79 +209,79 @@
     },
     {
       "source": "B033_DATA/review_results.json",
-      "sha256": "fb8f77e4ae1bfd9f62559445abe440543f082a45f6c0fcce4bcfb77c22847950"
+      "sha256": "67c3a4ee4894c85b08deeac42dee3a55da441022074d4c0fd726aa7bc0076dec"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-1_PRODUCT_FIDELITY.json",
-      "sha256": "a1895b426d86f834e29c55f971de700a6e5f9efbb772aeabfab81c0129735d9e"
+      "sha256": "cfb402c757844156c577b6bcbcd31971db505c85ab57beb9c59dd426f1b8791a"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-1_PHOTOGRAPHY_QUALITY.json",
-      "sha256": "fbd694faf9e436712ad4fcaa46536e2e806a3a8304386d9c6f899fd0f44165fe"
+      "sha256": "9a0c5f9bec44b2fa616765322200aa81eebf9456a1578a6f66ee03873124dc9a"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-1_facts.json",
-      "sha256": "c8e6708d052a8bbc8e5d4963da5b0f2dda7ba37cb42a9348566211886dba1de4"
+      "sha256": "77d54a47a1525dfc6d6a25d579d1fb3f7b1cf43b9929dc4b99d5b20ed871bfb5"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-1_reference_roles.json",
-      "sha256": "65a3db596a0a35089495721bf98e77213b9dbdd3b22c820b3799d5cb8f2ae116"
+      "sha256": "0f2a9d5565e1aa38fe5cb7a22a0d8b58b7c6b2b212c043f6804599b1fe5f0426"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-1_copy_separation.json",
-      "sha256": "06061802913c3dc2beb7705371839e4983e3f2aef9ffd6f8e451ced740739e45"
+      "sha256": "396b202ca71afd0b7efbabe1712b42384d28d99a556e1cfe4a193de5124a7b6a"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-1_image_geometry.json",
-      "sha256": "5e7a1a0e343015351ceeffcc5f9d30b4d1a52f3864241072244062152918b6ad"
+      "sha256": "452948620b369c1ede06398a7378997a86e44dd7670d5b47c13ad4af55ae6227"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-2_PRODUCT_FIDELITY.json",
-      "sha256": "8fe834624528925b9afc63eaf6d981d7ead126e71a09ed03810463af99bc9211"
+      "sha256": "07783bd6d7acbb53b8b8e5cd1033f9d43e2ab35171b2fe9214b537d9c700cdab"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-2_PHOTOGRAPHY_QUALITY.json",
-      "sha256": "691ab4b442d20a0698cefc511fe4a3b6dd117f2c7e9a6068ab6355c9aa8cff6f"
+      "sha256": "ec48bd106a6760b02d40b57af8e21adaeb774cab93ba8285cd391d908b2919d8"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-2_facts.json",
-      "sha256": "3ed618c78650fdcc8af2ffa7f51e3b4de84e19dc7d454bdcd3a2741d8e92d145"
+      "sha256": "c85cff123789fb521bdd92cdebe7318aac2d2b9c8210bc485d296daa121214ea"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-2_reference_roles.json",
-      "sha256": "e5d3d8302f3843cd3df992b944f061c4aee3743946aa620737cc2b04d5d7b111"
+      "sha256": "d94bef8f91bc556d0587b42a590a7c91aa3589aab0601537697bb7f2a6be5f74"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-2_copy_separation.json",
-      "sha256": "2a0b34472fe283e961e9adb160835058d61d6fa7e457b843112a02d3f9221a1e"
+      "sha256": "7f7843f9ca6b3ba0701194a30e480c38946ef91da08a635225664d23d167bda5"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-2_image_geometry.json",
-      "sha256": "c85fe6fa6d8e0065272f51c0b9996856118a76529f0143d1babf01544c2936a3"
+      "sha256": "2684af818b211c97035f678ff1bed673399e7bedc07291d2083c3d285d2fba9d"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-3_PRODUCT_FIDELITY.json",
-      "sha256": "251228bf00d471316b44393d1710a3816909df947a678e0dc99da1a0db7b1088"
+      "sha256": "379db7a87464e5e1e37b8be499a106ceb4c180fbf9bb9d9140d66f060492fc11"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-3_PHOTOGRAPHY_QUALITY.json",
-      "sha256": "a911e0c2189ce88517583456da3ca77c7bdd82ad81c9efd7778361838cfa733b"
+      "sha256": "d278dd923a8632addcc00aeefe0e3c0797bbdae96ab23c7d434ba0398786013a"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-3_facts.json",
-      "sha256": "6d1f496cc459c5e1bf634d9e849cd0fbe6a54777df4b3a02d15286ba9c582b2f"
+      "sha256": "ff3a01044df8d8b794b91b33c7d98e5fb4f1e774e4cf65ccbc2c10c325b60208"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-3_reference_roles.json",
-      "sha256": "f80414c06ba78ca77f6bd88be7a244d040e0032c5be0bbc3a1799e9efa25c580"
+      "sha256": "b33bce20b9271a8cd253f7c0edb21eee25964518c9959138e5b5f6bdbe8df8e1"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-3_copy_separation.json",
-      "sha256": "62d641968e7776c0ac20c28417252056477a9a713ec6e381abcc0ac676f23c4c"
+      "sha256": "be429387e4bf1b9f4f44aed330a18d72b21ba8de49ed2fde5cdc865d899f5a25"
     },
     {
       "source": "B033_DATA/evidence_scene-photo-3_image_geometry.json",
-      "sha256": "ef961370a90106f7f02990bd1ff620f14ce4685fe7a1646e5b520c9f6b13d9cc"
+      "sha256": "29971fa036b5acd2f2192e7d43e7e1a241e583a1b878707d54d8d9fc8b67bfa9"
     },
     {
       "source": "B033_DATA/prd_stages.json",
@@ -289,11 +289,11 @@
     },
     {
       "source": "B033_DATA/manifest.json",
-      "sha256": "beef6538c4dd67ce3c80cc4a21d3376aa05d03e11d2d1bb5e36173412a91f83a"
+      "sha256": "359d647ad254b35bd256752585adc0f4284a6996154b9e5b2c1fde53ddf24835"
     },
     {
       "source": "B033_DATA/native_dependencies.json",
-      "sha256": "0200a76143622ec129622a0566be274b2ae92cdaf68bb2ccf75c6eb61f64c5c8"
+      "sha256": "c95723f20703a8921be4122ba2ee7dfd393857a2c827eb639dfa15f7bac45ca1"
     },
     {
       "source": "NATIVE/engine/m02_m04_prepare.py",
@@ -320,12 +320,24 @@
       "sha256": "402b2342f5633274d890001623fe399dd5ea86004d52f97ec3c051fbaf707f6f"
     },
     {
+      "source": "B033_DATA/crop_assessment.json",
+      "sha256": "52fbc267ef54e06edad3973fbe94789de43a22949cd6daf358170b68faf196ca"
+    },
+    {
+      "source": "B033_DATA/registry_lineage.json",
+      "sha256": "1179e282b9aa2a1ef9c3663d306dbad7a472aa62a4f898bc9d8bf48fd8079a5c"
+    },
+    {
+      "source": "ROUTE_REGISTRY_SNAPSHOT/asset_registry.json",
+      "sha256": "b204430b7434edf5052888bf6415119bb5eefba1b1cbc2e6ee7a325b72c6942e"
+    },
+    {
       "source": "B033_LOCAL/registry_native_result.json",
       "sha256": "0ecbff81f3f5371744b5bcfb663478273a252d99b2819b112c350972725af36e"
     },
     {
       "source": "VALIDATOR_CODE/b033_readiness.py",
-      "sha256": "4f5d845275e333f4dc660552c741dc88e4f6cebd442865346d4948d09d01d546"
+      "sha256": "73c1e9ea91da824edbdd4bbe58988109d24501fe980ff3f42345f5d7e00bebc2"
     },
     {
       "source": "VALIDATOR_CODE/m02_real_candidate_r01.py",
@@ -334,7 +346,6 @@
   ],
   "execution_blockers": [
     "V1_REAL_REGISTRY_NATIVE_INVALID",
-    "ROUTE_REGISTRY_VERSION_TRANSITION_UNVERIFIED",
     "NATIVE_ROUTE_R04_VS_REQUESTED_R06_NOT_RELEASED",
     "REFERENCE_RIGHTS_UNVERIFIED_FOR_NEW_TASK",
     "PRODUCT_SEMANTIC_SAFE_AREA_UNVERIFIED",
@@ -346,7 +357,7 @@
   "execution_allowed": false,
   "production_authorized": false,
   "contract_id": "M02_REAL_TASK_READINESS_R02_CANDIDATE",
-  "packet_sha256": "f2d9b3d217752909a8939fa023541fc42acb83864a903ba42a02f2e0f9650426",
+  "packet_sha256": "09ae9b70c7485c436b0c4e26b47374372a08eff019e9cd27441c078607ae595a",
   "audit_not_execution_permit": true,
-  "scope": "New B03.3 REAL_TASK readiness plan; native execution prerequisites NOT satisfied"
+  "scope": "New B03.3 REAL_TASK readiness, NOT native execution approval"
 }

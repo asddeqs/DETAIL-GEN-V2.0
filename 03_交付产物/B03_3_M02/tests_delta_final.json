@@ -1,0 +1,10 @@
+{
+  "batch": "B03.3",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "old_b031_b032_suites_rerun": false,
+  "log_sha256": "9c6df4ace91ac5dc2493414cd87ce88c3e54010f97e434662bb5b67d1e21950b",
+  "actual_result": "New readiness plan BLOCKED; tests verify correct evidence and blocking",
+  "scope": "B03.3 delta only; after native metadata lineage reconciliation"
+}

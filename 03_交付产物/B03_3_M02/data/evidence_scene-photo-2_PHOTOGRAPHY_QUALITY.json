@@ -1,7 +1,7 @@
 {
   "validator_id": "B033_READINESS_EVIDENCE_R02",
-  "validator_source_sha256": "4f5d845275e333f4dc660552c741dc88e4f6cebd442865346d4948d09d01d546",
-  "timestamp_utc": "2026-12-11T05:29:43.033120+00:00",
+  "validator_source_sha256": "73c1e9ea91da824edbdd4bbe58988109d24501fe980ff3f42345f5d7e00bebc2",
+  "timestamp_utc": "2026-12-11T05:42:01.315079+00:00",
   "evidence_id": "B033_scene-photo-2_PHOTOGRAPHY_QUALITY",
   "reviewer": "DETERMINISTIC_MACHINE_PREFLIGHT_B033_R02",
   "human_review": false,

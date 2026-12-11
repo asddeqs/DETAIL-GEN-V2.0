@@ -20,6 +20,6 @@
     "sha256": "a3e2395ca469fc54cadacbaca07bbfbe87ec5172c998db73dc7d2434ca0493e6"
   },
   "route_registry_historical_pin": "b204430b7434edf5052888bf6415119bb5eefba1b1cbc2e6ee7a325b72c6942e",
-  "current_registry_transition": "UNVERIFIED_NOT_REWRITTEN",
+  "current_registry_transition": "VERIFIED_BY_NATIVE_METADATA_AND_8_CONSUMED_IDENTITIES; full current Registry still INVALID",
   "scope": "Exact restored snapshots; not a claim of a live upstream release"
 }
