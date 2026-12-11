@@ -1,0 +1,25 @@
+{
+  "sampled_non_m09_module": "02_M01-B",
+  "files": [
+    {
+      "path": "D:\\新品独立生产\\黑色加绒护膝\\详情页\\V2_R01_DRAFT\\原生SVG\\02_M01-B.svg",
+      "sha256": "b7e7e45ba245fd0fbeac7d02e139409869a74a26bbda920871882c4f17ae0700",
+      "copy_path": "D:\\新品独立生产\\黑色加绒护膝\\黑色护膝_图片整套交付_R01\\07_详情页原生SVG\\原生SVG\\02_M01-B.svg",
+      "copy_byte_identical": true,
+      "mtime": "2026-12-04T14:26:52.210381+08:00"
+    },
+    {
+      "path": "D:\\新品独立生产\\黑色加绒护膝\\详情页\\V2_R01_DRAFT\\模块PNG\\02_M01-B.png",
+      "sha256": "730b658bc6799b964c1203d2ad00570f93a6d8d2645628422297e608cd5b4c5b",
+      "copy_path": "D:\\新品独立生产\\黑色加绒护膝\\黑色护膝_图片整套交付_R01\\04_详情页模块\\02_M01-B.png",
+      "copy_byte_identical": true,
+      "mtime": "2026-12-04T14:26:55.188432+08:00",
+      "png_dimensions": [
+        1124,
+        2220
+      ]
+    }
+  ],
+  "read_existing_bytes_only_no_render": true,
+  "copied_handoff_identical": true
+}

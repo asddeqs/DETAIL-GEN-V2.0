@@ -1,0 +1,17 @@
+{
+  "main_source_and_profile_modified": false,
+  "detail_source_or_outputs_modified": false,
+  "real_browser_started": false,
+  "pipeline_called": false,
+  "failed_run_retried": false,
+  "unknown_state_reset": false,
+  "existing_run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+  "state": "UNKNOWN_EXECUTION",
+  "events": 13,
+  "read_only_diagnostic_shell_processes": 9,
+  "diagnostics_used_native_job_supervisor": false,
+  "global_environment_changed": false,
+  "registry_or_edge_modified": false,
+  "EDGE_COMPATIBILITY": "UNDETERMINED",
+  "P01_FINAL": "BLOCKED"
+}
