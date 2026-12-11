@@ -1,0 +1,25 @@
+{
+  "scope": "Detached observations; not consumed by existing RuntimeProfile",
+  "prior_receipts": [
+    {
+      "record": "03_交付产物/B01_5_M02/v1_registry_validation.json",
+      "sha256": "a0471764757c2399bd958ef815215888aabfa83a129c63c6f87cdd4c96d1d3f4",
+      "status": "REUSED_MATCHING_PREVIOUS_VERIFIED_BYTES"
+    },
+    {
+      "record": "03_交付产物/B01_5_M02/scene_schema_validation.json",
+      "sha256": "953fc1e7e4bd588ad2d735544acc5c19b1ce54ff4843b927157cc0c3f48675de",
+      "status": "REUSED_MATCHING_PREVIOUS_VERIFIED_BYTES"
+    }
+  ],
+  "scene_current_three_tasks": "Original expand/verify called for each current input; no model authorization",
+  "output_write_read": {
+    "scope": "New isolated work directory only",
+    "sha256": "267611a1c06ec522699f9e8753cb7bd3ce7cd905ca27b1d345fed157510991c2",
+    "result": "PASS",
+    "file": "local/run_R02/local/three_slot/runtime_v1/work/B02_TEST_ONLY_WRITE_READ_PROBE.txt"
+  },
+  "PrdPrefill": "Exact Common preserved; no PRD fields in current synthetic path; no broader M02 N/A established",
+  "TaskPlan_native_contract": "NOT_VERIFIED_FULL_CONTRACT; structure validation alone does not establish it",
+  "raw_profile_issues_removed": false
+}
