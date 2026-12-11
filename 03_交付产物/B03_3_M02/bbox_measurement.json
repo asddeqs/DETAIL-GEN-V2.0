@@ -1,0 +1,19 @@
+{
+  "template": {
+    "root": "B032_TEMPLATES",
+    "path": "R06.svg",
+    "sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623"
+  },
+  "bbox": {
+    "root": "B033_DATA",
+    "path": "text_bbox_R01.json",
+    "sha256": "284edd861ba0567e65d21a138d1db34260c2488f850b30f7d63947c86d83e2ad"
+  },
+  "method": "Local Edge headless DOM getBBox after document.fonts.ready; no external resources",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "font_loaded": true,
+  "raw_dom_sha256": "5495f21bf70b94c1dcba27fe39c8e2b55ffb51f3cb730f09effdaa8c4439585c",
+  "measurement_html_sha256": "5a6a39304be2e7200c4737fee25b6f039c41949020c1be7791c4dd793471b165",
+  "status": "REMEASURED",
+  "semantic_safe_area": "UNVERIFIED_NO_NEW_TASK_IMAGE"
+}
