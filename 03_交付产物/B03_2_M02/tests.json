@@ -1,0 +1,48 @@
+{
+  "batch": "B03.2",
+  "tests": 27,
+  "passed": 27,
+  "failed": 0,
+  "command": "python -X utf8 -B -m unittest discover -s 02_代码骨架/tests/service -p test_b032_real_candidate.py -v",
+  "log_sha256": "cd125d3efe7475016b950ad443c0e7e6f65d21f28b9216a73c3bd0ff3757da7b",
+  "coverage": [
+    "valid read-only plan",
+    "explicit null SKU",
+    "recursive unknown/missing/null/type",
+    "wrong run binding",
+    "three exact image/clip geometries; 0.001 coordinate error rejected",
+    "fixed roles; original R06 order/actions",
+    "PRD source pointer/exemption rejection",
+    "historical permission cannot become production",
+    "manual PASS and approval instruction rejected",
+    "wrong SHA/template",
+    "expired evidence",
+    "changed input",
+    "exported/forged plan rejected",
+    "Caller cannot weaken the pinned candidate Schema"
+  ],
+  "not_tested_as_pass": [
+    "native real PRE",
+    "native real POST",
+    "real Registry",
+    "real scene_gate task validation",
+    "real product quality",
+    "production permission"
+  ],
+  "attempts": [
+    {
+      "result": "BLOCKED_CANDIDATE_SCHEMA_REJECTED",
+      "cause": "PowerShell stdin initially used wrong console encoding for Chinese JSON; standard file-based Test-Json diagnostic passed",
+      "resolution": "Explicit UTF-8 stdin/stdout; no schema relaxation"
+    },
+    {
+      "result": "24 tests PASS initial candidate"
+    },
+    {
+      "result": "26 tests PASS after historical scope labels and missing-field negatives"
+    },
+    {
+      "result": "27 tests PASS after pinned Schema and B03.1 index checks"
+    }
+  ]
+}

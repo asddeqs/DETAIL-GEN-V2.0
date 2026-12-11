@@ -24,3 +24,11 @@
 02_代码骨架/tests/service/test_b031_intake_assessment.py text eol=lf
 03_交付产物/B03_1_M02/*.json text eol=lf
 03_交付产物/B03_1_M02/*.md text eol=lf
+
+# B03.2 candidate contract and read-only plan evidence only.
+02_代码骨架/tools/b032_*.py text eol=lf
+02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py text eol=lf
+02_代码骨架/tests/service/test_b032_*.py text eol=lf
+03_交付产物/B03_2_M02/*.json text eol=lf
+03_交付产物/B03_2_M02/*.md text eol=lf
+03_交付产物/B03_2_M02/data/*.json text eol=lf
