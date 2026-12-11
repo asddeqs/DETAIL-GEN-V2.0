@@ -1,0 +1,20 @@
+{
+  "batch": "B02.2-M02",
+  "review_type": "SELF_REVIEW_FOR_AUDIT_AND_PREPARATION_NOT_CONTRACT_RELEASE",
+  "base": "0679ae905091b41568dc463e7ff14054a962b9eb",
+  "findings": [],
+  "sensitive_scan_files": 19,
+  "checks": [
+    "Common/Reader originals match; mother original remains unverified and sanitized/old files distinguished",
+    "Config/version/source hashes traced to exact archive manifest rows",
+    "Stage dependency observations distinguish structural execution from static PRE/POST paths",
+    "Three native task/prerequisite/request checks returned, but never called compile/prepare",
+    "R01 unchanged, newly read authority materials pinned into current Profile, two actual blockers preserved",
+    "12 original machine reviews revalidated; no new fixtures or M09 approval",
+    "Complete native contract unavailable: explicit E01/D01-D03 items, no invented formal Schema",
+    "Original sources/reports unchanged, no true generation/production authorization"
+  ],
+  "contract_unblocked": false,
+  "PRE_calls": 0,
+  "POST_calls": 0
+}

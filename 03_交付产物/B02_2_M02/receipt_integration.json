@@ -1,0 +1,56 @@
+{
+  "profile_sha256": "227726fcdd38f1773ab77510eefef3600f1ac725b04dfdab3ae7b8b1134d98e6",
+  "plan_sha256": "cc3272acde5bd04d3e3db688ddf00eca4f9309ec5e9860c35f2008f3728c11a2",
+  "status": "BLOCKED",
+  "execution_ready": false,
+  "approval_status": "NOT_AUTHORIZED",
+  "production_authorized": false,
+  "observations": {
+    "prdprefill": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "prdprefill",
+      "native_result": "BLOCKED",
+      "production_authorized": false
+    },
+    "scene": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "scene",
+      "native_result": "PASS",
+      "production_authorized": false
+    },
+    "registry": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "registry",
+      "native_result": "PASS",
+      "production_authorized": false
+    },
+    "output": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "output",
+      "native_result": "PASS",
+      "production_authorized": false
+    },
+    "task_contract": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "task_contract",
+      "native_result": "BLOCKED",
+      "production_authorized": false
+    }
+  },
+  "unresolved": [
+    "PRDPREFILL_UNVERIFIED",
+    "TASKPLAN_NATIVE_CONTRACT_UNVERIFIED"
+  ],
+  "execution_gate_rejected": true,
+  "PRE_calls": 0,
+  "POST_calls": 0,
+  "SVG": null,
+  "PNG": null,
+  "model_calls": 0,
+  "complete_native_contract_verified": false
+}
