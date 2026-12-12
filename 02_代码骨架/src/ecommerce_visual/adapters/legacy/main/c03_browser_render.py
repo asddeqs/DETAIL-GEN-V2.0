@@ -582,7 +582,7 @@ def _inputs(composition, profile):
     return raw, verified, protected
 
 
-_SAMPLE = r"""ids => {
+_SAMPLE = r"""(ids, signature = window.__svgSignature) => {
  const root=document.querySelector('svg'), m=root.getScreenCTM();
  if(!m || m.a!==1 || m.b!==0 || m.c!==0 || m.d!==1 ||
     ![m.a,m.b,m.c,m.d,m.e,m.f].every(Number.isFinite)) throw Error('GEOMETRY_UNCERTAIN');
@@ -598,16 +598,102 @@ _SAMPLE = r"""ids => {
     weight:s.fontWeight,synthesis:s.fontSynthesis,visible:s.display!=='none'&&s.visibility==='visible'&&+s.opacity>0};});
  const photo=document.querySelector('[data-role="photography"]'), uri=photo.href.baseVal;
  const img=window.__decodedImages.get(uri);if(!img)throw Error('COMPOSITION_MISMATCH');
- return {dom:window.__svgSignature(root),texts,photoBox:box(photo),size:[img.naturalWidth,img.naturalHeight],uri,
+ return {dom:signature(root),texts,photoBox:box(photo),size:[img.naturalWidth,img.naturalHeight],uri,
   matrix:[m.a,m.b,m.c,m.d,m.e,m.f],fonts:[...document.fonts].map(f=>[f.family,f.weight,f.status]),
   fontStatus:document.fonts.status,events:window.__renderEvents.slice(),viewport:[innerWidth,innerHeight,devicePixelRatio]};
 }"""
 
 
-async def _take_samples(page, identities):
-    return await page.evaluate("""async ids=>{const sample=(""" + _SAMPLE + """);
-      await new Promise(r=>requestAnimationFrame(r));const first=sample(ids);
-      await new Promise(r=>requestAnimationFrame(r));return [first,sample(ids)];}""", identities)
+async def _take_samples(page, identities, approved, diagnostics):
+    # Both RAFs finish before packing. Share only byte-identical data URIs
+    # within THIS result. Neither the DOM nor the layout is shared.
+    started = time.monotonic()
+    samples, pool = await page.evaluate(r"""async ids=>{const sample=(""" + _SAMPLE + r""");
+      function read(){
+        let domMs;
+        const row=sample(ids, root=>{
+          const start=performance.now(), dom=window.__svgSignature(root);
+          domMs=performance.now()-start;
+          return dom;
+        });
+        return {...row,domMs};
+      }
+      await new Promise(r=>requestAnimationFrame(r));const first=read();
+      await new Promise(r=>requestAnimationFrame(r));const second=read();
+      const pool=[], index=new Map();
+      function pack(value){
+        if(Array.isArray(value))return value.map(pack);
+        if(!value.includes('data:'))return value;
+        const parts=[];
+        let start=0;
+        for(const m of value.matchAll(/data:(?:font\/ttf|image\/png|image\/jpeg);base64,[A-Za-z0-9+/]+={0,2}/g)){
+          const uri=m[0];
+          if(!index.has(uri)){index.set(uri,pool.length);pool.push(uri);}
+          parts.push(value.slice(start,m.index),index.get(uri));
+          start=m.index+uri.length;
+        }
+        return parts.length?{parts:[...parts,value.slice(start)]}:value;
+      }
+      for(const row of [first,second]){row.dom=pack(row.dom);row.uri=pack(row.uri);}
+      return [[first,second],pool];}""", identities)
+    evaluate_ms = (time.monotonic() - started) * 1000
+    _require(type(samples) is list and len(samples) == 2 and type(pool) is list and pool,
+             "DOM_MISMATCH")
+    # The input SHA set is bound before launch. A pool index is never an
+    # authority. Restore exact strings for both original _frame checks.
+    data_uri = re.compile(r"data:(?:font/ttf|image/png|image/jpeg);base64,[A-Za-z0-9+/]+={0,2}")
+    sizes = []
+    for uri in pool:
+        _require(type(uri) is str and data_uri.fullmatch(uri), "DOM_MISMATCH")
+        encoded = uri.split(",", 1)[1]
+        _require(len(encoded) % 4 == 0 and _sha(base64.b64decode(encoded, validate=True)) in approved,
+                 "COMPOSITION_MISMATCH")
+        sizes.append(len(encoded))
+    _require(len(set(pool)) == len(pool), "DOM_MISMATCH")
+
+    def restore(value, refs):
+        if type(value) is list:
+            return [restore(item, refs) for item in value]
+        if type(value) is str:
+            _require(not data_uri.search(value), "DOM_MISMATCH")
+            return value
+        _require(type(value) is dict and set(value) == {"parts"}, "DOM_MISMATCH")
+        parts = value["parts"]
+        _require(type(parts) is list and len(parts) >= 3 and len(parts) % 2 == 1
+                 and all(type(s) is str and not data_uri.search(s) for s in parts[::2]), "DOM_MISMATCH")
+        for i in range(1, len(parts), 2):
+            ref = parts[i]
+            _require(type(ref) is int and 0 <= ref < len(pool), "DOM_MISMATCH")
+            refs.append(ref)
+            parts[i] = pool[ref]
+        return "".join(parts)
+
+    orders, frame_bytes, dom_ms = [], [], []
+    for row in samples:
+        _require(type(row) is dict and {"dom", "uri", "domMs"} <= row.keys(), "DOM_MISMATCH")
+        _require(type(row["domMs"]) in (int, float) and math.isfinite(row["domMs"])
+                 and row["domMs"] >= 0, "DOM_MISMATCH")
+        frame_bytes.append(_diagnostic_json_summary(row)["semantic_json_utf8_bytes"])
+        dom_ms.append(row.pop("domMs"))
+        refs = []
+        row["dom"] = restore(row["dom"], refs)
+        photo = row["uri"]
+        _require(type(photo) is dict and type(photo.get("parts")) is list
+                 and len(photo["parts"]) == 3
+                 and photo["parts"][::2] == ["", ""]
+                 and photo["parts"][1] in refs, "DOM_MISMATCH")
+        row["uri"] = restore(photo, refs)
+        orders.append(refs)
+    _require(orders[0] == orders[1] and list(dict.fromkeys(orders[0])) == list(range(len(pool))),
+             "DOM_MISMATCH")
+    # JSON byte counts exclude Playwright framing. The single host await
+    # includes RAFs, JS and transport; public evaluate cannot isolate the wire.
+    diagnostics.event("stability.samples", frame_json_bytes=frame_bytes,
+                      pool_json_bytes=1 + sum(len(uri) + 3 for uri in pool),
+                      shared_base64_bytes=sum(sizes),
+                      duplicate_base64_bytes=sum(sizes[i] for refs in orders for i in refs) - sum(sizes),
+                      dom_signature_ms=dom_ms, evaluate_ms=evaluate_ms, transport_only_ms=None)
+    return samples
 
 
 async def _frame(page, cdp, composition, protected, sample=None, expected=None):
@@ -987,11 +1073,22 @@ async def _render(composition, profile, raw, verified, protected):
         await budget(cdp.send("CSS.enable"), profile.resource_timeout_ms)
         stage = "stability"
         async def pair():
-            samples = await _take_samples(page, [i.object_id for i in composition.text_identities])
-            return (await _frame(page, cdp, composition, protected, samples[0], expected_dom),
-                    await _frame(page, cdp, composition, protected, samples[1], expected_dom))
-        frames = await budget(pair(), profile.stability_timeout_ms)
-        _require(frames[0] == frames[1], "LAYOUT_UNSTABLE")
+            samples = await _take_samples(page, [i.object_id for i in composition.text_identities],
+                                          resources, diagnostics)
+            start = time.monotonic()
+            first = await _frame(page, cdp, composition, protected, samples[0], expected_dom)
+            middle = time.monotonic()
+            second = await _frame(page, cdp, composition, protected, samples[1], expected_dom)
+            end = time.monotonic()
+            equal = first == second
+            diagnostics.event("stability.compare", equal=equal,
+                              frame_check_ms=[(middle - start) * 1000, (end - middle) * 1000],
+                              comparison_ms=(time.monotonic() - end) * 1000)
+            _require(equal, "LAYOUT_UNSTABLE")
+            if time.monotonic() >= stage_deadline:
+                raise TimeoutError
+            return first, second
+        frames = await budget(pair(), profile.stability_timeout_ms, label="stability.pair")
         stage = "screenshot"
         await budget(_verify_dom(page, composition, expected_dom), profile.screenshot_timeout_ms)
         _require(await budget(page.evaluate("window.__mutations"), profile.screenshot_timeout_ms) == 0,

@@ -154,7 +154,10 @@ class SourceAssemblyTests(C03Fixture):
         # Only the resource lookup in _inputs changed after the frozen R09.3 boundary.
         prior=ast.parse(_r093_source())
         self.assertEqual(o['_inputs'], ast.dump(next(f for f in prior.body if getattr(f,'name','')=='_inputs')))
-        for name in ('_frame','_geometry','_verify_dom','_load_resources','_take_samples'):
+        # The original paired transfer is pinned through R10.1. R10.5 is checked separately below.
+        prior_pair = next(f for f in ast.parse(_r101_source()).body if getattr(f,'name','')=='_take_samples')
+        self.assertEqual(o['_take_samples'], ast.dump(prior_pair))
+        for name in ('_frame','_geometry','_verify_dom','_load_resources'):
             self.assertEqual(o[name],n[name])
         self.assertNotIn('_processes',n);self.assertNotIn('_sandbox',n)
     def test_launch_call_and_sandbox_unchanged(self):
@@ -395,6 +398,12 @@ def _r08_source():
 def _r08_3_source():
     return subprocess.check_output(['git', 'show',
         '0bcce69a2532e1e0c0278c09df4e58a6ae2575a0:' + c03.RENDERER.relative_to(REPO).as_posix()],
+        cwd=REPO).decode('utf-8')
+
+
+def _r101_source():
+    return subprocess.check_output(['git', 'show',
+        '7cafc8fb0d0fc4652d59ae98967f1b91273a4edf:' + c03.RENDERER.relative_to(REPO).as_posix()],
         cwd=REPO).decode('utf-8')
 
 
@@ -1246,13 +1255,13 @@ class DocumentDiagnosticTests(unittest.TestCase):
         self.assertNotEqual(record['source_sha256'], record['semantic_json_sha256'])
 
     def test_r101_document_and_protected_paths(self):
-        before = ast.parse(_r093_source())
+        before, after = ast.parse(_r093_source()), ast.parse(_r101_source())
         def protected(tree):
             # The entire browser/JS, DOM, frame, alpha algorithm, IDAT and PNG checks stay frozen.
             changed = {'_diagnostic_json_summary','_index_resources','_inputs','_render',
                        '_compact_expected_dom','_expected_alpha'}
             return [ast.dump(n) for n in tree.body if getattr(n,'name',None) not in changed]
-        self.assertEqual(protected(before), protected(self.tree))
+        self.assertEqual(protected(before), protected(after))
         def renderer(tree):
             f = copy.deepcopy(next(n for n in tree.body if getattr(n,'name','') == '_render'))
             body = next(n.body for n in f.body if isinstance(n, ast.Try))
@@ -1266,7 +1275,7 @@ class DocumentDiagnosticTests(unittest.TestCase):
                 self.assertEqual(ast.unparse(body[1]), 'resources = {digest for _, digest in verified.values()}')
                 del body[1]
             return ast.dump(f)
-        self.assertEqual(renderer(before), renderer(self.tree))
+        self.assertEqual(renderer(before), renderer(after))
         def without_lookup(tree, name, start, stop):
             fn = copy.deepcopy(next(n for n in tree.body if getattr(n,'name','') == name))
             i = next(i for i,n in enumerate(fn.body) if ast.unparse(n).startswith(start))
@@ -1282,7 +1291,7 @@ class DocumentDiagnosticTests(unittest.TestCase):
         for name, start, stop in (('_inputs', ('allowed_resources =','verified ='), 'bindings,'),
                                   ('_expected_alpha', ('data =','entry ='), 'with Image.open')):
             self.assertEqual(without_lookup(before,name,start,stop),
-                             without_lookup(self.tree,name,start,stop))
+                             without_lookup(after,name,start,stop))
 
     def test_r08_exact_transfer_reference_sha_and_first_marker(self):
         self._transfer_boundary()
@@ -1723,3 +1732,348 @@ process.stdout.write(JSON.stringify({error,appended,marks,times}));
                     if not (isinstance(n, ast.FunctionDef) and n.name=='_compact_expected_dom')
                     and not (isinstance(n, ast.Assign) and n.targets[0].id in ('_INSTALL','_INSTALL_STEPS'))]
         self.assertEqual(unchanged(old), unchanged(new))
+
+
+class StabilityPairTests(unittest.TestCase):
+    """Run the actual two RAF callbacks in Node and only the Python pair boundary."""
+
+    @classmethod
+    def setUpClass(cls):
+        import asyncio, base64, math, playwright, re, time
+        from dataclasses import dataclass, fields, is_dataclass
+        from playwright.async_api import TimeoutError as PlaywrightTimeoutError
+        from types import SimpleNamespace
+        from xml.dom import Node, minidom
+        cls.node = Path(playwright.__file__).parent / 'driver' / ('node.exe' if os.name == 'nt' else 'node')
+        cls.before = ast.parse(_r101_source())
+        cls.tree = ast.parse(c03.RENDERER.read_bytes())
+
+        @dataclass(frozen=True)
+        class Usage:
+            family_name: str
+            postscript_name: str
+            is_custom_font: bool
+            glyph_count: int
+
+        def named(tree, name):
+            return next(n for n in tree.body if getattr(n, 'name', '') == name)
+        def literal(tree, name):
+            return next(ast.literal_eval(n.value) for n in tree.body
+                        if isinstance(n, ast.Assign) and n.targets[0].id == name)
+        def script(tree):
+            take = named(tree, '_take_samples')
+            expr = next(n.args[0] for n in ast.walk(take) if isinstance(n, ast.Call)
+                        and isinstance(n.func, ast.Attribute) and n.func.attr == 'evaluate')
+            return eval(compile(ast.Expression(expr), '<RAF expression>', 'eval'),
+                        {'_SAMPLE': literal(tree, '_SAMPLE')})
+        cls.js, cls.old_js = script(cls.tree), script(cls.before)
+        install = literal(cls.tree, '_INSTALL')
+        cls.signature = install[install.index('window.__svgSignature='):install.index(" mark('import.begin')")]
+        cls.ns = dict(asyncio=asyncio, base64=base64, re=re, hashlib=hashlib, json=json,
+                      time=time, math=math, PlaywrightTimeoutError=PlaywrightTimeoutError,
+                      fields=fields, is_dataclass=is_dataclass,
+                      minidom=minidom, Node=Node, PlatformFontUsage=Usage,
+                      BrowserFrameEvidence=lambda *r:r, BrowserTextEvidence=lambda *r:r,
+                      _SAMPLE=literal(cls.tree,'_SAMPLE'))
+        names = ('_sha','_require','_digest','_immutable','_geometry','_box','_overlap','_frame','_take_samples',
+                 '_svg_structure','_index_resources','_compact_expected_dom','_DocumentTrace',
+                 '_diagnostic_json_summary','_diagnostic_error_code')
+        render = named(cls.tree, '_render')
+        body = next(n.body for n in render.body if isinstance(n, ast.Try))
+        start = next(i for i,n in enumerate(body) if ast.unparse(n) == "stage = 'stability'")
+        stop = next(i for i,n in enumerate(body) if ast.unparse(n) == "stage = 'screenshot'")
+        boundary = ast.parse("""async def boundary(page, cdp, composition, expected_dom, resources, diagnostics, profile):
+    protected = ()
+    budget_stage = 'resources'
+    deadline = time.monotonic() + 60
+    stage_deadline = time.monotonic() + 15
+""").body[0]
+        boundary.body += [named(render, 'budget'), *body[start:stop], ast.parse('return frames').body[0]]
+        exec(compile(ast.Module(body=[named(cls.tree,n) for n in names]+[boundary],type_ignores=[]),
+                     '<PAIR ONLY>', 'exec'), cls.ns)
+        cls.profile = SimpleNamespace(stability_timeout_ms=5000)
+
+    def setUp(self):
+        self.inputs((6, 9, 12, 7))
+
+    def inputs(self, sizes):
+        import base64
+        from dataclasses import dataclass
+        from types import SimpleNamespace as Row
+
+        @dataclass(frozen=True)
+        class Identity:
+            object_id: str
+
+        # Synthetic bytes only, no font/image files or encoders.
+        blobs = [bytes([i]) * size for i,size in enumerate(sizes, 1)]
+        a,b,p,logo = [base64.b64encode(blob).decode() for blob in blobs]
+        self.sha = [hashlib.sha256(blob).hexdigest() for blob in blobs]
+        self.photo = 'data:image/jpeg;base64,' + p
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg">'
+               f'<style>url(data:font/ttf;base64,{a}) url(data:font/ttf;base64,{b})</style>'
+               f'<image id="photo" href="{self.photo}"/><image href="data:image/png;base64,{logo}"/>'
+               '<text id="title">A</text><text id="note">B</text><text id="label">C</text></svg>')
+        ids = tuple(map(Identity, ('title','note','label')))
+        self.comp = Row(text_identities=ids, photo_identity=Identity('photo'), image_sha256=self.sha[2],
+            font_bindings=[(i, Row(font_sha256=self.sha[j%2], weight=400, family='F', font_object_id='PS'))
+                           for j,i in enumerate(ids)],
+            text_sha256_by_identity=[(i,hashlib.sha256(t.encode()).hexdigest()) for i,t in zip(ids,'ABC')],
+            measurements=[Row(template_identity=i,allowed_box=(0,0,800,800)) for i in ids])
+        self.expected = self.ns['_svg_structure'](svg.encode())
+        verified = self.ns['_index_resources'](svg)
+        self.ns['_compact_expected_dom'](self.expected, self.comp, verified)
+        self.approved = {digest for _,digest in verified.values()}
+        self.events, self.calls = [], []
+
+    def capture(self, change='', *, baseline=False, blocked=False):
+        # A controlled RAF queue mutates the live nodes between callbacks.
+        # Use the renderer's actual signature, geometry reads and result packing.
+        script = r"""
+const [tree,ids,pins,change]=JSON.parse(require('fs').readFileSync(0,'utf8'));
+const window={__renderEvents:[],__decodedImages:{get(){return {naturalWidth:800,naturalHeight:800}}}};
+""" + self.signature + r"""
+const innerWidth=800,innerHeight=800,devicePixelRatio=1;
+const matrix={a:1,b:0,c:0,d:1,e:0,f:0,inverse(){return this},multiply(){return this}};
+class DOMPoint{constructor(x,y){this.x=x;this.y=y}matrixTransform(){return this}}
+function node(n){
+  if(n[0]==='text')return {nodeType:3,data:n[1]};
+  return {nodeType:1,namespaceURI:n[1],localName:n[2],attributes:n[3].map(([namespaceURI,localName,value])=>
+    ({namespaceURI,localName,value})),childNodes:n[4].map(node),getScreenCTM:()=>matrix,
+    getBBox(){return {x:this.x,y:10,width:10,height:12}},
+    getBoundingClientRect(){return {left:this.x,right:this.x+10,top:10,bottom:22}},
+    getComputedTextLength:()=>8,get textContent(){return this.childNodes[0].data}};
+}
+const root=node(tree), [style,photo,logo,...texts]=root.childNodes;
+photo.x=0;photo.href={baseVal:photo.attributes.find(a=>a.localName==='href').value};
+texts.forEach((n,i)=>{n.x=20*i;n.pin=pins[i%2]});
+const fonts=[];fonts.status='loaded';
+const document={fonts,querySelector:s=>s==='svg'?root:photo,getElementById:id=>texts[ids.indexOf(id)]};
+const getComputedStyle=n=>({fontFamily:'MGFont_'+n.pin,fontWeight:'400',fontSynthesis:'none',
+  display:'block',visibility:'visible',opacity:'1'});
+let raf=0;
+function requestAnimationFrame(cb){
+  raf++;
+  if(raf===2){
+    if(change==='pending')return;
+    if(change==='node')root.childNodes.push(node(['text','new']));
+    if(change==='order')root.childNodes.reverse();
+    if(change==='text')texts[0].childNodes[0].data='Z';
+    if(change==='font')style.childNodes[0].data=style.childNodes[0].data.replace('base64,A','base64,B');
+    if(change==='image')photo.attributes.find(a=>a.localName==='href').value=photo.href.baseVal=
+        photo.href.baseVal.replace('base64,A','base64,B');
+    if(change==='logo')logo.attributes[0].value=photo.href.baseVal;
+    if(change==='uri')photo.href.baseVal=logo.attributes[0].value;
+    if(change==='position')photo.x++;
+    if(change==='geometry')texts[2].x++;
+  }
+  queueMicrotask(cb);
+}
+const take=""" + (self.old_js if baseline else self.js) + r""";
+const start=performance.now();
+take(ids).then(result=>{
+  const js=performance.now()-start, data=JSON.stringify(result);
+  process.stdout.write(JSON.stringify([raf,js,performance.now()-start-js,Buffer.byteLength(data)])+'\n'+data);
+}).catch(e=>{console.error(e);process.exitCode=1});
+"""
+        inp = json.dumps([self.expected,[i.object_id for i in self.comp.text_identities],
+                          self.sha,change]).encode()
+        out = subprocess.run([self.node,'-e',script],input=inp,capture_output=True,timeout=25)
+        self.assertEqual(out.returncode, 0, out.stderr[:300])
+        if blocked:
+            self.assertEqual(out.stdout,b'')
+            return
+        head,packet = out.stdout.split(b'\n',1)
+        raf,js_ms,encode_ms,n = json.loads(head)
+        self.assertEqual((raf,n),(2,len(packet)))
+        self.metrics = dict(raf=raf,node_pair_ms=js_ms,node_json_encode_ms=encode_ms,json_bytes=n)
+        return json.loads(packet)
+
+    def verify(self, packet, *, bad_font=False, stall=None):
+        import asyncio
+        from types import SimpleNamespace as Row
+        async def evaluate(expr, ids):
+            self.assertEqual(expr,self.js)
+            self.assertEqual(ids,['title','note','label'])
+            if stall=='raf':
+                await asyncio.Event().wait()
+            return packet
+        async def send(method, args=None):
+            self.calls.append(method)
+            if stall=='cdp':
+                await asyncio.Event().wait()
+            if method=='DOM.getDocument':
+                return {'root':{'nodeId':100}}
+            if method=='DOM.querySelector':
+                self.assertEqual(args['nodeId'],100)
+                return {'nodeId':101}
+            self.assertEqual(method,'CSS.getPlatformFontsForNode')
+            return {'fonts':[dict(familyName='F',postScriptName='PS',
+                                  isCustomFont=not (bad_font and len(self.calls)>7),glyphCount=1)]}
+        trace = self.ns['_DocumentTrace'](sink=self.events.append)
+        profile = Row(stability_timeout_ms=25) if stall else self.profile
+        return asyncio.run(self.ns['boundary'](Row(evaluate=evaluate), Row(send=send), self.comp,
+                                                self.expected,self.approved,trace,profile))
+
+    def test_r105_two_raf_full_independent_evidence(self):
+        packet = self.capture()
+        self.assertEqual(len(packet[1]),4)
+        self.assertNotIn('base64,',json.dumps(packet[0]))
+        first,second = self.verify(packet)
+        self.assertEqual(first,second)
+        self.assertIsNot(first,second)
+        self.assertEqual(first[0],self.ns['_digest'](self.expected))
+        self.assertEqual(first[2],self.sha[2])
+        self.assertEqual(self.calls,(['DOM.getDocument']+['DOM.querySelector','CSS.getPlatformFontsForNode']*3)*2)
+        self.assertNotIn('base64,',json.dumps(self.events))
+        self.assertEqual(self.events[0]['limit_ms'],5000)
+
+    def test_r105_second_node_or_order(self):
+        for change in ('node','order','logo'):
+            with self.subTest(change=change),self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+                self.verify(self.capture(change))
+
+    def test_r105_text(self):
+        with self.assertRaisesRegex(ValueError,'TEXT_SHA_MISMATCH'):
+            self.verify(self.capture('text'))
+
+    def test_r105_second_font(self):
+        with self.assertRaisesRegex(ValueError,'COMPOSITION_MISMATCH'):
+            self.verify(self.capture('font'))
+
+    def test_r105_second_photo(self):
+        with self.assertRaisesRegex(ValueError,'COMPOSITION_MISMATCH'):
+            self.verify(self.capture('image'))
+
+    def test_r105_photo_reference_only(self):
+        with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+            self.verify(self.capture('uri'))
+
+    def test_r105_photo_position(self):
+        with self.assertRaisesRegex(ValueError,'LAYOUT_UNSTABLE'):
+            self.verify(self.capture('position'))
+
+    def test_r105_text_geometry(self):
+        with self.assertRaisesRegex(ValueError,'LAYOUT_UNSTABLE'):
+            self.verify(self.capture('geometry'))
+        self.assertFalse(next(row for row in self.events if row['event']=='stability.compare')['equal'])
+
+    def test_r105_wrong_independent_source_sha(self):
+        packet = self.capture()
+        self.approved.remove(self.sha[0])
+        with self.assertRaisesRegex(ValueError,'COMPOSITION_MISMATCH'):
+            self.verify(packet)
+
+    def test_r105_missing_or_invalid_reference(self):
+        original = self.capture()
+        for ref in (None, -1, True, 4, '2'):
+            packet = copy.deepcopy(original)
+            packet[0][1]['uri']['parts'][1] = ref
+            with self.subTest(ref=ref),self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+                self.verify(packet)
+        original[1].pop()
+        with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+            self.verify(original)
+
+    def test_r105_missing_reference_and_raw_bypass(self):
+        original = self.capture()
+        for case in ('missing', 'bad_parts', 'raw', 'unused', 'duplicate'):
+            rows,pool = copy.deepcopy(original)
+            if case == 'missing':
+                del rows[1]['uri']
+            elif case == 'bad_parts':
+                rows[1]['uri'] = {'parts':None}
+            elif case == 'raw':
+                rows[1]['dom'] = self.expected
+            elif case == 'unused':
+                pool.append(pool[2].replace('image/jpeg','image/png'))
+            else:
+                pool.append(pool[0])
+            with self.subTest(case=case),self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+                self.verify([rows,pool])
+
+    def test_r105_same_bytes_wrong_image_mime(self):
+        packet = self.capture()
+        packet[1][2] = packet[1][2].replace('image/jpeg','image/png')
+        with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+            self.verify(packet)
+
+    def test_r105_first_or_second_approved_ref_swap(self):
+        for i in (0,1):
+            packet = self.capture()
+            parts = packet[0][i]['dom'][4][0][4][0][1]['parts']
+            parts[1],parts[3] = parts[3],parts[1]
+            with self.subTest(frame=i),self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+                self.verify(packet)
+
+    def test_r105_two_equal_but_wrong_frames(self):
+        packet = self.capture()
+        packet[1][0],packet[1][1] = packet[1][1],packet[1][0]
+        with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+            self.verify(packet)
+
+    def test_r105_unfinished_second_raf_no_sample(self):
+        self.capture('pending',blocked=True)
+        with self.assertRaises(TimeoutError):
+            self.verify(None,stall='raf')
+        self.assertFalse(self.calls)
+        self.assertEqual(self.events[-1]['status'],'FAILED')
+
+    def test_r105_pair_deadline_in_first_cdp_no_retry(self):
+        with self.assertRaises(TimeoutError):
+            self.verify(self.capture(),stall='cdp')
+        self.assertEqual(self.calls,['DOM.getDocument'])
+        self.assertEqual(self.events[-1]['status'],'FAILED')
+
+    def test_r105_platform_font_checked_again(self):
+        with self.assertRaisesRegex(ValueError,'FONT_NOT_VERIFIED'):
+            self.verify(self.capture(),bad_font=True)
+        self.assertEqual(self.calls.count('CSS.getPlatformFontsForNode'),4)
+
+    def test_r105_only_stability_boundary_changed(self):
+        def frozen(tree):
+            tree = copy.deepcopy(tree)
+            tree.body = [f for f in tree.body if getattr(f,'name','') != '_take_samples']
+            sample = next(n for n in tree.body if isinstance(n,ast.Assign) and n.targets[0].id=='_SAMPLE')
+            sample.value.value = sample.value.value.replace('(ids, signature = window.__svgSignature)', 'ids').replace(
+                'dom:signature(root)', 'dom:window.__svgSignature(root)')
+            render = next(f for f in tree.body if getattr(f,'name','') == '_render')
+            body = next(n.body for n in render.body if isinstance(n,ast.Try))
+            first = next(i for i,n in enumerate(body) if ast.unparse(n)=="stage = 'stability'")
+            last = next(i for i,n in enumerate(body) if ast.unparse(n)=="stage = 'screenshot'")
+            del body[first+1:last]
+            return ast.dump(tree)
+        self.assertEqual(frozen(self.before),frozen(self.tree))
+        self.assertEqual(self.js.count('requestAnimationFrame('),2)
+        self.assertNotIn('setTimeout',self.js)
+
+    def test_r105_offline_size_and_timing(self):
+        import time
+        def size(value):
+            return len(json.dumps(value,ensure_ascii=False,separators=(',',':')).encode())
+        self.inputs((8261128,8158996,2029178,70))
+        before = self.capture(baseline=True)
+        base = dict(self.metrics,frame_json_bytes=list(map(size,before)))
+        packet = self.capture()
+        frames,pool = packet
+        self.assertEqual(len(pool),4)
+        self.assertNotIn('base64,',json.dumps(frames))
+        started = time.perf_counter()
+        self.verify(packet)
+        host_ms = (time.perf_counter()-started)*1000
+        for actual,original in zip(frames,before):
+            self.assertEqual(actual,original)
+        samples = next(e for e in self.events if e['event']=='stability.samples')
+        compare = next(e for e in self.events if e['event']=='stability.compare')
+        self.assertEqual(samples['pool_json_bytes'],size(pool))
+        self.assertEqual(samples['shared_base64_bytes'],24599172)
+        self.assertEqual(samples['duplicate_base64_bytes'],30010316)
+        self.assertLess(self.metrics['json_bytes'],base['json_bytes']/2)
+        self.assertTrue(compare['equal'])
+        print('R105_OFFLINE='+json.dumps(dict(scope='NODE_FIXTURE_AND_PYTHON_BOUNDARY_ONLY',
+              baseline=base,candidate=self.metrics,host_replay_ms=host_ms,
+              frames_json_bytes=samples['frame_json_bytes'],pool_json_bytes=samples['pool_json_bytes'],
+              shared_base64_bytes=samples['shared_base64_bytes'],removed_base64_bytes=samples['duplicate_base64_bytes'],
+              dom_signature_ms=samples['dom_signature_ms'],evidence_compare_ms=compare['comparison_ms'],
+              offline_frame_check_ms=compare['frame_check_ms'],offline_pair_ms=self.events[-1]['duration_ms'],
+              playwright_transport_ms=None,real_stability_ms=None)))
