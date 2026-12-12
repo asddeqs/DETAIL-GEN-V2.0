@@ -598,13 +598,33 @@ _SAMPLE = r"""(ids, signature = window.__svgSignature) => {
     weight:s.fontWeight,synthesis:s.fontSynthesis,visible:s.display!=='none'&&s.visibility==='visible'&&+s.opacity>0};});
  const photo=document.querySelector('[data-role="photography"]'), uri=photo.href.baseVal;
  const img=window.__decodedImages.get(uri);if(!img)throw Error('COMPOSITION_MISMATCH');
- return {dom:signature(root),texts,photoBox:box(photo),size:[img.naturalWidth,img.naturalHeight],uri,
+ return {dom:signature(root),texts,photoBox:box(photo),photoId:photo.id,size:[img.naturalWidth,img.naturalHeight],uri,
   matrix:[m.a,m.b,m.c,m.d,m.e,m.f],fonts:[...document.fonts].map(f=>[f.family,f.weight,f.status]),
   fontStatus:document.fonts.status,events:window.__renderEvents.slice(),viewport:[innerWidth,innerHeight,devicePixelRatio]};
 }"""
 
 
-async def _take_samples(page, identities, approved, diagnostics):
+async def _take_samples(page, identities, approved, diagnostics, *, expected_dom, photo_id):
+    def photo_href(dom):
+        # Resolve the bound SVG image by identity, never by resource-table order.
+        matches = []
+        pending = [dom]
+        while pending:
+            node = pending.pop()
+            if node[0] != "element":
+                continue
+            pending.extend(node[4])
+            if ["", "id", photo_id] not in node[3]:
+                continue
+            _require(node[1:3] == ["http://www.w3.org/2000/svg", "image"], "DOM_MISMATCH")
+            hrefs = [(ns, v) for ns, key, v in node[3] if key == "href"]
+            _require(len(hrefs) == 1 and hrefs[0][0] in ("", "http://www.w3.org/1999/xlink"),
+                     "DOM_MISMATCH")
+            matches.append(hrefs[0])
+        _require(len(matches) == 1, "DOM_MISMATCH")
+        return matches[0]
+
+    expected_photo = photo_href(expected_dom)
     # Both RAFs finish before packing. Share only byte-identical data URIs
     # within THIS result. Neither the DOM nor the layout is shared.
     started = time.monotonic()
@@ -683,6 +703,10 @@ async def _take_samples(page, identities, approved, diagnostics):
                  and photo["parts"][::2] == ["", ""]
                  and photo["parts"][1] in refs, "DOM_MISMATCH")
         row["uri"] = restore(photo, refs)
+        # Equal decoded bytes do not prove the node, MIME or resource role.
+        _require(row.pop("photoId", None) == photo_id
+                 and row["uri"] == expected_photo[1]
+                 and photo_href(row["dom"]) == expected_photo, "DOM_MISMATCH")
         orders.append(refs)
     _require(orders[0] == orders[1] and list(dict.fromkeys(orders[0])) == list(range(len(pool))),
              "DOM_MISMATCH")
@@ -1074,7 +1098,8 @@ async def _render(composition, profile, raw, verified, protected):
         stage = "stability"
         async def pair():
             samples = await _take_samples(page, [i.object_id for i in composition.text_identities],
-                                          resources, diagnostics)
+                                          resources, diagnostics, expected_dom=expected_dom,
+                                          photo_id=composition.photo_identity.object_id)
             start = time.monotonic()
             first = await _frame(page, cdp, composition, protected, samples[0], expected_dom)
             middle = time.monotonic()

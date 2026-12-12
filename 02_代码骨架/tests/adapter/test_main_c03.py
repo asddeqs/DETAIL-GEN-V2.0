@@ -1796,7 +1796,7 @@ class StabilityPairTests(unittest.TestCase):
     def setUp(self):
         self.inputs((6, 9, 12, 7))
 
-    def inputs(self, sizes):
+    def inputs(self, sizes, *, alias_mime=None):
         import base64
         from dataclasses import dataclass
         from types import SimpleNamespace as Row
@@ -1807,12 +1807,16 @@ class StabilityPairTests(unittest.TestCase):
 
         # Synthetic bytes only, no font/image files or encoders.
         blobs = [bytes([i]) * size for i,size in enumerate(sizes, 1)]
+        if alias_mime:
+            blobs[3] = blobs[2]
         a,b,p,logo = [base64.b64encode(blob).decode() for blob in blobs]
         self.sha = [hashlib.sha256(blob).hexdigest() for blob in blobs]
         self.photo = 'data:image/jpeg;base64,' + p
+        logo_uri = 'data:' + (alias_mime or 'image/png') + ';base64,' + logo
+        logo_id = ' id="logo"' if alias_mime=='image/jpeg' else ''
         svg = ('<svg xmlns="http://www.w3.org/2000/svg">'
                f'<style>url(data:font/ttf;base64,{a}) url(data:font/ttf;base64,{b})</style>'
-               f'<image id="photo" href="{self.photo}"/><image href="data:image/png;base64,{logo}"/>'
+               f'<image id="photo" href="{self.photo}"/><image href="{logo_uri}"{logo_id}/>'
                '<text id="title">A</text><text id="note">B</text><text id="label">C</text></svg>')
         ids = tuple(map(Identity, ('title','note','label')))
         self.comp = Row(text_identities=ids, photo_identity=Identity('photo'), image_sha256=self.sha[2],
@@ -1845,6 +1849,7 @@ function node(n){
     getComputedTextLength:()=>8,get textContent(){return this.childNodes[0].data}};
 }
 const root=node(tree), [style,photo,logo,...texts]=root.childNodes;
+photo.id=photo.attributes.find(a=>a.localName==='id').value;
 photo.x=0;photo.href={baseVal:photo.attributes.find(a=>a.localName==='href').value};
 texts.forEach((n,i)=>{n.x=20*i;n.pin=pins[i%2]});
 const fonts=[];fonts.status='loaded';
@@ -1914,6 +1919,98 @@ take(ids).then(result=>{
         profile = Row(stability_timeout_ms=25) if stall else self.profile
         return asyncio.run(self.ns['boundary'](Row(evaluate=evaluate), Row(send=send), self.comp,
                                                 self.expected,self.approved,trace,profile))
+
+    def _photo_pair(self, *, alias_mime='image/png'):
+        # R10.6 control: 12 x 0x03, JPEG photo at 2 and PNG logo at 3.
+        self.inputs((6,9,12,7), alias_mime=alias_mime)
+        rows,pool = self.capture()
+        self.assertEqual(pool[2],self.photo)
+        self.assertEqual([r['uri']['parts'] for r in rows],[['',2,'']]*2)
+        self.assertEqual([r['photoId'] for r in rows],['photo','photo'])
+        if alias_mime == 'image/png':
+            self.assertEqual((len(pool),len(self.approved)),(4,3))
+            self.assertEqual(pool[3],self.photo.replace('image/jpeg','image/png'))
+            self.assertEqual(self.sha[2],self.sha[3])
+        return rows,pool
+
+    def _reject_photo(self, packet):
+        with self.assertRaisesRegex(ValueError,'^DOM_MISMATCH$'):
+            self.verify(packet)
+        self.assertEqual(self.calls,[])  # Before either frame's CDP verification.
+
+    def test_r1061_correct_photo_and_same_sha_logo(self):
+        packet = self._photo_pair()
+        first,second = self.verify(packet)
+        self.assertEqual(first,second)
+        self.assertEqual(first[2],self.sha[2])
+        self.assertEqual(len(self.calls),14)
+
+    def test_r1061_first_ref_only(self):
+        rows,pool = self._photo_pair()
+        rows[0]['uri']['parts'][1] = 3
+        self._reject_photo((rows,pool))
+
+    def test_r1061_second_ref_only(self):
+        rows,pool = self._photo_pair()
+        rows[1]['uri']['parts'][1] = 3
+        self._reject_photo((rows,pool))
+
+    def test_r1061_both_different_sha(self):
+        rows,pool = self.capture()
+        self.assertNotEqual(self.sha[2],self.sha[3])
+        for row in rows:
+            row['uri']['parts'][1] = 3
+        self._reject_photo((rows,pool))
+
+    def test_r1061_review_both_same_sha_wrong_mime(self):
+        rows,pool = self._photo_pair()
+        for row in rows:
+            self.assertEqual(row['dom'][4][1][3][0][2]['parts'],['',2,''])
+            self.assertEqual(row['dom'][4][2][3][0][2]['parts'],['',3,''])
+            row['uri']['parts'][1] = 3
+        self._reject_photo((rows,pool))
+
+    def test_r1061_both_same_uri_wrong_role(self):
+        rows,pool = self._photo_pair(alias_mime='image/jpeg')
+        self.assertEqual(len(pool),3)
+        for row in rows:
+            self.assertEqual(row['dom'][4][2][3][0][2]['parts'],['',2,''])
+            row['photoId'] = 'logo'
+        self._reject_photo((rows,pool))
+
+    def test_r1061_synced_wrong_dom_and_ref(self):
+        for wrong_ref in (False,True):
+            with self.subTest(wrong_ref=wrong_ref):
+                rows,pool = self._photo_pair()
+                for row in rows:
+                    row['dom'][4][1][3][0][2]['parts'][1] = 3
+                    if wrong_ref:
+                        row['uri']['parts'][1] = 3
+                self._reject_photo((rows,pool))
+
+    def test_r1061_shared_uri_correct_identity(self):
+        packet = self._photo_pair(alias_mime='image/jpeg')
+        self.assertEqual(len(packet[1]),3)
+        first,second = self.verify(packet)
+        self.assertEqual(first,second)
+        self.assertEqual(first[0],self.ns['_digest'](self.expected))
+
+    def test_r1061_missing_or_ambiguous_photo(self):
+        for change in ('missing_id','other_id','duplicate_node','duplicate_href','missing_href'):
+            with self.subTest(change=change):
+                rows,pool = self._photo_pair()
+                node = rows[1]['dom'][4][1]
+                if change=='missing_id':
+                    del rows[1]['photoId']
+                elif change=='other_id':
+                    node[3][1][2]='other'
+                elif change=='duplicate_node':
+                    rows[1]['dom'][4].append(copy.deepcopy(node))
+                elif change=='duplicate_href':
+                    node[3].append(['http://www.w3.org/1999/xlink','href',{'parts':['',2,'']}])
+                else:
+                    del node[3][0]
+                self._reject_photo((rows,pool))
 
     def test_r105_two_raf_full_independent_evidence(self):
         packet = self.capture()
@@ -2031,10 +2128,14 @@ take(ids).then(result=>{
         self.assertEqual(self.calls.count('CSS.getPlatformFontsForNode'),4)
 
     def test_r105_only_stability_boundary_changed(self):
-        def frozen(tree):
+        def frozen(tree, *, baseline=False):
             tree = copy.deepcopy(tree)
             tree.body = [f for f in tree.body if getattr(f,'name','') != '_take_samples']
             sample = next(n for n in tree.body if isinstance(n,ast.Assign) and n.targets[0].id=='_SAMPLE')
+            if baseline:
+                # Require precisely the sampled photo's id in addition to the original fields.
+                sample.value.value = sample.value.value.replace(
+                    'photoBox:box(photo),size:', 'photoBox:box(photo),photoId:photo.id,size:', 1)
             sample.value.value = sample.value.value.replace('(ids, signature = window.__svgSignature)', 'ids').replace(
                 'dom:signature(root)', 'dom:window.__svgSignature(root)')
             render = next(f for f in tree.body if getattr(f,'name','') == '_render')
@@ -2043,7 +2144,7 @@ take(ids).then(result=>{
             last = next(i for i,n in enumerate(body) if ast.unparse(n)=="stage = 'screenshot'")
             del body[first+1:last]
             return ast.dump(tree)
-        self.assertEqual(frozen(self.before),frozen(self.tree))
+        self.assertEqual(frozen(self.before, baseline=True),frozen(self.tree))
         self.assertEqual(self.js.count('requestAnimationFrame('),2)
         self.assertNotIn('setTimeout',self.js)
 
