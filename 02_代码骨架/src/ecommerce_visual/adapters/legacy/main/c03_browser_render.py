@@ -898,6 +898,7 @@ class RenderBinding:
     task_id: str
     run_id: str
     plan_sha256: str
+    bound_result: CompositionResult | None = field(default=None, repr=False, compare=False)
 
 
 def verify_render_input(composition, profile, *, binding, task, plan, template_bytes):
@@ -919,7 +920,7 @@ def _check_render_binding(composition, profile, binding, task, plan, template_by
              "RENDER_BINDING_INVALID")
     b = binding
     _require(all(type(getattr(b, f.name)) is str and getattr(b, f.name)
-                 for f in fields(b) if f.name != "expected_alpha")
+                 for f in fields(b) if f.name not in ("expected_alpha", "bound_result"))
              and type(b.expected_alpha) is bytes and len(b.expected_alpha) == 800 * 800,
              "RENDER_BINDING_INVALID")
     snapshot = plan.read()
@@ -953,6 +954,26 @@ def _check_render_binding(composition, profile, binding, task, plan, template_by
              and b.photo_asset_mime == inputs["asset_mime"] in ("image/jpeg", "image/png")
              and b.photo_asset_sha256 == inputs["asset_sha256"] == composition.image_sha256,
              "PHOTO_ASSET_MISMATCH")
+
+    if task.module == "CAROUSEL":
+        # Do not infer provenance from equivalent SVG bytes. Check each ordered
+        # binding against the request's frozen plan before indexing the result.
+        from api import FontBinding, FontBindingSource, FontSourceRef, TemplateIdentity
+        from ecommerce_visual.production.carousel.services.p03_offline import _plan_fonts
+
+        expected = _plan_fonts(plan, meta)
+        _require(type(composition.font_bindings) is tuple and len(composition.font_bindings) == 2
+                 and composition.text_identities == tuple(expected), "FONT_BINDING_IDENTITY_INVALID")
+        for pair, (key, wanted) in zip(composition.font_bindings, expected.items(), strict=True):
+            _require(type(pair) is tuple and len(pair) == 2 and type(pair[0]) is TemplateIdentity
+                     and pair[0] == key, "FONT_BINDING_IDENTITY_INVALID")
+            actual = pair[1]
+            _require(type(actual) is FontBinding and type(actual.trusted_source) is FontBindingSource
+                     and type(actual.font_source_ref) is FontSourceRef
+                     and type(actual.weight) is int and type(actual.face_index) is int
+                     and actual == wanted, "FONT_SOURCE_MISMATCH")
+        # Replacing all claims with valid ones from B must not relabel A's result.
+        _require(b.bound_result is composition, "FONT_RESULT_MISMATCH")
 
     # Resolve the trusted node before the legacy input checker indexes it.
     _, verified, _, _ = _inputs(composition, profile)

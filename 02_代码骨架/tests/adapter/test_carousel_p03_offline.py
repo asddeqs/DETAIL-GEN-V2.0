@@ -40,6 +40,44 @@ def fixture(root, index, suffix="first"):
     return item, data
 
 
+def _fixture_composer(*, root_bindings, font_bindings, **unused):
+    """Supply offline DTOs to the real input gate. No engine or browser execution."""
+    from copy import deepcopy
+    from api import CompositionResult, TextMeasurement
+
+    # The pinned create_composer deep-copies its registrations at construction.
+    font_bindings = deepcopy(font_bindings)
+
+    def compose(photo, *, image_bytes, image_sha256, text_by_identity):
+        if sha(image_bytes) != image_sha256:
+            raise ValueError("SHA-256 mismatch")
+        tree = p.ET.fromstring((root_bindings[photo.logical_root] / photo.relative_path).read_bytes())
+        p._node(tree, photo.object_id, "image").set(
+            "href", "data:image/jpeg;base64," + base64.b64encode(image_bytes).decode())
+        root = root_bindings["DETAIL_FONT_ROOT"]
+        license_text = (root / "LICENSE.txt").read_text(encoding="utf-8-sig").rstrip("\0")
+        style = p.ET.SubElement(tree, p.SVG + "style")
+        style.text = "/* HarmonyOS Sans Fonts used.\n" + license_text + "\n*/\n"
+        measurements = []
+        for key, font in font_bindings.items():
+            n = p._node(tree, key.object_id, "text")
+            n.text = text_by_identity[key]
+            n.set("font-family", "MGFont_" + font.font_sha256)
+            n.set("font-weight", str(font.weight))
+            blob = (root / font.font_source_ref.relative_path).read_bytes()
+            style.text += ("@font-face{font-family:MGFont_" + font.font_sha256
+                           + ";src:url(data:font/ttf;base64," + base64.b64encode(blob).decode() + ");}")
+            measurements.append(TextMeasurement(key, 0.0, (0.,)*4, (0.,)*4, font.font_sha256,
+                                                "fixture", "fixture", "fixture"))
+        svg = p.ET.tostring(tree, encoding="utf-8")
+        return CompositionResult(svg, photo, tuple(text_by_identity), image_sha256,
+                                 tuple((i, sha(v.encode())) for i, v in text_by_identity.items()),
+                                 tuple(font_bindings.items()), tuple(measurements),
+                                 sha(image_bytes), sha(svg), sha(svg))
+
+    return compose
+
+
 @unittest.skipUnless(os.getenv("P03_RUNTIME"), "supply pinned offline composition roots")
 class CarouselTests(unittest.TestCase):
     @classmethod
@@ -151,9 +189,9 @@ class CarouselTests(unittest.TestCase):
         item, other, third = self.items[:3]
         plan = self.plans[item.template_id]
         asset = self.assets[item.template_id]
-        binding = p._carousel_binding(item, plan, asset)
         raw = (self.templates / p.template_pin(item.template_id).relative_path).read_bytes()
         result = self.compose(item)
+        binding = p._carousel_binding(item, plan, asset, result=result)
         profile = RenderProfile(**render._PROFILE)
 
         def verify(b=binding, task=item.identity, frozen=plan, source=raw, comp=result):
@@ -199,6 +237,111 @@ class CarouselTests(unittest.TestCase):
             self.compose(replace(other, template_sha256=third.template_sha256))
         self.assertEqual(plan, item.freeze())
         self.assertEqual(verify(), binding.expected_alpha)
+
+    def _font_pair(self):
+        from api import RenderProfile
+        from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
+
+        raw = (self.templates / p.template_pin("CAR-01").relative_path).read_bytes()
+        pair = {}
+        with patch("functions.create_composer", _fixture_composer):
+            for label in ("A", "B"):
+                item, data = fixture(self.root, 0, label)
+                plan = item.freeze()
+                self.plans[item.template_id] = plan
+                result = self.compose(item)
+                request = dict(binding=p._carousel_binding(item, plan, data, result=result),
+                               task=item.identity, plan=plan, template_bytes=raw)
+                pair[label] = result, request
+                print("OFFLINE_FONT", label, plan.sha256, result.svg_sha256)
+        (a, ra), (b, rb) = pair.values()
+        self.assertEqual(a.svg_bytes, b.svg_bytes)
+        self.assertNotEqual(ra["task"].task_id, rb["task"].task_id)
+        self.assertNotEqual(ra["task"].run_id, rb["task"].run_id)
+        self.assertNotEqual(ra["plan"].sha256, rb["plan"].sha256)
+        for (_, left), (_, right) in zip(a.font_bindings, b.font_bindings, strict=True):
+            self.assertEqual(replace(left, trusted_source=right.trusted_source), right)
+            self.assertNotEqual(left.trusted_source, right.trusted_source)
+
+        def check(result, request):
+            return render.verify_render_input(result, RenderProfile(**render._PROFILE), **request)
+        return a, ra, b, rb, check
+
+    def test_r032_cross_result_with_complete_request(self):
+        a, ra, b, rb, check = self._font_pair()
+        for label, result, request in (("AA", a, ra), ("BB", b, rb)):
+            self.assertEqual(check(result, request), request["binding"].expected_alpha)
+            print("OFFLINE_FONT_ACCEPT", label)
+        for label, result, request in (("AB", a, rb), ("BA", b, ra)):
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "FONT_SOURCE_MISMATCH"):
+                check(result, request)
+            print("OFFLINE_FONT_BLOCK", label, "FONT_SOURCE_MISMATCH")
+        for field in ("task_id", "run_id", "plan_sha256"):
+            mixed = replace(rb["binding"], **{field: getattr(ra["binding"], field)})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "TASK_BINDING_INVALID"):
+                check(a, dict(rb, binding=mixed))
+            print("OFFLINE_FONT_BLOCK", "AB", field, "TASK_BINDING_INVALID")
+
+    def test_r032_tampered_font_sources(self):
+        a, ra, b, rb, check = self._font_pair()
+
+        def blocked(label, result, request=rb, reason="FONT_SOURCE_MISMATCH"):
+            with self.subTest(case=label), self.assertRaisesRegex(ValueError, reason):
+                check(result, request)
+            print("OFFLINE_FONT_BLOCK", label, reason)
+
+        # Even copying every valid B declaration onto A cannot substitute a new result.
+        blocked("copied_B_claims", replace(a, font_bindings=b.font_bindings),
+                reason="FONT_RESULT_MISMATCH")
+        blocked("missing_pair", replace(b, font_bindings=b.font_bindings[:1]),
+                reason="FONT_BINDING_IDENTITY_INVALID")
+        prefix = "offline:p03-font:v1:"
+        for index, (key, font) in enumerate(b.font_bindings):
+            def changed(new_font, new_key=key):
+                entries = list(b.font_bindings)
+                entries[index] = (new_key, new_font)
+                return replace(b, font_bindings=tuple(entries))
+
+            source = font.trusted_source
+            claim = json.loads(source.object_binding_basis_ref.removeprefix(prefix))
+            self.assertEqual(set(claim), set(
+                "module_id task_id run_id plan_id template_id template_sha256 font_asset_id "
+                "font_asset_sha256 font_mime font_role font_weight text_node_id text_binding_identity".split()))
+            old = a.font_bindings[index][1].trusted_source
+            previous = json.loads(old.object_binding_basis_ref.removeprefix(prefix))
+            for field in claim:
+                wrong = 400 if font.weight == 700 else 700
+                value = wrong if field == "font_weight" else "forged"
+                ref = prefix + json.dumps(dict(claim, **{field: value}),
+                                          sort_keys=True, separators=(",", ":"))
+                blocked(key.object_id + ":" + field,
+                        changed(replace(font, trusted_source=replace(source, object_binding_basis_ref=ref))))
+            for field in ("task_id", "run_id", "plan_id"):
+                ref = prefix + json.dumps(dict(previous, **{field: claim[field]}),
+                                          sort_keys=True, separators=(",", ":"))
+                blocked("AB_only_" + field, changed(replace(font, trusted_source=replace(
+                    source, object_binding_basis_ref=ref))))
+            blocked("missing_source", changed(replace(font, trusted_source=None)))
+            blocked("empty_source", changed(replace(font, trusted_source=replace(
+                source, object_binding_basis_ref=""))))
+            blocked("asset_basis", changed(replace(font, trusted_source=replace(
+                source, asset_basis_ref="offline:untrusted"))))
+            blocked("asset_id", changed(replace(font, font_object_id="other")))
+            blocked("weight", changed(replace(font, weight=500)))
+            blocked("source_path", changed(replace(font, font_source_ref=replace(
+                font.font_source_ref, relative_path="other.ttf"))))
+            for field in ("object_id", "template_sha256", "relative_path", "template_version"):
+                blocked(field, changed(font, replace(key, **{field: "wrong"})),
+                        reason="FONT_BINDING_IDENTITY_INVALID")
+        self.assertEqual(check(b, rb), rb["binding"].expected_alpha)
+        self.assertEqual(check(a, ra), ra["binding"].expected_alpha)
+
+    def test_r032_composer_cannot_return_a_different_invocations_fonts(self):
+        a, _, _, _, _ = self._font_pair()
+        item, _ = fixture(self.root, 0, "B")
+        with patch("functions.create_composer", return_value=lambda *args, **kw: a):
+            with self.assertRaisesRegex(ValueError, "FONT_SOURCE_MISMATCH"):
+                self.compose(item)
 
     def test_bad_bindings(self):
         first, other = self.items[:2]

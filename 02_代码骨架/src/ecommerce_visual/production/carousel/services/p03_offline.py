@@ -164,7 +164,51 @@ def _verify_composer():
                 "COMPOSER_PIN_MISMATCH", rel)
 
 
-def _carousel_binding(item, expected, asset):
+def _plan_fonts(plan, metadata):
+    """Derive both font sources from the checked template and frozen P03 plan."""
+    from api import FontBinding, FontBindingSource, FontSourceRef, TemplateIdentity
+    from modules.text_fill import FONT_FILES
+
+    snapshot = plan.read()
+    task = TaskIdentity(**snapshot["identity"])
+    inputs = snapshot["inputs"]
+    pin = template_pin(task.slot)
+    rows = inputs["text_binding"]
+    require(task.module == "CAROUSEL" and inputs["scope"] == "OFFLINE_ONLY"
+            and inputs["template_id"] == task.slot == metadata["slot"]
+            and inputs["template_sha256"] == pin.expected_sha256
+            and type(rows) is list and len(rows) == 2, "FONT_PLAN_INVALID", task.slot)
+    bindings = {}
+    for row, role, weight, asset_id in zip(rows, ("headline", "subline"), (700, 400),
+                                            ("font:bold", "font:regular"), strict=True):
+        node = "mg-" + task.slot.lower() + "-" + role
+        filename, face, name, font_sha = FONT_FILES[weight]
+        asset = next(p for p in SOURCE_PINS if p.asset_id == asset_id)
+        require(row["node_id"] == node and type(row["weight"]) is int and row["weight"] == weight
+                and type(row["text"]) is str and row["text"].strip()
+                and asset.relative_path == filename
+                and row["font_sha256"] == font_sha == asset.expected_sha256,
+                "FONT_PLAN_INVALID", node)
+        key = TemplateIdentity(metadata["logical_root"], pin.relative_path,
+                               metadata["template_version"], pin.expected_sha256, node)
+        # Canonical bytes, no literal copy or machine path. The plan SHA identifies
+        # the entire frozen snapshot, including the product and output identity.
+        claim = dict(module_id=task.module, task_id=task.task_id, run_id=task.run_id,
+                     plan_id=plan.sha256, template_id=task.slot, template_sha256=pin.expected_sha256,
+                     font_asset_id=asset_id, font_asset_sha256=font_sha, font_mime="font/ttf",
+                     font_role=role, font_weight=weight, text_node_id=node,
+                     text_binding_identity=digest(json.dumps(
+                         [plan.sha256, node, row["text"]], separators=(",", ":")).encode("utf-8")))
+        source = FontBindingSource("offline:" + asset_id + ":" + font_sha,
+                                   "offline:p03-font:v1:" + json.dumps(
+                                       claim, sort_keys=True, ensure_ascii=True, separators=(",", ":")))
+        bindings[key] = FontBinding(
+            name, FontSourceRef("DETAIL_FONT_ROOT", filename), font_sha,
+            "HarmonyOS Sans SC", weight, face, 0, "Version 1.0", source)
+    return bindings
+
+
+def _carousel_binding(item, expected, asset, *, result=None):
     from ecommerce_visual.adapters.legacy.main.c03_browser_render import RenderBinding, _photo_alpha
 
     # The independent input bytes, never the composed SVG or a screenshot.
@@ -173,7 +217,7 @@ def _carousel_binding(item, expected, asset):
         alpha = _photo_alpha(image, (item.output_width, item.output_height), depth)
     return RenderBinding(item.module_id, item.template_id, item.template_sha256,
                          item.node_id, SVG[1:-1], alpha, item.asset_sha256, item.asset_mime,
-                         item.asset_role, item.task_id, item.run_id, expected.sha256)
+                         item.asset_role, item.task_id, item.run_id, expected.sha256, bound_result=result)
 
 
 def compose_offline(item, expected, asset, *, template_root, font_root, output_root):
@@ -196,24 +240,17 @@ def compose_offline(item, expected, asset, *, template_root, font_root, output_r
 
     # The original top-level imports belong to the isolated composer interpreter.
     _verify_composer()
-    from api import FontBinding, FontBindingSource, FontSourceRef, TemplateIdentity
+    from api import TemplateIdentity
     from functions import create_composer
-    from modules.text_fill import FONT_FILES
 
     def key(node):
         return TemplateIdentity(meta["logical_root"], pin.relative_path,
                                 meta["template_version"], pin.expected_sha256, node)
 
-    texts, fonts = {}, {}
+    fonts = _plan_fonts(expected, meta)
+    texts = {}
     for row in item.text_binding:
         _node(tree, row.node_id, "text")
-        filename, face, name, font_sha = FONT_FILES[row.weight]
-        require(font_sha == row.font_sha256, "FONT_SHA_MISMATCH", row.node_id)
-        source = FontBindingSource("offline:font:" + font_sha,
-                                   "offline:fixture:" + expected.sha256 + "#" + row.node_id)
-        fonts[key(row.node_id)] = FontBinding(
-            name, FontSourceRef("DETAIL_FONT_ROOT", filename), font_sha,
-            "HarmonyOS Sans SC", row.weight, face, 0, "Version 1.0", source)
         texts[key(row.node_id)] = row.text
 
     photo_id = key(item.node_id)
@@ -235,7 +272,7 @@ def compose_offline(item, expected, asset, *, template_root, font_root, output_r
     from api import RenderProfile
     from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
     render.verify_render_input(result, RenderProfile(**render._PROFILE),
-                               binding=_carousel_binding(item, expected, asset),
+                               binding=_carousel_binding(item, expected, asset, result=result),
                                task=item.identity, plan=expected, template_bytes=raw)
     return result
 
