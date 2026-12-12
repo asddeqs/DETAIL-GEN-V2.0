@@ -151,7 +151,11 @@ class SourceAssemblyTests(C03Fixture):
         new=ast.parse(c03.RENDERER.read_bytes())
         o={x.name:ast.dump(x) for x in old.body if isinstance(x,(ast.FunctionDef,ast.AsyncFunctionDef))}
         n={x.name:ast.dump(x) for x in new.body if isinstance(x,(ast.FunctionDef,ast.AsyncFunctionDef))}
-        for name in ('_inputs','_frame','_geometry','_verify_dom','_load_resources','_take_samples'):self.assertEqual(o[name],n[name])
+        # Only the resource lookup in _inputs changed after the frozen R09.3 boundary.
+        prior=ast.parse(_r093_source())
+        self.assertEqual(o['_inputs'], ast.dump(next(f for f in prior.body if getattr(f,'name','')=='_inputs')))
+        for name in ('_frame','_geometry','_verify_dom','_load_resources','_take_samples'):
+            self.assertEqual(o[name],n[name])
         self.assertNotIn('_processes',n);self.assertNotIn('_sandbox',n)
     def test_launch_call_and_sandbox_unchanged(self):
         def call(p):return [ast.dump(x) for x in ast.walk(ast.parse(p.read_bytes())) if isinstance(x,ast.Call) and isinstance(x.func,ast.Attribute) and x.func.attr=='launch_persistent_context']
@@ -394,6 +398,12 @@ def _r08_3_source():
         cwd=REPO).decode('utf-8')
 
 
+def _r093_source():
+    return subprocess.check_output(['git', 'show',
+        '4669c1a23d075e9767dcf12faa3b572920eb46b3:' + c03.RENDERER.relative_to(REPO).as_posix()],
+        cwd=REPO).decode('utf-8')
+
+
 class ScreenshotDiagnosticTests(unittest.TestCase):
     """Offline decoded Pillow fixtures and inert byte tokens. No capture or PNG encoder."""
 
@@ -412,7 +422,7 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         original = ast.parse('def original(png): pass').body[0]
         original.body = body[first:first + 2]
         keep = {'_require', '_sha', '_DocumentTrace', '_check_screenshot',
-                '_expected_alpha', '_photo_alpha', '_png_structure'}
+                '_expected_alpha', '_index_resources', '_photo_alpha', '_png_structure'}
         selected = [n for n in ast.parse(cls.current).body if getattr(n, 'name', '') in keep]
         cls.code = compile(ast.Module(body=selected+[original], type_ignores=[]), '<PNG checks>', 'exec')
         cls.helpers = dict(BytesIO=BytesIO, hashlib=hashlib, os=os, time=time, json=json, sys=sys,
@@ -600,7 +610,11 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         ns = dict(self.helpers, Image=SimpleNamespace(open=decode, Resampling=Image.Resampling,
                                                       frombytes=Image.frombytes))
         exec(self.code, ns)
-        return ns['_expected_alpha'](composition, profile, dom)
+        verified = ns['_index_resources']('href="' + attrs['href'] + '"')
+        def repeated(*args, **kwargs):
+            self.fail('Alpha reference must reuse the exact verified input')
+        ns.update(base64=SimpleNamespace(b64decode=repeated), _sha=repeated)
+        return ns['_expected_alpha'](composition, profile, dom, verified)
 
     def contract(self, source, captured, *, accept, error='PNG_INVALID', payload=None, **kwargs):
         from types import SimpleNamespace
@@ -844,7 +858,7 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         self.assertFalse(info['mode_ok'])
 
     def test_r09_only_output_contract_changed(self):
-        old, new = _r08_3_source(), self.current
+        old, new = _r08_3_source(), _r093_source()
         def unchanged(s):
             return s[:s.index('def _check_screenshot(')] + s[s.index('async def _render('):]
         stripped = new[:new.index('def _photo_alpha(')] + new[new.index('async def _render('):]
@@ -1148,7 +1162,8 @@ class DocumentDiagnosticTests(unittest.TestCase):
         self.assertEqual(trace_methods(before),trace_methods(after))
 
 
-    def _transfer_boundary(self, *, failure=None, wrong_ack=False, stall=False, on_install=None):
+    def _transfer_boundary(self, *, failure=None, wrong_ack=False, stall=False, on_install=None,
+                           declaration='<?xml version="1.0" encoding="utf-8"?>'):
         # Only the actual document budget and transport statements, never _render.
         import asyncio
         from types import SimpleNamespace
@@ -1157,7 +1172,7 @@ class DocumentDiagnosticTests(unittest.TestCase):
         body = next(n.body for n in render.body if isinstance(n, ast.Try))
         start = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('source_bytes =')) - 1
         stop = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('await budget(_verify_dom('))
-        fragment = ast.parse("""async def boundary(page, svg, compact_expected_dom, diagnostics, profile):
+        fragment = ast.parse("""async def boundary(page, svg, compact_expected_dom, diagnostics, profile, raw, composition):
     stage = budget_stage = 'document'
     deadline = stage_deadline = time.monotonic() + profile.document_timeout_ms / 1000
 """).body[0]
@@ -1195,7 +1210,79 @@ class DocumentDiagnosticTests(unittest.TestCase):
         self.svg = 'a' * (2097152-1) + '图😀' + 'b' * 2097152
         self.expected = ['text', '技术']
         profile = SimpleNamespace(document_timeout_ms=500 if stall else 10000)
-        self.run_async(self.ns['boundary'](self.page, self.svg, self.expected, trace, profile))
+        raw = declaration + self.svg
+        composition = SimpleNamespace(svg_bytes=raw.encode(), svg_sha256=hashlib.sha256(raw.encode()).hexdigest())
+        self.run_async(self.ns['boundary'](self.page, self.svg, self.expected, trace, profile, raw, composition))
+
+    def test_r101_exact_json_bytes(self):
+        from types import SimpleNamespace
+        encoded = ''.join(map(chr, range(32))) + '"\\/\u2028\u2029中文😀'
+        inserted = 'data:font/ttf;base64,YWJj' + encoded
+        for svg in ('', encoded, inserted, inserted * 20, 'data:image/png;base64,AA==\n"\\'):
+            expected = [{'字': encoded, 'a': [False, None, 0.5]}, ['text', 'e\u0301']]
+            canonical = json.dumps([svg, expected], ensure_ascii=False, allow_nan=False,
+                                   sort_keys=True, separators=(',', ':')).encode()
+            received = bytearray()
+            sink = SimpleNamespace(update=received.extend, hexdigest=lambda: hashlib.sha256(received).hexdigest())
+            self.ns['hashlib'] = SimpleNamespace(sha256=lambda: sink)
+            result = self.ns['_diagnostic_json_summary']([memoryview(svg.encode()), expected])
+            self.assertEqual(received, canonical)
+            self.assertEqual(result['semantic_json_sha256'], hashlib.sha256(canonical).hexdigest())
+            self.assertEqual(result['semantic_json_utf8_bytes'], len(canonical))
+
+    def test_r101_no_declaration_uses_verified_sha(self):
+        calls = []
+        self.ns['_sha'] = lambda data: calls.append(len(data)) or hashlib.sha256(data).hexdigest()
+        self._transfer_boundary(declaration='')
+        self.assertNotIn(len(self.svg.encode()), calls)
+        self.assertEqual(self.page.received[1][2], hashlib.sha256(self.svg.encode()).hexdigest())
+
+    def test_r101_distinct_utf8_source_and_parameter_sha(self):
+        self._transfer_boundary(declaration='\u2003<?xml version="1.0"?>')
+        record = next(r for r in self.records if r['event'] == 'parameters')
+        raw = json.dumps([self.svg, self.expected], ensure_ascii=False, separators=(',', ':')).encode()
+        self.assertEqual(record['source_sha256'], hashlib.sha256(self.svg.encode()).hexdigest())
+        self.assertEqual(record['semantic_json_sha256'], hashlib.sha256(raw).hexdigest())
+        self.assertNotEqual(record['source_sha256'], record['semantic_json_sha256'])
+
+    def test_r101_document_and_protected_paths(self):
+        before = ast.parse(_r093_source())
+        def protected(tree):
+            # The entire browser/JS, DOM, frame, alpha algorithm, IDAT and PNG checks stay frozen.
+            changed = {'_diagnostic_json_summary','_index_resources','_inputs','_render',
+                       '_compact_expected_dom','_expected_alpha'}
+            return [ast.dump(n) for n in tree.body if getattr(n,'name',None) not in changed]
+        self.assertEqual(protected(before), protected(self.tree))
+        def renderer(tree):
+            f = copy.deepcopy(next(n for n in tree.body if getattr(n,'name','') == '_render'))
+            body = next(n.body for n in f.body if isinstance(n, ast.Try))
+            at = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('compact_expected_dom ='))
+            end = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('parts = await budget('))
+            del body[at:end]
+            if f.args.args[3].arg == 'verified':
+                f.args.args[3].arg = 'resources'
+                self.assertEqual(ast.unparse(body[0]),'expected_alpha = _expected_alpha(composition, profile, expected_dom, verified)')
+                body[0].value.args.pop()
+                self.assertEqual(ast.unparse(body[1]), 'resources = {digest for _, digest in verified.values()}')
+                del body[1]
+            return ast.dump(f)
+        self.assertEqual(renderer(before), renderer(self.tree))
+        def without_lookup(tree, name, start, stop):
+            fn = copy.deepcopy(next(n for n in tree.body if getattr(n,'name','') == name))
+            i = next(i for i,n in enumerate(fn.body) if ast.unparse(n).startswith(start))
+            j = next(i for i,n in enumerate(fn.body) if ast.unparse(n).startswith(stop))
+            del fn.body[i:j]
+            if name == '_inputs':
+                k = next(i for i,n in enumerate(fn.body) if ast.unparse(n).startswith('href ='))
+                self.assertIn('composition.image_sha256', ast.unparse(fn.body.pop(k+1)))
+                fn.body[-1].value.elts[1].id = 'resources'
+            elif fn.args.args[-1].arg == 'verified':
+                fn.args.args.pop()
+            return ast.dump(fn)
+        for name, start, stop in (('_inputs', ('allowed_resources =','verified ='), 'bindings,'),
+                                  ('_expected_alpha', ('data =','entry ='), 'with Image.open')):
+            self.assertEqual(without_lookup(before,name,start,stop),
+                             without_lookup(self.tree,name,start,stop))
 
     def test_r08_exact_transfer_reference_sha_and_first_marker(self):
         self._transfer_boundary()
@@ -1283,10 +1370,10 @@ class InstallResourceTests(unittest.TestCase):
                                 and n.func.attr in ('evaluate_handle', 'evaluate')]
         cls.install = next(ast.literal_eval(n.value) for n in tree.body
                            if isinstance(n, ast.Assign) and n.targets[0].id == '_INSTALL')
-        names = {'_sha', '_require', '_svg_structure', '_compact_expected_dom', '_diagnostic_json_summary'}
+        names = {'_sha', '_require', '_svg_structure', '_index_resources', '_compact_expected_dom', '_diagnostic_json_summary'}
         helpers = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
         cls.ns = dict(hashlib=hashlib, base64=base64, re=re, minidom=minidom, Node=Node, json=json)
-        exec(compile(ast.Module(body=helpers, type_ignores=[]), '<R06 helpers>', 'exec'), cls.ns)
+        exec(compile(ast.Module(body=helpers+[sender], type_ignores=[]), '<INSTALL helpers>', 'exec'), cls.ns)
 
     def setUp(self):
         self.prepare([b'abc', bytes(range(256)), b'photo', b'logo'])
@@ -1305,7 +1392,8 @@ class InstallResourceTests(unittest.TestCase):
         self.composition = Record(photo_identity=Record(object_id='photo'), image_sha256=self.pins[2],
             font_bindings=[(i, Record(font_sha256=self.pins[i])) for i in (0, 1, 0)])
         self.full = self.ns['_svg_structure'](self.svg.encode())
-        self.expected = self.ns['_compact_expected_dom'](self.full, self.composition)
+        self.verified = self.ns['_index_resources'](self.svg)
+        self.expected = self.ns['_compact_expected_dom'](self.full, self.composition, self.verified)
 
     def check_install(self, source, expected=None, *, reject=False, damaged=None):
         # Only the DOM interfaces are fixtures. Parse the actual XML separately
@@ -1359,6 +1447,146 @@ process.stdout.write(JSON.stringify({error,appended,marks,times}));
             self.assertEqual(row['marks'][-1], 'complete')
         return row['marks']
 
+    def test_r101_paired_preparation(self):
+        """Identical inert bytes. Time only Python helpers, never a page, pipeline or output."""
+        import base64, time
+        from types import SimpleNamespace
+        self.prepare([bytes([i])*n for i,n in enumerate((8261128,8158996,2029178,70), 1)])
+        # Match the approved character and UTF-8 counts per chunk, without copying assets.
+        svg = self.svg.replace('技术 &amp; 验证','x'*18 + '图'*19 + 'é').replace(';b:url', ';图é b:url')
+        padding = 24611069 - len(svg)
+        svg = svg.replace('<image', '<!--图图图' + 'x'*(padding-10) + '--><image', 1)
+        raw = '<?xml version="1.0" encoding="utf-8"?>' + svg
+        payload = raw.encode()
+        import asyncio
+        chunks = []
+        async def initial(expr, value):
+            self.assertEqual(expr, self.initial)
+            chunks.append(value)
+            return handle
+        async def push(expr, value):
+            self.assertEqual(expr, self.push)
+            chunks.append(value)
+            return len(chunks)
+        handle = SimpleNamespace(evaluate=push)
+        page = SimpleNamespace(evaluate_handle=initial)
+        self.assertIs(asyncio.run(self.ns['_send_svg'](page,svg)),handle)
+        self.assertEqual(''.join(chunks),svg)
+        lengths = [(len(s),len(s.encode())) for s in chunks]
+        del chunks
+        self.assertEqual([a for a,b in lengths],[2097152]*11+[1542397])
+        self.assertEqual([b-a for a,b in lengths],[6,39,0,0,0,0,3,0,0,0,0,0])
+        self.composition.svg_bytes = payload
+        self.composition.svg_sha256 = hashlib.sha256(payload).hexdigest()
+        href = 'data:image/jpeg;base64,' + self.encoded[2]
+
+        def probe(source):
+            tree = ast.parse(source)
+            funcs = {n.name:n for n in tree.body if isinstance(n,(ast.FunctionDef, ast.AsyncFunctionDef))}
+            current = '_index_resources' in funcs
+            names = ('_require','_index_resources','_svg_structure','_compact_expected_dom','_diagnostic_json_summary')
+            helpers = [funcs[k] for k in names if k in funcs]
+            def section(body, start, end):
+                i = next(i for i,n in enumerate(body) if ast.unparse(n).startswith(start))
+                j = next(j for j in range(i+1,len(body)) if ast.unparse(body[j]).startswith(end))
+                return body[i:j]
+            def code(nodes):
+                return compile(ast.Module(body=nodes,type_ignores=[]),'<offline preparation>','exec')
+            inputs = funcs['_inputs'].body
+            # Extract just the resource checks. No actual _inputs, _render, Pillow or Edge.
+            index = code(section(inputs, ('verified =','allowed_resources ='), 'bindings,')
+                         + section(inputs, 'photo = nodes', 'metadata ='))
+            alpha = code(section(funcs['_expected_alpha'].body, ('entry =','data ='), 'with Image.open'))
+            body = next(n.body for n in funcs['_render'].body if isinstance(n, ast.Try))
+            source_sha = code(section(body, 'source_bytes =', 'diagnostics.event('))
+            metrics = dict(decodes=0, resource_sha=0)
+            def decode(*args, **kwargs):
+                metrics['decodes'] += 1
+                return base64.b64decode(*args, **kwargs)
+            def digest(data):
+                metrics['resource_sha'] += 1
+                return hashlib.sha256(data).hexdigest()
+            ns = dict(self.ns, raw=raw, svg=svg, composition=self.composition,
+                      nodes={'photo':SimpleNamespace(attrib={'href':href})},
+                      base64=SimpleNamespace(b64decode=decode,b64encode=base64.b64encode), _sha=digest)
+            exec(code(helpers), ns)
+            clock = time.perf_counter_ns
+            t0 = clock()
+            exec(index,ns)
+            t1 = clock()
+            full = ns['_svg_structure'](payload)
+            t2 = clock()
+            ns['photo'] = {'href':href}
+            exec(alpha,ns)
+            t3 = clock()
+            compact = ns['_compact_expected_dom'](full,self.composition,*([ns['verified']] if current else []))
+            if current:
+                ns['verified'].clear()
+            t4 = clock()
+            ns['_sha'] = self.ns['_sha']
+            exec(source_sha,ns)
+            t5 = clock()
+            summary = ns['_diagnostic_json_summary']([ns['source_bytes'] if current else svg,compact])
+            t6 = clock()
+            for key,x,y in (('index',t0,t1),('expected_dom',t1,t2),('alpha_binding',t2,t3),
+                            ('compact',t3,t4),('svg_sha',t4,t5),('summary',t5,t6),
+                            ('pre_transfer_python',t3,t6),('all_measured',t0,t6)):
+                metrics[key+'_ms'] = round((y-x)/1e6,3)
+            self.assertEqual(ns['source_size'],24611117)
+            return (ns['source_sha'],summary),metrics
+
+        old, new = _r093_source(), c03.RENDERER.read_text(encoding='utf-8')
+        reference = None
+        for tag,source in (('base',old),('candidate',new),('candidate',new),('base',old)):
+            result,metrics = probe(source)
+            if reference is None:
+                reference = result
+            self.assertEqual(result,reference)
+            self.assertEqual((metrics['decodes'],metrics['resource_sha']), (10,10) if tag=='base' else (4,4))
+            print('R101_OFFLINE='+json.dumps(dict(version=tag, **metrics, source_sha=result[0],
+                                                   **result[1], segments=lengths)))
+
+    def test_r101_same_content_once_per_call(self):
+        from types import SimpleNamespace
+        import base64
+        decoded, hashed = [], []
+        def decode(value, *, validate):
+            self.assertTrue(validate)
+            decoded.append(value)
+            return base64.b64decode(value, validate=validate)
+        ns = dict(self.ns, base64=SimpleNamespace(b64decode=decode, b64encode=base64.b64encode))
+        ns['_sha'] = lambda data: hashed.append(data) or hashlib.sha256(data).hexdigest()
+        selected = [n for n in ast.parse(c03.RENDERER.read_bytes()).body
+                    if getattr(n,'name','') in ('_index_resources','_compact_expected_dom')]
+        exec(compile(ast.Module(body=selected,type_ignores=[]), '<R101 index>', 'exec'), ns)
+        # Same bytes in two MIME contexts, and a repeated exact URI.
+        href = 'data:image/jpeg;base64,' + self.encoded[2]
+        raw = self.svg + f'<image href="{href}"/><image href="{href.replace("jpeg","png")}"/>'
+        for count in (1, 2):
+            verified = ns['_index_resources'](raw)
+            self.assertIs(verified[href], verified[href.replace("jpeg","png")])
+            self.assertEqual(ns['_compact_expected_dom'](self.full, self.composition, verified), self.expected)
+            self.assertCountEqual(decoded, self.encoded * count)
+            self.assertCountEqual([hashlib.sha256(x).hexdigest() for x in hashed], self.pins * count)
+
+    def test_r101_fail_closed_on_resource_change(self):
+        for old, new in [('image/jpeg','image/png'), ('font/ttf','image/jpeg'),
+                         *[(s, 'z' + s[1:]) for s in self.encoded]]:
+            with self.subTest(resource=old):
+                changed = self.ns['_svg_structure'](self.svg.replace(old, new).encode())
+                with self.assertRaisesRegex(ValueError, 'DOM_MISMATCH'):
+                    self.ns['_compact_expected_dom'](changed, self.composition, self.verified)
+        with self.assertRaisesRegex(ValueError, 'DOM_MISMATCH'):
+            self.ns['_index_resources'](self.svg.replace('bG9nbw==','bG9nbx=='))
+
+    def test_r101_no_resource_substitution_by_position(self):
+        for a,b,reason in ((0,1,'FONT_NOT_VERIFIED'), (2,3,'COMPOSITION_MISMATCH')):
+            left,right = self.encoded[a],self.encoded[b]
+            value = self.svg.replace(left, '#swap#').replace(right,left).replace('#swap#',right)
+            dom = self.ns['_svg_structure'](value.encode())
+            with self.assertRaisesRegex(ValueError, reason):
+                self.ns['_compact_expected_dom'](dom, self.composition, self.ns['_index_resources'](value))
+
     def test_r08_fragment_damage_rejected_before_parser(self):
         a, b = self.svg[:50], self.svg[50:]
         for parts in ([a], [b, a], [a, b, b], [a, b[:-1]+'!']):
@@ -1382,12 +1610,12 @@ process.stdout.write(JSON.stringify({error,appended,marks,times}));
     def test_python_rejects_unbound_font(self):
         self.composition.font_bindings[1][1].font_sha256 = '0'*64
         with self.assertRaisesRegex(ValueError, 'FONT_NOT_VERIFIED'):
-            self.ns['_compact_expected_dom'](self.full, self.composition)
+            self.ns['_compact_expected_dom'](self.full, self.composition, self.verified)
 
     def test_python_rejects_unbound_photo(self):
         self.composition.image_sha256 = '0'*64
         with self.assertRaisesRegex(ValueError, 'COMPOSITION_MISMATCH'):
-            self.ns['_compact_expected_dom'](self.full, self.composition)
+            self.ns['_compact_expected_dom'](self.full, self.composition, self.verified)
 
     def wrong_pin(self, index):
         previous = json.dumps(self.expected)
@@ -1451,7 +1679,7 @@ process.stdout.write(JSON.stringify({error,appended,marks,times}));
         t0 = time.perf_counter()
         full = self.ns['_svg_structure'](self.svg.encode())
         t1 = time.perf_counter()
-        compact = self.ns['_compact_expected_dom'](full, self.composition)
+        compact = self.ns['_compact_expected_dom'](full, self.composition, self.verified)
         t2 = time.perf_counter()
         metrics = {'scope':'OFFLINE_SYNTHETIC_SAME_RESOURCE_LENGTHS', 'svg_bytes':len(self.svg.encode()),
                    'full_dom_prepare_ms':(t1-t0)*1000, 'extra_compaction_ms':(t2-t1)*1000,

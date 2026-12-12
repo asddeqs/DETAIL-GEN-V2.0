@@ -131,9 +131,33 @@ def _diagnostic_json_summary(value):
     """Semantic compact UTF-8 JSON, NOT Playwright's wire serialization."""
     h = hashlib.sha256()
     size = 0
-    for piece in json.JSONEncoder(ensure_ascii=False, sort_keys=True,
-            separators=(",", ":"), allow_nan=False).iterencode(value):
-        data = piece.encode("utf-8")
+    encoder = json.JSONEncoder(ensure_ascii=False, sort_keys=True,
+                               separators=(",", ":"), allow_nan=False)
+
+    def chunks():
+        if not (isinstance(value, list) and len(value) == 2 and isinstance(value[0], memoryview)):
+            for piece in encoder.iterencode(value):
+                yield piece.encode("utf-8")
+            return
+
+        # The view is the exact UTF-8 source hashed for INSTALL. Stream the
+        # JSON string, escaping only control bytes, quote and backslash. The
+        # Base64 alphabet cannot contain any of those bytes.
+        source, expected = value
+        yield b'["'
+        start = 0
+        for match in re.finditer(rb'data:(?:font/ttf|image/png|image/jpeg);base64,[A-Za-z0-9+/=]+|([\x00-\x1f"\\])', source):
+            if match.lastindex is None:
+                continue
+            yield source[start:match.start()]
+            yield encoder.encode(match[1].decode("ascii"))[1:-1].encode("ascii")
+            start = match.end()
+        yield source[start:]
+        yield b'",'
+        yield encoder.encode(expected).encode("utf-8")
+        yield b']'
+
+    for data in chunks():
         size += len(data)
         h.update(data)
     return {"semantic_json_utf8_bytes": size, "semantic_json_sha256": h.hexdigest(),
@@ -315,7 +339,7 @@ def _svg_structure(payload):
         return signature(document.documentElement)
 
 
-def _compact_expected_dom(expected, composition):
+def _compact_expected_dom(expected, composition, verified):
     """Keep the full Python signature intact for all post-install checks.
 
     Resource references occupy the original string positions. Keep MIME,
@@ -339,10 +363,9 @@ def _compact_expected_dom(expected, composition):
             return value
         parts, start = [], 0
         for match in data_uri.finditer(value):
-            encoded = match[2]
-            raw = base64.b64decode(encoded, validate=True)
-            _require(base64.b64encode(raw).decode("ascii") == encoded, "DOM_MISMATCH")
-            digest = _sha(raw)
+            entry = verified.get(match[0])
+            _require(entry is not None, "DOM_MISMATCH")
+            raw, digest = entry
             if match[1] == "font/ttf":
                 seen_fonts.append(digest)
             elif photo:
@@ -477,6 +500,25 @@ async def _verify_dom(page, composition, expected):
     return _digest(actual["structure"])
 
 
+def _index_resources(raw):
+    """Call-local content reuse, with exact MIME + payload membership for DOM lookups."""
+    verified = {}
+    by_payload = {}
+    for match in re.finditer(r"(?:href|src)=[\"']([^\"']+)|url\(([^)]+)\)", raw):
+        resource = (match[1] or match[2]).strip("\"' ")
+        if resource.startswith("#") or resource in verified:
+            continue
+        _require(resource.startswith(("data:image/png;base64,", "data:image/jpeg;base64,",
+                                      "data:font/ttf;base64,")), "COMPOSITION_MISMATCH")
+        encoded = resource.split(",", 1)[1]
+        if encoded not in by_payload:
+            data = base64.b64decode(encoded, validate=True)
+            _require(base64.b64encode(data).decode("ascii") == encoded, "DOM_MISMATCH")
+            by_payload[encoded] = data, _sha(data)
+        verified[resource] = by_payload[encoded]
+    return verified
+
+
 def _inputs(composition, profile):
     if type(composition) is not CompositionResult or type(profile) is not RenderProfile:
         raise TypeError("Expected CompositionResult and RenderProfile")
@@ -511,14 +553,8 @@ def _inputs(composition, profile):
             nodes[n.get("id")] = n
     _require(not re.search(r"@import|\blocal\s*\(|animation\s*:|transition\s*:", raw, re.I),
              "COMPOSITION_MISMATCH")
-    allowed_resources = set()
-    for uri in re.findall(r"(?:href|src)=[\"']([^\"']+)|url\(([^)]+)\)", raw):
-        resource = (uri[0] or uri[1]).strip("\"' ")
-        if resource.startswith("#"):
-            continue
-        _require(resource.startswith(("data:image/png;base64,", "data:image/jpeg;base64,",
-                                      "data:font/ttf;base64,")), "COMPOSITION_MISMATCH")
-        allowed_resources.add(_sha(base64.b64decode(resource.split(",", 1)[1], validate=True)))
+    verified = _index_resources(raw)
+    allowed_resources = {digest for _, digest in verified.values()}
     bindings, measurements = dict(composition.font_bindings), {m.template_identity: m for m in composition.measurements}
     _require(set(bindings) == set(measurements) == set(composition.text_identities)
              and tuple(i for i, _ in composition.text_sha256_by_identity) == composition.text_identities,
@@ -538,12 +574,12 @@ def _inputs(composition, profile):
              "b3fb1f7c5d03e49874e07e9367f1d02d207ca13e9ee4a827f9ed354e081378b4" for s in licenses), "FONT_NOT_VERIFIED")
     photo = nodes[composition.photo_identity.object_id]
     href = next(v for k, v in photo.attrib.items() if k.rsplit("}", 1)[-1] == "href")
-    _require(_sha(base64.b64decode(href.split(",", 1)[1])) == composition.image_sha256,
+    _require(href in verified and verified[href][1] == composition.image_sha256,
              "COMPOSITION_MISMATCH")
     metadata = json.loads(next(n.text for n in root if n.tag.endswith("}metadata")))
     x, y, w, h = metadata["subject_safe_box"]
     protected = ((x, y, x + w, y + h), (18, 21, 225, 114))
-    return raw, allowed_resources, protected
+    return raw, verified, protected
 
 
 _SAMPLE = r"""ids => {
@@ -680,7 +716,7 @@ def _photo_alpha(image, size, bit_depth):
     return alpha.tobytes()
 
 
-def _expected_alpha(composition, profile, dom):
+def _expected_alpha(composition, profile, dom, verified):
     """Use the independently SHA-bound, full-bleed MAIN-01 photo, never the screenshot."""
     identity = composition.photo_identity
     # This registered template has a transparent background, full-canvas photo
@@ -703,8 +739,9 @@ def _expected_alpha(composition, profile, dom):
     photo = photos[0]
     _require([photo.get(k) for k in ("x", "y", "width", "height", "preserveAspectRatio")]
              == ["0", "0", "800", "800", "xMidYMid meet"], "ALPHA_UNVERIFIED")
-    data = base64.b64decode(photo["href"].split(",", 1)[1], validate=True)
-    _require(_sha(data) == composition.image_sha256, "IMAGE_SHA_MISMATCH")
+    entry = verified.get(photo["href"])
+    _require(entry is not None and entry[1] == composition.image_sha256, "IMAGE_SHA_MISMATCH")
+    data = entry[0]
     with Image.open(BytesIO(data)) as source:
         _require(source.width == source.height and not ImageFile.LOAD_TRUNCATED_IMAGES,
                  "ALPHA_UNVERIFIED")
@@ -843,7 +880,7 @@ def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sh
     _require(valid, "PNG_INVALID")
 
 
-async def _render(composition, profile, raw, resources, protected):
+async def _render(composition, profile, raw, verified, protected):
     context = runtime = None
     temp_root=Path(os.environ.get("MAIN_C03_TEMP_ROOT",""))
     _require(temp_root.is_absolute() and temp_root.is_dir() and not temp_root.is_symlink()
@@ -877,7 +914,8 @@ async def _render(composition, profile, raw, resources, protected):
         return await diagnostics.observe(awaitable, label, deadline=min(stage_deadline, deadline))
 
     try:
-        expected_alpha = _expected_alpha(composition, profile, expected_dom)
+        expected_alpha = _expected_alpha(composition, profile, expected_dom, verified)
+        resources = {digest for _, digest in verified.values()}
         runtime = await budget(async_playwright().start(), profile.launch_timeout_ms)
         context = await budget(runtime.chromium.launch_persistent_context(
             str(profile_path), executable_path=profile.browser_executable, chromium_sandbox=True,
@@ -914,16 +952,25 @@ async def _render(composition, profile, raw, resources, protected):
         # XMLParser keeps namespace-prefixed ElementTree output as real SVG.
         # HTML string insertion would misinterpret ns0:svg as an HTML element.
         preparation_started = time.monotonic()
-        compact_expected_dom = _compact_expected_dom(expected_dom, composition)
+        compact_expected_dom = _compact_expected_dom(expected_dom, composition, verified)
+        verified.clear()  # The independent browser checks need only the allowed SHA set.
         diagnostics.event("python.prepare", part="compact_expected_dom",
                           duration_ms=(time.monotonic() - preparation_started) * 1000)
         preparation_started = time.monotonic()
-        source_bytes = svg.encode("utf-8")
-        source_size, source_sha = len(source_bytes), _sha(source_bytes)
-        del source_bytes
+        # raw is strict UTF-8 from _inputs. Only a leading XML declaration
+        # was removed. Never substitute the whole-file SHA for a suffix.
+        source_bytes = memoryview(composition.svg_bytes)
+        if len(svg) != len(raw):
+            prefix = raw[:len(raw) - len(svg)]
+            source_bytes = source_bytes[len(prefix.encode("utf-8")):]
+            source_sha = _sha(source_bytes)
+        else:
+            source_sha = composition.svg_sha256
+        source_size = len(source_bytes)
         diagnostics.event("python.prepare", part="svg_sha",
                           duration_ms=(time.monotonic() - preparation_started) * 1000)
-        diagnostics.parameters(svg, compact_expected_dom, source_size, source_sha)
+        diagnostics.parameters(source_bytes, compact_expected_dom, source_size, source_sha)
+        del source_bytes
         # Count transfer, INSTALL, disposal and the full DOM check against
         # the same deadline. Context teardown owns any handles on failure.
         parts = await budget(_send_svg(page, svg), profile.document_timeout_ms,
