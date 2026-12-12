@@ -159,7 +159,7 @@ class _DocumentTrace:
               allow_nan=False, separators=(",", ":")), file=sys.stderr, flush=True)
 
     def event(self, name, **fields):
-        if self.emitted >= 128 and name != "diagnostics.end":
+        if self.emitted >= 128 and name not in ("diagnostics.end", "png.check", "png.retention"):
             self.dropped += 1
             return
         row = {"event": name, "elapsed_ms": (time.monotonic() - self.started) * 1000,
@@ -647,6 +647,52 @@ async def _load_resources(page):
     }""")
 
 
+def _check_screenshot(png, diagnostics, temp_root):
+    """Inspect original bytes. Only rejected samples stay in this run's private TEMP."""
+    header_ok = png.startswith(b"\x89PNG\r\n\x1a\n")
+    iend_ok = png.endswith(b"\x00\x00\x00\x00IEND\xaeB\x60\x82")
+    info = dict(screenshot_bytes=len(png), screenshot_sha256=_sha(png),
+                header_ok=header_ok, iend_ok=iend_ok, decode_status="NOT_ATTEMPTED",
+                format=None, size=None, mode=None, bands=None, bbox=None,
+                format_ok=None, size_ok=None, alpha_ok=None)
+    valid = False
+    try:
+        _require(header_ok and iend_ok, "PNG_INVALID")
+        info["decode_status"] = "FAILED"
+        with Image.open(BytesIO(png)) as image:
+            image.load()
+            fmt, size, bands = image.format, image.size, image.getbands()
+            format_ok = fmt == "PNG"
+            size_ok = size == (800, 800)
+            alpha_ok = "A" in bands
+            info.update(decode_status="LOADED", format=fmt, size=size, mode=image.mode,
+                        bands=bands, format_ok=format_ok, size_ok=size_ok, alpha_ok=alpha_ok)
+            try:
+                info["bbox"] = image.getbbox()
+            except Exception as exc:
+                # A diagnostic-only read must never change admission.
+                info["bbox_error"] = type(exc).__name__
+            valid = all((format_ok, size_ok, alpha_ok))
+    finally:
+        diagnostics.event("png.check", **info)
+        if not valid:
+            # Never publish a rejected capture, overwrite evidence, or mask the failure.
+            try:
+                path = temp_root / "c03-rejected-screenshot.bin"
+                if temp_root.is_symlink() or getattr(temp_root.lstat(), "st_file_attributes", 0) & 0x400:
+                    raise OSError("C03_TEMP_INVALID")
+                with path.open("x+b") as f:
+                    f.write(png)
+                    f.flush()
+                    os.fsync(f.fileno())
+                    f.seek(0)
+                    retained = _sha(f.read()) == info["screenshot_sha256"]
+                diagnostics.event("png.retention", verified=retained)
+            except Exception as exc:
+                diagnostics.event("png.retention", verified=False, error=type(exc).__name__)
+    _require(valid, "PNG_INVALID")
+
+
 async def _render(composition, profile, raw, resources, protected):
     context = runtime = None
     temp_root=Path(os.environ.get("MAIN_C03_TEMP_ROOT",""))
@@ -760,10 +806,7 @@ async def _render(composition, profile, raw, resources, protected):
         await budget(_verify_dom(page, composition, expected_dom), profile.postcheck_timeout_ms)
         _require(post == frames[1] and await budget(page.evaluate("window.__mutations"), profile.postcheck_timeout_ms) == 0,
                  "STATE_CHANGED_DURING_CAPTURE")
-        _require(png.startswith(b"\x89PNG\r\n\x1a\n") and png.endswith(b"\x00\x00\x00\x00IEND\xaeB\x60\x82"), "PNG_INVALID")
-        with Image.open(BytesIO(png)) as image:
-            image.load()
-            _require(image.format == "PNG" and image.size == (800, 800) and "A" in image.getbands(), "PNG_INVALID")
+        _check_screenshot(png, diagnostics, temp_root)
         result = (png, frames, post, browser_info)
     except TimeoutError as exc:
         primary = RenderExecutionError(stage, "EXECUTION_TIMEOUT", ())

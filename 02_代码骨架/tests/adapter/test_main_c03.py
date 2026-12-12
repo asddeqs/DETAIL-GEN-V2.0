@@ -241,6 +241,181 @@ class PngGuardTests(unittest.TestCase):
         self.assertEqual(e.exception.code,'PNG_INVALID')
 
 
+def _r08_source():
+    return subprocess.check_output(['git', 'show',
+        '5c344daf7f1a040e5a793d749242d5c3ba833de2:' + c03.RENDERER.relative_to(REPO).as_posix()],
+        cwd=REPO).decode('utf-8')
+
+
+class ScreenshotDiagnosticTests(unittest.TestCase):
+    """Offline decoded Pillow fixtures and inert byte tokens. No capture or PNG encoder."""
+
+    @classmethod
+    def setUpClass(cls):
+        from io import BytesIO
+        import time
+        cls.previous = _r08_source()
+        cls.current = c03.RENDERER.read_bytes().decode('utf-8')
+        # Run the original four statements as the oracle with the same test inputs.
+        old = ast.parse(cls.previous)
+        render = next(n for n in old.body if getattr(n, 'name', '') == '_render')
+        body = next(n.body for n in render.body if isinstance(n, ast.Try))
+        first = next(i for i, n in enumerate(body) if ast.unparse(n).startswith('_require(png.startswith'))
+        original = ast.parse('def original(png): pass').body[0]
+        original.body = body[first:first + 2]
+        keep = {'_require', '_sha', '_DocumentTrace', '_check_screenshot'}
+        selected = [n for n in ast.parse(cls.current).body if getattr(n, 'name', '') in keep]
+        cls.code = compile(ast.Module(body=selected+[original], type_ignores=[]), '<PNG checks>', 'exec')
+        cls.helpers = dict(BytesIO=BytesIO, hashlib=hashlib, os=os, time=time, json=json, sys=sys)
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.retained = self.root / 'c03-rejected-screenshot.bin'
+
+    def compare(self, data, decoder, *, fill_log=False, bad_sink=False):
+        ns = dict(self.helpers, Image=decoder)
+        exec(self.code, ns)
+        records = []
+        def sink(event):
+            records.append(event)
+            if bad_sink:
+                raise OSError('TEST_ONLY_SINK')
+        trace = ns['_DocumentTrace'](sink=sink)
+        if fill_log:
+            for _ in range(128):
+                trace.event('test-only')
+        def outcome(fn, *args):
+            try:
+                fn(*args)
+            except Exception as exc:
+                return type(exc), str(exc)
+            return None
+        baseline = outcome(ns['original'], data)
+        actual = outcome(ns['_check_screenshot'], data, trace, self.root)
+        self.assertEqual(actual, baseline)
+        events = [e for e in records if e['event'].startswith('png.')]
+        self.assertEqual([e['event'] for e in events],
+                         ['png.check'] + (['png.retention'] if actual else []))
+        info = events[0]
+        self.assertEqual(info['screenshot_bytes'], len(data))
+        self.assertEqual(info['screenshot_sha256'], hashlib.sha256(data).hexdigest())
+        self.assertNotIn('TEST_ONLY_NOT_DECODED', json.dumps(events))
+        self.assertNotIn(str(self.root), json.dumps(events))
+        if actual is None:
+            self.assertFalse(self.retained.exists())
+        elif events[-1]['verified']:
+            self.assertEqual(self.retained.read_bytes(), data)
+        print('PNG_TEST_ONLY='+json.dumps(dict(case=self._testMethodName, fixture=True,
+              outcome=actual[0].__name__ if actual else 'accepted', events=events)))
+        return info, actual, events[-1]
+
+    def decoded(self, flags, *, fmt='PNG', mode='RGBA', size=(800,800), empty=False, **kwargs):
+        from PIL import Image
+        from types import SimpleNamespace
+        # Explicit fixture format. Only the Pillow raster operations are real.
+        # png_fixture() is intentionally undecodable, never represented as a screenshot.
+        data = png_fixture(*size)
+        def open_fixture(stream):
+            self.assertEqual(stream.getvalue(), data)
+            obj = Image.new(mode, size, 0 if empty else 'white')
+            obj.format = fmt
+            return obj
+        info, result, last = self.compare(data, SimpleNamespace(open=open_fixture), **kwargs)
+        self.assertEqual(result, None if all(flags) else (ValueError, 'PNG_INVALID'))
+        self.assertEqual(info['decode_status'], 'LOADED')
+        self.assertEqual((info['format'], info['size'], info['mode'], info['bands']),
+                         (fmt, size, mode, tuple(mode)))
+        self.assertEqual(info['bbox'], None if empty else (0,0,*size))
+        self.assertEqual(tuple(info[k] for k in ('format_ok','size_ok','alpha_ok')), flags)
+        self.assertTrue(info['header_ok'] and info['iend_ok'])
+        return last
+
+    def test_rgba_accepted(self):
+        self.decoded((True, True, True))
+
+    def test_rgb_alpha_only_rejected(self):
+        self.assertTrue(self.decoded((True, True, False), mode='RGB')['verified'])
+
+    def test_size_only_rejected(self):
+        self.decoded((True, False, True), size=(800,799))
+
+    def test_format_only_rejected(self):
+        self.decoded((False, True, True), fmt='TIFF')
+
+    def test_all_failed_flags_present_even_after_first_failure(self):
+        self.decoded((False, False, False), fmt='JPEG', mode='RGB', size=(400,400))
+
+    def test_empty_bbox_is_not_a_new_rejection(self):
+        self.decoded((True, True, True), empty=True)
+
+    def test_empty_bytes_have_no_invented_properties(self):
+        from PIL import Image
+        row, error, last = self.compare(b'', Image)
+        self.assertEqual(error, (ValueError,'PNG_INVALID'))
+        self.assertEqual(row['decode_status'], 'NOT_ATTEMPTED')
+        self.assertFalse(row['header_ok'])
+        self.assertFalse(row['iend_ok'])
+        for k in ('format','size','mode','bands','bbox','format_ok','size_ok','alpha_ok'):
+            self.assertIsNone(row[k])
+
+    def test_incomplete_iend_keeps_original_failure(self):
+        from PIL import Image
+        row, error, last = self.compare(png_fixture()[:-1], Image)
+        self.assertTrue(row['header_ok'])
+        self.assertFalse(row['iend_ok'])
+        self.assertEqual(error, (ValueError,'PNG_INVALID'))
+        self.assertTrue(last['verified'])
+
+    def test_real_decoder_error_preserved(self):
+        from PIL import Image
+        row, error, last = self.compare(png_fixture(), Image)
+        self.assertTrue(issubclass(error[0], OSError))
+        self.assertEqual(row['decode_status'], 'FAILED')
+        self.assertIsNone(row['alpha_ok'])
+        self.assertTrue(last['verified'])
+
+    def test_existing_diagnostic_never_overwritten(self):
+        self.retained.write_bytes(b'KEEP')
+        last = self.decoded((True, True, False), mode='RGB')
+        self.assertFalse(last['verified'])
+        self.assertEqual(last['error'], 'FileExistsError')
+        self.assertEqual(self.retained.read_bytes(), b'KEEP')
+
+    def test_optional_bbox_failure_keeps_all_checks(self):
+        from types import SimpleNamespace
+        class Raster:
+            format, mode, size = 'PNG', 'RGB', (800, 800)
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def load(self): pass
+            def getbands(self): return ('R','G','B')
+            def getbbox(self): raise OSError('TEST_ONLY_PRIVATE_DATA')
+        row, error, last = self.compare(png_fixture(), SimpleNamespace(open=lambda stream: Raster()))
+        self.assertEqual(error, (ValueError, 'PNG_INVALID'))
+        self.assertEqual(row['bbox_error'], 'OSError')
+        self.assertFalse(row['alpha_ok'])
+        self.assertNotIn('PRIVATE_DATA', json.dumps(row))
+
+    def test_log_saturation_still_records_failure(self):
+        self.decoded((True, False, False), mode='RGB', size=(16,16), fill_log=True)
+
+    def test_sink_failure_preserves_original_error(self):
+        self.decoded((True, True, False), mode='RGB', bad_sink=True)
+
+    def test_only_png_boundary_and_critical_log_slots_changed(self):
+        a = self.previous.index('        _require(png.startswith(')
+        b = self.previous.index('        result = (png, frames, post, browser_info)', a)
+        expected = self.previous[:a] + '        _check_screenshot(png, diagnostics, temp_root)\n' + self.previous[b:]
+        expected = expected.replace('and name != "diagnostics.end":',
+            'and name not in ("diagnostics.end", "png.check", "png.retention"):')
+        start = self.current.index('def _check_screenshot(')
+        end = self.current.index('async def _render(', start)
+        self.assertEqual(self.current[:start]+self.current[end:], expected)
+        self.assertEqual([n.name for n in ast.parse(self.current[start:end]).body], ['_check_screenshot'])
+
+
 def _r04_1_renderer():
     # Frozen historical comparison, plus a separate cab6cb1 -> R06 delta test.
     return ast.parse(subprocess.check_output(['git', 'show',
@@ -616,7 +791,7 @@ class DocumentDiagnosticTests(unittest.TestCase):
         self.assertEqual(self.records[-1]['status'],'CANCELLED')
 
     def test_r08_only_document_transfer_changed(self):
-        before, after = _r06_renderer(), self.tree
+        before, after = _r06_renderer(), ast.parse(_r08_source())
         def named(tree, name):
             return next(n for n in tree.body if getattr(n,'name','') == name)
         def install(tree):
