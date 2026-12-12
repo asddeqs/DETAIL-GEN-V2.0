@@ -162,7 +162,15 @@ class CarouselTests(unittest.TestCase):
         first = self.batch(self.items, Probe)
         self.plans["CAR-01"] = fifth.freeze()
         group = first + self.batch([fifth], Probe)
-        for item, record in zip(self.items + [fifth], group, strict=True):
+        for index, (item, record) in enumerate(zip(self.items + [fifth], group, strict=True)):
+            self.assertIsNone(record.identity_error)
+            self.assertEqual(record.plan_id, item.freeze().sha256)
+            self.assertEqual(record.module_id, item.module_id)
+            self.assertEqual(record.template_id, item.template_id)
+            self.assertEqual(record.template_sha256, item.template_sha256)
+            self.assertEqual(record.output_filename, item.output_path.name)
+            self.assertEqual(record.output_order, index % 4 + 1)
+            self.assertIsNot(record.identity, item.identity)
             if record.failure:
                 raise record.failure
             self.assertIsNone(record.cleanup_error)
@@ -175,6 +183,8 @@ class CarouselTests(unittest.TestCase):
                                   output=str(item.output_path.relative_to(self.root)), png_sha256=None,
                                   png_size=None, worker=None, job=None, alpha_gate="OFFLINE_PASS",
                                   legacy_main_gate="REJECTED")))
+        self.assertEqual(observed, [(r.template_id, r.svg_sha256) for r in group])
+        self.assertEqual(len({r.plan_id for r in group}), 5)
         self.assertEqual([slot for slot, _ in observed], [*p.SLOTS, "CAR-01"])
         self.assertEqual(len({x.svg_sha256 for x in first}), 4)
         self.assertEqual(len({x.output_path for x in group}), 5)
@@ -687,3 +697,190 @@ class CarouselTests(unittest.TestCase):
                     self.assertEqual(str(results[1].failure), fault)
                 self.assertEqual(bool(results[1].cleanup_error), "JOB" in fault)
                 print("OFFLINE_INJECTED", fault, "CAR-02 isolated")
+
+    @staticmethod
+    def _batch_stub(item, plan, asset, **roots):
+        # Exercise the real binding checks without rendering or composing on fault paths.
+        from dataclasses import dataclass
+
+        @dataclass(frozen=True)
+        class OfflineStub:
+            svg_sha256: str
+
+        p._check_plan(item, plan, roots["output_root"], asset)
+        return OfflineStub(sha(b"offline stub:" + plan.payload))
+
+    def test_r038_original_check_and_close(self):
+        for phase in ("control", "check", "close"):
+            with self.subTest(phase=phase):
+                a, _ = fixture(self.root, 0, "A-" + phase)
+                c, _ = fixture(self.root, 0, "C-" + phase)
+                frozen = self.plans["CAR-01"] = a.freeze()
+                expected = frozen.read()["identity"]
+                events = []
+
+                class Probe:
+                    def __init__(probe, identity):
+                        self.assertIsNot(identity, a.identity)
+                        probe.identity = identity
+
+                    def check(probe, result):
+                        events.append("check")
+                        if phase == "check":
+                            vars(probe.identity).update(c.identity.to_dict())
+
+                    def close(probe):
+                        events.append("close")
+                        if phase == "close":
+                            vars(probe.identity).update(c.identity.to_dict())
+
+                with patch.object(p, "compose_offline", side_effect=self._batch_stub) as compose:
+                    receipt, = self.batch([a], Probe)
+                    compose.assert_called_once()
+                self.assertEqual(events, ["check", "close"])
+                self.assertEqual(a.freeze(), frozen)
+                self.assertEqual(receipt.identity.to_dict(), expected)
+                self.assertEqual(receipt.plan_id, frozen.sha256)
+                self.assertEqual(receipt.output_path, p.output_for(self.root, receipt.identity))
+                self.assertIsNone(receipt.cleanup_error)
+                if phase == "control":
+                    self.assertIsNone(receipt.failure)
+                    self.assertEqual(receipt.svg_sha256, sha(b"offline stub:" + frozen.payload))
+                else:
+                    self.assertEqual(receipt.failure.code, "OBSERVER_IDENTITY_CHANGED")
+                    self.assertIsNone(receipt.svg_sha256)
+                print("R038_AB", phase, receipt.task_id, receipt.run_id,
+                      receipt.failure, "path_matches_A", receipt.output_path == a.output_path)
+                vars(receipt.identity).update(c.identity.to_dict())
+                vars(a.identity).update(c.identity.to_dict())
+                self.assertEqual(receipt.identity.to_dict(), expected)
+
+    def test_r038_single_field_drift(self):
+        for phase in ("check", "close"):
+            for field in ("task_id", "run_id", "plan_id", "slot", "template_sha256",
+                          "output_path", "output_order", "caller_task", "caller_run",
+                          "caller_path", "caller_template", "caller_plan", "result_sha"):
+                with self.subTest(phase=phase, field=field):
+                    a, _ = fixture(self.root, 0, phase + field)
+                    c, _ = fixture(self.root, 0, "C")
+                    plan = self.plans["CAR-01"] = a.freeze()
+                    expected = plan.read()["identity"]
+                    changed = []
+
+                    class Probe:
+                        def __init__(self, identity):
+                            self.identity = identity
+
+                        def change(probe):
+                            changed.append(field)
+                            if field in ("caller_task", "caller_run"):
+                                vars(a.identity)[field[7:] + "_id"] = "changed"
+                            elif field == "caller_plan":
+                                vars(plan)["sha256"] = c.freeze().sha256
+                            elif field == "caller_path":
+                                object.__setattr__(a, "output_path", c.output_path)
+                            elif field == "caller_template":
+                                object.__setattr__(a, "template_sha256", "a" * 64)
+                            elif field == "result_sha":
+                                object.__setattr__(probe.result, "svg_sha256", "a" * 64)
+                            else:
+                                vars(probe.identity)[field] = "changed"
+
+                        def check(probe, result):
+                            probe.result = result
+                            if phase == "check":
+                                probe.change()
+
+                        def close(probe):
+                            if phase == "close":
+                                probe.change()
+
+                    with patch.object(p, "compose_offline", side_effect=self._batch_stub):
+                        receipt, = self.batch([a], Probe)
+                    self.assertEqual(changed, [field])
+                    self.assertIsInstance(receipt.identity_error, p.TaskError)
+                    self.assertIs(receipt.failure, receipt.identity_error)
+                    self.assertIsNone(receipt.svg_sha256)
+                    self.assertEqual(receipt.identity.to_dict(), expected)
+                    self.assertEqual(receipt.plan_id, sha(plan.payload))
+                    self.assertEqual(receipt.output_path, p.output_for(self.root, receipt.identity))
+                    print("R038_FIELD", phase, field, receipt.failure.code)
+
+    def test_r038_cleanup_and_primary_errors(self):
+        for mode in ("close", "check_close", "compose_close", "identity_close"):
+            with self.subTest(mode=mode):
+                a, _ = fixture(self.root, 0, mode)
+                self.plans["CAR-01"] = a.freeze()
+                primary, cleanup = ValueError("primary"), PermissionError("cleanup")
+                events = []
+
+                class Probe:
+                    def __init__(self, identity):
+                        self.identity = identity
+
+                    def check(self, result):
+                        if mode == "check_close":
+                            raise primary
+
+                    def close(self):
+                        events.append("close")
+                        if mode != "close":
+                            vars(self.identity)["run_id"] = "other"
+                        raise cleanup
+
+                effect = primary if mode == "compose_close" else self._batch_stub
+                with patch.object(p, "compose_offline", side_effect=effect):
+                    receipt, = self.batch([a], Probe)
+                self.assertEqual(events, ["close"])
+                self.assertIs(receipt.cleanup_error, cleanup)
+                self.assertIsNotNone(cleanup.__traceback__)
+                self.assertIsNone(receipt.svg_sha256)
+                self.assertEqual(receipt.identity_error is not None, mode != "close")
+                if mode in ("check_close", "compose_close"):
+                    self.assertIs(receipt.failure, primary)
+                    self.assertIsNotNone(primary.__traceback__)
+                else:
+                    self.assertIs(receipt.failure, receipt.identity_error)
+                print("R038_ERRORS", mode, receipt.failure, receipt.cleanup_error, receipt.identity_error)
+
+    def test_r038_final_batch_barrier(self):
+        for mode in ("order", "earlier_copy", "earlier_path", "future_plan"):
+            with self.subTest(mode=mode):
+                batch = [fixture(self.root, i, mode)[0] for i in range(4)]
+                originals = [i.freeze() for i in batch]
+                self.plans = dict(zip(p.SLOTS, originals, strict=True))
+                copies = []
+
+                class Probe:
+                    def __init__(self, identity):
+                        self.slot = identity.slot
+                        copies.append(identity)
+
+                    def check(self, result):
+                        pass
+
+                    def close(probe):
+                        if probe.slot == "CAR-01" and mode == "future_plan":
+                            other, _ = fixture(self.root, 3, "replacement")
+                            batch[3] = other
+                            self.plans["CAR-04"] = other.freeze()
+                        if probe.slot == "CAR-04":
+                            if mode == "order":
+                                batch.reverse()
+                            elif mode == "earlier_copy":
+                                vars(copies[0])["task_id"] = "other"
+                            elif mode == "earlier_path":
+                                object.__setattr__(batch[0], "output_path", batch[1].output_path)
+
+                with patch.object(p, "compose_offline", side_effect=self._batch_stub) as compose:
+                    group = self.batch(batch, Probe)
+                self.assertEqual(compose.call_count, 3 if mode == "future_plan" else 4)
+                failed = [i for i, r in enumerate(group) if r.failure is not None]
+                self.assertEqual(failed, {"order": [0, 1, 2, 3], "earlier_copy": [0],
+                                          "earlier_path": [0], "future_plan": [3]}[mode])
+                for i, receipt in enumerate(group):
+                    self.assertEqual(receipt.output_order, i + 1)
+                    self.assertEqual(receipt.plan_id, originals[i].sha256)
+                    self.assertEqual(receipt.identity.to_dict(), originals[i].read()["identity"])
+                    self.assertEqual(receipt.svg_sha256 is None, i in failed)
+                print("R038_FINAL", mode, failed)

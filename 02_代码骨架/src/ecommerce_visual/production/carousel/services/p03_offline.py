@@ -4,6 +4,7 @@ Run only in a clean interpreter bound to the pinned C03 composer modules.
 Source: G0.2 TaskIdentity + G1-03-R01 CAR templates + R11.6 runtime.
 """
 from base64 import b64encode
+from copy import deepcopy
 from dataclasses import asdict, dataclass, field, fields, is_dataclass
 from hashlib import sha256
 from io import BytesIO
@@ -88,12 +89,31 @@ class RenderInput:
 
 
 @dataclass(frozen=True, slots=True)
-class OfflineResult:
-    identity: TaskIdentity
+class _BatchOwner:
+    product_id: str
+    module_id: str
+    task_id: str
+    run_id: str
+    plan_id: str | None
+    template_id: str
+    template_sha256: str
     output_path: Path
+    output_filename: str
+    output_order: int
+
+    @property
+    def identity(self):
+        # TaskIdentity has a writable instance dictionary. Never share it.
+        return TaskIdentity(self.product_id, self.task_id, self.run_id,
+                            self.module_id, self.template_id)
+
+
+@dataclass(frozen=True, slots=True)
+class OfflineResult(_BatchOwner):
     svg_sha256: str | None
     failure: Exception | None
     cleanup_error: Exception | None
+    identity_error: Exception | None
     render_status: str = field(default="NOT_RUN", init=False)
 
 
@@ -346,36 +366,117 @@ def prepare_offline_batch(items, plans, assets, *, product_id, output_root,
             and not namespace.is_symlink() and not os.path.isjunction(namespace),
             "OUTPUT_ROOT_INVALID", "dedicated local offline root")
     namespace.mkdir(exist_ok=True)
-    results = []
-    for item in batch:
-        identity = item.identity
-        target = output_for(output_root, identity)
-        failure = cleanup_error = svg_sha = None
-        lease = result = None
+    # Capture every slot before the first callback. No mutable plan or identity
+    # from the caller is retained as the authority for composition or receipts.
+    slots = []
+    for order, item in enumerate(batch, 1):
+        ident = TaskIdentity(**vars(item.identity))
+        target = output_for(output_root, ident)
+        pin = template_pin(ident.slot).expected_sha256
+        plan = error = None
         try:
-            expected = plans[identity.slot]
-            require(expected.read()["identity"] == identity.to_dict(),
-                    "TASK_BINDING_INVALID", identity.slot)
-            # Exclusive run directory also rejects replay across process restarts.
-            target.parent.mkdir()
-            asset = assets[identity.slot]
-            result = compose_offline(item, expected, asset, template_root=template_root,
-                                     font_root=font_root, output_root=output_root)
-            svg_sha = result.svg_sha256
-            if probe is not None:
-                lease = probe(identity)
-                # An optional observer may veto, never supply or alter the result.
-                before = _snapshot(result)
-                lease.check(result)
-                require(_snapshot(result) == before, "SYNTHESIS_RESULT_CHANGED", "observer mutation")
+            source = plans[ident.slot]
+            require(type(source) is FrozenTask and type(source.payload) is bytes
+                    and type(source.sha256) is str, "TASK_BINDING_INVALID", ident.slot)
+            frozen = FrozenTask(source.payload, source.sha256)
+            data = frozen.read()
+            require(data["identity"] == vars(ident), "TASK_BINDING_INVALID", ident.slot)
+            inputs = data["inputs"]
+            require(inputs["template_id"] == ident.slot and inputs["template_sha256"] == pin
+                    and inputs["output_path"] == str(target) and item.freeze() == frozen,
+                    "PLAN_MISMATCH", ident.slot)
+            ident = TaskIdentity(**data["identity"])
+            plan = frozen
         except Exception as exc:
-            failure = exc
-        finally:
-            if lease is not None:
+            # Preserve per-slot failures, without claiming an unverified plan.
+            error = exc
+        owner = _BatchOwner(ident.product_id, ident.module, ident.task_id, ident.run_id,
+                            plan.sha256 if plan else None, ident.slot, pin, target, target.name, order)
+        slots.append((owner, plan, error))
+
+    def verify(owner, plan, observer, observed=None, before=None, *, reserved=True):
+        index = owner.output_order - 1
+        item = batch[index]
+        slot = owner.template_id
+        identity = owner.identity
+        if isinstance(items, (list, tuple)):
+            require(len(items) == len(batch) and items[index] is item, "ORDER_INVALID", slot)
+        current = plans[slot]
+        require(type(current) is FrozenTask and current == plan
+                and type(item.identity) is TaskIdentity and vars(item.identity) == vars(identity)
+                and item.freeze() == plan, "BATCH_IDENTITY_CHANGED", slot)
+        require(observer is None or vars(observer) == vars(identity),
+                "OBSERVER_IDENTITY_CHANGED", slot)
+        target = output_for(output_root, identity)
+        require(str(target) == str(owner.output_path) == str(item.output_path)
+                and target.name == owner.output_filename and not os.path.lexists(target)
+                and target.parent.resolve() == target.parent
+                and (not reserved or target.parent.is_dir()), "OUTPUT_MISMATCH", slot)
+        if observed is not None:
+            require(_snapshot(observed) == before, "SYNTHESIS_RESULT_CHANGED", slot)
+
+    pending = []
+    for owner, plan, failure in slots:
+        item = batch[owner.output_order - 1]
+        observer = lease = observed = before = None
+        cleanup_error = identity_error = svg_sha = None
+        if plan is not None:
+            try:
+                verify(owner, plan, None, reserved=False)
+                # Exclusive run directory also rejects replay across process restarts.
+                owner.output_path.parent.mkdir()
+                asset = assets[owner.template_id]
+                if probe is not None:
+                    observer = owner.identity
+                    lease = probe(observer)
+                    require(lease is not None, "OBSERVER_INVALID", owner.template_id)
+                    verify(owner, plan, observer)
+                result = compose_offline(item, FrozenTask(plan.payload, plan.sha256), asset,
+                                         template_root=template_root, font_root=font_root,
+                                         output_root=output_root)
+                # Only the verified composition supplies the digest. No callback
+                # supplies a result, plan, output path or success flag.
+                svg_sha = result.svg_sha256
+                if lease is not None:
+                    before = _snapshot(result)
+                    observed = deepcopy(result)
+                    lease.check(observed)
+                del result
+            except Exception as exc:
+                failure = exc
+            finally:
+                # A later cleanup must not erase an earlier mismatch or exception.
                 try:
-                    lease.close()
+                    verify(owner, plan, observer, observed, before)
                 except Exception as exc:
-                    cleanup_error = exc
-            del lease, result
-        results.append(OfflineResult(identity, target, svg_sha, failure, cleanup_error))
+                    identity_error = exc
+                if lease is not None:
+                    try:
+                        lease.close()
+                    except Exception as exc:
+                        cleanup_error = exc
+                try:
+                    verify(owner, plan, observer, observed, before)
+                except Exception as exc:
+                    if identity_error is None:
+                        identity_error = exc
+                del lease, observed, before
+        pending.append((observer, svg_sha, failure, cleanup_error, identity_error))
+
+    # A later observer may still hold a reference to an earlier slot.
+    results = []
+    for (owner, plan, _), state in zip(slots, pending, strict=True):
+        observer, svg_sha, failure, cleanup_error, identity_error = state
+        if plan is not None:
+            try:
+                verify(owner, plan, observer)
+            except Exception as exc:
+                if identity_error is None:
+                    identity_error = exc
+        if failure is None:
+            failure = identity_error
+        if failure is not None or cleanup_error is not None:
+            svg_sha = None
+        results.append(OfflineResult(**asdict(owner), svg_sha256=svg_sha, failure=failure,
+                                     cleanup_error=cleanup_error, identity_error=identity_error))
     return tuple(results)
