@@ -1,0 +1,91 @@
+{
+  "local_only_raw_evidence": true,
+  "files": [
+    {
+      "name": "APPROVED_APPLICATION_COPY.local.json",
+      "bytes": 24647,
+      "sha256": "9a1f882219cac529ece9bded0d575822d0fadf1355650d26ac7da766c242dc51"
+    },
+    {
+      "name": "C03_RUNTIME_GRANT.local.json",
+      "bytes": 4879,
+      "sha256": "b974a4144721771f787758cb69409d290b02b9ddd69561d04d807784d64e3f7e"
+    },
+    {
+      "name": "EDGE_AFTER.local.json",
+      "bytes": 500,
+      "sha256": "208d44632cf2d648767821405b2cb9583ba350a7ff66fbc4264317a12f6c9194"
+    },
+    {
+      "name": "EDGE_PREFLIGHT.local.json",
+      "bytes": 651,
+      "sha256": "d5c49c83cffde9e6a3322705bb641d30b395ee9cb5b5bbcb16aff0b1e32d9d47"
+    },
+    {
+      "name": "ENTRY_INVOCATION_STARTED.local.json",
+      "bytes": 505,
+      "sha256": "599f6f1f4d45451bffe771e54284430f0abd7c4500c52a49c760e007e4253167"
+    },
+    {
+      "name": "ENTRY_OUTCOME.local.json",
+      "bytes": 2903111,
+      "sha256": "de03c44ac0d791877c11ed20b07fa88a328bb32dae7705c3673e37e5de436019"
+    },
+    {
+      "name": "FIXED_ADMISSION.local.json",
+      "bytes": 3039,
+      "sha256": "752e8b502c810adb7b82304409275ea3c3f9d60f1d25c322790137d0afcab18c"
+    },
+    {
+      "name": "INDEPENDENT_REVIEW_REFERENCE_BINDING.local.json",
+      "bytes": 1368,
+      "sha256": "5d5bb92272066a88da98547a634bb20b2be4c17ffab2bfe79152d08f913c2d70"
+    },
+    {
+      "name": "JOB_AUDIT.local.json",
+      "bytes": 401917,
+      "sha256": "3ab3fc3b537fa88f1325ef37b9e5849c8caf9a4a3d8f8c49884291700f1c2775"
+    },
+    {
+      "name": "OLD_RUN_PRESERVATION.local.json",
+      "bytes": 343,
+      "sha256": "177fc7842e9533794ad0d6784324daf7c717d74d183c7d29307ad5e8e1ad7757"
+    },
+    {
+      "name": "OWNER_ONE_SHOT_AUTHORIZATION.local.json",
+      "bytes": 1064,
+      "sha256": "762dbe8900d574bad87f09efe3a341ce395a8a0db646424abf3c29ab209a2602"
+    },
+    {
+      "name": "PARENT_STDERR.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "PARENT_STDOUT.local.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "STATE_AFTER.local.json",
+      "bytes": 4092050,
+      "sha256": "cb0451bd48d253a8bd16e03246329ff72a63c77eb4a425080c15cfc78dba2f1a"
+    },
+    {
+      "name": "STATE_BEFORE.local.json",
+      "bytes": 1883512,
+      "sha256": "a116abba8ad753b1b6bc8d3c1f8ae6aa744dc7ff2f93638b411f848a79a31843"
+    },
+    {
+      "name": "WORKER_STDERR.local.log",
+      "bytes": 4570,
+      "sha256": "f6aebe780dd1a591bcbde6d28e118be6b5d6f3728f38e43b18d4cccd79d04264"
+    },
+    {
+      "name": "WORKER_STDOUT.local.log",
+      "bytes": 4963,
+      "sha256": "91d6186b4a030d317f18093d07d98558a2f0987d2336abe4fb64de97cf893827"
+    }
+  ],
+  "invocation_script_sha256": "759b6d19608af0e52476d5b677184cc649814d508fca3ad6b319d5e9f9284f65"
+}

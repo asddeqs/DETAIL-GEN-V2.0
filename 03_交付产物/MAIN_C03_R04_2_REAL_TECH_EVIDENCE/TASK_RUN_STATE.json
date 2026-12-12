@@ -1,0 +1,199 @@
+{
+  "state_store_id": "MAIN-C01-R08F-TECH-R01",
+  "state_anchor_sha256": "65eed6e4e4efd61a2643fef8de1cfcb26dacec1795afe572d1df3f40eae0ad32",
+  "identity": {
+    "product_id": "HX57",
+    "task_id": "MCS-P01-C03-R04-2-MAIN01-TECH-20261212-01",
+    "run_id": "MCS-P01-C03-R04-2-MAIN01-TECH-RUN-20261212-01",
+    "module": "MAIN",
+    "slot": "MAIN-01",
+    "sku_id": null
+  },
+  "state": "UNKNOWN_EXECUTION",
+  "attempt": "58dcee433d8b434488192f8749d51168",
+  "request_sha256": "b170693c22a2c09f9622bbb8a306b2f5141cbcc8d2b51f452012c70fabc9abca",
+  "updated_at": "2026-12-11T23:59:15.949496+00:00",
+  "events": [
+    {
+      "seq": 35,
+      "at": "2026-12-11T23:58:54.018102+00:00",
+      "kind": "RUNNING",
+      "sha": "d2d9f21fb160dc1a17a11f920051cb634ca4cfdb3c406035e5f592f005e9f0ac",
+      "previous": "7aa1494beabea8d881eb87e63aa315157ae25458fdf190ce0f70896be6344619"
+    },
+    {
+      "seq": 36,
+      "at": "2026-12-11T23:58:54.086092+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "7ee5aea636d2036afa31652e42b44f6d8473f7b16c11f8c4f027fea155259f3b",
+      "previous": "d2d9f21fb160dc1a17a11f920051cb634ca4cfdb3c406035e5f592f005e9f0ac"
+    },
+    {
+      "seq": 37,
+      "at": "2026-12-11T23:58:54.113930+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "62df2403a3b1956d75fa60afabde77c6cf524a7edf599c26654dbafc6aa2f73c",
+      "previous": "7ee5aea636d2036afa31652e42b44f6d8473f7b16c11f8c4f027fea155259f3b"
+    },
+    {
+      "seq": 38,
+      "at": "2026-12-11T23:58:54.151067+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "0872f786b9e67e2513287d7ddf8e17236fb68d44b614b440a5fc60922d13d1a6",
+      "previous": "62df2403a3b1956d75fa60afabde77c6cf524a7edf599c26654dbafc6aa2f73c"
+    },
+    {
+      "seq": 39,
+      "at": "2026-12-11T23:58:54.184990+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "9aa03a8c076ac478732ebbbcafd26599730476cc73ab0bd497d6472f21559ad5",
+      "previous": "0872f786b9e67e2513287d7ddf8e17236fb68d44b614b440a5fc60922d13d1a6"
+    },
+    {
+      "seq": 40,
+      "at": "2026-12-11T23:58:54.258569+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "04078beff70468cb031fe6632e01978375075259ab84602f6aa49cc9c78b00ef",
+      "previous": "9aa03a8c076ac478732ebbbcafd26599730476cc73ab0bd497d6472f21559ad5"
+    },
+    {
+      "seq": 41,
+      "at": "2026-12-11T23:58:54.292263+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "1c5b8fc869b600a9827a4d6397bf87c1af7130b2284619e2d8af18aa8e292909",
+      "previous": "04078beff70468cb031fe6632e01978375075259ab84602f6aa49cc9c78b00ef"
+    },
+    {
+      "seq": 42,
+      "at": "2026-12-11T23:58:54.362197+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "cd965772757a360e4856e0631fc834be3ff527d4b058498013940ff7314b071e",
+      "previous": "1c5b8fc869b600a9827a4d6397bf87c1af7130b2284619e2d8af18aa8e292909"
+    },
+    {
+      "seq": 43,
+      "at": "2026-12-11T23:59:00.564854+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "2f8198a9ec4c19f3a4c36ed48f4090a62a0a9010bf62aa6313ae944c58fcf758",
+      "previous": "cd965772757a360e4856e0631fc834be3ff527d4b058498013940ff7314b071e"
+    },
+    {
+      "seq": 44,
+      "at": "2026-12-11T23:59:02.019144+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "fd8cad7438da62f6643b1b1ba67673e91ee23e6d908aa4c62750090088689da5",
+      "previous": "2f8198a9ec4c19f3a4c36ed48f4090a62a0a9010bf62aa6313ae944c58fcf758"
+    },
+    {
+      "seq": 45,
+      "at": "2026-12-11T23:59:02.976690+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "885f66471493b6921e40f9aa6e8410841e15874d42ad21c074799dc3ac77809a",
+      "previous": "fd8cad7438da62f6643b1b1ba67673e91ee23e6d908aa4c62750090088689da5"
+    },
+    {
+      "seq": 46,
+      "at": "2026-12-11T23:59:03.267059+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "b73b42a88f58cd50bab4f2690de25585f5cede8f03d5422d016c040b556e7718",
+      "previous": "885f66471493b6921e40f9aa6e8410841e15874d42ad21c074799dc3ac77809a"
+    },
+    {
+      "seq": 47,
+      "at": "2026-12-11T23:59:03.384537+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "de8ed4a99dcbc4efcfa2a8442c12a6f06805c4e28cd07f1b747d215840e65e18",
+      "previous": "b73b42a88f58cd50bab4f2690de25585f5cede8f03d5422d016c040b556e7718"
+    },
+    {
+      "seq": 48,
+      "at": "2026-12-11T23:59:03.574551+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "95a7fe0a40a582ac3411efac37eb450b7077ad93673229ce53732f7bedb327d0",
+      "previous": "de8ed4a99dcbc4efcfa2a8442c12a6f06805c4e28cd07f1b747d215840e65e18"
+    },
+    {
+      "seq": 49,
+      "at": "2026-12-11T23:59:05.895335+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "c1557981c56643cee449c65c294a1bbdf1335cf7ba475fef65dbb7fe41a69234",
+      "previous": "95a7fe0a40a582ac3411efac37eb450b7077ad93673229ce53732f7bedb327d0"
+    },
+    {
+      "seq": 50,
+      "at": "2026-12-11T23:59:06.446091+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "294a5b690b6257b60873510b2f4e7330c58541cd58767a60b0d4448b8f409670",
+      "previous": "c1557981c56643cee449c65c294a1bbdf1335cf7ba475fef65dbb7fe41a69234"
+    },
+    {
+      "seq": 51,
+      "at": "2026-12-11T23:59:06.543203+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "05ff136ba0b4581b098b551250804292f9eaaebc99f599b1bdeb0ffe3631b945",
+      "previous": "294a5b690b6257b60873510b2f4e7330c58541cd58767a60b0d4448b8f409670"
+    },
+    {
+      "seq": 52,
+      "at": "2026-12-11T23:59:06.912520+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "547b5fcdc3ca687ad4ae4c4d3002b57f7c016be87a7de2207b94e20a548a2b81",
+      "previous": "05ff136ba0b4581b098b551250804292f9eaaebc99f599b1bdeb0ffe3631b945"
+    },
+    {
+      "seq": 53,
+      "at": "2026-12-11T23:59:07.041174+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "a0e6ed0e4378ec0727eb14e5b9f19b268c9fcb4735e749abc874934bfa62352b",
+      "previous": "547b5fcdc3ca687ad4ae4c4d3002b57f7c016be87a7de2207b94e20a548a2b81"
+    },
+    {
+      "seq": 54,
+      "at": "2026-12-11T23:59:07.182621+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "f98497aec3ab041961d095fbcbedfca400420638bbf772140163d40c691e7d36",
+      "previous": "a0e6ed0e4378ec0727eb14e5b9f19b268c9fcb4735e749abc874934bfa62352b"
+    },
+    {
+      "seq": 55,
+      "at": "2026-12-11T23:59:15.142516+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "0e3e55f2ad0e12a26bdaf7a86ecaaf22510e82ed57bef3d4b3236d783ee32130",
+      "previous": "f98497aec3ab041961d095fbcbedfca400420638bbf772140163d40c691e7d36"
+    },
+    {
+      "seq": 56,
+      "at": "2026-12-11T23:59:15.316445+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "9aa29bf4e765ba4d838fc1cc17a4bf89c6b25ed89581d3e3560d2e27f41bcb5c",
+      "previous": "0e3e55f2ad0e12a26bdaf7a86ecaaf22510e82ed57bef3d4b3236d783ee32130"
+    },
+    {
+      "seq": 57,
+      "at": "2026-12-11T23:59:15.888056+00:00",
+      "kind": "JOB_AUDIT",
+      "sha": "9ac06d0641f0d4f6de67d03d3fc9b4d8f6556ddda9ca72abc03ea8b7ff87c00b",
+      "previous": "9aa29bf4e765ba4d838fc1cc17a4bf89c6b25ed89581d3e3560d2e27f41bcb5c"
+    },
+    {
+      "seq": 58,
+      "at": "2026-12-11T23:59:15.951715+00:00",
+      "kind": "UNKNOWN_EXECUTION",
+      "sha": "dd2888816ec4c6286579ce3e8ef9772257009c9b2409b3778603128c9aba4bad",
+      "previous": "9ac06d0641f0d4f6de67d03d3fc9b4d8f6556ddda9ca72abc03ea8b7ff87c00b"
+    }
+  ],
+  "old_run_preservation": {
+    "at": "2026-12-12T07:59:16.181898+08:00",
+    "all_preexisting_rows_and_events_unchanged": true,
+    "preexisting_run_count": 2,
+    "preexisting_event_count": 34,
+    "anchor_unchanged": true,
+    "old_unknown_states": {
+      "MCS-P01-C03-MAIN01-TECH-RUN-R01": "UNKNOWN_EXECUTION",
+      "MCS-P01-R08-F-MAIN01-TECH-RUN-R01": "UNKNOWN_EXECUTION"
+    }
+  },
+  "manual_reconciliation_required": true,
+  "automatic_retry": false
+}

@@ -1,0 +1,19 @@
+{
+  "actual_version": "158.0.4370.61",
+  "cdp": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.61",
+    "revision": "@933a6f1fcbadb6aa7d2048f66b7228145e38e68d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.5"
+  },
+  "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "verified_exe_sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+  "chromium_sandbox_requested": true,
+  "command_line_sandbox_audit": "NOT_PERFORMED_C03_OWNER_APPROVED",
+  "exe_sha_after": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+  "signature_status": "Valid",
+  "signature_subject": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+  "runtime_version_source": "Same-run Browser.getVersion and context.browser.version; not FileVersion",
+  "playwright_version_gate": "1.65.3"
+}

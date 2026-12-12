@@ -1,0 +1,203 @@
+{
+  "job_id": "28518c71-558b-4ba5-97b9-675a3604e353",
+  "worker_pid": 15108,
+  "worker_create_time": 134415071341235428,
+  "descendant_processes": [
+    {
+      "pid": 3616,
+      "create_time": 134415071431883572
+    },
+    {
+      "pid": 3704,
+      "create_time": 134415071431881470
+    },
+    {
+      "pid": 4216,
+      "create_time": 134415071342705620
+    },
+    {
+      "pid": 4744,
+      "create_time": 134415071470561992
+    },
+    {
+      "pid": 5816,
+      "create_time": 134415071435398496
+    },
+    {
+      "pid": 6120,
+      "create_time": 134415071466926571
+    },
+    {
+      "pid": 6472,
+      "create_time": 134415071464517764
+    },
+    {
+      "pid": 7136,
+      "create_time": 134415071550390573
+    },
+    {
+      "pid": 8100,
+      "create_time": 134415071435411783
+    },
+    {
+      "pid": 12792,
+      "create_time": 134415071551358782
+    },
+    {
+      "pid": 15172,
+      "create_time": 134415071463558944
+    },
+    {
+      "pid": 15740,
+      "create_time": 134415071469458557
+    },
+    {
+      "pid": 17008,
+      "create_time": 134415071550759865
+    },
+    {
+      "pid": 17732,
+      "create_time": 134415071420491316
+    },
+    {
+      "pid": 18800,
+      "create_time": 134415071419732629
+    },
+    {
+      "pid": 20804,
+      "create_time": 134415071405150369
+    },
+    {
+      "pid": 21268,
+      "create_time": 134415071432917236
+    },
+    {
+      "pid": 21304,
+      "create_time": 134415071457925351
+    }
+  ],
+  "job_members": [],
+  "observed_job_members": [
+    {
+      "pid": 3616,
+      "create_time": 134415071431883572
+    },
+    {
+      "pid": 3704,
+      "create_time": 134415071431881470
+    },
+    {
+      "pid": 4216,
+      "create_time": 134415071342705620
+    },
+    {
+      "pid": 4744,
+      "create_time": 134415071470561992
+    },
+    {
+      "pid": 5816,
+      "create_time": 134415071435398496
+    },
+    {
+      "pid": 6120,
+      "create_time": 134415071466926571
+    },
+    {
+      "pid": 6472,
+      "create_time": 134415071464517764
+    },
+    {
+      "pid": 7136,
+      "create_time": 134415071550390573
+    },
+    {
+      "pid": 8100,
+      "create_time": 134415071435411783
+    },
+    {
+      "pid": 12792,
+      "create_time": 134415071551358782
+    },
+    {
+      "pid": 15108,
+      "create_time": 134415071341235428
+    },
+    {
+      "pid": 15172,
+      "create_time": 134415071463558944
+    },
+    {
+      "pid": 15740,
+      "create_time": 134415071469458557
+    },
+    {
+      "pid": 17008,
+      "create_time": 134415071550759865
+    },
+    {
+      "pid": 17732,
+      "create_time": 134415071420491316
+    },
+    {
+      "pid": 18800,
+      "create_time": 134415071419732629
+    },
+    {
+      "pid": 20804,
+      "create_time": 134415071405150369
+    },
+    {
+      "pid": 21268,
+      "create_time": 134415071432917236
+    },
+    {
+      "pid": 21304,
+      "create_time": 134415071457925351
+    }
+  ],
+  "exit_status": {
+    "state": "NORMAL",
+    "worker_returncode": 0
+  },
+  "cleanup_started_at": "2026-12-11T23:59:15.844107+00:00",
+  "cleanup_finished_at": "2026-12-11T23:59:15.845582+00:00",
+  "cleanup_result": "VERIFIED_EMPTY",
+  "cleanup_errors": [],
+  "manual_reconciliation_required": true,
+  "job_created": true,
+  "job_assigned": true,
+  "worker_resumed": true,
+  "worker_exit_verified": true,
+  "api_errors": [],
+  "primary_error": null,
+  "postcondition_status": "ENGINE_FAILURE",
+  "cleanup_budget_seconds": 5,
+  "cleanup_verify_reserve_seconds": 0.5,
+  "cleanup_calls_count": 4285,
+  "cleanup_operation_counts": {
+    "CloseHandle": 4283,
+    "TerminateJobObject": 1,
+    "DeleteProcThreadAttributeList": 1
+  },
+  "failed_cleanup_operations": [],
+  "full_raw_audit_sha256": "3ab3fc3b537fa88f1325ef37b9e5849c8caf9a4a3d8f8c49884291700f1c2775",
+  "browser_close": {
+    "steps": [
+      [
+        "context",
+        "TimeoutError()"
+      ],
+      [
+        "driver",
+        "completed"
+      ]
+    ],
+    "errors": [
+      "context: TimeoutError()"
+    ],
+    "profile": "<THIS_RUN_ROOT>\\TEMP\\main-c03-r04-2-20261212-01\\main-gen-render-q1w2sepp",
+    "profile_disposition": "RETAINED_FOR_PARENT_JOB_EXIT_CHECK"
+  },
+  "native_reclaim_pass_does_not_hide_context_close_timeout": true,
+  "unknown_state_not_cleared": true
+}

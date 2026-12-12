@@ -1,0 +1,158 @@
+{
+  "same_run": true,
+  "test_fixture": false,
+  "records": [
+    {
+      "event": "python.prepare",
+      "elapsed_ms": 270.0219999969704,
+      "sequence": 0,
+      "part": "expected_dom",
+      "duration_ms": 270.00370000314433
+    },
+    {
+      "event": "python.prepare",
+      "elapsed_ms": 4704.065099998843,
+      "sequence": 1,
+      "part": "svg_parameter",
+      "duration_ms": 100.44730000663549
+    },
+    {
+      "event": "budget",
+      "elapsed_ms": 4704.224100001738,
+      "sequence": 2,
+      "label": "document.set_content",
+      "stage": "document",
+      "limit_ms": 10000,
+      "remaining_ms": 9999.995000005583
+    },
+    {
+      "event": "await.begin",
+      "elapsed_ms": 4704.26659999066,
+      "sequence": 3,
+      "label": "document.set_content"
+    },
+    {
+      "event": "await.end",
+      "elapsed_ms": 4736.911999993026,
+      "sequence": 4,
+      "label": "document.set_content",
+      "status": "RETURNED",
+      "duration_ms": 32.64240000862628
+    },
+    {
+      "event": "parameters",
+      "elapsed_ms": 5565.594300001976,
+      "sequence": 5,
+      "semantic_json_utf8_bytes": 49224921,
+      "semantic_json_sha256": "daadf6cb608960084cf73ae4d6aad4eb98870002e940563d6b4ba49c71e28e5a",
+      "format": "SEMANTIC_JSON_NOT_WIRE_PAYLOAD",
+      "source_utf8_bytes": 24611117,
+      "source_sha256": "c3b44fd32eee1aa046da4457278ca6586415236cd967b4d6587381635d26becf",
+      "python_summary_ms": 828.581399997347,
+      "protocol_transfer_ms": null,
+      "execution_context_wait_ms": null,
+      "missing_timing_reason": "PUBLIC_EVALUATE_DOES_NOT_SEPARATE_TRANSPORT_AND_CONTEXT"
+    },
+    {
+      "event": "budget",
+      "elapsed_ms": 5567.401499996777,
+      "sequence": 6,
+      "label": "document.install_evaluate",
+      "stage": "document",
+      "limit_ms": 10000,
+      "remaining_ms": 9136.829700000817
+    },
+    {
+      "event": "await.begin",
+      "elapsed_ms": 5567.529199994169,
+      "sequence": 7,
+      "label": "document.install_evaluate"
+    },
+    {
+      "event": "exception",
+      "elapsed_ms": 14709.437600002275,
+      "sequence": 8,
+      "label": "document.install_evaluate",
+      "chain": [
+        {
+          "type": "TimeoutError",
+          "message_utf8_bytes": 0,
+          "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "known_error": "UNCLASSIFIED",
+          "cancelled": false,
+          "type_module": "builtins",
+          "timeout_source": "PYTHON_BUILTIN",
+          "timeout": true
+        },
+        {
+          "type": "CancelledError",
+          "message_utf8_bytes": 0,
+          "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "known_error": "UNCLASSIFIED",
+          "cancelled": true,
+          "type_module": "asyncio.exceptions",
+          "timeout_source": null,
+          "timeout": false
+        }
+      ]
+    },
+    {
+      "event": "await.end",
+      "elapsed_ms": 14709.524399993825,
+      "sequence": 9,
+      "label": "document.install_evaluate",
+      "status": "FAILED",
+      "duration_ms": 9141.995600002701
+    },
+    {
+      "event": "exception",
+      "elapsed_ms": 14710.258299994166,
+      "sequence": 10,
+      "label": "renderer.original",
+      "chain": [
+        {
+          "type": "RenderExecutionError",
+          "message_utf8_bytes": 27,
+          "message_sha256": "10a4dc0e899f465e4f22aa3da577d5ff339bb7f3ebfa1277ac5612893e5e66ad",
+          "known_error": "EXECUTION_TIMEOUT",
+          "cancelled": false,
+          "type_module": "api",
+          "timeout_source": null,
+          "timeout": false
+        },
+        {
+          "type": "TimeoutError",
+          "message_utf8_bytes": 0,
+          "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "known_error": "UNCLASSIFIED",
+          "cancelled": false,
+          "type_module": "builtins",
+          "timeout_source": "PYTHON_BUILTIN",
+          "timeout": true
+        },
+        {
+          "type": "CancelledError",
+          "message_utf8_bytes": 0,
+          "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "known_error": "UNCLASSIFIED",
+          "cancelled": true,
+          "type_module": "asyncio.exceptions",
+          "timeout_source": null,
+          "timeout": false
+        }
+      ]
+    },
+    {
+      "event": "diagnostics.end",
+      "elapsed_ms": 16359.390300000086,
+      "sequence": 11,
+      "last_install_step": null,
+      "last_ready_state": null,
+      "dropped_events": 0,
+      "sink_errors": 0,
+      "timing_scope": "HOST_EVALUATE_AGGREGATE_AND_JS_MARKERS_NOT_TRANSPORT_CONTEXT_SPLIT"
+    }
+  ],
+  "no_marker_is_not_proof_js_never_started": true,
+  "wire_transport_and_context_wait_not_independently_measured": true
+}
