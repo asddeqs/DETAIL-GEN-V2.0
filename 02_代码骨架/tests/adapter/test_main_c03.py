@@ -2613,6 +2613,20 @@ class DOMParser{parseFromString(s){
  if(s!==src)throw Error('source');
  return {documentElement:root,querySelector:()=>null}
 }}
+// A refresh can pass without an outstanding callback. A host round-trip
+// between two requests would skip the transient layout on refresh #2.
+const schedule=requestAnimationFrame, refreshes=[];
+let tick=0;
+function refresh(armed){
+  tick++;
+  if(change==='bounce')texts[2].x=tick===2?41:40;
+  refreshes.push([tick,armed,texts[2].x]);
+}
+requestAnimationFrame=cb=>schedule(()=>{
+  refresh(true);
+  cb(change==='same-tick'?10:tick*16);
+  if(change==='bounce' && raf===1)queueMicrotask(()=>{if(raf===1)refresh(false)});
+});
 let observe;
 class MutationObserver{constructor(cb){observe=cb}observe(){}}
 let decoded=0;
@@ -2644,8 +2658,9 @@ async function run(){
  if(change==='mime')photo.href.baseVal=href(photo).value=logo.href.baseVal;
  if(change==='forged')photo.href.baseVal=logo.href.baseVal;
  await snap('dom');
- await snap('frame');
- await snap('frame');
+ if(change==='pending'){
+   await Promise.race([snap('pair'),new Promise((_,reject)=>setImmediate(()=>reject(Error('RAF_PENDING'))))]);
+ }else await snap('pair');
  await snap('dom');
  if(change==='moved')photo.x++;
  if(change==='root')document.querySelector=s=>s==='svg'?{...root}:photo;
@@ -2657,7 +2672,7 @@ async function run(){
  if(change==='final-order')root.childNodes.reverse();
  if(change==='photo-final')photo.href.baseVal=href(photo).value=photo.href.baseVal.replace('base64,A','base64,B');
  await snap('dom');
- return {packets,raf,decoded,count,installed,ms,mutations:window.__mutations}
+ return {packets,refreshes,raf,decoded,count,installed,ms,mutations:window.__mutations}
 }
 run().then(result=>process.stdout.write(JSON.stringify(result)))
 .catch(e=>process.stdout.write(JSON.stringify({error:e.message})));
@@ -2678,7 +2693,7 @@ run().then(result=>process.stdout.write(JSON.stringify(result)))
             self.assertNotIn(uri,result.stdout.decode())
         return data
 
-    def replay(self, data, *, expire='', read_error=None, bad_font=False, stall=False):
+    def replay(self, data, *, expire='', read_error=None, bad_font=False, stall=False, stall_pair=False):
         import asyncio, base64, time
         from types import SimpleNamespace as Row
         shift = 0
@@ -2727,6 +2742,8 @@ run().then(result=>process.stdout.write(JSON.stringify(result)))
             kinds.append(value[1])
             self.calls.append('read.'+str(len(kinds)))
             advance(self.calls[-1])
+            if stall_pair and value[1]=='pair':
+                await asyncio.Event().wait()
             return data['packets'][len(kinds)-1]
         async def dispose():
             self.calls.append('release')
@@ -2779,11 +2796,12 @@ run().then(result=>process.stdout.write(JSON.stringify(result)))
         profile = Row(**{**vars(self.profile),'postcheck_timeout_ms':40}) if stall else self.profile
         frames, post = asyncio.run(ns['replay'](page,Row(new_cdp_session=session),self.comp,
                                   self.expected,self.svg,profile,trace))
-        self.assertEqual(kinds,['dom','dom','frame','frame','dom','frame','dom'])
+        self.assertEqual(kinds,['dom','dom','pair','dom','frame','dom'])
+        self.assertEqual([len(rows) for rows in data['packets']],[1,1,2,1,1,1])
         self.assertEqual(len(mutations),2)
         self.assertEqual(self.calls.count('capture'),1)
-        self.assertLess(self.calls.index('capture'),self.calls.index('read.6'))
-        self.assertLess(self.calls.index('read.7'),self.calls.index('mutation.2'))
+        self.assertLess(self.calls.index('capture'),self.calls.index('read.5'))
+        self.assertLess(self.calls.index('read.6'),self.calls.index('mutation.2'))
         self.assertEqual(self.calls.count('DOM.getDocument'),3)
         self.assertEqual(self.calls.count('CSS.getPlatformFontsForNode'),9)
         self.assertEqual(frames,(post,post))
@@ -2794,14 +2812,64 @@ run().then(result=>process.stdout.write(JSON.stringify(result)))
             if 'remaining_ms' in row:self.assertGreater(row['remaining_ms'],0)
         return post
 
+    def test_consecutive_pair_single_rpc(self):
+        data=self.packet()
+        self.assertEqual(self.profile.stable_consecutive_frames,2)
+        self.assertEqual(data['refreshes'],[[1,True,40],[2,True,40],[3,True,40]])
+        self.replay(data)
+        self.assertEqual([r['kind'] for r in self.records if r['event']=='dom.samples'],
+                         ['dom','dom','pair','dom','frame','dom'])
+
+    def test_transient_second_refresh_cannot_be_skipped(self):
+        data=self.packet('bounce')
+        self.assertEqual(data['mutations'],0)
+        self.assertEqual(data['refreshes'],[[1,True,40],[2,True,41],[3,True,40]])
+        self.assertEqual([r['texts'][2]['bbox'][0] for r in data['packets'][2]],[40,41])
+        with self.assertRaisesRegex(ValueError,'LAYOUT_UNSTABLE'):
+            self.replay(data)
+        self.assertNotIn('capture',self.calls)
+        print('R11_2_RAF='+json.dumps(dict(refreshes=data['refreshes'],mutations=data['mutations'],
+                                          rejected='LAYOUT_UNSTABLE',capture=False)))
+
+    def test_invalid_pair_order_or_missing_sample(self):
+        self.packet('same-tick',reject='LAYOUT_UNSTABLE')
+        data=self.packet()
+        for count in (0,1,3):
+            malformed=copy.deepcopy(data)
+            malformed['packets'][2]=[data['packets'][2][0]]*count
+            with self.subTest(count=count),self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+                self.replay(malformed)
+            self.assertNotIn('capture',self.calls)
+
+    def test_separate_matching_frame_replies_are_not_a_pair(self):
+        data=self.packet()
+        # Reproduce the old host-side 1st / 3rd refresh packets. Their
+        # sampled positions match, but they have no common RAF transaction.
+        first, third = data['packets'][2][0], data['packets'][4][0]
+        self.assertEqual(first['texts'], third['texts'])
+        data['packets'][2:3]=[[first],[third]]
+        with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+            self.replay(data)
+        self.assertNotIn('read.4',self.calls)
+        self.assertNotIn('capture',self.calls)
+
+    def test_second_raf_unfinished(self):
+        self.packet('pending',reject='RAF_PENDING')
+        self.assertEqual(self.profile.stability_timeout_ms,5000)
+        with self.assertRaises(TimeoutError):
+            self.replay(self.packet(),stall_pair=True)
+        self.assertNotIn('capture',self.calls)
+        self.assertNotIn('read.4',self.calls)
+
     def test_bound_text_cannot_disagree_with_live_text_content(self):
         data = self.packet()
         for i, group in enumerate(data['packets']):
-            copy_data = copy.deepcopy(data)
-            item = copy_data['packets'][i][0]['texts'][0]
-            item['text' if isinstance(item,dict) else 1] = 'not the approved text'
-            with self.assertRaisesRegex(ValueError,'TEXT_SHA_MISMATCH'):
-                self.replay(copy_data)
+            for j in range(len(group)):
+                copy_data = copy.deepcopy(data)
+                item = copy_data['packets'][i][j]['texts'][0]
+                item['text' if isinstance(item,dict) else 1] = 'not the approved text'
+                with self.subTest(i=i,j=j),self.assertRaisesRegex(ValueError,'TEXT_SHA_MISMATCH'):
+                    self.replay(copy_data)
 
     def test_one_upload_and_fresh_samples(self):
         data = self.packet()
@@ -2828,7 +2896,7 @@ run().then(result=>process.stdout.write(JSON.stringify(result)))
         self.replay(self.packet())
         self.packet('same-role',reject='DOM_MISMATCH')
         data=self.packet()
-        for n in (2,3):data['packets'][n][0]['photoId']='logo'
+        for row in data['packets'][2]:row['photoId']='logo'
         with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):self.replay(data)
 
     def test_original_href_slot_and_pin_each_read(self):
@@ -2888,8 +2956,8 @@ run().then(result=>process.stdout.write(JSON.stringify(result)))
                 ('budget_document.svg_transfer','first'),('await.begin_document.svg_transfer','first'),
                 ('await.end_document.install_evaluate','read.1'),('read.1','load'),
                 ('stage.end_document','load'),('DOM.getDocument','DOM.querySelector'),
-                ('DOM.querySelector','CSS.getPlatformFontsForNode'),('screenshot_sha','read.6'),
-                ('read.3','read.4'),('read.7','release'),('release','mutation.2'),
+                ('DOM.querySelector','CSS.getPlatformFontsForNode'),('screenshot_sha','read.5'),
+                ('read.3','DOM.getDocument'),('read.6','release'),('release','mutation.2'),
                 ('await.begin_postcheck.mutations','mutation.2'),
                 ('postcheck.result_','validate'),('png',None),('stage.end_postcheck',None)):
             with self.subTest(point=point),self.assertRaises(TimeoutError):self.replay(data,expire=point)
@@ -3031,7 +3099,7 @@ run().catch(e=>{console.error(e);process.exitCode=1});
         self.assertEqual(self.counts,dict(decodes=4,encodes=4,resource_sha=4))
         self.assertLess(sum(map(size,rows)),100000)
         self.assertFalse(re.search(r';base64,[A-Za-z0-9+/]',json.dumps(rows)))
-        hits=[g[0]["reuseHits"] for g in rows]
+        hits=[r["reuseHits"] for group in rows for r in group]
         self.assertEqual(hits,[5,12,17,22,27,32,37])
         print('R11_OFFLINE='+json.dumps(dict(scope='INERT_DOM_REPLAY_NO_BROWSER_NOT_WIRE',
             host_replay_ms=(time.monotonic()-start)*1000,svg_bytes=len(self.svg.encode()),

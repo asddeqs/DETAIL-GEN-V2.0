@@ -154,7 +154,16 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
     k = _kernel_instance; handles = set(); attrs = None; process = None; thread = None
     observer = None; observer_stopped = False
     job = None; threads = []; io_errors = []; buffers = [bytearray(), bytearray()]
-    overflow = threading.Event(); seen = {}; resumed = False; started = time.monotonic()
+    overflow = threading.Event(); seen = {}; resumed = False
+    started = _audit['_worker_started']
+    worker_deadline = started + timeout
+    _audit['worker_budget_seconds'] = timeout
+
+    def check_bootstrap():
+        if time.monotonic() >= worker_deadline:
+            _audit['exit_status']['worker_timed_out'] = True
+            raise Edge61Error('WORKER_TIMEOUT_INVALID', 'Bootstrap exhausted outer deadline')
+
     _audit['_seen'] = seen; _audit['_buffers'] = buffers
     def close(h):
         if h and h in handles:
@@ -198,13 +207,15 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
             _audit['_last_checkpoint_members']=current;_checkpoint(_audit)
         return active
     try:
+        check_bootstrap()
         job = own(k.CreateJobObjectW(None, None)); _check(job, 'CreateJobObjectW')
         _checkpoint(_audit)
+        check_bootstrap()
         limits = _EXTENDED(); limits.BasicLimitInformation.LimitFlags = 0x2000
         _check(k.SetInformationJobObject(job, 9, C.byref(limits), C.sizeof(limits)), 'Kill-on-close Job')
         if observation is not None:
             from .main_edge61_job_observer import JobObserver
-            observer=JobObserver(k.k,job,_audit,observation,started+timeout,_checkpoint)
+            observer=JobObserver(k.k,job,_audit,observation,worker_deadline,_checkpoint)
             observer.start()
         extra_handles=observer.prepare_worker_handles() if observer else ()
         child_in, parent_in = pipe(); parent_out, child_out = pipe(); parent_err, child_err = pipe()
@@ -222,11 +233,13 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
         si.StartupInfo.hStdInput = child_in; si.StartupInfo.hStdOutput = child_out
         si.StartupInfo.hStdError = child_err; si.lpAttributeList = attrs
         pi = _PI(); cmdline = C.create_unicode_buffer(subprocess.list2cmdline(command))
+        check_bootstrap()
         _check(k.CreateProcessW(command[0], cmdline, None, None, True,
                                0x80000 | 4 | 0x8000000, None, str(Path(cwd)),
                                C.byref(si), C.byref(pi)), 'Create suspended worker')
         process = own(pi.hProcess); thread = own(pi.hThread)
         _checkpoint(_audit)
+        check_bootstrap()
         _check(k.AssignProcessToJobObject(job, process), 'Assign before resume')
         member = W.BOOL()
         _check(k.IsProcessInJob(process, job, C.byref(member)) and member.value, 'Verify Job membership')
@@ -235,6 +248,7 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
         seen[pi.dwProcessId] = stamp
         _audit['worker_create_time'] = stamp; _audit['worker_pid'] = pi.dwProcessId
         _checkpoint(_audit)
+        check_bootstrap()
         close(child_in); close(child_out); close(child_err)
         with tempfile.TemporaryDirectory(prefix='main-edge61-control-') as control:
             cancel = Path(control) / 'cancel'
@@ -263,8 +277,9 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
                                 (parent_in, write_pipe, ())):
                 t = threading.Thread(target=fn, args=(h, *args), daemon=True)
                 t.start(); handles.discard(h); threads.append(t)
-            require(time.monotonic()<started+timeout,'WORKER_TIMEOUT_INVALID','Bootstrap exhausted outer deadline')
+            check_bootstrap()
             _checkpoint(_audit)
+            check_bootstrap()  # A synchronous checkpoint can consume the last millisecond.
             require(k.ResumeThread(thread) != 0xFFFFFFFF, 'JOB_RESUME_FAILED', 'Cannot resume assigned worker')
             resumed = True; close(thread)
             reason = 'NORMAL'; forced = False; soft_at = None
@@ -272,20 +287,31 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
                 record()
                 if observer and observer.fatal_error:
                     raise Edge61Error(observer.fatal_error['code'],observer.fatal_error['message'])
-                state = k.WaitForSingleObject(process, 25)
-                if state == 0: break
-                require(state == 258, 'JOB_WAIT_FAILED', 'Unexpected wait result')
-                elapsed = time.monotonic() - started
-                if overflow.is_set() and soft_at is None:
-                    reason = 'OUTPUT_LIMIT'; soft_at = time.monotonic(); _begin_cleanup(_audit,cleanup_timeout); cancel.touch(exist_ok=False)
-                if elapsed >= timeout and soft_at is None:
-                    reason = 'TIMEOUT'; soft_at = time.monotonic(); _begin_cleanup(_audit,cleanup_timeout); cancel.touch(exist_ok=False)
+                # record() can block on a checkpoint. Bound the kernel wait by
+                # the time still available, then timestamp its actual return.
+                limit = worker_deadline if soft_at is None else _reap_deadline(_audit, cleanup_timeout)
+                now = time.monotonic()
+                state = None
+                if now < limit:
+                    state = k.WaitForSingleObject(process, min(25, int((limit - now) * 1000)))
+                    now = time.monotonic()
+                    require(state in (0, 258), 'JOB_WAIT_FAILED', 'Unexpected wait result')
+                if soft_at is None and (now >= worker_deadline or overflow.is_set()):
+                    reason = 'TIMEOUT' if now >= worker_deadline else 'OUTPUT_LIMIT'
+                    _audit['exit_status']['worker_timed_out'] = now >= worker_deadline
+                    soft_at = now
+                    _begin_cleanup(_audit, cleanup_timeout, observed_at=now)
+                    if state != 0 and now < _reap_deadline(_audit, cleanup_timeout):
+                        cancel.touch(exist_ok=False)
+                if state == 0:
+                    _audit['exit_status']['signal_elapsed_seconds'] = now - started
+                    break
                 if soft_at is not None and time.monotonic() >= _reap_deadline(_audit,cleanup_timeout):
                     _check(k.TerminateJobObject(job, 124), 'Terminate owned Job only'); forced = True; break
             # Windows-owned console/runtime helpers can outlive the worker's
             # signaled handle briefly. Give OWNED descendants a bounded natural
             # cleanup interval; never equate a returned worker with an empty Job.
-            natural_deadline = _begin_cleanup(_audit,cleanup_timeout)
+            natural_deadline = _begin_cleanup(_audit, cleanup_timeout, observed_at=now)
             if observer:
                 observer.stop(_reap_deadline(_audit,cleanup_timeout));observer_stopped=True
             while record() and time.monotonic() < _reap_deadline(_audit,cleanup_timeout):
@@ -301,7 +327,7 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
             require(not any(t.is_alive() for t in threads) and not io_errors,
                     'WORKER_IO_FAILED', repr(io_errors))
             code = W.DWORD(); _check(k.GetExitCodeProcess(process, C.byref(code)), 'Read worker exit')
-            if overflow.is_set(): reason = 'OUTPUT_LIMIT'
+            if overflow.is_set() and reason == 'NORMAL': reason = 'OUTPUT_LIMIT'
             return WorkerResult(bytes(buffers[0]).decode('utf-8', errors='strict'),
                                 bytes(buffers[1]).decode('utf-8', errors='replace'),
                                 code.value, reason, True,
@@ -363,9 +389,14 @@ class _AuditedKernel:
                 finally:
                     if not self.k.CloseHandle(h):self._cleanup_error('close_audit_member_handle',C.WinError(C.get_last_error()))
             self.audit['job_members']=active
-            if not active:return
-            if time.monotonic()>=deadline:raise Edge61Error('JOB_CLEANUP_UNVERIFIED','Owned Job still active')
-            time.sleep(.02)
+            if not active:
+                self.audit['job_empty_verified'] = True
+                _cleanup_expired(self.audit, 'verify_job_empty')
+                return
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise Edge61Error('JOB_CLEANUP_UNVERIFIED','Owned Job still active')
+            time.sleep(min(.02, remaining))
 
     def __getattr__(self,name):
         fn=getattr(self.k,name)
@@ -420,6 +451,7 @@ def _run_supervised(command,request,*,cwd,timeout=90,cleanup_timeout=5,
         'cleanup_started_at':None,'cleanup_finished_at':None,'cleanup_result':'UNVERIFIED',
         'cleanup_errors':[],'manual_reconciliation_required':True,'job_created':False,
         'job_assigned':False,'worker_resumed':False,'worker_exit_verified':False,
+        'job_empty_verified':False,'cleanup_timed_out':False,'_worker_started':time.monotonic(),
         'api_errors':[],'cleanup_calls':[],'_seen':{},'_buffers':[bytearray(),bytearray()], '_sink':audit_sink}
     result=None;primary=None
     try:
@@ -429,7 +461,12 @@ def _run_supervised(command,request,*,cwd,timeout=90,cleanup_timeout=5,
             output_limit=output_limit,_kernel_instance=_AuditedKernel(native,audit,cleanup_timeout),_audit=audit,observation=observation)
     except BaseException as exc:primary=exc
     finally:
-        if audit['cleanup_started_at'] is None:audit['cleanup_started_at']=_utc()
+        # An initial checkpoint or kernel factory can fail before the Job exists.
+        if audit['cleanup_started_at'] is None:
+            if type(cleanup_timeout) in (int, float) and 0 < cleanup_timeout <= 5:
+                _begin_cleanup(audit, cleanup_timeout)
+            else:
+                audit['cleanup_started_at'] = _utc()
         audit['cleanup_finished_at']=_utc()
         audit['descendant_processes']=[{'pid':pid,'create_time':stamp} for pid,stamp in sorted(audit['_seen'].items()) if pid!=audit['worker_pid']]
         audit['observed_job_members']=[{'pid':pid,'create_time':stamp} for pid,stamp in sorted(audit.pop('_seen').items())]
@@ -437,22 +474,30 @@ def _run_supervised(command,request,*,cwd,timeout=90,cleanup_timeout=5,
         audit['stderr_base64']=base64.b64encode(bytes(raw[1])).decode('ascii')
         if not audit['job_created'] and audit['worker_pid'] is None:
             audit['job_members']=[];audit['cleanup_result']='NOT_STARTED'
-        elif not audit['cleanup_errors'] and audit['job_members']==[] and (audit['worker_pid'] is None or audit['worker_exit_verified']):
-            audit['cleanup_result']='VERIFIED_EMPTY'
-        else:audit['cleanup_result']='FAILED_OR_UNVERIFIED'
+        elif (not audit['job_empty_verified'] or audit['cleanup_errors'] or
+              (audit['worker_pid'] is not None and not audit['worker_exit_verified'])):
+            audit['cleanup_result']='FAILED_OR_UNVERIFIED'
         audit['primary_error']=_error_record(primary) if primary else None
         reason=result.reason if result is not None else getattr(primary,'code',type(primary).__name__)
         audit['exit_status']['state']=reason
-        audit['manual_reconciliation_required']=bool(primary or audit['cleanup_errors'] or
-            audit['cleanup_result']=='FAILED_OR_UNVERIFIED' or result is None or
-            result.reason!='NORMAL' or result.returncode)
-    try:_checkpoint(audit)
+        # The RUNNING checkpoint is provisional. Never persist VERIFIED_EMPTY
+        # before measuring the sink itself. The gate persists the final receipt.
+        audit['manual_reconciliation_required'] = True
+    try:
+        if not _cleanup_expired(audit, 'cleanup_before_audit'):
+            _checkpoint(audit)
     except BaseException as sink_error:
         audit['cleanup_errors'].append({'step':'persist_final_job_audit','error':str(sink_error)})
         audit['cleanup_result']='FAILED_OR_UNVERIFIED'
         audit['manual_reconciliation_required']=True
         if primary is None:
             primary=sink_error;audit['primary_error']=_error_record(sink_error)
+    audit['cleanup_finished_at'] = _utc()
+    _cleanup_expired(audit, 'persist_final_job_audit')
+    if audit['cleanup_result'] == 'UNVERIFIED':
+        audit['cleanup_result'] = 'VERIFIED_EMPTY'
+        audit['manual_reconciliation_required'] = bool(
+            primary or result is None or result.reason != 'NORMAL' or result.returncode)
     for key in list(audit):
         if key.startswith('_'):audit.pop(key,None)
     if primary is not None:
@@ -480,13 +525,34 @@ def _checkpoint(audit):
     sink(json.loads(json.dumps(snapshot,allow_nan=False)))
 
 
-def _begin_cleanup(audit,timeout):
+def _begin_cleanup(audit, timeout, *, observed_at=None):
     if '_cleanup_deadline' not in audit:
-        audit['_cleanup_deadline']=time.monotonic()+timeout
+        # Anchor to the signal/overflow observation. A late wakeup or a blocked
+        # checkpoint must never grant another five seconds after Worker expiry.
+        start = time.monotonic() if observed_at is None else observed_at
+        if 'worker_budget_seconds' in audit:
+            start = min(start, audit['_worker_started'] + audit['worker_budget_seconds'])
+        audit['_cleanup_deadline'] = start + timeout
         audit['cleanup_started_at']=_utc()
         audit['cleanup_budget_seconds']=timeout
         audit['cleanup_verify_reserve_seconds']=min(.5,timeout/2)
     return audit['_cleanup_deadline']
+
+
+def _cleanup_expired(audit, step):
+    # Empty membership proves ownership cleanup, not timely completion.
+    deadline = audit.get('_cleanup_deadline')
+    if deadline is None:
+        return False
+    now = time.monotonic()
+    audit['cleanup_elapsed_seconds'] = audit['cleanup_budget_seconds'] + (now - deadline)
+    if now >= deadline and not audit['cleanup_timed_out']:
+        audit['cleanup_timed_out'] = True
+        audit['cleanup_errors'].append({'step':step, 'error':'CLEANUP_TIMEOUT'})
+        if audit['cleanup_result'] != 'NOT_STARTED':
+            audit['cleanup_result'] = 'FAILED_OR_UNVERIFIED'
+        audit['manual_reconciliation_required'] = True
+    return audit['cleanup_timed_out']
 
 
 def _reap_deadline(audit,timeout):

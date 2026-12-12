@@ -704,9 +704,27 @@ _READ = r"""async (parts,[ids,kind])=>{
    return row;
  }
  if(kind==='dom')return [read(false)];
- if(kind!=='frame')throw Error('DOM_MISMATCH');
- await new Promise(r=>requestAnimationFrame(r));
- return [read(true)];
+ if(kind==='frame'){
+   await new Promise(r=>requestAnimationFrame(r));
+   return [read(true)];
+ }
+ if(kind!=='pair')throw Error('DOM_MISMATCH');
+ // Subscribe to the next rendering opportunity inside the first callback.
+ // No host round trip, log write or other task between RAF registrations.
+ return new Promise((resolve,reject)=>{
+   requestAnimationFrame(firstTime=>{
+     try{
+       const first=read(true);
+       requestAnimationFrame(secondTime=>{
+         try{
+           if(!Number.isFinite(firstTime)||!Number.isFinite(secondTime)||secondTime<=firstTime)
+             throw Error('LAYOUT_UNSTABLE');
+           resolve([first,read(true)]);
+         }catch(error){reject(error);}
+       });
+     }catch(error){reject(error);}
+   });
+ });
 }"""
 
 
@@ -717,24 +735,25 @@ async def _read_sample(parts, kind, composition, expected, photo, text_pins, dia
     rows = await parts.evaluate(_READ, [ids, kind])
     check()
     elapsed = (time.monotonic() - started) * 1000
-    _require(type(rows) is list and len(rows) == 1, "DOM_MISMATCH")
-    row = rows[0]
-    _require(type(row) is dict and row.get("dom") == expected
-             and (row.get("photoId"), row.get("uri")) == photo, "DOM_MISMATCH")
-    # _inputs already hashed the independent UTF-8 strings. Match fresh
-    # textContent and position exactly before using the bound text SHA.
-    _require(len(row["texts"]) == len(composition.text_sha256_by_identity), "DOM_MISMATCH")
-    for (identity, digest), item in zip(composition.text_sha256_by_identity, row["texts"]):
-        oid, text = item if kind == "dom" else (item["id"], item["text"])
-        _require(oid == identity.object_id and type(text) is str
-                 and text_pins[oid] == (text, digest), "TEXT_SHA_MISMATCH")
-    check()
+    count = 2 if kind == "pair" else 1
+    _require(type(rows) is list and len(rows) == count, "DOM_MISMATCH")
+    for row in rows:
+        _require(type(row) is dict and row.get("dom") == expected
+                 and (row.get("photoId"), row.get("uri")) == photo, "DOM_MISMATCH")
+        # _inputs already hashed the independent UTF-8 strings. Match fresh
+        # textContent and position exactly before using the bound text SHA.
+        _require(len(row["texts"]) == len(composition.text_sha256_by_identity), "DOM_MISMATCH")
+        for (identity, digest), item in zip(composition.text_sha256_by_identity, row["texts"]):
+            oid, text = item if kind == "dom" else (item["id"], item["text"])
+            _require(oid == identity.object_id and type(text) is str
+                     and text_pins[oid] == (text, digest), "TEXT_SHA_MISMATCH")
+        check()
     size = len(json.dumps(rows, ensure_ascii=False, separators=(",", ":"),
                           allow_nan=False).encode("utf-8"))
-    diagnostics.event("dom.samples", kind=kind, semantic_json_bytes=size, reuse_hits=row["reuseHits"],
-                      page_sample_ms=row["sampleMs"], evaluate_ms=elapsed)
+    diagnostics.event("dom.samples", kind=kind, semantic_json_bytes=size, reuse_hits=rows[-1]["reuseHits"],
+                      page_sample_ms=sum(r["sampleMs"] for r in rows), evaluate_ms=elapsed)
     check()
-    return row
+    return rows if kind == "pair" else rows[0]
 
 
 async def _frame(cdp, composition, protected, sample, dom_digest, check):
@@ -1180,10 +1199,7 @@ async def _render(composition, profile, raw, verified, protected, text_pins):
         await budget(lambda: cdp.send("CSS.enable"), "resources.css")
 
         enter("stability", profile.stability_timeout_ms)
-        # Separate RPCs share one absolute deadline. No second RAF is
-        # dispatched after a late or invalid first sample.
-        first_row = await budget(lambda: read("frame"), "stability.sample_first")
-        second_row = await budget(lambda: read("frame"), "stability.sample_second")
+        first_row, second_row = await budget(lambda: read("pair"), "stability.sample_pair")
         # Equality with the entire compact signature proves the original
         # canonical DOM preimage. Preserve the legacy full-tree evidence SHA.
         dom_digest = _digest(expected_dom)
@@ -1239,7 +1255,8 @@ async def _render(composition, profile, raw, verified, protected, text_pins):
     except (TypeError, ValueError, OSError) as exc:
         primary = exc
     except Exception as exc:
-        code = next((c for c in ("GEOMETRY_UNCERTAIN", "FONT_NOT_VERIFIED", "COMPOSITION_MISMATCH", "DOM_MISMATCH")
+        code = next((c for c in ("GEOMETRY_UNCERTAIN", "FONT_NOT_VERIFIED", "COMPOSITION_MISMATCH",
+                                 "DOM_MISMATCH", "LAYOUT_UNSTABLE")
                      if "Error: " + c in str(exc)), None)
         primary = ValueError(code) if code else RenderExecutionError(stage, "BROWSER_ERROR", ())
         primary.__cause__ = exc
