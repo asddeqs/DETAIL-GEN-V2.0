@@ -671,11 +671,12 @@ def _photo_alpha(image, size, bit_depth):
             key = key * 255 // ((1 << bit_depth) - 1)
         alpha = Image.frombytes("L", image.size, bytes(
             0 if pixel == key else 255 for pixel in image.get_flattened_data()))
-    # Only the reference mask is projected. The screenshot is never resampled.
+    # A non-uniform plane can lose a local feature even if another survives.
+    # Only a constant source has a provably identical value at every scale.
     if alpha.size != size:
-        was_transparent = alpha.getextrema()[0] < 255
-        alpha = alpha.resize(size, Image.Resampling.BILINEAR)
-        _require(not was_transparent or alpha.getextrema()[0] < 255, "ALPHA_UNVERIFIED")
+        low, high = alpha.getextrema()
+        _require(low == high, "ALPHA_UNVERIFIED")
+        return bytes((low,)) * (size[0] * size[1])
     return alpha.tobytes()
 
 
@@ -712,13 +713,14 @@ def _expected_alpha(composition, profile, dom):
 
 
 def _png_structure(data, mode):
-    """Check chunk framing and CRCs including IEND before accepting the stream."""
+    """After the signature check, verify chunk CRCs and one bounded zlib stream."""
     pos, seen_idat, ended_idat, palette = 8, False, False, False
+    view = memoryview(data)
     while pos + 12 <= len(data):
         length = int.from_bytes(data[pos:pos+4], "big")
         end = pos + 12 + length
         tag = data[pos+4:pos+8]
-        if end > len(data) or zlib.crc32(data[pos+4:end-4]) != int.from_bytes(data[end-4:end], "big"):
+        if end > len(data) or zlib.crc32(view[pos+4:end-4]) != int.from_bytes(data[end-4:end], "big"):
             return False
         if not re.fullmatch(b"[A-Za-z]{2}[A-Z][A-Za-z]", tag):
             return False
@@ -728,12 +730,43 @@ def _png_structure(data, mode):
                     or data[25] != {"RGB": 2, "RGBA": 6}.get(mode)
                     or data[26:28] != b"\x00\x00" or data[28] not in (0, 1)):
                 return False
+            # IHDR is pinned to 800x800 above. Each nonempty scanline in each
+            # Adam7 pass (or the single plain pass) has one leading filter byte.
+            pixel_bytes = (3 if data[25] == 2 else 4) * (data[24] // 8)
+            passes = ((0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4),
+                      (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2)) if data[28] else ((0, 0, 1, 1),)
+            rows = []
+            for x, y, dx, dy in passes:
+                stride = 1 + len(range(x, 800, dx)) * pixel_bytes
+                rows.extend([stride] * len(range(y, 800, dy)))
+            remaining = sum(rows)
+            row = next_filter = 0
+            stream = zlib.decompressobj()
         elif tag == b"IDAT":
             if ended_idat:
                 return False
             seen_idat = True
+            # Bound input slices as well as inflated bytes. One sentinel byte
+            # detects overflow and prevents max_length=0 (unlimited in zlib).
+            for start in range(pos+8, end-4, 65536):
+                if stream.eof:
+                    return False
+                try:
+                    raw = stream.decompress(view[start:min(start+65536, end-4)], remaining + 1)
+                except zlib.error:
+                    return False
+                if len(raw) > remaining or stream.unused_data or stream.unconsumed_tail:
+                    return False
+                remaining -= len(raw)
+                while next_filter < len(raw):
+                    if raw[next_filter] > 4:
+                        return False
+                    next_filter += rows[row]
+                    row += 1
+                next_filter -= len(raw)
         elif tag == b"IEND":
-            return seen_idat and length == 0 and end == len(data)
+            # zlib EOF requires a complete, valid Adler-32 trailer.
+            return seen_idat and length == 0 and end == len(data) and stream.eof and remaining == 0
         else:
             if tag == b"PLTE":
                 if palette or seen_idat or not 0 < length <= 768 or length % 3:

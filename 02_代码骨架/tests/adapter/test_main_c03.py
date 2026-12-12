@@ -209,10 +209,151 @@ class PersistentAndJobTests(C03Fixture):
         self.error('C03_PATH_INVALID',lambda:c03._local(self.root/'a'/'..'/'b'))
 
 
+def _test_chunk(kind, data):
+    return len(data).to_bytes(4,'big') + kind + data + zlib.crc32(kind+data).to_bytes(4,'big')
+
+
 def png_fixture(width=800,height=800,*,color_type=6):
-    # In-memory integrity fixture only; never written to disk or called a render.
-    def chunk(kind,data):return len(data).to_bytes(4,'big')+kind+data+zlib.crc32(kind+data).to_bytes(4,'big')
-    return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',width,height,8,color_type,0,0,0))+chunk(b'IDAT',b'TEST_ONLY_NOT_DECODED')+chunk(b'IEND',b'')
+    # Inert token for the original diagnostics tests, never a decodable PNG.
+    header = struct.pack('>IIBBBBB',width,height,8,color_type,0,0,0)
+    return (b'\x89PNG\r\n\x1a\n' + _test_chunk(b'IHDR',header)
+            + _test_chunk(b'IDAT',b'TEST_ONLY_NOT_DECODED') + _test_chunk(b'IEND',b''))
+
+
+class IdatStreamTests(unittest.TestCase):
+    """Real zlib on isolated chunks. No PNG signature, image encoder or output file."""
+
+    @classmethod
+    def setUpClass(cls):
+        tree = ast.parse(c03.RENDERER.read_bytes())
+        body = [n for n in tree.body if getattr(n, 'name', '') == '_png_structure']
+        cls.code = compile(ast.Module(body=body, type_ignores=[]), '<IDAT only>', 'exec')
+        cls.streams = {}
+        for mode in ('RGB','RGBA'):
+            # Nonzero pixel data also detects a filter read at the wrong offset.
+            rows = b''.join(bytes([y % 5]) + b'\xff'*(800*len(mode)) for y in range(800))
+            cls.streams[mode] = (rows, zlib.compress(rows))
+
+    def check(self, mode, parts, *, depth=8, interlace=0, width=800, backend=zlib):
+        import re
+        ns = dict(re=re, zlib=backend)
+        exec(self.code, ns)
+        header = struct.pack('>IIBBBBB', width, 800, depth, 2 if mode=='RGB' else 6, 0, 0, interlace)
+        data = b'TESTONLY' + _test_chunk(b'IHDR', header) + parts + _test_chunk(b'IEND', b'')
+        return ns['_png_structure'](data, mode)
+
+    def test_r093_plain_rgb_and_rgba(self):
+        for mode, (_, stream) in self.streams.items():
+            with self.subTest(mode=mode):
+                self.assertTrue(self.check(mode, _test_chunk(b'IDAT',stream)))
+
+    def test_r093_multi_idat_arbitrary_boundaries(self):
+        for mode, (_, stream) in self.streams.items():
+            with self.subTest(mode=mode):
+                # Split inside zlib header, compressed body and Adler trailer.
+                parts = [stream[:1], b'', stream[1:37], stream[37:-3], stream[-3:-1], stream[-1:]]
+                self.assertTrue(self.check(mode, b''.join(_test_chunk(b'IDAT',p) for p in parts)))
+                gap = _test_chunk(b'IDAT',stream[:37]) + _test_chunk(b'tEXt',b'key\0msg')
+                self.assertFalse(self.check(mode, gap + _test_chunk(b'IDAT',stream[37:])))
+
+    def test_r093_missing_or_wrong_adler(self):
+        for mode, (_, stream) in self.streams.items():
+            for n in (1, 2, 3, 4):
+                with self.subTest(mode=mode, missing=n):
+                    self.assertFalse(self.check(mode, _test_chunk(b'IDAT',stream[:-n])))
+            damaged = stream[:-1] + bytes([stream[-1]^1])
+            # Recompute the outer CRC, so this fails on the inner checksum.
+            self.assertFalse(self.check(mode, _test_chunk(b'IDAT',damaged)))
+
+    def test_r093_cut_deflate_or_missing_final_block(self):
+        for mode, (raw, stream) in self.streams.items():
+            obj = zlib.compressobj()
+            open_stream = obj.compress(raw) + obj.flush(zlib.Z_SYNC_FLUSH)
+            probe = zlib.decompressobj()
+            self.assertEqual(probe.decompress(open_stream), raw)
+            self.assertFalse(probe.eof)
+            for block in (stream[:len(stream)//2], stream[:-5], open_stream):
+                with self.subTest(mode=mode, length=len(block)):
+                    self.assertFalse(self.check(mode, _test_chunk(b'IDAT',block)))
+
+    def test_r093_truncated_chunk_and_wrong_crc(self):
+        for mode, (_, stream) in self.streams.items():
+            block = _test_chunk(b'IDAT',stream)
+            with self.subTest(mode=mode):
+                self.assertFalse(self.check(mode, block[:-30]))
+                self.assertFalse(self.check(mode, block[:-1] + bytes([block[-1]^1])))
+
+    def test_r093_no_trailing_or_second_stream(self):
+        for mode, (_, stream) in self.streams.items():
+            for trailing in (b'\0', stream):
+                with self.subTest(mode=mode, extra=len(trailing)):
+                    self.assertFalse(self.check(mode, _test_chunk(b'IDAT',stream+trailing)))
+                    self.assertFalse(self.check(mode, _test_chunk(b'IDAT',stream)+_test_chunk(b'IDAT',trailing)))
+
+    def test_r093_invalid_and_empty_streams(self):
+        for mode in self.streams:
+            for bad in (b'', b'not zlib', zlib.compress(b'')):
+                with self.subTest(mode=mode, size=len(bad)):
+                    self.assertFalse(self.check(mode, _test_chunk(b'IDAT',bad)))
+
+    def test_r093_short_long_and_wrong_dimensions(self):
+        for mode, (raw, stream) in self.streams.items():
+            stride = len(raw)//800
+            for changed in (raw[:-1], raw+b'\0', raw[:-stride], raw+raw[:stride],
+                            (b'\0'*(1+799*len(mode)))*800):
+                with self.subTest(mode=mode, length=len(changed)):
+                    self.assertFalse(self.check(mode, _test_chunk(b'IDAT',zlib.compress(changed))))
+            self.assertFalse(self.check(mode, _test_chunk(b'IDAT',stream), width=799))
+
+    def test_r093_illegal_filter_at_last_row(self):
+        for mode, (raw, _) in self.streams.items():
+            start = 799*(1+800*len(mode))
+            bad = raw[:start] + b'\x05' + raw[start+1:]
+            with self.subTest(mode=mode):
+                self.assertFalse(self.check(mode, _test_chunk(b'IDAT',zlib.compress(bad))))
+
+    def test_r093_adam7_and_depth_accounting(self):
+        dims = [(100,100),(100,100),(200,100),(200,200),(400,200),(400,400),(800,400)]
+        for mode, depth in (('RGB',8), ('RGB',16), ('RGBA',8)):
+            step = len(mode)*depth//8
+            raw = b''.join((b'\x04'+b'\xff'*(w*step))*h for w,h in dims)
+            with self.subTest(mode=mode, depth=depth):
+                chunk = _test_chunk(b'IDAT', zlib.compress(raw))
+                self.assertTrue(self.check(mode, chunk, depth=depth, interlace=1))
+                self.assertFalse(self.check(mode, chunk, depth=depth))
+                self.assertFalse(self.check(mode, chunk, depth=depth, interlace=2))
+        wide = _test_chunk(b'IDAT',zlib.compress((b'\0'+b'\xff'*4800)*800))
+        self.assertTrue(self.check('RGB',wide,depth=16))
+        self.assertFalse(self.check('RGB',wide,depth=8))
+        self.assertFalse(self.check('RGBA',wide,depth=16))
+
+    def test_r093_bounded_inflate_and_trailer_only_chunk(self):
+        from types import SimpleNamespace
+        calls = []
+        class Meter:
+            def __init__(self):
+                self.real = zlib.decompressobj()
+            def __getattr__(self, name):
+                return getattr(self.real, name)
+            def decompress(self, data, max_length=0):
+                calls.append((len(data), max_length))
+                return self.real.decompress(data, max_length)
+        backend = SimpleNamespace(crc32=zlib.crc32, error=zlib.error, decompressobj=Meter)
+        for mode, (raw, stream) in self.streams.items():
+            with self.subTest(mode=mode):
+                calls.clear()
+                chunks = _test_chunk(b'IDAT',stream[:-4]) + _test_chunk(b'IDAT',stream[-4:])
+                self.assertTrue(self.check(mode, chunks, backend=backend))
+                self.assertEqual([limit for _,limit in calls], [len(raw)+1,1])
+                calls.clear()
+                overflow = zlib.compress(bytes(4*len(raw)))
+                self.assertFalse(self.check(mode, _test_chunk(b'IDAT',overflow), backend=backend))
+                self.assertEqual(calls, [(len(overflow),len(raw)+1)])
+                calls.clear()
+                large = zlib.compress(raw, level=0)
+                self.assertTrue(self.check(mode, _test_chunk(b'IDAT',large), backend=backend))
+                self.assertGreater(len(calls), 1)
+                self.assertTrue(all(size <= 65536 and 0 < limit <= len(raw)+1 for size,limit in calls))
 
 
 class PngGuardTests(unittest.TestCase):
@@ -284,8 +425,25 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         self.retained = self.root / 'c03-rejected-screenshot.bin'
 
     def compare(self, data, decoder, *, fill_log=False, bad_sink=False, expected_alpha=bytes(800*800),
-                capture_sha256=None, same_as_before=True):
+                capture_sha256=None, same_as_before=True, raster_fixture=False):
         ns = dict(self.helpers, Image=decoder)
+        if raster_fixture:
+            # Pair the existing simulated Image.open with unframed test rows.
+            # Only the inert marker is mapped, before real bounded inflation.
+            # IdatStreamTests always supply their own streams without this adapter.
+            from types import SimpleNamespace
+            class TokenInflater:
+                def __init__(self):
+                    self.real = zlib.decompressobj()
+                def __getattr__(self, name):
+                    return getattr(self.real, name)
+                def decompress(self, marker, limit):
+                    if bytes(marker) != b'TEST_ONLY_NOT_DECODED':
+                        raise AssertionError('Unexpected raster token')
+                    width, height = struct.unpack_from('>II',data,16)
+                    stride = 1 + width * (3 if data[25]==2 else 4)
+                    return self.real.decompress(zlib.compress(bytes(stride*height)), limit)
+            ns['zlib'] = SimpleNamespace(crc32=zlib.crc32, error=zlib.error, decompressobj=TokenInflater)
         exec(self.code, ns)
         records = []
         def sink(event):
@@ -338,7 +496,7 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
             return obj
         # The old RGB rejection cases still require transparency, independently of the result.
         expected = bytes(800*800) if empty or not flags[2] else b'\xff' * (800*800)
-        info, result, last = self.compare(data, SimpleNamespace(open=open_fixture),
+        info, result, last = self.compare(data, SimpleNamespace(open=open_fixture), raster_fixture=True,
                                           expected_alpha=expected, **kwargs)
         self.assertEqual(result, None if all(flags) else (ValueError, 'PNG_INVALID'))
         self.assertEqual(info['decode_status'], 'LOADED')
@@ -409,7 +567,8 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
             def load(self): pass
             def getbands(self): return ('R','G','B')
             def getbbox(self): raise OSError('TEST_ONLY_PRIVATE_DATA')
-        row, error, last = self.compare(png_fixture(color_type=2), SimpleNamespace(open=lambda stream: Raster()))
+        row, error, last = self.compare(png_fixture(color_type=2), SimpleNamespace(open=lambda stream: Raster()),
+                                        raster_fixture=True)
         self.assertEqual(error, (ValueError, 'PNG_INVALID'))
         self.assertEqual(row['bbox_error'], 'OSError')
         self.assertFalse(row['alpha_ok'])
@@ -452,7 +611,8 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
             self.assertEqual(stream.read(), payload)
             captured.format = 'PNG'
             return captured
-        info, result, last = self.compare(payload, SimpleNamespace(open=decode), same_as_before=False,
+        info, result, last = self.compare(payload, SimpleNamespace(open=decode), raster_fixture=True,
+                                          same_as_before=False,
                                           expected_alpha=expected, **kwargs)
         self.assertEqual(result, None if accept else (ValueError, error))
         if not accept:
@@ -557,6 +717,90 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         photo.putpixel((12,14), (0,0,0,254))
         with self.assertRaisesRegex(ValueError, 'ALPHA_UNVERIFIED'):
             self.alpha_from_input(photo)
+
+    def test_r093_single_input_points_at_native_resolution(self):
+        from PIL import Image
+        for value in (254, 128, 0):
+            with self.subTest(alpha=value):
+                photo = Image.new('RGBA', (800,800), 'white')
+                photo.putpixel((12,14), (0,0,0,value))
+                reference = self.alpha_from_input(photo)
+                self.assertEqual(reference[14*800+12], value)
+                self.assertEqual(reference.count(255), 639999)
+
+    def test_r093_separate_points_native_resolution(self):
+        from PIL import Image
+        src = Image.new('RGBA', (800,800), 'white')
+        for x, y, value in ((12,14,254), (401,73,128), (704,671,0)):
+            src.putpixel((x,y), (0,0,0,value))
+        actual = src.copy()
+        info = self.contract(src, actual, accept=True)
+        self.assertEqual(info['actual_alpha_sha256'], info['expected_alpha_sha256'])
+
+    def test_r093_one_weak_point_missing_others_preserved(self):
+        from PIL import Image
+        src = Image.new('RGBA', (800,800), 'white')
+        for x, y, value in ((12,14,254), (401,73,128), (704,671,0)):
+            src.putpixel((x,y), (0,0,0,value))
+        actual = src.copy()
+        actual.putpixel((12,14), (0,0,0,255))
+        info = self.contract(src, actual, accept=False)
+        self.assertTrue(info['mode_ok'] and info['structure_ok'] and info['sha_ok'])
+        self.assertFalse(info['alpha_preserved'])
+
+    def test_r093_f01_local_loss_with_surviving_region(self):
+        from PIL import Image
+        # Exact R09.2 counterexample: the strong point survives downsampling,
+        # but adding the distant weak point produces exactly the same projection.
+        photo = Image.new('RGBA', (1600,1600), 'white')
+        photo.putpixel((1408,1342), (0,0,0,0))
+        strong = photo.getchannel('A').resize((800,800), Image.Resampling.BILINEAR)
+        photo.putpixel((12,14), (0,0,0,254))
+        both = photo.getchannel('A').resize((800,800), Image.Resampling.BILINEAR)
+        self.assertLess(both.getextrema()[0], 255)
+        self.assertEqual(strong.tobytes(), both.tobytes())
+        with self.assertRaisesRegex(ValueError, 'ALPHA_UNVERIFIED'):
+            self.alpha_from_input(photo)
+
+    def test_r093_nonuniform_scaling_fails_closed(self):
+        from PIL import Image
+        for side in (400, 1600):
+            for values in ((254,), (128,), (0,), (254,128,0)):
+                with self.subTest(side=side, points=values):
+                    photo = Image.new('RGBA', (side,side), 'white')
+                    for i, value in enumerate(values):
+                        photo.putpixel((3+110*i, 4+70*i), (0,0,0,value))
+                    with self.assertRaisesRegex(ValueError, 'ALPHA_UNVERIFIED'):
+                        self.alpha_from_input(photo)
+
+    def test_r093_uniform_scale_reference_comes_from_source(self):
+        from PIL import Image
+        for mode, value in [('RGB',255), ('RGBA',255), ('RGBA',254), ('RGBA',128), ('RGBA',0)]:
+            with self.subTest(mode=mode, alpha=value):
+                photo = Image.new(mode, (960,960), 'white' if mode == 'RGB' else (2,3,4,value))
+                self.assertEqual(self.alpha_from_input(photo), bytes((value,))*640000)
+
+    def test_r093_signature_checked_before_decoding(self):
+        from PIL import Image
+        token = b'TESTONLY' + png_fixture()[8:]
+        row, error, _ = self.compare(token, Image, same_as_before=False)
+        self.assertEqual(error, (ValueError, 'PNG_INVALID'))
+        self.assertFalse(row['header_ok'])
+        self.assertEqual(row['decode_status'], 'NOT_ATTEMPTED')
+
+    def test_r093_bad_stream_blocks_even_if_raster_load_succeeds(self):
+        from PIL import Image
+        from types import SimpleNamespace
+        def load_fixture(stream):
+            image = Image.new('RGBA', (800,800), 'white')
+            image.format = 'PNG'
+            return image
+        row, error, last = self.compare(png_fixture(), SimpleNamespace(open=load_fixture),
+                                        expected_alpha=b'\xff'*640000, same_as_before=False)
+        self.assertEqual(error, (ValueError, 'PNG_INVALID'))
+        self.assertEqual(row['decode_status'], 'LOADED')
+        self.assertTrue(row['sha_ok'] and row['alpha_preserved'] and last['verified'])
+        self.assertFalse(row['structure_ok'])
 
     def test_r09_no_rounded_high_depth_alpha(self):
         from PIL import Image
