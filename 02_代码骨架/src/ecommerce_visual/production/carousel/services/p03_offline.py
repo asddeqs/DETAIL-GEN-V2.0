@@ -11,7 +11,6 @@ import importlib.util
 import json
 import os
 from pathlib import Path
-from threading import local
 from types import CodeType, FunctionType
 import xml.etree.ElementTree as ET
 
@@ -230,7 +229,7 @@ def _plan_fonts(plan, metadata):
     return bindings
 
 
-def _carousel_binding(item, expected, asset, *, result=None):
+def _carousel_binding(item, expected, asset):
     from ecommerce_visual.adapters.legacy.main.c03_browser_render import RenderBinding, _photo_alpha
 
     # The independent input bytes, never the composed SVG or a screenshot.
@@ -239,7 +238,7 @@ def _carousel_binding(item, expected, asset, *, result=None):
         alpha = _photo_alpha(image, (item.output_width, item.output_height), depth)
     return RenderBinding(item.module_id, item.template_id, item.template_sha256,
                          item.node_id, SVG[1:-1], alpha, item.asset_sha256, item.asset_mime,
-                         item.asset_role, item.task_id, item.run_id, expected.sha256, bound_result=result)
+                         item.asset_role, item.task_id, item.run_id, expected.sha256)
 
 
 def _prepare_inputs(item, expected, template_root, font_root):
@@ -278,23 +277,6 @@ def _prepare_inputs(item, expected, template_root, font_root):
         approved_text_by_identity=texts)
 
 
-def _verify_output(item, expected, asset, raw, photo_id, result):
-    require(result.photo_identity == photo_id and result.image_sha256 == item.asset_sha256
-            and digest(result.svg_bytes) == result.svg_sha256, "COMPOSITION_MISMATCH", item.template_id)
-    live = ET.fromstring(result.svg_bytes)
-    bound = _node(live, item.node_id, "image")
-    require(bound.get("href") == item.original_href and bound.get("data-role") == item.asset_role,
-            "PHOTO_HREF_MISMATCH", item.template_id)
-    for row in item.text_binding:
-        require(_node(live, row.node_id, "text").text == row.text,
-                "TEXT_MISMATCH", row.node_id)
-    from api import RenderProfile
-    from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
-    render.verify_render_input(result, RenderProfile(**render._PROFILE),
-                               binding=_carousel_binding(item, expected, asset),
-                               task=item.identity, plan=expected, template_bytes=raw)
-
-
 def _snapshot(value):
     """Detach record fields, sharing only immutable primitives (including SVG bytes)."""
     if type(value) in (bytes, str, float, int, bool, type(None)):
@@ -306,50 +288,47 @@ def _snapshot(value):
     return type(value), tuple(_snapshot(getattr(value, f.name)) for f in fields(value))
 
 
-def _offline_boundary():
-    # No caller-supplied registrar. Only the synchronous entry can establish this
-    # thread's private, non-nestable scope. No receipt survives the return.
-    current = local()
-    pinned_factory = _verify_composer
+def compose_offline(item, expected, asset, *, template_root, font_root, output_root):
+    """Only requests enter. The returned offline data grants no right to render."""
+    require(type(item) is RenderInput and type(expected) is FrozenTask
+            and type(expected.payload) is bytes and type(expected.sha256) is str,
+            "TASK_BINDING_INVALID", "expected frozen request")
+    # Re-read a detached copy of the host plan, not a caller-provided read method.
+    plan = FrozenTask(expected.payload, expected.sha256)
+    _check_plan(item, plan, output_root, asset)
+    task = TaskIdentity(**plan.read()["identity"])
+    factory, code = _verify_composer()
+    from api import CompositionResult, RenderProfile
+    from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
 
-    def check_result(result, task, plan):
-        registration = getattr(current, "active", None)
-        require(registration is not None, "SYNTHESIS_NOT_ACTIVE", "outside composition")
-        original, identity, frozen, content = registration
-        require(_snapshot(task) == identity and _snapshot(plan) == frozen,
-                "SYNTHESIS_PLAN_MISMATCH", "wrong task or frozen plan")
-        require(result is original, "FONT_RESULT_MISMATCH", "unregistered object")
-        require(_snapshot(result) == content, "SYNTHESIS_RESULT_CHANGED", "changed after return")
+    raw, photo_id, texts, factory_args = _prepare_inputs(item, plan, template_root, font_root)
+    binding = _carousel_binding(item, plan, asset)
+    profile = RenderProfile(**render._PROFILE)
+    compose = factory(**factory_args)
+    require(type(compose) is FunctionType and compose.__code__ == code
+            and compose.__globals__ is factory.__globals__,
+            "COMPOSER_CALLABLE_MISMATCH", "compose")
 
-    def compose_offline(item, expected, asset, *, template_root, font_root, output_root):
-        """Compose and validate inside one call. Returned data carries no authority."""
-        require(not hasattr(current, "active"), "SYNTHESIS_ALREADY_ACTIVE", "nested check")
-        require(type(item) is RenderInput, "TASK_BINDING_INVALID", "expected RenderInput")
-        _check_plan(item, expected, output_root, asset)
-        identity, frozen = _snapshot(item.identity), _snapshot(expected)
-        factory, code = pinned_factory()
-        from api import CompositionResult
-        raw, photo_id, texts, factory_args = _prepare_inputs(item, expected, template_root, font_root)
-        compose = factory(**factory_args)
-        require(type(compose) is FunctionType and compose.__code__ == code
-                and compose.__globals__ is factory.__globals__,
-                "COMPOSER_CALLABLE_MISMATCH", "compose")
-        result = compose(photo_id, image_bytes=asset, image_sha256=item.asset_sha256,
-                         text_by_identity=texts)
-        require(type(result) is CompositionResult, "COMPOSITION_MISMATCH", item.template_id)
-        current.active = result, identity, frozen, _snapshot(result)
-        try:
-            _verify_output(item, expected, asset, raw, photo_id, result)
-            check_result(result, item.identity, expected)
-            return result
-        finally:
-            if hasattr(current, "active"):
-                del current.active
-
-    return compose_offline, check_result
-
-
-compose_offline, _check_registered_result = _offline_boundary()
+    # No registry or callback in the decision path. Only the return value of
+    # this invocation can reach the checks below. Snapshots detect mutation only.
+    result = compose(photo_id, image_bytes=asset, image_sha256=item.asset_sha256,
+                     text_by_identity=texts)
+    require(type(result) is CompositionResult, "COMPOSITION_MISMATCH", item.template_id)
+    before = _snapshot(result)
+    dom, resources = render._bound_dom_resources(result, profile, binding, task, plan, raw)
+    require(result.photo_identity == photo_id and result.image_sha256 == item.asset_sha256
+            and digest(result.svg_bytes) == result.svg_sha256, "COMPOSITION_MISMATCH", item.template_id)
+    live = ET.fromstring(result.svg_bytes)
+    bound = _node(live, item.node_id, "image")
+    require(bound.get("href") == item.original_href and bound.get("data-role") == item.asset_role,
+            "PHOTO_HREF_MISMATCH", item.template_id)
+    for row in item.text_binding:
+        require(_node(live, row.node_id, "text").text == row.text,
+                "TEXT_MISMATCH", row.node_id)
+    render._expected_alpha(result, profile, dom, resources, binding=binding)
+    require(_snapshot(result) == before, "SYNTHESIS_RESULT_CHANGED", "modified during validation")
+    require(item.freeze() == plan == expected, "PLAN_MISMATCH", "request changed during composition")
+    return result
 
 
 def prepare_offline_batch(items, plans, assets, *, product_id, output_root,
@@ -385,7 +364,10 @@ def prepare_offline_batch(items, plans, assets, *, product_id, output_root,
             svg_sha = result.svg_sha256
             if probe is not None:
                 lease = probe(identity)
+                # An optional observer may veto, never supply or alter the result.
+                before = _snapshot(result)
                 lease.check(result)
+                require(_snapshot(result) == before, "SYNTHESIS_RESULT_CHANGED", "observer mutation")
         except Exception as exc:
             failure = exc
         finally:

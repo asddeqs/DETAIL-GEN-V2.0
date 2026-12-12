@@ -902,16 +902,16 @@ class RenderBinding:
 
 
 def verify_render_input(composition, profile, *, binding, task, plan, template_bytes):
-    """Verify the trusted composer's result against a separate frozen offline plan.
-
-    No browser grant. Keep V2 dependencies out of the standalone MAIN worker.
-    """
+    """Legacy MAIN offline input check. P03 accepts requests only at compose_offline."""
     _require(type(binding) is RenderBinding, "RENDER_BINDING_INVALID")
+    _require(binding.module_id == "MAIN" and binding.template_id == "MAIN-01",
+             "TASK_BINDING_INVALID")
     return _expected_alpha(composition, profile, None, None, binding=binding, task=task,
                            plan=plan, template_bytes=template_bytes)
 
 
-def _check_render_binding(composition, profile, binding, task, plan, template_bytes):
+def _bound_dom_resources(composition, profile, binding, task, plan, template_bytes):
+    """Compute DOM and resources only. Content equality does not prove origin."""
     from ecommerce_visual.adapters.legacy.main.source_pins import SOURCE_PINS
     from ecommerce_visual.production.candidates.mcs_identity import FrozenTask, TaskIdentity
 
@@ -959,9 +959,7 @@ def _check_render_binding(composition, profile, binding, task, plan, template_by
         # Do not infer provenance from equivalent SVG bytes. Check each ordered
         # binding against the request's frozen plan before indexing the result.
         from api import FontBinding, FontBindingSource, FontSourceRef, TemplateIdentity
-        from ecommerce_visual.production.carousel.services.p03_offline import (
-            _check_registered_result, _plan_fonts,
-        )
+        from ecommerce_visual.production.carousel.services.p03_offline import _plan_fonts
 
         expected = _plan_fonts(plan, meta)
         _require(type(composition.font_bindings) is tuple and len(composition.font_bindings) == 2
@@ -974,9 +972,7 @@ def _check_render_binding(composition, profile, binding, task, plan, template_by
                      and type(actual.font_source_ref) is FontSourceRef
                      and type(actual.weight) is int and type(actual.face_index) is int
                      and actual == wanted, "FONT_SOURCE_MISMATCH")
-        # A caller-supplied reference can veto a mismatch, never authorize a result.
-        _require(b.bound_result is None or b.bound_result is composition, "FONT_RESULT_MISMATCH")
-        _check_registered_result(composition, task, plan)
+        _require(b.bound_result is None, "EXTERNAL_RESULT_FORBIDDEN")
 
     # Resolve the trusted node before the legacy input checker indexes it.
     _, verified, _, _ = _inputs(composition, profile)
@@ -1017,8 +1013,21 @@ def _expected_alpha(composition, profile, dom, verified, *, binding=None, task=N
                  and (profile.width, profile.height, profile.device_scale_factor) == (800, 800, 1),
                  "ALPHA_UNVERIFIED")
     else:
-        _require(dom is None and verified is None, "RENDER_BINDING_INVALID")
-        dom, verified = _check_render_binding(composition, profile, binding, task, plan, template_bytes)
+        if task is None and plan is None and template_bytes is None:
+            # Pixel calculation only. There is no task, plan or admission here.
+            _require(type(binding) is RenderBinding and binding.module_id == "CAROUSEL"
+                     and binding.bound_result is None and dom is not None and verified is not None
+                     and identity.object_id == binding.photo_node_id
+                     and identity.template_sha256 == binding.template_sha256
+                     and composition.image_sha256 == binding.photo_asset_sha256,
+                     "RENDER_BINDING_INVALID")
+        else:
+            from ecommerce_visual.production.candidates.mcs_identity import TaskIdentity
+            _require(dom is None and verified is None and type(task) is TaskIdentity
+                     and task.module == "MAIN" and task.slot == "MAIN-01"
+                     and type(binding) is RenderBinding and binding.module_id == "MAIN"
+                     and binding.template_id == "MAIN-01", "TASK_BINDING_INVALID")
+            dom, verified = _bound_dom_resources(composition, profile, binding, task, plan, template_bytes)
         _require(profile.background_policy == "PRESERVE_ALPHA"
                  and (profile.width, profile.height, profile.device_scale_factor) == (800, 800, 1),
                  "ALPHA_UNVERIFIED")
