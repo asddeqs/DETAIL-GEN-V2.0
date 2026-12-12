@@ -1,0 +1,291 @@
+"""P03 R02 offline integration. Explicit local pinned inputs only, no browser."""
+from dataclasses import replace
+from unittest.mock import patch
+from io import BytesIO
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import time
+import unittest
+
+from PIL import Image
+
+from ecommerce_visual.production.carousel.services import p03_offline as p
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def fixture(root, index, suffix="first"):
+    slot = p.SLOTS[index]
+    ident = p.TaskIdentity("SYNTHETIC", "task-" + slot + suffix, "run-" + slot + suffix,
+                           "CAROUSEL", slot)
+    buf = BytesIO()
+    Image.new("RGB", (96, 96), (25 * index, 60, 100)).save(buf, "JPEG")
+    data = buf.getvalue()
+    prefix = "mg-" + slot.lower()
+    lines = tuple(p.TextBinding(prefix + "-" + role, text + str(index + 1), weight,
+                                next(k.expected_sha256 for k in p.SOURCE_PINS if k.asset_id == font))
+                  for role, text, weight, font in (("headline", "TEST", 700, "font:bold"),
+                                                   ("subline", "PROBE", 400, "font:regular")))
+    item = p.RenderInput(ident, slot, p.template_pin(slot).expected_sha256, "fixture-" + slot,
+                         sha(data), "image/jpeg", "photography", prefix + "-photo",
+                         "data:image/jpeg;base64," + base64.b64encode(data).decode("ascii"),
+                         lines, p.output_for(root, ident))
+    return item, data
+
+
+@unittest.skipUnless(os.getenv("P03_RUNTIME"), "supply pinned offline composition roots")
+class CarouselTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.runtime = Path(os.environ["P03_RUNTIME"]).resolve(strict=True)
+        cls.templates = Path(os.environ["P03_TEMPLATE_ROOT"]).resolve(strict=True)
+        cls.fonts = Path(os.environ["P03_FONT_ROOT"]).resolve(strict=True)
+        for pin in p.SOURCE_PINS:
+            if pin.root_kind == "source":
+                path = cls.runtime / pin.relative_path
+                expected = ("d78cbf282b97b5e29099b8f7006243da84789d8c4724b160ed086853567b1e1b"
+                            if pin.relative_path == "modules/browser_render.py" else pin.expected_sha256)
+            else:
+                path = (cls.templates if pin.root_kind == "svg" else cls.fonts) / pin.relative_path
+                expected = pin.expected_sha256
+            if sha(path.read_bytes()) != expected:
+                raise RuntimeError(pin.asset_id)
+        if any(k in sys.modules for k in ("api", "modules", "functions")):
+            raise RuntimeError("requires fresh isolated interpreter")
+        sys.path.insert(0, str(cls.runtime))
+        cls.addClassCleanup(sys.path.remove, str(cls.runtime))
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        self.main = self.root / "MAIN"
+        self.main.mkdir()
+        self.control = self.main / "sentinel"
+        self.control.write_bytes(b"MAIN isolated test only")
+        cases = [fixture(self.root, n) for n in range(4)]
+        self.items = [i for i, _ in cases]
+        self.assets = {i.template_id: data for i, data in cases}
+        self.plans = {i.template_id: i.freeze() for i in self.items}
+
+    def tearDown(self):
+        self.assertEqual(self.control.read_bytes(), b"MAIN isolated test only")
+        self.assertEqual(list(self.main.iterdir()), [self.control])
+        self.assertFalse(list(self.root.rglob("*.png")))
+
+    def batch(self, items, probe=None):
+        return p.prepare_offline_batch(items, self.plans, self.assets, product_id="SYNTHETIC",
+                                       output_root=self.root, template_root=self.templates,
+                                       font_root=self.fonts, probe=probe)
+
+    def compose(self, item):
+        return p.compose_offline(item, self.plans[item.identity.slot], self.assets[item.identity.slot],
+                                 output_root=self.root, template_root=self.templates,
+                                 font_root=self.fonts)
+
+    def test_four_then_fresh_repeat(self):
+        from modules import browser_render as render
+        from api import RenderProfile
+        profile = RenderProfile(**render._PROFILE)
+        observed = []
+
+        class Probe:
+            def __init__(self, identity):
+                self.identity = identity
+
+            def check(probe, result):
+                slot = probe.identity.slot
+                self.assertEqual(result.image_sha256, sha(self.assets[slot]))
+                self.assertEqual(result.photo_identity.object_id, "mg-" + slot.lower() + "-photo")
+                self.assertEqual(len(result.measurements), 2)
+                self.assertFalse(result.render_verified)
+                self.assertEqual([t for _, t in result.text_sha256_by_identity],
+                                 [sha(t.text.encode()) for t in self.items[p.SLOTS.index(slot)].text_binding])
+                # Exercise only the pre-launch C03 input and Alpha gates.
+                _, verified, _, _ = render._inputs(result, profile)
+                dom = render._svg_structure(result.svg_bytes)
+                with self.assertRaisesRegex(ValueError, "ALPHA_UNVERIFIED"):
+                    render._expected_alpha(result, profile, dom, verified)
+                observed.append((slot, result.svg_sha256))
+
+            def close(self):
+                pass
+
+        fifth, b = fixture(self.root, 0, "repeat")
+        self.assertEqual(b, self.assets["CAR-01"])
+        start = time.monotonic()
+        first = self.batch(self.items, Probe)
+        self.plans["CAR-01"] = fifth.freeze()
+        group = first + self.batch([fifth], Probe)
+        for item, record in zip(self.items + [fifth], group, strict=True):
+            if record.failure:
+                raise record.failure
+            self.assertIsNone(record.cleanup_error)
+            self.assertEqual(record.render_status, "NOT_RUN")
+            self.assertEqual(record.identity, item.identity)
+            self.assertEqual(record.output_path, item.output_path)
+            print(json.dumps(dict(scope="OFFLINE_SVG", task=item.identity.task_id, run=item.identity.run_id,
+                                  template=item.template_id, template_sha256=item.template_sha256,
+                                  asset_sha256=item.asset_sha256, svg_sha256=record.svg_sha256,
+                                  output=str(item.output_path.relative_to(self.root)), png_sha256=None,
+                                  png_size=None, worker=None, job=None, alpha_gate="ALPHA_UNVERIFIED")))
+        self.assertEqual([slot for slot, _ in observed], [*p.SLOTS, "CAR-01"])
+        self.assertEqual(len({x.svg_sha256 for x in first}), 4)
+        self.assertEqual(len({x.output_path for x in group}), 5)
+        self.assertEqual(len({x.identity.task_id for x in group}), 5)
+        self.assertEqual(len({x.identity.run_id for x in group}), 5)
+        self.assertEqual(group[0].svg_sha256, group[-1].svg_sha256)
+        print("FIVE_OFFLINE_COMPOSITIONS_AND_GATE_PROBES_SECONDS", time.monotonic() - start)
+
+    def test_bad_bindings(self):
+        first, other = self.items[:2]
+        for field, value, code in (
+            ("template_id", "CAR-02", "TEMPLATE_MISMATCH"),
+            ("template_sha256", other.template_sha256, "TEMPLATE_MISMATCH"),
+            ("node_id", other.node_id, "PHOTO_BINDING_INVALID"),
+            ("asset_mime", "image/png", "MIME_MISMATCH"),
+            ("asset_role", "logo", "PHOTO_BINDING_INVALID"),
+            ("asset_id", other.asset_id, "PLAN_MISMATCH"),
+            ("asset_sha256", other.asset_sha256, "ASSET_MISMATCH"),
+            ("original_href", other.original_href, "PHOTO_HREF_MISMATCH"),
+            ("output_width", 801, "OUTPUT_MISMATCH"),
+            ("output_format", "JPEG", "OUTPUT_MISMATCH"),
+            ("output_path", self.main / "image.png", "OUTPUT_MISMATCH"),
+            ("text_binding", other.text_binding, "TEXT_BINDING_INVALID"),
+            ("text_binding", (replace(first.text_binding[0], text="changed"),
+                              first.text_binding[1]), "PLAN_MISMATCH"),
+        ):
+            with self.subTest(field=field), self.assertRaisesRegex(p.TaskError, code):
+                self.compose(replace(first, **{field: value}))
+
+    def test_main_identity_and_order_rejected(self):
+        first = self.items[0]
+        main = replace(first.identity, module="MAIN", slot="MAIN-01")
+        with self.assertRaisesRegex(p.TaskError, "BATCH_INVALID"):
+            self.batch([replace(first, identity=main)])
+        with self.assertRaisesRegex(p.TaskError, "ORDER_INVALID"):
+            self.batch(reversed(self.items))
+        for field in ("task_id", "run_id"):
+            altered = replace(first.identity, **{field: getattr(self.items[1].identity, field)})
+            with self.assertRaisesRegex(p.TaskError, "IDENTITY_DUPLICATE"):
+                self.batch([replace(first, identity=altered), *self.items[1:]])
+        self.assertFalse((self.root / "CAROUSEL").exists())
+
+    def test_replay_sentinel_and_main_failure(self):
+        first = self.items[0]
+        with self.assertRaises(FileExistsError):
+            self.control.open("xb")
+        result, = self.batch([first])
+        self.assertIsNone(result.failure)
+        marker = result.output_path.parent / "sentinel"
+        marker.write_bytes(b"prior")
+        repeated, = self.batch([first])
+        self.assertIsInstance(repeated.failure, FileExistsError)
+        self.assertEqual(marker.read_bytes(), b"prior")
+
+    def test_one_bad_asset_others_compose(self):
+        self.assets["CAR-02"] = self.assets["CAR-04"]
+        group = self.batch(self.items)
+        self.assertEqual([r.failure is None for r in group], [True, False, True, True])
+        self.assertEqual(group[1].failure.code, "ASSET_MISMATCH")
+
+    def test_template_byte_tamper(self):
+        item = self.items[0]
+        path = self.root / p.template_pin(item.template_id).relative_path
+        path.parent.mkdir(parents=True)
+        path.write_bytes((self.templates / p.template_pin(item.template_id).relative_path).read_bytes() + b" ")
+        with self.assertRaisesRegex(p.TaskError, "TEMPLATE_SHA_MISMATCH"):
+            p.compose_offline(item, self.plans["CAR-01"], self.assets["CAR-01"],
+                              output_root=self.root, template_root=self.root, font_root=self.fonts)
+
+    def test_missing_slot_asset_and_frozen_plan(self):
+        del self.assets["CAR-02"]
+        self.plans["CAR-03"] = self.plans["CAR-04"]
+        group = self.batch(self.items)
+        self.assertIsInstance(group[1].failure, KeyError)
+        self.assertEqual(group[2].failure.code, "TASK_BINDING_INVALID")
+        self.assertEqual([r.svg_sha256 is not None for r in group], [True, False, False, True])
+
+    def test_independent_main_control(self):
+        # Separate synthetic MAIN composition using only the shared low-level functions.
+        from api import FontBinding, FontBindingSource, FontSourceRef, TemplateIdentity, RenderProfile
+        from functions import create_composer
+        from modules import browser_render as render
+        from modules.text_fill import FONT_FILES
+        main = next(k for k in p.SOURCE_PINS if k.asset_id == "svg:MAIN-01")
+
+        def key(name):
+            return TemplateIdentity("MAIN_PROJECT_ROOT", main.relative_path, "G1-03-R01",
+                                    main.expected_sha256, "mg-main-01-" + name)
+
+        texts, fonts = {}, {}
+        for name, weight in (("category", 400), ("headline", 700), ("subline", 400)):
+            file, face, family, pin = FONT_FILES[weight]
+            texts[key(name)] = "MAIN"
+            fonts[key(name)] = FontBinding(family, FontSourceRef("DETAIL_FONT_ROOT", file),
+                                           pin, "HarmonyOS Sans SC", weight, face, 0, "Version 1.0",
+                                           FontBindingSource("offline:control", "offline:" + name))
+        compose = create_composer(root_bindings={"MAIN_PROJECT_ROOT": self.templates,
+                                                 "DETAIL_FONT_ROOT": self.fonts},
+                                  registered_identities=(key("photo"), *texts),
+                                  font_bindings=fonts, approved_text_by_identity=texts)
+        buf = BytesIO()
+        Image.new("RGB", (96, 96), (202, 230, 100)).save(buf, "JPEG")
+        data = buf.getvalue()
+        self.assertNotIn(data, self.assets.values())
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            compose(key("photo"), image_bytes=data, image_sha256="0" * 64, text_by_identity=texts)
+        item = self.items[0]
+        car = self.compose(item)
+        self.assertEqual(car.image_sha256, item.asset_sha256)
+        with self.assertRaisesRegex(p.TaskError, "PHOTO_BINDING_INVALID"):
+            self.compose(replace(item, node_id="mg-main-01-photo"))
+        control = compose(key("photo"), image_bytes=data, image_sha256=sha(data), text_by_identity=texts)
+        profile = RenderProfile(**render._PROFILE)
+        _, verified, _, _ = render._inputs(control, profile)
+        alpha = render._expected_alpha(control, profile, render._svg_structure(control.svg_bytes), verified)
+        self.assertEqual(alpha, bytes([255]) * 640000)
+        self.assertNotEqual(car.svg_sha256, control.svg_sha256)
+        print("MAIN_OFFLINE_CONTROL", control.svg_sha256, "opaque_alpha", sha(alpha))
+
+    def test_injected_faults_and_cleanup(self):
+        # Exercise P03 failure isolation only. No simulated rendering success.
+        for index, fault in enumerate(("FONT_LOAD", "IMAGE_DECODE", "DOM_MISMATCH", "UNSTABLE",
+                                       "PNG_SAVE", "DISK_SHA", "WORKER_TIMEOUT", "JOB_TIMEOUT",
+                                       "WORKER_AND_JOB_TIMEOUT")):
+            with self.subTest(fault=fault):
+                closed = []
+                class Probe:
+                    def __init__(self, identity):
+                        self.slot = identity.slot
+
+                    def check(self, result):
+                        if self.slot == "CAR-02" and fault != "JOB_TIMEOUT":
+                            raise RuntimeError(fault)
+
+                    def close(self):
+                        closed.append(self.slot)
+                        if self.slot == "CAR-02" and "JOB" in fault:
+                            raise TimeoutError("cleanup")
+
+                self.items = [fixture(self.root, n, str(index))[0] for n in range(4)]
+                self.plans = {i.template_id: i.freeze() for i in self.items}
+                # Unit-level fault injection only. Do not rerun the real composer 36 times.
+                with patch.object(p, "compose_offline") as stub:
+                    stub.return_value.svg_sha256 = None
+                    results = self.batch(self.items, Probe)
+                    self.assertEqual(stub.call_count, 4)
+                self.assertEqual(closed, list(p.SLOTS))
+                self.assertEqual([bool(r.failure or r.cleanup_error) for r in results],
+                                 [False, True, False, False])
+                if fault != "JOB_TIMEOUT":
+                    self.assertEqual(str(results[1].failure), fault)
+                self.assertEqual(bool(results[1].cleanup_error), "JOB" in fault)
+                print("OFFLINE_INJECTED", fault, "CAR-02 isolated")
