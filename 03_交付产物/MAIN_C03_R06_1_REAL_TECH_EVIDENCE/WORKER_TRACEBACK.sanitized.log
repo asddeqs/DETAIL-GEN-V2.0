@@ -1,0 +1,59 @@
+Traceback (most recent call last):
+  File "asyncio\tasks.py", line 488, in wait_for
+  File "_generated.py", line 16713, in evaluate
+    await self._impl_obj.evaluate(
+        expression=expression, arg=mapping.to_impl(arg)
+    )
+  File "page.py", line 894, in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "frame.py", line 380, in evaluate
+    result = await self._channel.evaluateExpression(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "browser_render.py", line 712, in _render
+    await budget(page.evaluate(_INSTALL, [svg, compact_expected_dom]), profile.document_timeout_ms,
+                 label="document.install_evaluate")
+  File "browser_render.py", line 669, in budget
+    return await diagnostics.observe(awaitable, label, deadline=min(stage_deadline, deadline))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "browser_render.py", line 203, in observe
+    value = await asyncio.wait_for(awaitable, timeout=max(0, deadline - time.monotonic()))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncio\tasks.py", line 487, in wait_for
+  File "asyncio\timeouts.py", line 115, in __aexit__
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 50, in <module>
+    saved=pipeline(ident(request['photo_identity']),image_bytes=base64.b64decode(request['image'],validate=True),image_sha256=request['image_sha256'],
+     text_by_identity={ident(x['identity']):x['text'] for x in request['texts']},filename=request['filename'])
+  File "functions.py", line 221, in render_and_save
+    rendered = render_composition(composition, profile=bound_profile)
+  File "browser_render.py", line 783, in render_composition
+    return asyncio.run(_render(composition, profile, raw, resources, protected))
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncio\runners.py", line 205, in run
+  File "asyncio\runners.py", line 128, in run
+  File "asyncio\base_events.py", line 720, in run_until_complete
+  File "browser_render.py", line 772, in _render
+    raise primary
+api.RenderExecutionError: document: EXECUTION_TIMEOUT

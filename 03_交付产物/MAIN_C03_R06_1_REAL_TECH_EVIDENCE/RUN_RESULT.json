@@ -1,0 +1,47 @@
+{
+  "identity": {
+    "product_id": "HX57",
+    "task_id": "MCS-P01-C03-R06-1-MAIN01-TECH-20261212-01",
+    "run_id": "MCS-P01-C03-R06-1-MAIN01-TECH-RUN-20261212-01",
+    "module": "MAIN",
+    "slot": "MAIN-01",
+    "sku_id": null
+  },
+  "started_at": "2026-12-12T08:55:28.793914+08:00",
+  "finished_at": "2026-12-12T08:55:47.956031+08:00",
+  "code_commit": "121eb5a9080e2cf3a832f6148b0a46cf1405a077",
+  "grant_sha256": "eafa894144f66b73177027815216e33aec365f45785051289c2d3110bc6e42ba",
+  "request_sha256": "eecd0b5e594db4ba386259ebcffbb7d89b1cc4f2b16ec67a21924ce0bbc41293",
+  "entry_calls": 1,
+  "retries": 0,
+  "elapsed_seconds": 19.162643200004823,
+  "ok": false,
+  "error_code": "ENGINE_FAILURE",
+  "worker": {
+    "ok": false,
+    "message": "document: EXECUTION_TIMEOUT",
+    "error_type": "RenderExecutionError",
+    "code": "EXECUTION_TIMEOUT",
+    "cleanup_errors": []
+  },
+  "state": "UNKNOWN_EXECUTION",
+  "status": {
+    "EDGE_COMPATIBILITY": "UNDETERMINED",
+    "CANDIDATE_INTEGRATION_PASS": "FAIL",
+    "PROCESS_CLEANUP_PASS": "PASS",
+    "OUTPUT_INTEGRITY_PASS": "BLOCKED_NO_OUTPUT",
+    "P01_FINAL": "BLOCKED"
+  },
+  "png_sha256": null,
+  "png_created": false,
+  "output_count": 0,
+  "manual_reconciliation_required": true,
+  "browser_marker_complete": true,
+  "install_evaluate": "FAILED",
+  "verify_dom": "NOT_REACHED",
+  "fonts_load": "NOT_REACHED",
+  "image_decode": "NOT_REACHED",
+  "stable_frames": "NOT_REACHED",
+  "png_save": "NOT_REACHED",
+  "retries_allowed": 0
+}

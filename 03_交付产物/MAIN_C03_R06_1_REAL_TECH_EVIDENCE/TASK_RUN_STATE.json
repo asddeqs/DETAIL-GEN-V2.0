@@ -1,0 +1,157 @@
+{
+  "identity": {
+    "product_id": "HX57",
+    "task_id": "MCS-P01-C03-R06-1-MAIN01-TECH-20261212-01",
+    "run_id": "MCS-P01-C03-R06-1-MAIN01-TECH-RUN-20261212-01",
+    "module": "MAIN",
+    "slot": "MAIN-01",
+    "sku_id": null
+  },
+  "state": "UNKNOWN_EXECUTION",
+  "events": [
+    {
+      "seq": 59,
+      "kind": "RUNNING",
+      "at": "2026-12-12T00:55:29.143209+00:00",
+      "sha": "777b0626f130cbd4c6ed7b5ae24e4d21f97d90cbf30f4ce0ffc97ce346142b1d"
+    },
+    {
+      "seq": 60,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:29.228583+00:00",
+      "sha": "4a4f4cb3798713cdb62c0f551f3d92e74cd16ab3c7179572d0c97d4ae214e819"
+    },
+    {
+      "seq": 61,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:29.263676+00:00",
+      "sha": "da2d33ea7811ba854a1bd3ebaed5b5c756033015d2ba70a80f52f14497c911c6"
+    },
+    {
+      "seq": 62,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:29.314281+00:00",
+      "sha": "d59bdb119190c0ac159686e655c4d82269e1328af257b91318c4c35921fc2ece"
+    },
+    {
+      "seq": 63,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:29.345273+00:00",
+      "sha": "8cef2f4520c78af95055592d6cbedee4c600cb373ed15ad6d6219154d4de3890"
+    },
+    {
+      "seq": 64,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:29.395958+00:00",
+      "sha": "526a7c659966978c8468af6e8093bf4e2c982459edd7ae9752609962345168a1"
+    },
+    {
+      "seq": 65,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:29.439981+00:00",
+      "sha": "8693d630db27343a951a3fad17143c83a9b76be9c3ff330cced049f6a8f54998"
+    },
+    {
+      "seq": 66,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:29.514330+00:00",
+      "sha": "7a372efa530da198f2b6aafe4fca9d6f4dfb6279546ff62a4e6152f88b1bd478"
+    },
+    {
+      "seq": 67,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:34.401057+00:00",
+      "sha": "5c9d19b2f3f9ccc397ebbf638477f2e9d4ea661ab3e0590071efc2dc1b1726a6"
+    },
+    {
+      "seq": 68,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:34.822915+00:00",
+      "sha": "bac1e67f580152eb2f2c6ac13c57c5cc2e20e150b1a9cfe96da8bd6c34086118"
+    },
+    {
+      "seq": 69,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:35.000490+00:00",
+      "sha": "1a46da63cde98b596f5e91dbb2f30ae03f783225104be214b48a8f4af2cefa67"
+    },
+    {
+      "seq": 70,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:35.994932+00:00",
+      "sha": "1685f04b28ab3447a76b06faa4c68fa5f8980f0c21a88d0446772690d76615cb"
+    },
+    {
+      "seq": 71,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:36.201971+00:00",
+      "sha": "7e5a2bfa9d7f6ae03c31cecccb40b365e5fd49b85fd161ad42e7c2c866960f34"
+    },
+    {
+      "seq": 72,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:36.353918+00:00",
+      "sha": "4cf886f4af76af7fa81487b4c0be1c7b7290fcf8c685383e775323b859e63d6b"
+    },
+    {
+      "seq": 73,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:38.588643+00:00",
+      "sha": "9f8fcd7b9214a0ec92266e4729640d8a65448ac8fcc42b7209e3215a62f7c47b"
+    },
+    {
+      "seq": 74,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:38.999749+00:00",
+      "sha": "104ccfe49258511b3eea42f19b7701eae7df738423dd4614cb1a67e8a9f0353c"
+    },
+    {
+      "seq": 75,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:39.272717+00:00",
+      "sha": "acda53da3ff6f1936ef1fbf08532a9567ec51afebd8612c9f0f5d9151a9d97ed"
+    },
+    {
+      "seq": 76,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:39.391047+00:00",
+      "sha": "b6430acbbe1eac7d08afa6829b799bca4e803491e4f80c75575f349b3f660bad"
+    },
+    {
+      "seq": 77,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:39.679385+00:00",
+      "sha": "4cb0c2570d018196c84334af99a31e3f703c652813651db1d171ec36668a44cf"
+    },
+    {
+      "seq": 78,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:39.861368+00:00",
+      "sha": "6401044dafdd4a4668c1fa5c30ed08f1697bc1c1ef55790bcd570f3daa24b417"
+    },
+    {
+      "seq": 79,
+      "kind": "JOB_AUDIT",
+      "at": "2026-12-12T00:55:47.843778+00:00",
+      "sha": "f75e7f5b21ad86183bdf627bbbe6f2e051ce3ca20821dc7c70a47ed5a784e693"
+    },
+    {
+      "seq": 80,
+      "kind": "UNKNOWN_EXECUTION",
+      "at": "2026-12-12T00:55:47.920421+00:00",
+      "sha": "b16438ec3434469ac0df9a665ab7f88f87700b87b707feb43d15705c5651cb4a"
+    }
+  ],
+  "preservation": {
+    "at": "2026-12-12T08:55:48.157284+08:00",
+    "all_preexisting_rows_and_events_unchanged": true,
+    "preexisting_run_count": 3,
+    "preexisting_event_count": 58,
+    "anchor_unchanged": true,
+    "old_unknown_states": {
+      "MCS-P01-C03-MAIN01-TECH-RUN-R01": "UNKNOWN_EXECUTION",
+      "MCS-P01-C03-R04-2-MAIN01-TECH-RUN-20261212-01": "UNKNOWN_EXECUTION",
+      "MCS-P01-R08-F-MAIN01-TECH-RUN-R01": "UNKNOWN_EXECUTION"
+    }
+  }
+}
