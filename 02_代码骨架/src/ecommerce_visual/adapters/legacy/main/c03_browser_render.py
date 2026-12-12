@@ -107,7 +107,8 @@ def _geometry(box, advance, allowed, protected, previous):
 # R03 diagnostics are local, bounded and content-free; never drive the page.
 _INSTALL_PREFIX = "C03_INSTALL_MARKER="
 _INSTALL_STEPS = frozenset(("start", "parse.begin", "parse.end", "import.begin", "import.end",
-    "signature_compare.begin", "signature_compare.end", "dom_init.begin", "dom_init.end",
+    "signature_compare.begin", "resource_sha.begin", "resource_sha.end", "signature_compare.end",
+    "dom_init.begin", "dom_init.end",
     "append.begin", "append.end", "complete"))
 
 
@@ -314,6 +315,49 @@ def _svg_structure(payload):
         return signature(document.documentElement)
 
 
+def _compact_expected_dom(expected, composition):
+    """Keep the full Python signature intact for all post-install checks.
+
+    Resource references occupy the original string positions. Keep MIME,
+    separators, CSS, XML names and all non-resource characters verbatim.
+    """
+    fonts = list(dict.fromkeys(b.font_sha256 for _, b in composition.font_bindings))
+    seen_fonts = []
+    photos = []
+    data_uri = re.compile(r"data:(font/ttf|image/png|image/jpeg);base64,([A-Za-z0-9+/]+={0,2})")
+
+    def compact(value, photo=False):
+        if isinstance(value, list):
+            if len(value) == 5 and value[:1] == ["element"] and value[2] == "image":
+                photo = any(a[1] == "id" and a[2] == composition.photo_identity.object_id
+                            for a in value[3])
+                attrs = [[ns, key, compact(text, photo and key == "href")]
+                         for ns, key, text in value[3]]
+                return [*value[:3], attrs, compact(value[4])]
+            return [compact(item) for item in value]
+        if "data:" not in value:
+            return value
+        parts, start = [], 0
+        for match in data_uri.finditer(value):
+            encoded = match[2]
+            raw = base64.b64decode(encoded, validate=True)
+            _require(base64.b64encode(raw).decode("ascii") == encoded, "DOM_MISMATCH")
+            digest = _sha(raw)
+            if match[1] == "font/ttf":
+                seen_fonts.append(digest)
+            elif photo:
+                photos.append(digest)
+            # Static template images are bound by the trusted composition.
+            parts.extend((value[start:match.start(2)], ["sha256", len(raw), digest]))
+            start = match.end()
+        return [*parts, value[start:]] if parts else value
+
+    result = compact(expected)
+    _require(seen_fonts == fonts, "FONT_NOT_VERIFIED")
+    _require(photos == [composition.image_sha256], "COMPOSITION_MISMATCH")
+    return result
+
+
 _INSTALL = r"""([source, expected])=>{
  const mark=step=>{try{console.debug('C03_INSTALL_MARKER='+JSON.stringify({step,
    at_ms:performance.now(),ready_state:document.readyState,body_present:!!document.body}));}catch{}};
@@ -337,7 +381,63 @@ _INSTALL = r"""([source, expected])=>{
  const root=document.importNode(d.documentElement,true);
  mark('import.end');
  mark('signature_compare.begin');
- if(JSON.stringify(window.__svgSignature(root))!==JSON.stringify(expected))throw Error('DOM_MISMATCH');
+ // Keep INSTALL synchronous on the initial document, where SubtleCrypto
+ // is not guaranteed. SHA-256 (FIPS 180-4), over decoded resource bytes.
+ function resourceSHA(bytes){
+   const k=[
+     0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+     0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+     0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+     0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+     0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+     0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+     0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+     0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+   const state=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+                               0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+   const padded=new Uint8Array(Math.ceil((bytes.length+9)/64)*64);
+   padded.set(bytes);
+   padded[bytes.length]=128;
+   const view=new DataView(padded.buffer);
+   view.setBigUint64(padded.length-8,BigInt(bytes.length)*8n);
+   const w=new Uint32Array(64);
+   const rot=(x,n)=>(x>>>n)|(x<<(32-n));
+   for(let offset=0;offset<padded.length;offset+=64){
+     for(let i=0;i<16;i++)w[i]=view.getUint32(offset+4*i);
+     for(let i=16;i<64;i++){
+       const x=w[i-15],y=w[i-2];
+       w[i]=w[i-16]+(rot(x,7)^rot(x,18)^(x>>>3))+w[i-7]+(rot(y,17)^rot(y,19)^(y>>>10));
+     }
+     let [a,b,c,d,e,f,g,h]=state;
+     for(let i=0;i<64;i++){
+       const t1=h+(rot(e,6)^rot(e,11)^rot(e,25))+((e&f)^(~e&g))+k[i]+w[i];
+       const t2=(rot(a,2)^rot(a,13)^rot(a,22))+((a&b)^(a&c)^(b&c));
+       h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+     }
+     const block=[a,b,c,d,e,f,g,h];
+     for(let i=0;i<8;i++)state[i]+=block[i];
+   }
+   return Array.from(state,x=>x.toString(16).padStart(8,'0')).join('');
+ }
+ function compact(value){
+   if(Array.isArray(value))return value.map(compact);
+   if(!value.includes('data:'))return value;
+   const parts=[];
+   let start=0;
+   for(const m of value.matchAll(/data:(font\/ttf|image\/png|image\/jpeg);base64,([A-Za-z0-9+/]+={0,2})/g)){
+     const end=m.index+m[0].length;
+     let bytes;
+     try{bytes=Uint8Array.fromBase64(m[2],{lastChunkHandling:'strict'});}
+     catch{throw Error('DOM_MISMATCH');}
+     parts.push(value.slice(start,end-m[2].length),['sha256',bytes.length,resourceSHA(bytes)]);
+     start=end;
+   }
+   return parts.length?[...parts,value.slice(start)]:value;
+ }
+ mark('resource_sha.begin');
+ const actual=compact(window.__svgSignature(root));
+ mark('resource_sha.end');
+ if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('DOM_MISMATCH');
  mark('signature_compare.end');
  mark('dom_init.begin');
  window.__mutations=0;window.__renderEvents=[];
@@ -604,8 +704,12 @@ async def _render(composition, profile, raw, resources, protected):
                      wait_until="load", timeout=profile.document_timeout_ms), profile.document_timeout_ms, label="document.set_content")
         # XMLParser keeps namespace-prefixed ElementTree output as real SVG.
         # HTML string insertion would misinterpret ns0:svg as an HTML element.
-        diagnostics.parameters(svg, expected_dom)
-        await budget(page.evaluate(_INSTALL, [svg, expected_dom]), profile.document_timeout_ms,
+        preparation_started = time.monotonic()
+        compact_expected_dom = _compact_expected_dom(expected_dom, composition)
+        diagnostics.event("python.prepare", part="compact_expected_dom",
+                          duration_ms=(time.monotonic() - preparation_started) * 1000)
+        diagnostics.parameters(svg, compact_expected_dom)
+        await budget(page.evaluate(_INSTALL, [svg, compact_expected_dom]), profile.document_timeout_ms,
                      label="document.install_evaluate")
         await budget(_verify_dom(page, composition, expected_dom), profile.document_timeout_ms, label="document.verify_dom")
         stage = "resources"

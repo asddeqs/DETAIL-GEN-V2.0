@@ -241,6 +241,12 @@ class PngGuardTests(unittest.TestCase):
         self.assertEqual(e.exception.code,'PNG_INVALID')
 
 
+def _r04_1_renderer():
+    # Frozen historical comparison, plus a separate cab6cb1 -> R06 delta test.
+    return ast.parse(subprocess.check_output(['git', 'show',
+        'cab6cb1e37626eb7b1061092cab16e5323e76620:' + c03.RENDERER.relative_to(REPO).as_posix()], cwd=REPO))
+
+
 class DocumentDiagnosticTests(unittest.TestCase):
     """Pure diagnostics/fake events only. No browser/renderer/pipeline execution."""
     def setUp(self):
@@ -373,7 +379,13 @@ class DocumentDiagnosticTests(unittest.TestCase):
         old=literal(REPO/'02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py')
         new=literal(c03.RENDERER)
         stripped='\n'.join(line for line in new.splitlines() if not line.lstrip().startswith(('const mark=step=>','at_ms:performance.now()',"mark('")))
-        self.assertEqual(stripped,old)
+        # Only the signature comparison has a new representation.
+        start = stripped.index(' // Keep INSTALL synchronous')
+        end = stripped.index(' window.__mutations=0;', start)
+        comparison = " if(JSON.stringify(window.__svgSignature(root))!==JSON.stringify(expected))throw Error('DOM_MISMATCH');\n"
+        self.assertIn('compact(window.__svgSignature(root))', stripped[start:end])
+        self.assertIn("if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('DOM_MISMATCH');", stripped[start:end])
+        self.assertEqual(stripped[:start]+comparison+stripped[end:],old)
         for step in self.ns['_INSTALL_STEPS']:self.assertIn("mark('"+step+"')",new)
     def test_no_extra_evaluate_probe_or_algorithm_change(self):
         tree=ast.parse(c03.RENDERER.read_bytes())
@@ -487,7 +499,7 @@ class DocumentDiagnosticTests(unittest.TestCase):
     def test_r04_1_only_exception_summary_and_import_changed(self):
         before=ast.parse(subprocess.check_output(['git','show','efc03c27ab51479892e907c392547277eb76f949:'+
             '02_代码骨架/src/ecommerce_visual/adapters/legacy/main/c03_browser_render.py'],cwd=REPO))
-        after=ast.parse(c03.RENDERER.read_bytes())
+        after=_r04_1_renderer()
         def functions(tree):return {n.name:ast.dump(n) for n in tree.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
         self.assertEqual(functions(before),functions(after)) # Includes entire _render, budgets, resources and cleanup.
         self.assertEqual([ast.dump(n) for n in before.body if isinstance(n,ast.Assign)],
@@ -496,3 +508,204 @@ class DocumentDiagnosticTests(unittest.TestCase):
             c=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='_DocumentTrace')
             return {n.name:ast.dump(n) for n in c.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name!='error_summary'}
         self.assertEqual(trace_methods(before),trace_methods(after))
+
+
+class InstallResourceTests(unittest.TestCase):
+    """Run the literal INSTALL in bundled Node with in-memory DOM fixtures, never a browser."""
+    @classmethod
+    def setUpClass(cls):
+        import base64, re, playwright
+        from xml.dom import Node, minidom
+        cls.node = Path(playwright.__file__).parent / 'driver' / ('node.exe' if os.name == 'nt' else 'node')
+        tree = ast.parse(c03.RENDERER.read_bytes())
+        cls.install = next(ast.literal_eval(n.value) for n in tree.body
+                           if isinstance(n, ast.Assign) and n.targets[0].id == '_INSTALL')
+        names = {'_sha', '_require', '_svg_structure', '_compact_expected_dom', '_diagnostic_json_summary'}
+        helpers = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
+        cls.ns = dict(hashlib=hashlib, base64=base64, re=re, minidom=minidom, Node=Node, json=json)
+        exec(compile(ast.Module(body=helpers, type_ignores=[]), '<R06 helpers>', 'exec'), cls.ns)
+
+    def setUp(self):
+        self.prepare([b'abc', bytes(range(256)), b'photo', b'logo'])
+
+    def prepare(self, resources):
+        from types import SimpleNamespace as Record
+        self.encoded = [self.ns['base64'].b64encode(x).decode('ascii') for x in resources]
+        self.pins = [hashlib.sha256(x).hexdigest() for x in resources]
+        font, bold, photo, logo = self.encoded
+        self.svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://www.w3.org/1999/xlink">'
+                    f'<image id="photo" href="data:image/jpeg;base64,{photo}"/>'
+                    f'<image id="logo" x:href="data:image/png;base64,{logo}"/>'
+                    '<text id="title">技术 &amp; 验证</text><!--keep--><style>'
+                    f'a:url(data:font/ttf;base64,{font});b:url(data:font/ttf;base64,{bold})'
+                    '</style></svg>')
+        self.composition = Record(photo_identity=Record(object_id='photo'), image_sha256=self.pins[2],
+            font_bindings=[(i, Record(font_sha256=self.pins[i])) for i in (0, 1, 0)])
+        self.full = self.ns['_svg_structure'](self.svg.encode())
+        self.expected = self.ns['_compact_expected_dom'](self.full, self.composition)
+
+    def check_install(self, source, expected=None, *, reject=False):
+        # Only the DOM interfaces are fixtures. Parse the actual XML separately
+        # from the trusted expectation and execute the candidate JS unchanged.
+        actual = self.ns['_svg_structure'](source.encode())
+        script = r"""
+const [tree,expected]=JSON.parse(require('fs').readFileSync(0,'utf8'));
+function node(n){
+  if(n[0]==='comment')return {nodeType:8,data:n[1]};
+  if(n[0]==='text')return {nodeType:3,data:n[1]};
+  return {nodeType:1,namespaceURI:n[1],localName:n[2],
+    attributes:n[3].map(([namespaceURI,localName,value])=>({namespaceURI,localName,value})),
+    childNodes:n[4].map(node)};
+}
+let appended=false,error=null;
+const marks=[],window={},document={readyState:'complete',body:{append(){appended=true;}},
+  fonts:{addEventListener(){}},importNode:n=>n};
+class MutationObserver{observe(){}}
+class DOMParser{parseFromString(){return {documentElement:node(tree),querySelector:()=>null};}}
+console.debug=s=>marks.push(JSON.parse(s.split('=')[1]).step);
+const install=""" + self.install + r""";
+try{install(['fixture parsed separately',expected]);}catch(e){error=e.message;}
+process.stdout.write(JSON.stringify({error,appended,marks}));
+"""
+        payload = json.dumps([actual, self.expected if expected is None else expected]).encode()
+        result = subprocess.run([self.node, '-e', script], input=payload, capture_output=True,
+                                check=True, timeout=20)
+        row = json.loads(result.stdout)
+        self.assertEqual(row['error'], 'DOM_MISMATCH' if reject else None)
+        self.assertEqual(row['appended'], not reject)
+        if reject:
+            self.assertNotIn('signature_compare.end', row['marks'])
+        else:
+            self.assertEqual(row['marks'][-1], 'complete')
+        return row['marks']
+
+    def test_font_references_in_css_and_original_tree_retained(self):
+        self.assertEqual(self.full, self.ns['_svg_structure'](self.svg.encode()))
+        css = self.expected[4][-1][4][0][1]
+        self.assertEqual(css[1], ['sha256', 3, self.pins[0]])
+        self.assertEqual(css[3], ['sha256', 256, self.pins[1]])
+        self.check_install(self.svg)
+
+    def test_image_and_template_logo_at_original_attribute_positions(self):
+        for index in (0, 1):
+            attrs = self.expected[4][index][3]
+            ref = next(a[2] for a in attrs if a[1] == 'href')
+            self.assertEqual(ref[1], ['sha256', 5-index, self.pins[index+2]])
+        self.check_install(self.svg)
+
+    def test_python_rejects_unbound_font(self):
+        self.composition.font_bindings[1][1].font_sha256 = '0'*64
+        with self.assertRaisesRegex(ValueError, 'FONT_NOT_VERIFIED'):
+            self.ns['_compact_expected_dom'](self.full, self.composition)
+
+    def test_python_rejects_unbound_photo(self):
+        self.composition.image_sha256 = '0'*64
+        with self.assertRaisesRegex(ValueError, 'COMPOSITION_MISMATCH'):
+            self.ns['_compact_expected_dom'](self.full, self.composition)
+
+    def wrong_pin(self, index):
+        previous = json.dumps(self.expected)
+        changed = previous.replace(self.pins[index], '0'*64)
+        self.assertNotEqual(previous, changed)
+        self.check_install(self.svg, json.loads(changed), reject=True)
+
+    def test_browser_js_wrong_font_sha(self):
+        self.wrong_pin(0)
+
+    def test_browser_js_wrong_image_sha(self):
+        self.wrong_pin(2)
+
+    def test_resource_missing(self):
+        self.check_install(self.svg.replace(self.encoded[1], ''), reject=True)
+
+    def test_same_length_resource_replacement(self):
+        for encoded in self.encoded:
+            with self.subTest(length=len(encoded)):
+                other = ('A' if encoded[0] != 'A' else 'B') + encoded[1:]
+                self.check_install(self.svg.replace(encoded, other), reject=True)
+
+    def test_resource_order(self):
+        a, b = self.encoded[:2]
+        self.check_install(self.svg.replace(a, '#swap#').replace(b, a).replace('#swap#', b), reject=True)
+
+    def test_noncanonical_padding_bits(self):
+        # Same decoded bytes under a permissive decoder.
+        self.check_install(self.svg.replace('bG9nbw==', 'bG9nbx=='), reject=True)
+
+    def test_same_bytes_different_mime(self):
+        self.check_install(self.svg.replace('image/jpeg', 'image/png'), reject=True)
+
+    def test_attribute_changed(self):
+        self.check_install(self.svg.replace('id="title"', 'id="other"'), reject=True)
+
+    def test_namespace_changed(self):
+        self.check_install(self.svg.replace('/1999/xlink', '/1999/other'), reject=True)
+
+    def test_text_changed(self):
+        self.check_install(self.svg.replace('技术', '改动'), reject=True)
+
+    def test_css_outside_resource_changed(self):
+        self.check_install(self.svg.replace('a:url', 'c:url'), reject=True)
+
+    def test_nodes_reordered(self):
+        piece = '<!--keep-->'
+        changed = self.svg.replace(piece, '').replace('<text', piece+'<text')
+        self.check_install(changed, reject=True)
+
+    def test_sha_padding_boundaries(self):
+        for start in (54, 62, 118):
+            with self.subTest(start=start):
+                self.prepare([bytes(range(n)) for n in range(start, start+4)])
+                self.check_install(self.svg)
+
+    def test_large_inert_payload(self):
+        import time
+        # R04.2 byte lengths only. No real font/image, PNG or business content.
+        self.prepare([bytes([i])*size for i, size in enumerate((8261128, 8158996, 2029178, 70), 1)])
+        t0 = time.perf_counter()
+        full = self.ns['_svg_structure'](self.svg.encode())
+        t1 = time.perf_counter()
+        compact = self.ns['_compact_expected_dom'](full, self.composition)
+        t2 = time.perf_counter()
+        metrics = {'scope':'OFFLINE_SYNTHETIC_SAME_RESOURCE_LENGTHS', 'svg_bytes':len(self.svg.encode()),
+                   'full_dom_prepare_ms':(t1-t0)*1000, 'extra_compaction_ms':(t2-t1)*1000,
+                   'playwright_ms':None, 'wire_bytes':None}
+        for name, tree in [('before', full), ('after', compact)]:
+            serialized = json.dumps(tree, ensure_ascii=False, separators=(',', ':')).encode()
+            start = time.perf_counter()
+            summary = self.ns['_diagnostic_json_summary']([self.svg, tree])
+            summary_ms = (time.perf_counter()-start)*1000
+            duplicate = sum(len(s)*serialized.count(s.encode()) for s in self.encoded)
+            self.assertEqual(duplicate, sum(map(len, self.encoded)) if name=='before' else 0)
+            metrics[name] = dict(summary, dom_bytes=len(serialized), base64_duplicate_bytes=duplicate,
+                                 summary_ms=summary_ms)
+        self.assertLess(metrics['after']['semantic_json_utf8_bytes'],
+                        metrics['before']['semantic_json_utf8_bytes']*0.51)
+        metrics['fixture_markers'] = self.check_install(self.svg, compact)
+        self.assertIn('resource_sha.end', metrics['fixture_markers'])
+        print('R06_METRICS='+json.dumps(metrics))
+
+    def test_renderer_delta_only_install_boundary(self):
+        old = _r04_1_renderer()
+        new = ast.parse(c03.RENDERER.read_bytes())
+        def render(tree):
+            return next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef) and n.name=='_render')
+        before, after = render(old), render(new)
+        body = next(n.body for n in after.body if isinstance(n, ast.Try))
+        i = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('diagnostics.parameters('))
+        self.assertEqual(ast.unparse(body[i]), 'diagnostics.parameters(svg, compact_expected_dom)')
+        self.assertEqual(ast.unparse(body[i-2]), 'compact_expected_dom = _compact_expected_dom(expected_dom, composition)')
+        self.assertEqual(ast.unparse(body[i-3]), 'preparation_started = time.monotonic()')
+        self.assertTrue(ast.unparse(body[i-1]).startswith("diagnostics.event('python.prepare', part='compact_expected_dom'"))
+        self.assertIn('page.evaluate(_INSTALL, [svg, compact_expected_dom])', ast.unparse(body[i+1]))
+        for n in body[i:i+2]:
+            for child in ast.walk(n):
+                if isinstance(child, ast.Name) and child.id=='compact_expected_dom':
+                    child.id = 'expected_dom'
+        del body[i-3:i]
+        self.assertEqual(ast.dump(before), ast.dump(after))
+        def unchanged(tree):
+            return [ast.dump(n) for n in tree.body
+                    if not (isinstance(n, ast.FunctionDef) and n.name=='_compact_expected_dom')
+                    and not (isinstance(n, ast.Assign) and n.targets[0].id in ('_INSTALL','_INSTALL_STEPS'))]
+        self.assertEqual(unchanged(old), unchanged(new))
