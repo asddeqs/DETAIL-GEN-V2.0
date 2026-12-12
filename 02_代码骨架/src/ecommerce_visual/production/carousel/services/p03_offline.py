@@ -164,6 +164,18 @@ def _verify_composer():
                 "COMPOSER_PIN_MISMATCH", rel)
 
 
+def _carousel_binding(item, expected, asset):
+    from ecommerce_visual.adapters.legacy.main.c03_browser_render import RenderBinding, _photo_alpha
+
+    # The independent input bytes, never the composed SVG or a screenshot.
+    with Image.open(BytesIO(asset)) as image:
+        depth = asset[24] if image.format == "PNG" else 8
+        alpha = _photo_alpha(image, (item.output_width, item.output_height), depth)
+    return RenderBinding(item.module_id, item.template_id, item.template_sha256,
+                         item.node_id, SVG[1:-1], alpha, item.asset_sha256, item.asset_mime,
+                         item.asset_role, item.task_id, item.run_id, expected.sha256)
+
+
 def compose_offline(item, expected, asset, *, template_root, font_root, output_root):
     """Return the existing composer's immutable result, never a PNG or an approval."""
     _check_plan(item, expected, output_root, asset)
@@ -220,6 +232,11 @@ def compose_offline(item, expected, asset, *, template_root, font_root, output_r
     for row in item.text_binding:
         require(_node(live, row.node_id, "text").text == row.text,
                 "TEXT_MISMATCH", row.node_id)
+    from api import RenderProfile
+    from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
+    render.verify_render_input(result, RenderProfile(**render._PROFILE),
+                               binding=_carousel_binding(item, expected, asset),
+                               task=item.identity, plan=expected, template_bytes=raw)
     return result
 
 

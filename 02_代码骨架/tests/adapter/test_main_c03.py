@@ -168,6 +168,26 @@ class SourceAssemblyTests(C03Fixture):
         for name in ('_geometry','_box','_overlap'):
             self.assertEqual(o[name],n[name])
         baseline = ast.parse(_r109_source())
+        # Inline the default MAIN branch and compare its entire pixel path with R10.9.
+        original = copy.deepcopy(next(x for x in new.body if getattr(x,'name','')=='_expected_alpha'))
+        old_alpha = next(x for x in baseline.body if getattr(x,'name','')=='_expected_alpha')
+        self.assertEqual([a.arg for a in original.args.kwonlyargs],
+                         ['binding', 'task', 'plan', 'template_bytes'])
+        self.assertEqual([ast.literal_eval(v) for v in original.args.kw_defaults], [None]*4)
+        original.args.kwonlyargs.clear()
+        original.args.kw_defaults.clear()
+        original.body[0] = old_alpha.body[0]  # docstring
+        gate = original.body[2]
+        self.assertEqual(ast.dump(gate.test), ast.dump(ast.parse(
+            'binding is None and task is None and plan is None and template_bytes is None',
+            mode='eval').body))
+        original.body[2:3] = gate.body
+        tail = original.body[-1].body
+        self.assertEqual(ast.unparse(tail[-3].targets[0]), 'alpha')
+        self.assertEqual(ast.unparse(tail[-2].test), 'binding is not None')
+        self.assertEqual(ast.unparse(tail[-1]), 'return alpha')
+        tail[-3:] = [ast.Return(value=tail[-3].value)]
+        n['_expected_alpha'] = ast.dump(original)
         for name in ('_photo_alpha','_expected_alpha','_png_structure',
                      '_svg_structure','_compact_expected_dom','_diagnostic_json_summary'):
             self.assertEqual(ast.dump(next(x for x in baseline.body if getattr(x,'name','')==name)),n[name])

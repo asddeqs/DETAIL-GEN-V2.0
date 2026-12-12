@@ -6,7 +6,7 @@ Structural validation here cannot authenticate a caller-constructed result.
 
 import asyncio
 import base64
-from dataclasses import asdict, fields, is_dataclass
+from dataclasses import asdict, dataclass, field, fields, is_dataclass
 import hashlib
 from io import BytesIO
 import json
@@ -883,16 +883,121 @@ def _photo_alpha(image, size, bit_depth):
     return alpha.tobytes()
 
 
-def _expected_alpha(composition, profile, dom, verified):
-    """Use the independently SHA-bound, full-bleed MAIN-01 photo, never the screenshot."""
+@dataclass(frozen=True, slots=True)
+class RenderBinding:
+    """Per-task offline expectations. No production authority or shared state."""
+    module_id: str
+    template_id: str
+    template_sha256: str
+    photo_node_id: str
+    photo_node_namespace: str
+    expected_alpha: bytes = field(repr=False)
+    photo_asset_sha256: str
+    photo_asset_mime: str
+    photo_asset_role: str
+    task_id: str
+    run_id: str
+    plan_sha256: str
+
+
+def verify_render_input(composition, profile, *, binding, task, plan, template_bytes):
+    """Verify the trusted composer's result against a separate frozen offline plan.
+
+    No browser grant. Keep V2 dependencies out of the standalone MAIN worker.
+    """
+    _require(type(binding) is RenderBinding, "RENDER_BINDING_INVALID")
+    return _expected_alpha(composition, profile, None, None, binding=binding, task=task,
+                           plan=plan, template_bytes=template_bytes)
+
+
+def _check_render_binding(composition, profile, binding, task, plan, template_bytes):
+    from ecommerce_visual.adapters.legacy.main.source_pins import SOURCE_PINS
+    from ecommerce_visual.production.candidates.mcs_identity import FrozenTask, TaskIdentity
+
+    _require(type(binding) is RenderBinding and type(task) is TaskIdentity
+             and type(plan) is FrozenTask and type(plan.payload) is bytes,
+             "RENDER_BINDING_INVALID")
+    b = binding
+    _require(all(type(getattr(b, f.name)) is str and getattr(b, f.name)
+                 for f in fields(b) if f.name != "expected_alpha")
+             and type(b.expected_alpha) is bytes and len(b.expected_alpha) == 800 * 800,
+             "RENDER_BINDING_INVALID")
+    snapshot = plan.read()
+    _require(task.module in ("MAIN", "CAROUSEL") and snapshot["identity"] == task.to_dict()
+             and (task.module, task.slot, task.task_id, task.run_id, plan.sha256)
+             == (b.module_id, b.template_id, b.task_id, b.run_id, b.plan_sha256),
+             "TASK_BINDING_INVALID")
+    inputs = snapshot["inputs"]
+    _require(inputs["scope"] == "OFFLINE_ONLY" and inputs["template_id"] == task.slot
+             and (inputs["output_width"], inputs["output_height"], inputs["output_format"])
+             == (800, 800, "PNG"), "RENDER_PLAN_INVALID")
+    pin = next(p for p in SOURCE_PINS if p.asset_id == "svg:" + task.slot)
+    _require(type(template_bytes) is bytes and _sha(template_bytes) == pin.expected_sha256
+             == b.template_sha256 == inputs["template_sha256"], "TEMPLATE_MISMATCH")
+    ns = "http://www.w3.org/2000/svg"
+    svg = "{" + ns + "}"
+    template = ET.fromstring(template_bytes)
+    meta = json.loads(template.find(svg + "metadata").text)
+    photos = [n for n in template.iter() if n.get("data-role") == "photography"]
+    _require(meta["slot"] == task.slot and meta["relative_path"] == pin.relative_path
+             and len(photos) == 1 and photos[0].tag == svg + "image"
+             and b.photo_node_namespace == ns
+             and photos[0].get("id") == b.photo_node_id == inputs["node_id"],
+             "PHOTO_BINDING_INVALID")
     identity = composition.photo_identity
-    # This registered template has a transparent background, full-canvas photo
-    # and hidden logo. Do not infer coverage for another layout from its filename.
-    _require(identity.template_sha256 == "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488"
-             and identity.object_id == "mg-main-01-photo"
-             and profile.background_policy == "PRESERVE_ALPHA"
-             and (profile.width, profile.height, profile.device_scale_factor) == (800, 800, 1),
-             "ALPHA_UNVERIFIED")
+    _require((identity.logical_root, identity.relative_path, identity.template_version,
+              identity.template_sha256, identity.object_id)
+             == (meta["logical_root"], pin.relative_path, meta["template_version"],
+                 pin.expected_sha256, b.photo_node_id), "TEMPLATE_IDENTITY_INVALID")
+    _require(b.photo_asset_role == inputs["asset_role"] == "photography"
+             and b.photo_asset_mime == inputs["asset_mime"] in ("image/jpeg", "image/png")
+             and b.photo_asset_sha256 == inputs["asset_sha256"] == composition.image_sha256,
+             "PHOTO_ASSET_MISMATCH")
+
+    # Resolve the trusted node before the legacy input checker indexes it.
+    _, verified, _, _ = _inputs(composition, profile)
+    live = ET.fromstring(composition.svg_bytes)
+    live_meta = json.loads(live.find(svg + "metadata").text)
+    _require(all(live_meta[k] == meta[k] for k in ("slot", "logical_root", "relative_path",
+                                                   "template_version")), "TEMPLATE_IDENTITY_INVALID")
+    nodes = [n for n in live.iter() if n.get("data-role") == b.photo_asset_role]
+    _require(len(nodes) == 1 and nodes[0].tag == svg + "image"
+             and nodes[0].get("id") == b.photo_node_id
+             and not any("}" in k for k in nodes[0].attrib), "PHOTO_BINDING_INVALID")
+    href = nodes[0].get("href")
+    _require(href in verified and href.startswith("data:" + b.photo_asset_mime + ";base64,")
+             and _sha(href.encode()) == inputs["href_sha256"]
+             and verified[href][1] == b.photo_asset_sha256, "PHOTO_HREF_MISMATCH")
+    with Image.open(BytesIO(verified[href][0])) as image:
+        _require(Image.MIME.get(image.format) == b.photo_asset_mime, "MIME_MISMATCH")
+    rows = inputs["text_binding"]
+    fonts = dict(composition.font_bindings)
+    text_pins = dict(composition.text_sha256_by_identity)
+    _require(len(rows) == len(text_pins) == len(composition.text_identities)
+             and all((i.object_id, text_pins[i], fonts[i].weight, fonts[i].font_sha256)
+                     == (r["node_id"], _sha(r["text"].encode()), r["weight"], r["font_sha256"])
+                     for i, r in zip(composition.text_identities, rows)), "TEXT_BINDING_INVALID")
+    return _svg_structure(composition.svg_bytes), verified
+
+
+def _expected_alpha(composition, profile, dom, verified, *, binding=None, task=None,
+                    plan=None, template_bytes=None):
+    """Use the independently SHA-bound, full-bleed photo, never the screenshot."""
+    identity = composition.photo_identity
+    if binding is None and task is None and plan is None and template_bytes is None:
+        # This registered template has a transparent background, full-canvas photo
+        # and hidden logo. Do not infer coverage for another layout from its filename.
+        _require(identity.template_sha256 == "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488"
+                 and identity.object_id == "mg-main-01-photo"
+                 and profile.background_policy == "PRESERVE_ALPHA"
+                 and (profile.width, profile.height, profile.device_scale_factor) == (800, 800, 1),
+                 "ALPHA_UNVERIFIED")
+    else:
+        _require(dom is None and verified is None, "RENDER_BINDING_INVALID")
+        dom, verified = _check_render_binding(composition, profile, binding, task, plan, template_bytes)
+        _require(profile.background_policy == "PRESERVE_ALPHA"
+                 and (profile.width, profile.height, profile.device_scale_factor) == (800, 800, 1),
+                 "ALPHA_UNVERIFIED")
     photos = []
     for group in dom[4]:
         if group[0] != "element" or group[2] != "g":
@@ -913,7 +1018,10 @@ def _expected_alpha(composition, profile, dom, verified):
         _require(source.width == source.height and not ImageFile.LOAD_TRUNCATED_IMAGES,
                  "ALPHA_UNVERIFIED")
         depth = data[24] if source.format == "PNG" else 8
-        return _photo_alpha(source, (profile.width, profile.height), depth)
+        alpha = _photo_alpha(source, (profile.width, profile.height), depth)
+        if binding is not None:
+            _require(alpha == binding.expected_alpha, "ALPHA_UNVERIFIED")
+        return alpha
 
 
 def _png_structure(data, mode):

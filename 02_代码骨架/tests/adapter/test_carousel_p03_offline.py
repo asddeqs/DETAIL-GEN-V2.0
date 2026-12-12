@@ -91,7 +91,7 @@ class CarouselTests(unittest.TestCase):
                                  font_root=self.fonts)
 
     def test_four_then_fresh_repeat(self):
-        from modules import browser_render as render
+        from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
         from api import RenderProfile
         profile = RenderProfile(**render._PROFILE)
         observed = []
@@ -135,7 +135,8 @@ class CarouselTests(unittest.TestCase):
                                   template=item.template_id, template_sha256=item.template_sha256,
                                   asset_sha256=item.asset_sha256, svg_sha256=record.svg_sha256,
                                   output=str(item.output_path.relative_to(self.root)), png_sha256=None,
-                                  png_size=None, worker=None, job=None, alpha_gate="ALPHA_UNVERIFIED")))
+                                  png_size=None, worker=None, job=None, alpha_gate="OFFLINE_PASS",
+                                  legacy_main_gate="REJECTED")))
         self.assertEqual([slot for slot, _ in observed], [*p.SLOTS, "CAR-01"])
         self.assertEqual(len({x.svg_sha256 for x in first}), 4)
         self.assertEqual(len({x.output_path for x in group}), 5)
@@ -143,6 +144,61 @@ class CarouselTests(unittest.TestCase):
         self.assertEqual(len({x.identity.run_id for x in group}), 5)
         self.assertEqual(group[0].svg_sha256, group[-1].svg_sha256)
         print("FIVE_OFFLINE_COMPOSITIONS_AND_GATE_PROBES_SECONDS", time.monotonic() - start)
+
+    def test_bound_input_rejects_wrong_source_and_replay(self):
+        from api import RenderProfile
+        from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
+        item, other, third = self.items[:3]
+        plan = self.plans[item.template_id]
+        asset = self.assets[item.template_id]
+        binding = p._carousel_binding(item, plan, asset)
+        raw = (self.templates / p.template_pin(item.template_id).relative_path).read_bytes()
+        result = self.compose(item)
+        profile = RenderProfile(**render._PROFILE)
+
+        def verify(b=binding, task=item.identity, frozen=plan, source=raw, comp=result):
+            return render.verify_render_input(comp, profile, binding=b, task=task,
+                                              plan=frozen, template_bytes=source)
+
+        with self.assertRaises(AttributeError):
+            binding.template_id = other.template_id
+        for field, wrong, reason in (
+            ("module_id", "MAIN", "TASK_BINDING_INVALID"),
+            ("template_id", "MAIN-01", "TASK_BINDING_INVALID"),
+            ("template_sha256", other.template_sha256, "TEMPLATE_MISMATCH"),
+            ("photo_node_id", other.node_id, "PHOTO_BINDING_INVALID"),
+            ("photo_node_namespace", "urn:other", "PHOTO_BINDING_INVALID"),
+            ("photo_asset_mime", "image/png", "PHOTO_ASSET_MISMATCH"),
+            ("photo_asset_role", "logo", "PHOTO_ASSET_MISMATCH"),
+            ("photo_asset_sha256", other.asset_sha256, "PHOTO_ASSET_MISMATCH"),
+            ("expected_alpha", b"\xfe" + binding.expected_alpha[1:], "ALPHA_UNVERIFIED"),
+            ("plan_sha256", self.plans[other.template_id].sha256, "TASK_BINDING_INVALID"),
+        ):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, reason):
+                verify(replace(binding, **{field: wrong}))
+            print("OFFLINE_BLOCK", item.template_id, field, reason)
+        for field in ("task_id", "run_id", "product_id"):
+            fresh = replace(item, identity=replace(item.identity, **{field: "new-" + field}))
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "TASK_BINDING_INVALID"):
+                verify(task=fresh.identity, frozen=fresh.freeze())
+            print("OFFLINE_BLOCK", item.template_id, "replay", field)
+        with self.assertRaisesRegex(ValueError, "TEMPLATE_MISMATCH"):
+            verify(source=raw + b" ")
+        with self.assertRaisesRegex(ValueError, "TEMPLATE_IDENTITY_INVALID"):
+            verify(comp=replace(result, photo_identity=replace(result.photo_identity,
+                                                               object_id=other.node_id)))
+        # A self-consistent forged plan still cannot change the registered pin or node.
+        for field, value, error in (("node_id", other.node_id, "PHOTO_BINDING_INVALID"),
+                                    ("template_sha256", third.template_sha256, "TEMPLATE_MISMATCH"),
+                                    ("asset_role", "logo", "PHOTO_ASSET_MISMATCH")):
+            fake = replace(item, **{field: value})
+            frozen = fake.freeze()
+            with self.subTest(forged=field), self.assertRaisesRegex(ValueError, error):
+                verify(p._carousel_binding(fake, frozen, asset), frozen=frozen)
+        with self.assertRaisesRegex(p.TaskError, "TEMPLATE_MISMATCH"):
+            self.compose(replace(other, template_sha256=third.template_sha256))
+        self.assertEqual(plan, item.freeze())
+        self.assertEqual(verify(), binding.expected_alpha)
 
     def test_bad_bindings(self):
         first, other = self.items[:2]
@@ -217,7 +273,7 @@ class CarouselTests(unittest.TestCase):
         # Separate synthetic MAIN composition using only the shared low-level functions.
         from api import FontBinding, FontBindingSource, FontSourceRef, TemplateIdentity, RenderProfile
         from functions import create_composer
-        from modules import browser_render as render
+        from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
         from modules.text_fill import FONT_FILES
         main = next(k for k in p.SOURCE_PINS if k.asset_id == "svg:MAIN-01")
 
@@ -252,6 +308,45 @@ class CarouselTests(unittest.TestCase):
         _, verified, _, _ = render._inputs(control, profile)
         alpha = render._expected_alpha(control, profile, render._svg_structure(control.svg_bytes), verified)
         self.assertEqual(alpha, bytes([255]) * 640000)
+        task = p.TaskIdentity("SYNTHETIC", "task-MAIN", "run-MAIN", "MAIN", "MAIN-01")
+        href = b"data:image/jpeg;base64," + base64.b64encode(data)
+        frozen = p.freeze_candidate(task, dict(
+            scope="OFFLINE_ONLY", template_id=task.slot, template_sha256=main.expected_sha256,
+            output_width=800, output_height=800, output_format="PNG", asset_mime="image/jpeg",
+            node_id=key("photo").object_id, asset_role="photography", asset_sha256=sha(data),
+            href_sha256=sha(href), text_binding=[
+                dict(node_id=k.object_id, text=texts[k], weight=f.weight, font_sha256=f.font_sha256)
+                for k, f in fonts.items()]))
+        binding = render.RenderBinding(
+            "MAIN", task.slot, main.expected_sha256, key("photo").object_id, p.SVG[1:-1],
+            b"\xff" * 640000, sha(data), "image/jpeg", "photography", task.task_id,
+            task.run_id, frozen.sha256)
+        raw = (self.templates / main.relative_path).read_bytes()
+        def check(b=binding, comp=control):
+            return render.verify_render_input(comp, profile, binding=b, task=task, plan=frozen,
+                                              template_bytes=raw)
+
+        self.assertEqual(check(), alpha)
+        car_plan = self.plans[item.template_id]
+        car_binding = p._carousel_binding(item, car_plan, self.assets[item.template_id])
+        with self.assertRaisesRegex(ValueError, "TASK_BINDING_INVALID"):
+            check(car_binding)
+        with self.assertRaisesRegex(ValueError, "TASK_BINDING_INVALID"):
+            render.verify_render_input(car, profile, binding=binding, task=item.identity,
+                                       plan=car_plan, template_bytes=raw)
+        with self.assertRaisesRegex(ValueError, "TEMPLATE_MISMATCH"):
+            check(replace(binding, template_sha256="0" * 64))
+        with self.assertRaisesRegex(ValueError, "PHOTO_BINDING_INVALID"):
+            check(replace(binding, photo_node_id=item.node_id))
+        with self.assertRaisesRegex(ValueError, "TEMPLATE_IDENTITY_INVALID"):
+            check(comp=car)
+        for change in (dict(template_sha256=item.template_sha256), dict(object_id=item.node_id)):
+            invalid = replace(control, photo_identity=replace(control.photo_identity, **change))
+            with self.assertRaisesRegex(ValueError, "ALPHA_UNVERIFIED"):
+                render._expected_alpha(invalid, profile, render._svg_structure(control.svg_bytes), verified)
+        self.assertEqual(car_plan, item.freeze())
+        self.assertEqual(car.image_sha256, item.asset_sha256)
+        print("OFFLINE_BLOCK MAIN<-CAR CAR<-MAIN MAIN_SHA MAIN_NODE; CAR_PLAN_UNCHANGED")
         self.assertNotEqual(car.svg_sha256, control.svg_sha256)
         print("MAIN_OFFLINE_CONTROL", control.svg_sha256, "opaque_alpha", sha(alpha))
 
