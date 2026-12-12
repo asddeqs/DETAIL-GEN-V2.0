@@ -4,13 +4,15 @@ Run only in a clean interpreter bound to the pinned C03 composer modules.
 Source: G0.2 TaskIdentity + G1-03-R01 CAR templates + R11.6 runtime.
 """
 from base64 import b64encode
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields, is_dataclass
 from hashlib import sha256
 from io import BytesIO
 import importlib.util
 import json
 import os
 from pathlib import Path
+from threading import local
+from types import CodeType, FunctionType
 import xml.etree.ElementTree as ET
 
 from PIL import Image
@@ -148,11 +150,13 @@ def _node(tree, name, tag):
 
 
 def _verify_composer():
-    """Reject another project's top-level api/functions, including mixed module trees."""
-    names = ("api", "functions", "modules.template_io", "modules.image_fill",
-             "modules.text_fill", "modules.composition")
+    """Pin both the files and the live functions used by the synchronous composer."""
+    entries = (("api", None), ("functions", "create_composer"),
+               ("modules.template_io", "load_template"), ("modules.image_fill", "fill_image"),
+               ("modules.text_fill", "fill_text"), ("modules.composition", "merge_branches"))
     base = None
-    for name in names:
+    sources = {}
+    for name, entry in entries:
         rel = name.replace(".", "/") + ".py"
         spec = importlib.util.find_spec(name)
         require(spec is not None and spec.origin, "COMPOSER_MISSING", rel)
@@ -160,8 +164,26 @@ def _verify_composer():
         if base is None:
             base = path.parent
         pin = next(row for row in SOURCE_PINS if row.asset_id == "source:" + rel)
-        require(path == base / rel and digest(path.read_bytes()) == pin.expected_sha256,
+        data = path.read_bytes()
+        require(path == base / rel and digest(data) == pin.expected_sha256,
                 "COMPOSER_PIN_MISMATCH", rel)
+        if entry:
+            sources[name] = compile(data, str(path), "exec", dont_inherit=True)
+
+    for name, entry in entries[1:]:
+        module = importlib.import_module(name)
+        actual = getattr(module, entry, None)
+        code = next(c for c in sources[name].co_consts
+                    if type(c) is CodeType and c.co_name == entry)
+        require(type(actual) is FunctionType and actual.__globals__ is vars(module)
+                and actual.__code__ == code and actual.__closure__ is None
+                and actual.__defaults__ is None and actual.__kwdefaults__ is None,
+                "COMPOSER_CALLABLE_MISMATCH", name + "." + entry)
+        if name == "functions":
+            factory = actual
+            compose_code = next(c for c in code.co_consts
+                                if type(c) is CodeType and c.co_name == "compose")
+    return factory, compose_code
 
 
 def _plan_fonts(plan, metadata):
@@ -220,9 +242,7 @@ def _carousel_binding(item, expected, asset, *, result=None):
                          item.asset_role, item.task_id, item.run_id, expected.sha256, bound_result=result)
 
 
-def compose_offline(item, expected, asset, *, template_root, font_root, output_root):
-    """Return the existing composer's immutable result, never a PNG or an approval."""
-    _check_plan(item, expected, output_root, asset)
+def _prepare_inputs(item, expected, template_root, font_root):
     pin = template_pin(item.template_id)
     raw = (template_root / pin.relative_path).read_bytes()
     require(digest(raw) == pin.expected_sha256, "TEMPLATE_SHA_MISMATCH", item.template_id)
@@ -239,9 +259,7 @@ def compose_offline(item, expected, asset, *, template_root, font_root, output_r
             == ("0", "0", "800", "800", "xMidYMid meet"), "PHOTO_LAYOUT_INVALID", item.node_id)
 
     # The original top-level imports belong to the isolated composer interpreter.
-    _verify_composer()
     from api import TemplateIdentity
-    from functions import create_composer
 
     def key(node):
         return TemplateIdentity(meta["logical_root"], pin.relative_path,
@@ -254,12 +272,13 @@ def compose_offline(item, expected, asset, *, template_root, font_root, output_r
         texts[key(row.node_id)] = row.text
 
     photo_id = key(item.node_id)
-    compose = create_composer(
+    return raw, photo_id, texts, dict(
         root_bindings={meta["logical_root"]: template_root, "DETAIL_FONT_ROOT": font_root},
         registered_identities=(photo_id, *texts), font_bindings=fonts,
         approved_text_by_identity=texts)
-    result = compose(photo_id, image_bytes=asset, image_sha256=item.asset_sha256,
-                     text_by_identity=texts)
+
+
+def _verify_output(item, expected, asset, raw, photo_id, result):
     require(result.photo_identity == photo_id and result.image_sha256 == item.asset_sha256
             and digest(result.svg_bytes) == result.svg_sha256, "COMPOSITION_MISMATCH", item.template_id)
     live = ET.fromstring(result.svg_bytes)
@@ -272,9 +291,65 @@ def compose_offline(item, expected, asset, *, template_root, font_root, output_r
     from api import RenderProfile
     from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
     render.verify_render_input(result, RenderProfile(**render._PROFILE),
-                               binding=_carousel_binding(item, expected, asset, result=result),
+                               binding=_carousel_binding(item, expected, asset),
                                task=item.identity, plan=expected, template_bytes=raw)
-    return result
+
+
+def _snapshot(value):
+    """Detach record fields, sharing only immutable primitives (including SVG bytes)."""
+    if type(value) in (bytes, str, float, int, bool, type(None)):
+        return type(value), value
+    if type(value) is tuple:
+        return tuple(_snapshot(v) for v in value)
+    require(is_dataclass(value) and value.__dataclass_params__.frozen,
+            "RESULT_NOT_IMMUTABLE", "unsupported record")
+    return type(value), tuple(_snapshot(getattr(value, f.name)) for f in fields(value))
+
+
+def _offline_boundary():
+    # No caller-supplied registrar. Only the synchronous entry can establish this
+    # thread's private, non-nestable scope. No receipt survives the return.
+    current = local()
+    pinned_factory = _verify_composer
+
+    def check_result(result, task, plan):
+        registration = getattr(current, "active", None)
+        require(registration is not None, "SYNTHESIS_NOT_ACTIVE", "outside composition")
+        original, identity, frozen, content = registration
+        require(_snapshot(task) == identity and _snapshot(plan) == frozen,
+                "SYNTHESIS_PLAN_MISMATCH", "wrong task or frozen plan")
+        require(result is original, "FONT_RESULT_MISMATCH", "unregistered object")
+        require(_snapshot(result) == content, "SYNTHESIS_RESULT_CHANGED", "changed after return")
+
+    def compose_offline(item, expected, asset, *, template_root, font_root, output_root):
+        """Compose and validate inside one call. Returned data carries no authority."""
+        require(not hasattr(current, "active"), "SYNTHESIS_ALREADY_ACTIVE", "nested check")
+        require(type(item) is RenderInput, "TASK_BINDING_INVALID", "expected RenderInput")
+        _check_plan(item, expected, output_root, asset)
+        identity, frozen = _snapshot(item.identity), _snapshot(expected)
+        factory, code = pinned_factory()
+        from api import CompositionResult
+        raw, photo_id, texts, factory_args = _prepare_inputs(item, expected, template_root, font_root)
+        compose = factory(**factory_args)
+        require(type(compose) is FunctionType and compose.__code__ == code
+                and compose.__globals__ is factory.__globals__,
+                "COMPOSER_CALLABLE_MISMATCH", "compose")
+        result = compose(photo_id, image_bytes=asset, image_sha256=item.asset_sha256,
+                         text_by_identity=texts)
+        require(type(result) is CompositionResult, "COMPOSITION_MISMATCH", item.template_id)
+        current.active = result, identity, frozen, _snapshot(result)
+        try:
+            _verify_output(item, expected, asset, raw, photo_id, result)
+            check_result(result, item.identity, expected)
+            return result
+        finally:
+            if hasattr(current, "active"):
+                del current.active
+
+    return compose_offline, check_result
+
+
+compose_offline, _check_registered_result = _offline_boundary()
 
 
 def prepare_offline_batch(items, plans, assets, *, product_id, output_root,

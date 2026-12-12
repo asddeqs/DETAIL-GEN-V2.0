@@ -184,19 +184,20 @@ class CarouselTests(unittest.TestCase):
         print("FIVE_OFFLINE_COMPOSITIONS_AND_GATE_PROBES_SECONDS", time.monotonic() - start)
 
     def test_bound_input_rejects_wrong_source_and_replay(self):
-        from api import RenderProfile
-        from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
+        self._during(self.items[0], self._check_bound_input)
+        other, third = self.items[1:3]
+        with self.assertRaisesRegex(p.TaskError, "TEMPLATE_MISMATCH"):
+            self.compose(replace(other, template_sha256=third.template_sha256))
+
+    def _check_bound_input(self, result, request, check):
         item, other, third = self.items[:3]
         plan = self.plans[item.template_id]
         asset = self.assets[item.template_id]
         raw = (self.templates / p.template_pin(item.template_id).relative_path).read_bytes()
-        result = self.compose(item)
-        binding = p._carousel_binding(item, plan, asset, result=result)
-        profile = RenderProfile(**render._PROFILE)
+        binding = request["binding"]
 
         def verify(b=binding, task=item.identity, frozen=plan, source=raw, comp=result):
-            return render.verify_render_input(comp, profile, binding=b, task=task,
-                                              plan=frozen, template_bytes=source)
+            return check(comp, dict(binding=b, task=task, plan=frozen, template_bytes=source))
 
         with self.assertRaises(AttributeError):
             binding.template_id = other.template_id
@@ -233,45 +234,60 @@ class CarouselTests(unittest.TestCase):
             frozen = fake.freeze()
             with self.subTest(forged=field), self.assertRaisesRegex(ValueError, error):
                 verify(p._carousel_binding(fake, frozen, asset), frozen=frozen)
-        with self.assertRaisesRegex(p.TaskError, "TEMPLATE_MISMATCH"):
-            self.compose(replace(other, template_sha256=third.template_sha256))
         self.assertEqual(plan, item.freeze())
         self.assertEqual(verify(), binding.expected_alpha)
 
-    def _font_pair(self):
-        from api import RenderProfile
+    def _during(self, item, probe):
+        """Observe an actual call. Always run the unmodified public input verifier."""
         from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
+        verify = render.verify_render_input
+        seen = []
 
-        raw = (self.templates / p.template_pin("CAR-01").relative_path).read_bytes()
+        def observe(result, profile, **request):
+            def check(candidate, req):
+                return verify(candidate, profile, **req)
+
+            alpha = check(result, request)
+            self.assertEqual(alpha, request["binding"].expected_alpha)
+            probe(result, request, check)
+            seen.append(result)
+            return alpha
+
+        with patch.object(render, "verify_render_input", observe):
+            result = self.compose(item)
+        self.assertEqual(len(seen), 1)
+        self.assertIs(result, seen[0])
+        return result
+
+    def _font_pair(self, probe):
         pair = {}
-        with patch("functions.create_composer", _fixture_composer):
-            for label in ("A", "B"):
-                item, data = fixture(self.root, 0, label)
-                plan = item.freeze()
-                self.plans[item.template_id] = plan
-                result = self.compose(item)
-                request = dict(binding=p._carousel_binding(item, plan, data, result=result),
-                               task=item.identity, plan=plan, template_bytes=raw)
-                pair[label] = result, request
-                print("OFFLINE_FONT", label, plan.sha256, result.svg_sha256)
-        (a, ra), (b, rb) = pair.values()
-        self.assertEqual(a.svg_bytes, b.svg_bytes)
-        self.assertNotEqual(ra["task"].task_id, rb["task"].task_id)
-        self.assertNotEqual(ra["task"].run_id, rb["task"].run_id)
-        self.assertNotEqual(ra["plan"].sha256, rb["plan"].sha256)
-        for (_, left), (_, right) in zip(a.font_bindings, b.font_bindings, strict=True):
-            self.assertEqual(replace(left, trusted_source=right.trusted_source), right)
-            self.assertNotEqual(left.trusted_source, right.trusted_source)
 
-        def check(result, request):
-            return render.verify_render_input(result, RenderProfile(**render._PROFILE), **request)
-        return a, ra, b, rb, check
+        def observe(result, request, check):
+            pair[label] = result, request
+            print("OFFLINE_FONT", label, request["plan"].sha256, result.svg_sha256)
+            print("OFFLINE_FONT_ACCEPT", label * 2)
+            if label == "A":
+                return
+            (a, ra), (b, rb) = pair.values()
+            self.assertEqual(a.svg_bytes, b.svg_bytes)
+            self.assertNotEqual(ra["task"].task_id, rb["task"].task_id)
+            self.assertNotEqual(ra["task"].run_id, rb["task"].run_id)
+            self.assertNotEqual(ra["plan"].sha256, rb["plan"].sha256)
+            for (_, left), (_, right) in zip(a.font_bindings, b.font_bindings, strict=True):
+                self.assertEqual(replace(left, trusted_source=right.trusted_source), right)
+                self.assertNotEqual(left.trusted_source, right.trusted_source)
+            probe(a, ra, b, rb, check)
+
+        for label in ("A", "B"):
+            item, data = fixture(self.root, 0, label)
+            self.assertEqual(data, self.assets[item.template_id])
+            self.plans[item.template_id] = item.freeze()
+            self._during(item, observe)
 
     def test_r032_cross_result_with_complete_request(self):
-        a, ra, b, rb, check = self._font_pair()
-        for label, result, request in (("AA", a, ra), ("BB", b, rb)):
-            self.assertEqual(check(result, request), request["binding"].expected_alpha)
-            print("OFFLINE_FONT_ACCEPT", label)
+        self._font_pair(self._check_cross)
+
+    def _check_cross(self, a, ra, b, rb, check):
         for label, result, request in (("AB", a, rb), ("BA", b, ra)):
             with self.subTest(label=label), self.assertRaisesRegex(ValueError, "FONT_SOURCE_MISMATCH"):
                 check(result, request)
@@ -283,7 +299,9 @@ class CarouselTests(unittest.TestCase):
             print("OFFLINE_FONT_BLOCK", "AB", field, "TASK_BINDING_INVALID")
 
     def test_r032_tampered_font_sources(self):
-        a, ra, b, rb, check = self._font_pair()
+        self._font_pair(self._check_tampered)
+
+    def _check_tampered(self, a, ra, b, rb, check):
 
         def blocked(label, result, request=rb, reason="FONT_SOURCE_MISMATCH"):
             with self.subTest(case=label), self.assertRaisesRegex(ValueError, reason):
@@ -334,14 +352,109 @@ class CarouselTests(unittest.TestCase):
                 blocked(field, changed(font, replace(key, **{field: "wrong"})),
                         reason="FONT_BINDING_IDENTITY_INVALID")
         self.assertEqual(check(b, rb), rb["binding"].expected_alpha)
-        self.assertEqual(check(a, ra), ra["binding"].expected_alpha)
+        with self.assertRaisesRegex(p.TaskError, "SYNTHESIS_PLAN_MISMATCH"):
+            check(a, ra)
 
     def test_r032_composer_cannot_return_a_different_invocations_fonts(self):
-        a, _, _, _, _ = self._font_pair()
+        a = self.compose(self.items[0])
         item, _ = fixture(self.root, 0, "B")
-        with patch("functions.create_composer", return_value=lambda *args, **kw: a):
-            with self.assertRaisesRegex(ValueError, "FONT_SOURCE_MISMATCH"):
+        plan = self.plans[item.template_id] = item.freeze()
+        raw = (self.templates / p.template_pin(item.template_id).relative_path).read_bytes()
+        meta = json.loads(p.ET.fromstring(raw).find(p.SVG + "metadata").text)
+        forged = replace(a, font_bindings=tuple(p._plan_fonts(plan, meta).items()))
+        for name, obj in (("functions.create_composer", lambda *args, **kw: a),
+                          ("functions.create_composer", lambda *args, **kw: forged),
+                          ("modules.composition.merge_branches", forged)):
+            with self.subTest(name=name), patch(name, return_value=obj) as substitute:
+                with self.assertRaisesRegex(p.TaskError, "COMPOSER_CALLABLE_MISMATCH"):
+                    self.compose(item)
+                substitute.assert_not_called()
+            print("R034_BLOCK", name, "before dispatch")
+        with patch("functions.create_composer", _fixture_composer):
+            with self.assertRaisesRegex(p.TaskError, "COMPOSER_CALLABLE_MISMATCH"):
                 self.compose(item)
+
+    def test_r034_relabel_and_uncomposed_plan(self):
+        from copy import deepcopy
+        expired = []
+
+        def probe(a, ra, b, rb, check):
+            def reject(label, candidate, request, reason="FONT_RESULT_MISMATCH"):
+                forged = dict(request, binding=replace(request["binding"], bound_result=candidate))
+                with self.subTest(case=label):
+                    with self.assertRaisesRegex(p.TaskError, reason) as caught:
+                        check(candidate, forged)
+                    self.assertEqual(caught.exception.code, reason)
+                    print("R034_BLOCK", label, reason)
+
+            reject("copy_B_claims_replaced_bound_result", replace(a, font_bindings=b.font_bindings), rb)
+            reject("copy_A_claims_replaced_bound_result", replace(b, font_bindings=a.font_bindings),
+                   ra, "SYNTHESIS_PLAN_MISMATCH")
+            reject("deepcopy_result_and_request", *deepcopy((b, rb)))
+            reject("copy_modified", replace(b, svg_bytes=b.svg_bytes + b" "), rb)
+            reject("all_B_fields_and_object", replace(b), rb)
+            item, data = fixture(self.root, 0, "C")
+            plan = item.freeze()
+            self.assertNotIn(plan.sha256, (ra["plan"].sha256, rb["plan"].sha256))
+            raw = rb["template_bytes"]
+            meta = json.loads(p.ET.fromstring(raw).find(p.SVG + "metadata").text)
+            fake = replace(a, font_bindings=tuple(p._plan_fonts(plan, meta).items()))
+            rc = dict(rb, task=item.identity, plan=plan, binding=p._carousel_binding(
+                item, plan, data, result=fake))
+            # An unmodified A result fails the renderer's own font check first.
+            with self.assertRaises(ValueError) as caught:
+                check(a, dict(rc, binding=replace(rc["binding"], bound_result=a)))
+            self.assertIs(type(caught.exception), ValueError)
+            self.assertEqual(str(caught.exception), "FONT_SOURCE_MISMATCH")
+            print("R034_BLOCK A_to_C FONT_SOURCE_MISMATCH")
+            reject("A_as_C_no_C_result", fake, rc, "SYNTHESIS_PLAN_MISMATCH")
+            expired.extend(((b, rb, check), (fake, rc, check)))
+            self.assertEqual(check(b, rb), rb["binding"].expected_alpha)
+            print("R034_ACCEPT same_call_recheck")
+
+        self._font_pair(probe)
+        for result, req, check in expired:
+            with self.assertRaisesRegex(p.TaskError, "SYNTHESIS_NOT_ACTIVE"):
+                check(result, req)
+        print("R034_BLOCK returned_B_and_uncomposed_C")
+
+    def test_r034_snapshot_and_scope(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        def probe(result, request, check):
+            with ThreadPoolExecutor(1) as other:
+                with self.assertRaisesRegex(p.TaskError, "SYNTHESIS_NOT_ACTIVE"):
+                    other.submit(check, result, request).result()
+            with self.assertRaisesRegex(p.TaskError, "SYNTHESIS_ALREADY_ACTIVE"):
+                self.compose(self.items[1])
+            original = result.measurements[0]
+            previous = original.font_sha256
+            try:
+                object.__setattr__(original, "font_sha256", "0" * 64)
+                with self.assertRaisesRegex(p.TaskError, "SYNTHESIS_RESULT_CHANGED"):
+                    check(result, request)
+            finally:
+                object.__setattr__(original, "font_sha256", previous)
+            print("R034_BLOCK thread_replay nested_call nested_mutation")
+
+        self._during(self.items[0], probe)
+
+    def test_r034_error_and_cancellation_expire_registration(self):
+        from asyncio import CancelledError
+
+        def interrupt(result, request, check):
+            captured.append((result, request, check))
+            raise error
+
+        for error in (RuntimeError("offline failure"), CancelledError("offline cancel")):
+            captured = []
+            with self.assertRaises(type(error)) as caught:
+                self._during(self.items[0], interrupt)
+            self.assertIs(caught.exception, error)
+            ((result, request, check),) = captured
+            with self.assertRaisesRegex(p.TaskError, "SYNTHESIS_NOT_ACTIVE"):
+                check(result, request)
+            print("R034_EXPIRED", type(error).__name__)
 
     def test_bad_bindings(self):
         first, other = self.items[:2]

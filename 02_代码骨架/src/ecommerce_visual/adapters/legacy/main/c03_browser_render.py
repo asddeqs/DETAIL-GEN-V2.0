@@ -959,7 +959,9 @@ def _check_render_binding(composition, profile, binding, task, plan, template_by
         # Do not infer provenance from equivalent SVG bytes. Check each ordered
         # binding against the request's frozen plan before indexing the result.
         from api import FontBinding, FontBindingSource, FontSourceRef, TemplateIdentity
-        from ecommerce_visual.production.carousel.services.p03_offline import _plan_fonts
+        from ecommerce_visual.production.carousel.services.p03_offline import (
+            _check_registered_result, _plan_fonts,
+        )
 
         expected = _plan_fonts(plan, meta)
         _require(type(composition.font_bindings) is tuple and len(composition.font_bindings) == 2
@@ -972,8 +974,9 @@ def _check_render_binding(composition, profile, binding, task, plan, template_by
                      and type(actual.font_source_ref) is FontSourceRef
                      and type(actual.weight) is int and type(actual.face_index) is int
                      and actual == wanted, "FONT_SOURCE_MISMATCH")
-        # Replacing all claims with valid ones from B must not relabel A's result.
-        _require(b.bound_result is composition, "FONT_RESULT_MISMATCH")
+        # A caller-supplied reference can veto a mismatch, never authorize a result.
+        _require(b.bound_result is None or b.bound_result is composition, "FONT_RESULT_MISMATCH")
+        _check_registered_result(composition, task, plan)
 
     # Resolve the trusted node before the legacy input checker indexes it.
     _, verified, _, _ = _inputs(composition, profile)
