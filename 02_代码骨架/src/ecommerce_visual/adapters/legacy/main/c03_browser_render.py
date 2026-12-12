@@ -184,7 +184,9 @@ class _DocumentTrace:
               allow_nan=False, separators=(",", ":")), file=sys.stderr, flush=True)
 
     def event(self, name, **fields):
-        if self.emitted >= 128 and name not in ("diagnostics.end", "png.check", "png.retention"):
+        if self.emitted >= 128 and name not in (
+                "diagnostics.end", "png.check", "png.retention", "postcheck.result",
+                "stage.end", "exception", "budget", "await.begin", "await.end", "dom.samples"):
             self.dropped += 1
             return
         row = {"event": name, "elapsed_ms": (time.monotonic() - self.started) * 1000,
@@ -225,9 +227,21 @@ class _DocumentTrace:
         self.event("await.begin", label=label)
         status = "FAILED"
         try:
-            value = await asyncio.wait_for(awaitable, timeout=max(0, deadline - time.monotonic()))
+            # The scheduler and the diagnostic sink both consume this deadline.
+            if time.monotonic() >= deadline:
+                if asyncio.iscoroutine(awaitable):
+                    awaitable.close()
+                raise TimeoutError
+            operation = awaitable() if callable(awaitable) else awaitable
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                if asyncio.iscoroutine(operation):
+                    operation.close()
+                raise TimeoutError
+            value = await asyncio.wait_for(operation, timeout=remaining)
+            if time.monotonic() >= deadline:
+                raise TimeoutError
             status = "RETURNED"
-            return value
         except BaseException as exc:
             status = "CANCELLED" if isinstance(exc, asyncio.CancelledError) else "FAILED"
             self.failure(label, exc)
@@ -235,6 +249,13 @@ class _DocumentTrace:
         finally:
             self.event("await.end", label=label, status=status,
                        duration_ms=(time.monotonic() - started) * 1000)
+
+        # Never raise from finally: a prior failure or cancellation wins.
+        if time.monotonic() >= deadline:
+            exc = TimeoutError("deadline expired during diagnostics")
+            self.failure(label, exc)
+            raise exc
+        return value
 
     def parameters(self, svg, expected, source_size, source_sha):
         started = time.monotonic()
@@ -381,13 +402,20 @@ def _compact_expected_dom(expected, composition, verified):
     return result
 
 
-async def _send_svg(page, svg):
+async def _send_svg(page, svg, check):
     # Each large driver frame repeatedly copies its growing prefix. Keep one
     # array handle in this page's main world, never a global or a string handle.
     chars = 2 * 1024 * 1024
-    parts = await page.evaluate_handle("s => [s]", svg[:chars])
+    check()
+    chunk = svg[:chars]
+    check()
+    parts = await page.evaluate_handle("s => [s]", chunk)
     for count, offset in enumerate(range(chars, len(svg), chars), 2):
-        size = await parts.evaluate("(parts, s) => parts.push(s)", svg[offset:offset + chars])
+        check()
+        chunk = svg[offset:offset + chars]
+        check()
+        size = await parts.evaluate("(parts, s) => parts.push(s)", chunk)
+        check()
         _require(type(size) is int and size == count, "COMPOSITION_MISMATCH")
     return parts
 
@@ -402,7 +430,7 @@ _INSTALL = r"""([parts, expected, sourceSHA])=>{
  const d=new DOMParser().parseFromString(source,'image/svg+xml');
  if(d.querySelector('parsererror'))throw Error('COMPOSITION_MISMATCH');
  mark('parse.end');
- window.__svgSignature=function signature(n){
+ const signature=function signature(n){
    if(n.nodeType===1){const attrs=[...n.attributes]
      .map(a=>[a.namespaceURI||'',a.localName,a.value]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:a[1]>b[1]?1:0);
      const children=[];for(const c of n.childNodes){const s=signature(c);
@@ -455,25 +483,62 @@ _INSTALL = r"""([parts, expected, sourceSHA])=>{
    }
    return Array.from(state,x=>x.toString(16).padStart(8,'0')).join('');
  }
+ // Build the table privately. Publish its read-only lookup only after the
+ // entire ordered tree matches the independently supplied Python signature.
+ const fields=new Map(), payloads=new Map();
+ let hits=0;
  function compact(value){
    if(Array.isArray(value))return value.map(compact);
    if(!value.includes('data:'))return value;
-   const parts=[];
+   if(fields.has(value))return fields.get(value);
+   const refs=[];
    let start=0;
    for(const m of value.matchAll(/data:(font\/ttf|image\/png|image\/jpeg);base64,([A-Za-z0-9+/]+={0,2})/g)){
      const end=m.index+m[0].length;
-     let bytes;
-     try{bytes=Uint8Array.fromBase64(m[2],{lastChunkHandling:'strict'});}
-     catch{throw Error('DOM_MISMATCH');}
-     parts.push(value.slice(start,end-m[2].length),['sha256',bytes.length,resourceSHA(bytes)]);
+     let pin=payloads.get(m[2]);
+     if(!pin){
+       let bytes;
+       try{bytes=Uint8Array.fromBase64(m[2],{lastChunkHandling:'strict'});}
+       catch{throw Error('DOM_MISMATCH');}
+       pin=Object.freeze(['sha256',bytes.length,resourceSHA(bytes)]);
+       payloads.set(m[2],pin);
+     }
+     refs.push(value.slice(start,end-m[2].length),pin);
      start=end;
    }
-   return parts.length?[...parts,value.slice(start)]:value;
+   if(!refs.length){fields.set(value,value);return value;}
+   const result=Object.freeze([...refs,value.slice(start)]);
+   fields.set(value,result);
+   return result;
  }
  mark('resource_sha.begin');
- const actual=compact(window.__svgSignature(root));
+ const actual=compact(signature(root));
  mark('resource_sha.end');
  if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('DOM_MISMATCH');
+ payloads.clear();
+ // Keep only exact immutable field strings and their pins on this Run's
+ // existing JSHandle. No DOM snapshot or cache is installed on window.
+ parts.length=0;
+ function lookup(value){
+   if(Array.isArray(value))return value.map(lookup);
+   if(!value.includes('data:'))return value;
+   if(!fields.has(value))throw Error('DOM_MISMATCH');
+   const ref=fields.get(value);
+   if(Array.isArray(ref))hits+=(ref.length-1)/2;
+   return ref;
+ }
+ Object.defineProperties(parts,{
+   hits:{get:()=>hits},
+   read:{value:node=>{
+     if(node!==root || !root.isConnected || root.parentNode!==document.body)throw Error('DOM_MISMATCH');
+     return lookup(signature(node));
+   }},
+   href:{value:uri=>{
+     if(!fields.has(uri))throw Error('DOM_MISMATCH');
+     return lookup(uri);
+   }},
+   images:{value:new Map()}
+ });
  mark('signature_compare.end');
  mark('dom_init.begin');
  window.__mutations=0;window.__renderEvents=[];
@@ -488,16 +553,29 @@ _INSTALL = r"""([parts, expected, sourceSHA])=>{
 }"""
 
 
-async def _verify_dom(page, composition, expected):
-    actual = await page.evaluate("""ids=>({structure:window.__svgSignature(document.querySelector('svg')),
-      texts:ids.map(id=>{const n=document.getElementById(id);return [id,n?n.textContent:null];})})""",
-      [i.object_id for i in composition.text_identities])
-    _require(len(actual["texts"]) == len(composition.text_sha256_by_identity), "DOM_MISMATCH")
-    for (identity, digest), (object_id, text) in zip(composition.text_sha256_by_identity, actual["texts"]):
-        _require(object_id == identity.object_id and type(text) is str
-                 and _sha(text.encode("utf-8")) == digest, "TEXT_SHA_MISMATCH")
-    _require(actual["structure"] == expected, "DOM_MISMATCH")
-    return _digest(actual["structure"])
+def _photo_reference(compact, composition):
+    """Resolve exactly one approved image and one expanded href at that node."""
+    photo_id = composition.photo_identity.object_id
+    matches = []
+    pending = [compact]
+    while pending:
+        node = pending.pop()
+        if node[0] != "element":
+            continue
+        pending.extend(node[4])
+        if ["", "id", photo_id] not in node[3]:
+            continue
+        _require(node[1:3] == ["http://www.w3.org/2000/svg", "image"], "DOM_MISMATCH")
+        refs = [(ns, value) for ns, key, value in node[3] if key == "href"]
+        _require(len(refs) == 1 and refs[0][0] in ("", "http://www.w3.org/1999/xlink"), "DOM_MISMATCH")
+        matches.append(refs[0][1])
+    _require(len(matches) == 1, "DOM_MISMATCH")
+    ref = matches[0]
+    _require(type(ref) is list and len(ref) == 3 and ref[2] == ""
+             and ref[0] in ("data:image/png;base64,", "data:image/jpeg;base64,")
+             and ref[1][0] == "sha256" and ref[1][2] == composition.image_sha256,
+             "COMPOSITION_MISMATCH")
+    return photo_id, ref
 
 
 def _index_resources(raw):
@@ -559,6 +637,7 @@ def _inputs(composition, profile):
     _require(set(bindings) == set(measurements) == set(composition.text_identities)
              and tuple(i for i, _ in composition.text_sha256_by_identity) == composition.text_identities,
              "COMPOSITION_MISMATCH")
+    text_pins = {}
     for identity, text_sha in composition.text_sha256_by_identity:
         n = nodes[identity.object_id]
         b = bindings[identity]
@@ -566,12 +645,13 @@ def _inputs(composition, profile):
                  and b.weight in FONT_FILES and b.font_sha256 == FONT_FILES[b.weight][3]
                  and n.get("font-family") == "MGFont_" + b.font_sha256
                  and n.get("font-weight") == str(b.weight), "FONT_NOT_VERIFIED")
+        text_pins[identity.object_id] = (n.text or "", text_sha)
     styles = "\n".join(n.text or "" for n in root.iter() if n.tag.endswith("}style"))
     licenses = re.findall(r"/\* HarmonyOS Sans Fonts used\.\n(.*?)\n\*/", styles, re.S)
     # Existing text_fill normalizes the verified source license's line endings.
     # This is its embedded-text digest; LICENSE_SHA remains the original file digest.
     _require(bool(licenses) and all(_sha(s.encode()) ==
-             "b3fb1f7c5d03e49874e07e9367f1d02d207ca13e9ee4a827f9ed354e081378b4" for s in licenses), "FONT_NOT_VERIFIED")
+             "b3fb1f7c5d03e49874e07e9367f1d02d207ca13e9ee4a827f9ed354e081378b4" for s in set(licenses)), "FONT_NOT_VERIFIED")
     photo = nodes[composition.photo_identity.object_id]
     href = next(v for k, v in photo.attrib.items() if k.rsplit("}", 1)[-1] == "href")
     _require(href in verified and verified[href][1] == composition.image_sha256,
@@ -579,10 +659,10 @@ def _inputs(composition, profile):
     metadata = json.loads(next(n.text for n in root if n.tag.endswith("}metadata")))
     x, y, w, h = metadata["subject_safe_box"]
     protected = ((x, y, x + w, y + h), (18, 21, 225, 114))
-    return raw, verified, protected
+    return raw, verified, protected, text_pins
 
 
-_SAMPLE = r"""(ids, signature = window.__svgSignature) => {
+_SAMPLE = r"""(ids, signature, images) => {
  const root=document.querySelector('svg'), m=root.getScreenCTM();
  if(!m || m.a!==1 || m.b!==0 || m.c!==0 || m.d!==1 ||
     ![m.a,m.b,m.c,m.d,m.e,m.f].every(Number.isFinite)) throw Error('GEOMETRY_UNCERTAIN');
@@ -597,209 +677,83 @@ _SAMPLE = r"""(ids, signature = window.__svgSignature) => {
    return {id,text:n.textContent,bbox:b,advance:n.getComputedTextLength(),family:s.fontFamily,
     weight:s.fontWeight,synthesis:s.fontSynthesis,visible:s.display!=='none'&&s.visibility==='visible'&&+s.opacity>0};});
  const photo=document.querySelector('[data-role="photography"]'), uri=photo.href.baseVal;
- const img=window.__decodedImages.get(uri);if(!img)throw Error('COMPOSITION_MISMATCH');
+ const img=images.get(uri);if(!img)throw Error('COMPOSITION_MISMATCH');
  return {dom:signature(root),texts,photoBox:box(photo),photoId:photo.id,size:[img.naturalWidth,img.naturalHeight],uri,
   matrix:[m.a,m.b,m.c,m.d,m.e,m.f],fonts:[...document.fonts].map(f=>[f.family,f.weight,f.status]),
   fontStatus:document.fonts.status,events:window.__renderEvents.slice(),viewport:[innerWidth,innerHeight,devicePixelRatio]};
 }"""
 
 
-# Reuse INSTALL's exact strict Base64 decoder and synchronous SHA-256. No
-# WebCrypto/secure-context assumption, page-global cache or new resource pins.
-_POST_READ = r"""([ids,frame])=>{
-""" + _INSTALL[_INSTALL.index(" function resourceSHA(bytes){"):_INSTALL.index(" mark('resource_sha.begin')")] + r"""
- const photo=document.querySelector('[data-role="photography"]');
- if(!photo)throw Error('DOM_MISMATCH');
- const row=frame?(""" + _SAMPLE + r""")(ids):{
-   dom:window.__svgSignature(document.querySelector('svg')),
-   texts:ids.map(id=>{const n=document.getElementById(id);return [id,n?n.textContent:null];}),
-   photoId:photo.id,uri:photo.href.baseVal
- };
- const start=performance.now();
- row.dom=compact(row.dom);
- row.uri=compact(row.uri);
- row.resourceMs=performance.now()-start;
- return row;
+# One handle belongs to one installed document. The DOM, text, live href
+# and layout are deliberately read again at each boundary, including both RAFs.
+_READ = r"""async (parts,[ids,kind])=>{
+ const sample=(""" + _SAMPLE + r""");
+ function read(frame){
+   const start=performance.now();
+   const root=document.querySelector('svg'),photo=document.querySelector('[data-role="photography"]');
+   if(!root || !photo || document.getElementById(photo.id)!==photo || !root.contains(photo) ||
+      ids.some(id=>!root.contains(document.getElementById(id))))throw Error('DOM_MISMATCH');
+   const row=frame?sample(ids,parts.read,parts.images):{
+     dom:parts.read(root),
+     texts:ids.map(id=>{const n=document.getElementById(id);return [id,n?n.textContent:null];}),
+     photoId:photo.id,uri:photo.href.baseVal
+   };
+   row.uri=parts.href(row.uri);
+   row.reuseHits=parts.hits;
+   row.sampleMs=performance.now()-start;
+   return row;
+ }
+ if(kind==='dom')return [read(false)];
+ if(kind!=='frame')throw Error('DOM_MISMATCH');
+ await new Promise(r=>requestAnimationFrame(r));
+ return [read(true)];
 }"""
 
 
-async def _read_post_dom(page, composition, expected, compact_expected, diagnostics, *, frame):
-    """Take a new snapshot on each call. Only validated resource strings are interned."""
-    if frame:
-        await page.evaluate("()=>new Promise(r=>requestAnimationFrame(r))")
+async def _read_sample(parts, kind, composition, expected, photo, text_pins, diagnostics, check):
     ids = [i.object_id for i in composition.text_identities]
-    row = await page.evaluate(_POST_READ, [ids, frame])
-    returned_bytes = _diagnostic_json_summary(row)["semantic_json_utf8_bytes"]
-    resource_ms = row.pop("resourceMs")
     started = time.monotonic()
-    _require(row["dom"] == compact_expected, "DOM_MISMATCH")
-    compared = time.monotonic()
-    photo_id = composition.photo_identity.object_id
-    _require(row["photoId"] == photo_id, "DOM_MISMATCH")
-    photos = []
-
-    def resolve(current, source):
-        # The compact tree just matched the independent input at every position.
-        # MIME, literal prefixes/suffixes, byte lengths and SHA all participate.
-        if type(source) is str:
-            return current if type(current) is str else source
-        if len(current) == 5 and current[0] == "element" and ["", "id", photo_id] in current[3]:
-            _require(current[1:3] == ["http://www.w3.org/2000/svg", "image"], "DOM_MISMATCH")
-            hrefs = [(i, ns, val) for i, (ns, key, val) in enumerate(current[3]) if key == "href"]
-            _require(len(hrefs) == 1 and hrefs[0][1] in ("", "http://www.w3.org/1999/xlink")
-                     and hrefs[0][2] == row["uri"], "DOM_MISMATCH")
-            photos.append(source[3][hrefs[0][0]][2])
-        return [resolve(v, original) for v, original in zip(current, source, strict=True)]
-
-    row["dom"] = resolve(row["dom"], expected)
-    _require(len(photos) == 1, "DOM_MISMATCH")
-    row["uri"] = photos[0]
-    if not frame:
-        # Same independent text checks as _verify_dom, without its unused full-tree digest.
-        _require(row["dom"] == expected and len(row["texts"]) == len(composition.text_sha256_by_identity),
-                 "DOM_MISMATCH")
-        for (identity, digest), (object_id, text) in zip(composition.text_sha256_by_identity, row["texts"]):
-            _require(object_id == identity.object_id and type(text) is str
-                     and _sha(text.encode("utf-8")) == digest, "TEXT_SHA_MISMATCH")
-    diagnostics.event("postcheck.sample", kind="frame" if frame else "verify_dom",
-                      semantic_json_bytes=returned_bytes, resource_sha_ms=resource_ms,
-                      dom_compare_ms=(compared - started) * 1000,
-                      reference_ms=(time.monotonic() - compared) * 1000)
+    check()
+    rows = await parts.evaluate(_READ, [ids, kind])
+    check()
+    elapsed = (time.monotonic() - started) * 1000
+    _require(type(rows) is list and len(rows) == 1, "DOM_MISMATCH")
+    row = rows[0]
+    _require(type(row) is dict and row.get("dom") == expected
+             and (row.get("photoId"), row.get("uri")) == photo, "DOM_MISMATCH")
+    # _inputs already hashed the independent UTF-8 strings. Match fresh
+    # textContent and position exactly before using the bound text SHA.
+    _require(len(row["texts"]) == len(composition.text_sha256_by_identity), "DOM_MISMATCH")
+    for (identity, digest), item in zip(composition.text_sha256_by_identity, row["texts"]):
+        oid, text = item if kind == "dom" else (item["id"], item["text"])
+        _require(oid == identity.object_id and type(text) is str
+                 and text_pins[oid] == (text, digest), "TEXT_SHA_MISMATCH")
+    check()
+    size = len(json.dumps(rows, ensure_ascii=False, separators=(",", ":"),
+                          allow_nan=False).encode("utf-8"))
+    diagnostics.event("dom.samples", kind=kind, semantic_json_bytes=size, reuse_hits=row["reuseHits"],
+                      page_sample_ms=row["sampleMs"], evaluate_ms=elapsed)
+    check()
     return row
 
 
-async def _take_samples(page, identities, approved, diagnostics, *, expected_dom, photo_id):
-    def photo_href(dom):
-        # Resolve the bound SVG image by identity, never by resource-table order.
-        matches = []
-        pending = [dom]
-        while pending:
-            node = pending.pop()
-            if node[0] != "element":
-                continue
-            pending.extend(node[4])
-            if ["", "id", photo_id] not in node[3]:
-                continue
-            _require(node[1:3] == ["http://www.w3.org/2000/svg", "image"], "DOM_MISMATCH")
-            hrefs = [(ns, v) for ns, key, v in node[3] if key == "href"]
-            _require(len(hrefs) == 1 and hrefs[0][0] in ("", "http://www.w3.org/1999/xlink"),
-                     "DOM_MISMATCH")
-            matches.append(hrefs[0])
-        _require(len(matches) == 1, "DOM_MISMATCH")
-        return matches[0]
-
-    expected_photo = photo_href(expected_dom)
-    # Both RAFs finish before packing. Share only byte-identical data URIs
-    # within THIS result. Neither the DOM nor the layout is shared.
-    started = time.monotonic()
-    samples, pool = await page.evaluate(r"""async ids=>{const sample=(""" + _SAMPLE + r""");
-      function read(){
-        let domMs;
-        const row=sample(ids, root=>{
-          const start=performance.now(), dom=window.__svgSignature(root);
-          domMs=performance.now()-start;
-          return dom;
-        });
-        return {...row,domMs};
-      }
-      await new Promise(r=>requestAnimationFrame(r));const first=read();
-      await new Promise(r=>requestAnimationFrame(r));const second=read();
-      const pool=[], index=new Map();
-      function pack(value){
-        if(Array.isArray(value))return value.map(pack);
-        if(!value.includes('data:'))return value;
-        const parts=[];
-        let start=0;
-        for(const m of value.matchAll(/data:(?:font\/ttf|image\/png|image\/jpeg);base64,[A-Za-z0-9+/]+={0,2}/g)){
-          const uri=m[0];
-          if(!index.has(uri)){index.set(uri,pool.length);pool.push(uri);}
-          parts.push(value.slice(start,m.index),index.get(uri));
-          start=m.index+uri.length;
-        }
-        return parts.length?{parts:[...parts,value.slice(start)]}:value;
-      }
-      for(const row of [first,second]){row.dom=pack(row.dom);row.uri=pack(row.uri);}
-      return [[first,second],pool];}""", identities)
-    evaluate_ms = (time.monotonic() - started) * 1000
-    _require(type(samples) is list and len(samples) == 2 and type(pool) is list and pool,
-             "DOM_MISMATCH")
-    # The input SHA set is bound before launch. A pool index is never an
-    # authority. Restore exact strings for both original _frame checks.
-    data_uri = re.compile(r"data:(?:font/ttf|image/png|image/jpeg);base64,[A-Za-z0-9+/]+={0,2}")
-    sizes = []
-    for uri in pool:
-        _require(type(uri) is str and data_uri.fullmatch(uri), "DOM_MISMATCH")
-        encoded = uri.split(",", 1)[1]
-        _require(len(encoded) % 4 == 0 and _sha(base64.b64decode(encoded, validate=True)) in approved,
-                 "COMPOSITION_MISMATCH")
-        sizes.append(len(encoded))
-    _require(len(set(pool)) == len(pool), "DOM_MISMATCH")
-
-    def restore(value, refs):
-        if type(value) is list:
-            return [restore(item, refs) for item in value]
-        if type(value) is str:
-            _require(not data_uri.search(value), "DOM_MISMATCH")
-            return value
-        _require(type(value) is dict and set(value) == {"parts"}, "DOM_MISMATCH")
-        parts = value["parts"]
-        _require(type(parts) is list and len(parts) >= 3 and len(parts) % 2 == 1
-                 and all(type(s) is str and not data_uri.search(s) for s in parts[::2]), "DOM_MISMATCH")
-        for i in range(1, len(parts), 2):
-            ref = parts[i]
-            _require(type(ref) is int and 0 <= ref < len(pool), "DOM_MISMATCH")
-            refs.append(ref)
-            parts[i] = pool[ref]
-        return "".join(parts)
-
-    orders, frame_bytes, dom_ms = [], [], []
-    for row in samples:
-        _require(type(row) is dict and {"dom", "uri", "domMs"} <= row.keys(), "DOM_MISMATCH")
-        _require(type(row["domMs"]) in (int, float) and math.isfinite(row["domMs"])
-                 and row["domMs"] >= 0, "DOM_MISMATCH")
-        frame_bytes.append(_diagnostic_json_summary(row)["semantic_json_utf8_bytes"])
-        dom_ms.append(row.pop("domMs"))
-        refs = []
-        row["dom"] = restore(row["dom"], refs)
-        photo = row["uri"]
-        _require(type(photo) is dict and type(photo.get("parts")) is list
-                 and len(photo["parts"]) == 3
-                 and photo["parts"][::2] == ["", ""]
-                 and photo["parts"][1] in refs, "DOM_MISMATCH")
-        row["uri"] = restore(photo, refs)
-        # Equal decoded bytes do not prove the node, MIME or resource role.
-        _require(row.pop("photoId", None) == photo_id
-                 and row["uri"] == expected_photo[1]
-                 and photo_href(row["dom"]) == expected_photo, "DOM_MISMATCH")
-        orders.append(refs)
-    _require(orders[0] == orders[1] and list(dict.fromkeys(orders[0])) == list(range(len(pool))),
-             "DOM_MISMATCH")
-    # JSON byte counts exclude Playwright framing. The single host await
-    # includes RAFs, JS and transport; public evaluate cannot isolate the wire.
-    diagnostics.event("stability.samples", frame_json_bytes=frame_bytes,
-                      pool_json_bytes=1 + sum(len(uri) + 3 for uri in pool),
-                      shared_base64_bytes=sum(sizes),
-                      duplicate_base64_bytes=sum(sizes[i] for refs in orders for i in refs) - sum(sizes),
-                      dom_signature_ms=dom_ms, evaluate_ms=evaluate_ms, transport_only_ms=None)
-    return samples
-
-
-async def _frame(page, cdp, composition, protected, sample=None, expected=None):
-    if sample is None:
-        await page.evaluate("()=>new Promise(r=>requestAnimationFrame(r))")
-        sample = await page.evaluate(_SAMPLE, [i.object_id for i in composition.text_identities])
+async def _frame(cdp, composition, protected, sample, dom_digest, check):
+    # Only called with a fresh, independently verified _read_sample row.
+    check()
     _require(sample["viewport"] == [800, 800, 1], "GEOMETRY_UNCERTAIN")
     _require(sample["fontStatus"] == "loaded" and not sample["events"], "FONT_NOT_VERIFIED")
     bindings, measurements = dict(composition.font_bindings), {m.template_identity: m for m in composition.measurements}
+    check()
     doc = (await cdp.send("DOM.getDocument"))["root"]["nodeId"]
     evidence, boxes = [], []
     _require(len(sample["texts"]) == len(composition.text_identities), "DOM_MISMATCH")
-    for identity, row in zip(composition.text_identities, sample["texts"]):
-        _require(row["id"] == identity.object_id and _sha(row["text"].encode("utf-8"))
-                 == dict(composition.text_sha256_by_identity)[identity], "TEXT_SHA_MISMATCH")
+    for (identity, text_sha), row in zip(composition.text_sha256_by_identity, sample["texts"]):
         binding = bindings[identity]
+        check()
         node = (await cdp.send("DOM.querySelector", {"nodeId": doc, "selector": '[id="' + identity.object_id + '"]'}))["nodeId"]
+        check()
         fonts = (await cdp.send("CSS.getPlatformFontsForNode", {"nodeId": node}))["fonts"]
+        check()
         used = tuple(PlatformFontUsage(f["familyName"], f["postScriptName"], f["isCustomFont"], f["glyphCount"]) for f in fonts if f["glyphCount"] > 0)
         _require(bool(used) and all(f.is_custom_font and f.family_name == binding.family
                  and f.postscript_name == binding.font_object_id for f in used)
@@ -810,17 +764,17 @@ async def _frame(page, cdp, composition, protected, sample=None, expected=None):
         allowed = measurements[identity].allowed_box
         _geometry(bbox, row["advance"], allowed, protected, boxes)
         boxes.append(bbox)
-        evidence.append(BrowserTextEvidence(identity, _sha(row["text"].encode()), binding.font_sha256,
+        evidence.append(BrowserTextEvidence(identity, text_sha, binding.font_sha256,
                         row["family"], binding.weight, bbox, row["advance"], allowed, used))
-    photo_sha = _sha(base64.b64decode(sample["uri"].split(",", 1)[1], validate=True))
+    photo_sha = sample["uri"][1][2]
     _require(photo_sha == composition.image_sha256, "COMPOSITION_MISMATCH")
     _box(sample["photoBox"])
-    _require(sample["dom"] == (expected if expected is not None else _svg_structure(composition.svg_bytes)), "DOM_MISMATCH")
-    frame = BrowserFrameEvidence(_digest(sample["dom"]), tuple(evidence), photo_sha,
+    frame = BrowserFrameEvidence(dom_digest, tuple(evidence), photo_sha,
              tuple(sample["photoBox"]), tuple(sample["size"]), tuple(sample["matrix"]),
              _digest([sample["fonts"], sample["fontStatus"], sample["events"]]),
              _digest([photo_sha, sample["size"], sample["photoBox"]]))
     _immutable(frame)
+    check()
     return frame
 
 
@@ -831,29 +785,49 @@ async def _cleanup(context, runtime, profile_path):
     The parent removes its exclusive Run TEMP root only after verified Job exit.
     """
     errors,steps=[],[]
+    cancelled = None
     deadline=time.monotonic()+5
     for label,action in (("context",context.close if context else None),
                          ("driver",runtime.stop if runtime else None)):
         if action is None:
             steps.append((label,"not_created"));continue
         try:
-            await asyncio.wait_for(action(),timeout=max(0,min(1,deadline-time.monotonic())))
+            end = min(deadline, time.monotonic() + 1)
+            remaining = end - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError
+            await asyncio.wait_for(action(), timeout=remaining)
+            if time.monotonic() >= end:
+                raise TimeoutError
             steps.append((label,"completed"))
-        except Exception as exc:
+        except (asyncio.CancelledError, Exception) as exc:
+            if isinstance(exc, asyncio.CancelledError) and cancelled is None:
+                cancelled = exc
             errors.append(f"{label}: {exc!r}");steps.append((label,repr(exc)))
     print("C03_BROWSER_CLOSE="+json.dumps({"steps":steps,"errors":errors,
           "profile":str(profile_path),"profile_disposition":"RETAINED_FOR_PARENT_JOB_EXIT_CHECK"},ensure_ascii=True),flush=True)
+    if time.monotonic() >= deadline:
+        errors.append("cleanup deadline exceeded")
+    if cancelled is not None:
+        cancelled.add_note("cleanup_errors=" + repr(errors))
+        raise cancelled
     return tuple(errors)
 
 
-async def _load_resources(page):
-    await page.evaluate("""async()=>{
+async def _load_resources(parts):
+    await parts.evaluate("""async parts=>{
       for(const n of document.querySelectorAll('text')){const s=getComputedStyle(n);
         const faces=await document.fonts.load(`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`,n.textContent);
         if(!faces.length || faces.some(f=>f.status!=='loaded'))throw Error('FONT_NOT_VERIFIED');}
       await document.fonts.ready;
-      window.__decodedImages=new Map();
-      for(const n of document.querySelectorAll('svg image')){const i=new Image();i.src=n.href.baseVal;await i.decode();window.__decodedImages.set(n.href.baseVal,i);}
+      for(const n of document.querySelectorAll('svg image')){
+        const i=new Image(), uri=n.href.baseVal;
+        parts.href(uri);
+        i.src=uri;
+        await i.decode();
+        if(n.href.baseVal!==uri)throw Error('COMPOSITION_MISMATCH');
+        parts.images.set(uri,i);
+      }
       if(window.__renderEvents.length)throw Error('FONT_NOT_VERIFIED');
     }""")
 
@@ -990,7 +964,7 @@ def _png_structure(data, mode):
     return False
 
 
-def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sha256):
+def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sha256, check):
     """Inspect original bytes. Only rejected samples stay in this run's private TEMP."""
     header_ok = png.startswith(b"\x89PNG\r\n\x1a\n")
     iend_ok = png.endswith(b"\x00\x00\x00\x00IEND\xaeB\x60\x82")
@@ -1006,11 +980,14 @@ def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sh
         _require(header_ok and iend_ok and not ImageFile.LOAD_TRUNCATED_IMAGES, "PNG_INVALID")
         _require(type(expected_alpha) is bytes and len(expected_alpha) == 800 * 800,
                  "ALPHA_UNVERIFIED")
+        check()
         opaque = b"\xff" * (800 * 800)
         info.update(alpha_required=expected_alpha != opaque, expected_alpha_sha256=_sha(expected_alpha))
+        check()
         info["decode_status"] = "FAILED"
         with Image.open(BytesIO(png)) as image:
             image.load()
+            check()
             fmt, size, bands = image.format, image.size, image.getbands()
             format_ok = fmt == "PNG"
             size_ok = size == (800, 800)
@@ -1024,7 +1001,9 @@ def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sh
                 info["bbox_error"] = type(exc).__name__
             mode_ok = (image.mode, bands) in (("RGB", ("R", "G", "B")),
                                               ("RGBA", ("R", "G", "B", "A")))
+            check()
             info.update(mode_ok=mode_ok, structure_ok=_png_structure(png, image.mode))
+            check()
             if mode_ok and size_ok:
                 # alpha_ok keeps its R08.3 meaning: physical A band present.
                 if alpha_ok:
@@ -1054,51 +1033,81 @@ def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sh
     _require(valid, "PNG_INVALID")
 
 
-async def _render(composition, profile, raw, verified, protected):
+async def _render(composition, profile, raw, verified, protected, text_pins):
     context = runtime = None
     temp_root=Path(os.environ.get("MAIN_C03_TEMP_ROOT",""))
     _require(temp_root.is_absolute() and temp_root.is_dir() and not temp_root.is_symlink()
              and not (getattr(temp_root.lstat(),"st_file_attributes",0)&0x400),"C03_TEMP_INVALID")
     profile_path = Path(tempfile.mkdtemp(prefix="main-gen-render-",dir=temp_root))
     deadline = time.monotonic() + profile.total_timeout_ms / 1000
-    stage = "launch"
+    stage = "prepare"
+    stage_deadline = deadline
+    stage_start = time.monotonic()
     primary = None
     result = None
     diagnostics = _DocumentTrace()
-    preparation_started = time.monotonic()
-    expected_dom = _svg_structure(composition.svg_bytes)
-    diagnostics.event("python.prepare", part="expected_dom",
-                      duration_ms=(time.monotonic() - preparation_started) * 1000)
-    budget_stage = None
-    stage_deadline = deadline
 
-    async def budget(awaitable, limit, *, label=None):
-        nonlocal budget_stage, stage_deadline
-        if budget_stage != stage:
-            budget_stage = stage
-            stage_deadline = min(deadline, time.monotonic() + limit / 1000)
-        remaining = min(stage_deadline, deadline) - time.monotonic()
-        if label is None:
-            return await asyncio.wait_for(awaitable, timeout=max(0, remaining))
+    def check():
+        if time.monotonic() >= stage_deadline:
+            raise TimeoutError(stage)
+
+    def finish_stage():
+        now = time.monotonic()
+        diagnostics.event("stage.end", stage=stage, duration_ms=(now-stage_start)*1000,
+                          remaining_ms=(stage_deadline-now)*1000)
+        check()
+
+    def enter(name, limit):
+        nonlocal stage, stage_start, stage_deadline
+        finish_stage()
+        now = time.monotonic()
+        if now >= stage_deadline:
+            raise TimeoutError(stage)
+        stage, stage_start = name, now
+        stage_deadline = min(deadline, now + limit / 1000)
+        check()
+
+    async def budget(factory, label):
+        check()
         diagnostics.event("budget", label=label, stage=stage,
-                          limit_ms=limit, remaining_ms=max(0, remaining) * 1000)
-        # Diagnostic preparation/logging consumes the SAME absolute deadline.
-        # Observe directly awaits wait_for(original), so timeout=0 still closes
-        # the original coroutine and cannot orphan an unawaited inner coroutine.
-        return await diagnostics.observe(awaitable, label, deadline=min(stage_deadline, deadline))
+                          limit_ms=(stage_deadline-stage_start)*1000,
+                          remaining_ms=(stage_deadline-time.monotonic())*1000)
+        check()
+        value = await diagnostics.observe(factory, label, deadline=stage_deadline)
+        check()
+        return value
 
-    try:
-        expected_alpha = _expected_alpha(composition, profile, expected_dom, verified)
-        resources = {digest for _, digest in verified.values()}
-        runtime = await budget(async_playwright().start(), profile.launch_timeout_ms)
-        context = await budget(runtime.chromium.launch_persistent_context(
+    # Store acquired handles before checking the return deadline. Cleanup
+    # must still see them when a late result cannot be admitted.
+    async def start_driver():
+        nonlocal runtime
+        runtime = await async_playwright().start()
+
+    async def open_context():
+        nonlocal context
+        context = await runtime.chromium.launch_persistent_context(
             str(profile_path), executable_path=profile.browser_executable, chromium_sandbox=True,
             headless=True, viewport={"width": 800, "height": 800}, device_scale_factor=1,
             locale=profile.locale, timezone_id=profile.timezone_id, color_scheme=profile.color_scheme,
             reduced_motion=profile.reduced_motion, offline=True, service_workers="block",
-            accept_downloads=False, timeout=profile.launch_timeout_ms), profile.launch_timeout_ms)
-        browser_cdp = await budget(context.browser.new_browser_cdp_session(), profile.launch_timeout_ms)
-        browser_info = await budget(browser_cdp.send("Browser.getVersion"), profile.launch_timeout_ms)
+            accept_downloads=False, timeout=profile.launch_timeout_ms)
+
+    try:
+        check()
+        preparation_started = time.monotonic()
+        expected_dom = _svg_structure(composition.svg_bytes)
+        diagnostics.event("python.prepare", part="expected_dom",
+                          duration_ms=(time.monotonic() - preparation_started) * 1000)
+        check()
+        expected_alpha = _expected_alpha(composition, profile, expected_dom, verified)
+        check()
+        # An exact URI already passed strict decoding and SHA in _inputs.
+        resources = frozenset(verified)
+        enter("launch", profile.launch_timeout_ms)
+        await budget(start_driver, "launch.driver")
+        await budget(open_context, "launch.context")
+        browser_cdp = await budget(context.browser.new_browser_cdp_session, "launch.cdp")
+        browser_info = await budget(lambda: browser_cdp.send("Browser.getVersion"), "launch.version")
         _require(context.browser.version == profile.browser_version, "PROFILE_MISMATCH")
         print("C03_BROWSER_RUNTIME="+json.dumps({"actual_version":context.browser.version,
               "cdp":browser_info,"executable":profile.browser_executable,"verified_exe_sha256":profile.browser_sha256,
@@ -1106,33 +1115,40 @@ async def _render(composition, profile, raw, verified, protected):
 
         async def guard(route):
             uri = route.request.url
-            allowed = False
-            if uri.startswith(("data:font/ttf;base64,", "data:image/png;base64,", "data:image/jpeg;base64,")):
-                allowed = _sha(base64.b64decode(uri.split(",", 1)[1], validate=True)) in resources
-            await (route.continue_() if allowed else route.abort("blockedbyclient"))
+            allowed = uri in resources
+            remaining = stage_deadline - time.monotonic()
+            if not allowed or remaining <= 0:
+                # Reject even on shutdown. Never leave a pending route or
+                # dispatch a continuation once this stage has expired.
+                await route.abort("blockedbyclient")
+                return
+            await asyncio.wait_for(route.continue_(), timeout=remaining)
 
-        await budget(context.route("**/*", guard), profile.launch_timeout_ms)
+        await budget(lambda: context.route("**/*", guard), "launch.route")
         page = context.pages[0]
         diagnostics.attach(page)
-        stage = "document"
+        enter("document", profile.document_timeout_ms)
         csp = "default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; script-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'"
         preparation_started = time.monotonic()
         svg = re.sub(r"^\s*<\?xml[^>]*\?>", "", raw)
         diagnostics.event("python.prepare", part="svg_parameter",
                           duration_ms=(time.monotonic() - preparation_started) * 1000)
-        await budget(page.set_content('<!doctype html><meta http-equiv="Content-Security-Policy" content="'
+        await budget(lambda: page.set_content('<!doctype html><meta http-equiv="Content-Security-Policy" content="'
                      + csp + '"><style>html,body{margin:0;padding:0}</style>',
-                     wait_until="load", timeout=profile.document_timeout_ms), profile.document_timeout_ms, label="document.set_content")
+                     wait_until="load", timeout=profile.document_timeout_ms), "document.set_content")
         # XMLParser keeps namespace-prefixed ElementTree output as real SVG.
         # HTML string insertion would misinterpret ns0:svg as an HTML element.
         preparation_started = time.monotonic()
         compact_expected_dom = _compact_expected_dom(expected_dom, composition, verified)
-        verified.clear()  # The independent browser checks need only the allowed SHA set.
+        check()
+        photo = _photo_reference(compact_expected_dom, composition)
+        verified.clear()  # Only URI membership and position-bound pins survive.
         diagnostics.event("python.prepare", part="compact_expected_dom",
                           duration_ms=(time.monotonic() - preparation_started) * 1000)
         preparation_started = time.monotonic()
         # raw is strict UTF-8 from _inputs. Only a leading XML declaration
         # was removed. Never substitute the whole-file SHA for a suffix.
+        check()
         source_bytes = memoryview(composition.svg_bytes)
         if len(svg) != len(raw):
             prefix = raw[:len(raw) - len(svg)]
@@ -1143,71 +1159,81 @@ async def _render(composition, profile, raw, verified, protected):
         source_size = len(source_bytes)
         diagnostics.event("python.prepare", part="svg_sha",
                           duration_ms=(time.monotonic() - preparation_started) * 1000)
+        check()
         diagnostics.parameters(source_bytes, compact_expected_dom, source_size, source_sha)
         del source_bytes
-        # Count transfer, INSTALL, disposal and the full DOM check against
-        # the same deadline. Context teardown owns any handles on failure.
-        parts = await budget(_send_svg(page, svg), profile.document_timeout_ms,
-                             label="document.svg_transfer")
-        await budget(page.evaluate(_INSTALL, [parts, compact_expected_dom, source_sha]),
-                     profile.document_timeout_ms, label="document.install_evaluate")
-        await budget(parts.dispose(), profile.document_timeout_ms, label="document.svg_release")
-        await budget(_verify_dom(page, composition, expected_dom), profile.document_timeout_ms, label="document.verify_dom")
-        stage = "resources"
-        await budget(_load_resources(page), profile.resource_timeout_ms, label="resources.fonts_and_images")
-        await budget(_verify_dom(page, composition, expected_dom), profile.resource_timeout_ms)
-        cdp = await budget(context.new_cdp_session(page), profile.resource_timeout_ms)
-        await budget(cdp.send("DOM.enable"), profile.resource_timeout_ms)
-        await budget(cdp.send("CSS.enable"), profile.resource_timeout_ms)
-        stage = "stability"
-        async def pair():
-            samples = await _take_samples(page, [i.object_id for i in composition.text_identities],
-                                          resources, diagnostics, expected_dom=expected_dom,
-                                          photo_id=composition.photo_identity.object_id)
-            start = time.monotonic()
-            first = await _frame(page, cdp, composition, protected, samples[0], expected_dom)
-            middle = time.monotonic()
-            second = await _frame(page, cdp, composition, protected, samples[1], expected_dom)
-            end = time.monotonic()
-            equal = first == second
-            diagnostics.event("stability.compare", equal=equal,
-                              frame_check_ms=[(middle - start) * 1000, (end - middle) * 1000],
-                              comparison_ms=(time.monotonic() - end) * 1000)
-            _require(equal, "LAYOUT_UNSTABLE")
-            if time.monotonic() >= stage_deadline:
-                raise TimeoutError
-            return first, second
-        frames = await budget(pair(), profile.stability_timeout_ms, label="stability.pair")
-        stage = "screenshot"
-        await budget(_verify_dom(page, composition, expected_dom), profile.screenshot_timeout_ms)
-        _require(await budget(page.evaluate("window.__mutations"), profile.screenshot_timeout_ms) == 0,
-                 "STATE_CHANGED_DURING_CAPTURE")
-        png = await budget(page.screenshot(type="png", scale="css", omit_background=True,
+        # INSTALL empties the transport array and attaches the read-only
+        # resource lookup to this same handle. Context teardown owns failures.
+        parts = await budget(lambda: _send_svg(page, svg, check), "document.svg_transfer")
+        await budget(lambda: page.evaluate(_INSTALL, [parts, compact_expected_dom, source_sha]),
+                     "document.install_evaluate")
+
+        def read(kind):
+            return _read_sample(parts, kind, composition, compact_expected_dom, photo, text_pins, diagnostics, check)
+
+        await budget(lambda: read("dom"), "document.verify_dom")
+        enter("resources", profile.resource_timeout_ms)
+        await budget(lambda: _load_resources(parts), "resources.fonts_and_images")
+        await budget(lambda: read("dom"), "resources.verify_dom")
+        cdp = await budget(lambda: context.new_cdp_session(page), "resources.cdp")
+        await budget(lambda: cdp.send("DOM.enable"), "resources.dom")
+        await budget(lambda: cdp.send("CSS.enable"), "resources.css")
+
+        enter("stability", profile.stability_timeout_ms)
+        # Separate RPCs share one absolute deadline. No second RAF is
+        # dispatched after a late or invalid first sample.
+        first_row = await budget(lambda: read("frame"), "stability.sample_first")
+        second_row = await budget(lambda: read("frame"), "stability.sample_second")
+        # Equality with the entire compact signature proves the original
+        # canonical DOM preimage. Preserve the legacy full-tree evidence SHA.
+        dom_digest = _digest(expected_dom)
+        check()
+
+        def frame(row):
+            return _frame(cdp, composition, protected, row, dom_digest, check)
+
+        first = await budget(lambda: frame(first_row), "stability.first")
+        second = await budget(lambda: frame(second_row), "stability.second")
+        started = time.monotonic()
+        equal = first == second
+        diagnostics.event("stability.compare", equal=equal,
+                          comparison_ms=(time.monotonic()-started)*1000)
+        _require(equal, "LAYOUT_UNSTABLE")
+        frames = (first, second)
+
+        enter("screenshot", profile.screenshot_timeout_ms)
+        await budget(lambda: read("dom"), "screenshot.verify_dom")
+        before = await budget(lambda: page.evaluate("window.__mutations"), "screenshot.mutations")
+        _require(type(before) is int and before == 0, "STATE_CHANGED_DURING_CAPTURE")
+        png = await budget(lambda: page.screenshot(type="png", scale="css", omit_background=True,
                            animations="allow", clip={"x": 0, "y": 0, "width": 800, "height": 800},
-                           timeout=profile.screenshot_timeout_ms), profile.screenshot_timeout_ms)
+                           timeout=profile.screenshot_timeout_ms), "screenshot.capture")
         capture_sha256 = _sha(png)
-        stage = "postcheck"
-        sample = await budget(_read_post_dom(page, composition, expected_dom, compact_expected_dom,
-                                             diagnostics, frame=True),
-                              profile.postcheck_timeout_ms, label="postcheck.sample_frame")
-        post = await budget(_frame(page, cdp, composition, protected, sample, expected_dom),
-                            profile.postcheck_timeout_ms, label="postcheck.frame")
-        await budget(_read_post_dom(page, composition, expected_dom, compact_expected_dom,
-                                    diagnostics, frame=False),
-                     profile.postcheck_timeout_ms, label="postcheck.verify_dom")
+        check()
+
+        enter("postcheck", profile.postcheck_timeout_ms)
+        sample = await budget(lambda: read("frame"), "postcheck.sample_frame")
+        post = await budget(lambda: frame(sample), "postcheck.frame")
+        await budget(lambda: read("dom"), "postcheck.verify_dom")
         _require(post == frames[1], "STATE_CHANGED_DURING_CAPTURE")
-        mutations = await budget(page.evaluate("window.__mutations"), profile.postcheck_timeout_ms,
-                                 label="postcheck.mutations")
-        remaining_ms = (stage_deadline - time.monotonic()) * 1000
-        diagnostics.event("postcheck.result", remaining_ms=remaining_ms,
+        await budget(parts.dispose, "postcheck.release")
+        mutations = await budget(lambda: page.evaluate("window.__mutations"), "postcheck.mutations")
+        diagnostics.event("postcheck.result", remaining_ms=(stage_deadline-time.monotonic())*1000,
                           mutations=mutations if type(mutations) is int else None)
-        if remaining_ms <= 0:
-            raise TimeoutError
+        check()
         _require(type(mutations) is int and mutations == 0, "STATE_CHANGED_DURING_CAPTURE")
         _check_screenshot(png, diagnostics, temp_root,
-                          expected_alpha=expected_alpha, capture_sha256=capture_sha256)
-        result = (png, frames, post, browser_info)
-    except TimeoutError as exc:
+                          expected_alpha=expected_alpha, capture_sha256=capture_sha256, check=check)
+        check()
+        result = RenderedPngResult(composition, profile, _digest(asdict(profile)), png, capture_sha256,
+                 800, 800, profile.browser_version, profile.browser_sha256, version("playwright"),
+                 browser_info["protocolVersion"], platform.platform(),
+                 tuple(sorted({b.font_sha256 for _, b in composition.font_bindings})),
+                 LICENSE_SHA, frames, post)
+        finish_stage()
+    except asyncio.CancelledError as exc:
+        primary = exc
+    except (TimeoutError, PlaywrightTimeoutError) as exc:
         primary = RenderExecutionError(stage, "EXECUTION_TIMEOUT", ())
         primary.__cause__ = exc
     except (TypeError, ValueError, OSError) as exc:
@@ -1215,16 +1241,23 @@ async def _render(composition, profile, raw, verified, protected):
     except Exception as exc:
         code = next((c for c in ("GEOMETRY_UNCERTAIN", "FONT_NOT_VERIFIED", "COMPOSITION_MISMATCH", "DOM_MISMATCH")
                      if "Error: " + c in str(exc)), None)
-        primary = (ValueError(code) if code else RenderExecutionError(stage,
-                   "EXECUTION_TIMEOUT" if isinstance(exc, TimeoutError) else "BROWSER_ERROR", ()))
+        primary = ValueError(code) if code else RenderExecutionError(stage, "BROWSER_ERROR", ())
         primary.__cause__ = exc
     finally:
         if primary is not None:
             diagnostics.failure("renderer.original", primary)
+        cleanup_start = time.monotonic()
         try:
             cleanup_errors = await _cleanup(context, runtime, profile_path)
+        except asyncio.CancelledError as exc:
+            cleanup_errors = (repr(exc), *getattr(exc, "__notes__", ()))
+            if primary is None:
+                primary = exc
         except Exception as exc:
             cleanup_errors = (repr(exc),)
+        diagnostics.finish()
+        if time.monotonic() >= cleanup_start + profile.cleanup_timeout_ms / 1000:
+            cleanup_errors += ("cleanup deadline exceeded",)
         if primary is not None:
             if isinstance(primary, RenderExecutionError):
                 primary.cleanup_errors = cleanup_errors
@@ -1232,17 +1265,14 @@ async def _render(composition, profile, raw, verified, protected):
                 primary.add_note("cleanup_errors=" + repr(cleanup_errors))
         elif cleanup_errors:
             primary = RenderExecutionError("cleanup", "CLEANUP_FAILED", cleanup_errors)
-        diagnostics.finish()
     if primary is not None:
         raise primary
-    png, frames, post, info = result
-    return RenderedPngResult(composition, profile, _digest(asdict(profile)), png, _sha(png), 800, 800,
-             profile.browser_version, profile.browser_sha256, version("playwright"), info["protocolVersion"],
-             platform.platform(), tuple(sorted({b.font_sha256 for _, b in composition.font_bindings})),
-             LICENSE_SHA, frames, post)
+    if time.monotonic() >= deadline:
+        raise RenderExecutionError("cleanup", "EXECUTION_TIMEOUT", ())
+    return result
 
 
 def render_composition(composition: CompositionResult, *, profile: RenderProfile) -> RenderedPngResult:
     """Internal trusted-result boundary, not an external SVG/result admission API."""
-    raw, resources, protected = _inputs(composition, profile)
-    return asyncio.run(_render(composition, profile, raw, resources, protected))
+    raw, resources, protected, text_pins = _inputs(composition, profile)
+    return asyncio.run(_render(composition, profile, raw, resources, protected, text_pins))

@@ -29,6 +29,14 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(p,x):p.write_bytes((json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode('utf-8'));return sha(p)
 
 
+def _r109_source():
+    # Preserve tests of the superseded pool packet format as historical
+    # controls. R11BoundaryTests extracts the new handle protocol from HEAD.
+    return subprocess.check_output(['git','show',
+        'f88b170a751dde1e7d62b54124cc8c6c99d448a4:' + c03.RENDERER.relative_to(REPO).as_posix()],
+        cwd=REPO).decode('utf-8')
+
+
 class C03Fixture(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory(prefix='c03-boundary-');self.addCleanup(self.tmp.cleanup)
@@ -157,8 +165,25 @@ class SourceAssemblyTests(C03Fixture):
         # The original paired transfer is pinned through R10.1. R10.5 is checked separately below.
         prior_pair = next(f for f in ast.parse(_r101_source()).body if getattr(f,'name','')=='_take_samples')
         self.assertEqual(o['_take_samples'], ast.dump(prior_pair))
-        for name in ('_frame','_geometry','_verify_dom','_load_resources'):
+        for name in ('_geometry','_box','_overlap'):
             self.assertEqual(o[name],n[name])
+        baseline = ast.parse(_r109_source())
+        for name in ('_photo_alpha','_expected_alpha','_png_structure',
+                     '_svg_structure','_compact_expected_dom','_diagnostic_json_summary'):
+            self.assertEqual(ast.dump(next(x for x in baseline.body if getattr(x,'name','')==name)),n[name])
+        # The only changes at the PNG boundary are explicit clock checks.
+        png = copy.deepcopy(next(x for x in new.body if getattr(x,'name','')=='_check_screenshot'))
+        self.assertEqual(png.args.kwonlyargs.pop().arg,'check')
+        png.args.kw_defaults.pop()
+        for node in ast.walk(png):
+            if isinstance(getattr(node,'body',None),list):
+                node.body[:] = [x for x in node.body if ast.unparse(x) != 'check()']
+        self.assertEqual(ast.dump(png),ast.dump(next(x for x in baseline.body
+                         if getattr(x,'name','')=='_check_screenshot')))
+        def profile(tree):
+            return next(ast.dump(x) for x in tree.body if isinstance(x,ast.Assign)
+                        and x.targets[0].id=='_PROFILE')
+        self.assertEqual(profile(new),profile(baseline))
         self.assertNotIn('_processes',n);self.assertNotIn('_sandbox',n)
     def test_launch_call_and_sandbox_unchanged(self):
         def call(p):return [ast.dump(x) for x in ast.walk(ast.parse(p.read_bytes())) if isinstance(x,ast.Call) and isinstance(x.func,ast.Attribute) and x.func.attr=='launch_persistent_context']
@@ -481,7 +506,7 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
             return None
         baseline = outcome(ns['original'], data) if same_as_before else None
         def validate():
-            ns['_check_screenshot'](data, trace, self.root, expected_alpha=expected_alpha,
+            ns['_check_screenshot'](data, trace, self.root, expected_alpha=expected_alpha, check=lambda:None,
                 capture_sha256=hashlib.sha256(data).hexdigest() if capture_sha256 is None else capture_sha256)
         actual = outcome(validate)
         if same_as_before:
@@ -1044,9 +1069,9 @@ class DocumentDiagnosticTests(unittest.TestCase):
         start = stripped.index(' // Keep INSTALL synchronous')
         end = stripped.index(' window.__mutations=0;', start)
         comparison = " if(JSON.stringify(window.__svgSignature(root))!==JSON.stringify(expected))throw Error('DOM_MISMATCH');\n"
-        self.assertIn('compact(window.__svgSignature(root))', stripped[start:end])
+        self.assertIn('compact(signature(root))', stripped[start:end])
         self.assertIn("if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('DOM_MISMATCH');", stripped[start:end])
-        self.assertEqual(stripped[:start]+comparison+stripped[end:],old)
+        self.assertEqual(stripped[:start].replace('const signature=function','window.__svgSignature=function')+comparison+stripped[end:],old)
         for step in self.ns['_INSTALL_STEPS']:self.assertIn("mark('"+step+"')",new)
     def test_no_extra_evaluate_probe_or_algorithm_change(self):
         tree=ast.parse(c03.RENDERER.read_bytes())
@@ -1138,7 +1163,9 @@ class DocumentDiagnosticTests(unittest.TestCase):
         # No renderer body, page, browser, profile, pipeline or PNG is executed.
         wrapper=ast.parse('async def cleanup_boundary(primary):\n    pass').body[0]
         wrapper.body=copy.deepcopy(original_try.finalbody)+[ast.Raise(exc=ast.Name(id='primary',ctx=ast.Load()),cause=None)]
-        namespace=dict(diagnostics=self.trace,context=None,runtime=None,profile_path=None,
+        import asyncio, time
+        namespace=dict(asyncio=asyncio, time=time, profile=type('Limits',(),{'cleanup_timeout_ms':5000}),
+                       diagnostics=self.trace,context=None,runtime=None,profile_path=None,
                        RenderExecutionError=type('RenderExecutionErrorFixture',(RuntimeError,),{}))
         async def failed_cleanup(*args):raise RuntimeError('TEST_ONLY_CLEANUP_FAILURE')
         namespace['_cleanup']=failed_cleanup
@@ -1179,13 +1206,15 @@ class DocumentDiagnosticTests(unittest.TestCase):
         render = next(n for n in self.tree.body if getattr(n, 'name', '') == '_render')
         budget = next(n for n in render.body if getattr(n, 'name', '') == 'budget')
         body = next(n.body for n in render.body if isinstance(n, ast.Try))
-        start = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('source_bytes =')) - 1
-        stop = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('await budget(_verify_dom('))
+        start = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('source_bytes ='))
+        stop = next(i for i,n in enumerate(body) if getattr(n,'name','')=='read')
         fragment = ast.parse("""async def boundary(page, svg, compact_expected_dom, diagnostics, profile, raw, composition):
-    stage = budget_stage = 'document'
-    deadline = stage_deadline = time.monotonic() + profile.document_timeout_ms / 1000
+    stage = 'document'
+    stage_start = preparation_started = time.monotonic()
+    deadline = stage_deadline = stage_start + profile.document_timeout_ms / 1000
 """).body[0]
-        fragment.body.extend([budget, *body[start:stop]])
+        check = next(n for n in render.body if getattr(n,'name','')=='check')
+        fragment.body.extend([check, budget, *body[start:stop]])
         self.ns['_INSTALL'] = next(ast.literal_eval(n.value) for n in self.tree.body
                                    if isinstance(n, ast.Assign) and n.targets[0].id == '_INSTALL')
         exec(compile(ast.Module(body=[fragment],type_ignores=[]), '<R08_TRANSFER>', 'exec'), self.ns)
@@ -1295,7 +1324,7 @@ class DocumentDiagnosticTests(unittest.TestCase):
 
     def test_r08_exact_transfer_reference_sha_and_first_marker(self):
         self._transfer_boundary()
-        self.assertEqual(self.calls, ['initial', 'push', 'push', 'install', 'dispose'])
+        self.assertEqual(self.calls, ['initial', 'push', 'push', 'install'])  # handle lives through postcheck
         self.assertEqual(list(map(len,self.chunks)), [2097152,2097152,1])
         self.assertEqual(''.join(self.chunks), self.svg)
         source = self.svg.encode()
@@ -1304,11 +1333,11 @@ class DocumentDiagnosticTests(unittest.TestCase):
         params = next(r for r in self.records if r['event']=='parameters')
         self.assertEqual((params['source_utf8_bytes'],params['source_sha256']), (len(source),digest))
         limits = [r for r in self.records if r['event']=='budget']
-        self.assertEqual([r['limit_ms'] for r in limits], [10000]*3)
+        self.assertEqual([r['limit_ms'] for r in limits], [10000]*2)
         self.assertEqual([r['remaining_ms'] for r in limits], sorted((r['remaining_ms'] for r in limits),reverse=True))
-        a,b,c = [r['elapsed_ms'] for r in self.records if r['event']=='await.begin']
+        a,b = [r['elapsed_ms'] for r in self.records if r['event']=='await.begin']
         first = next(r['elapsed_ms'] for r in self.records if r['event']=='install.marker' and r['step']=='start')
-        self.assertTrue(a <= b <= first <= c)
+        self.assertTrue(a <= b <= first <= self.records[-1]['elapsed_ms'])
         self.assertIsNone(params['protocol_transfer_ms'])
         print('R08_METRICS='+json.dumps(dict(scope='PYTHON_IN_MEMORY_FIXTURE', transfer_to_marker_ms=first-a,
               last_evaluate_to_marker_ms=first-b, events=self.records)))
@@ -1479,7 +1508,7 @@ process.stdout.write(JSON.stringify({error,appended,marks,times}));
             return len(chunks)
         handle = SimpleNamespace(evaluate=push)
         page = SimpleNamespace(evaluate_handle=initial)
-        self.assertIs(asyncio.run(self.ns['_send_svg'](page,svg)),handle)
+        self.assertIs(asyncio.run(self.ns['_send_svg'](page,svg,lambda:None)),handle)
         self.assertEqual(''.join(chunks),svg)
         lengths = [(len(s),len(s.encode())) for s in chunks]
         del chunks
@@ -1735,7 +1764,7 @@ process.stdout.write(JSON.stringify({error,appended,marks,times}));
 
 
 class StabilityPairTests(unittest.TestCase):
-    """Run the actual two RAF callbacks in Node and only the Python pair boundary."""
+    """R10.5–R10.9 historical wire-format controls, separate from the R11 candidate."""
 
     @classmethod
     def setUpClass(cls):
@@ -1746,7 +1775,7 @@ class StabilityPairTests(unittest.TestCase):
         from xml.dom import Node, minidom
         cls.node = Path(playwright.__file__).parent / 'driver' / ('node.exe' if os.name == 'nt' else 'node')
         cls.before = ast.parse(_r101_source())
-        cls.tree = ast.parse(c03.RENDERER.read_bytes())
+        cls.tree = ast.parse(_r109_source())
 
         @dataclass(frozen=True)
         class Usage:
@@ -1851,6 +1880,7 @@ class StabilityPairTests(unittest.TestCase):
                            for j,i in enumerate(ids)],
             text_sha256_by_identity=[(i,hashlib.sha256(t.encode()).hexdigest()) for i,t in zip(ids,'ABC')],
             measurements=[Row(template_identity=i,allowed_box=(0,0,800,800)) for i in ids])
+        self.svg = svg
         self.expected = self.ns['_svg_structure'](svg.encode())
         verified = self.ns['_index_resources'](svg)
         self.compact_expected = self.ns['_compact_expected_dom'](self.expected, self.comp, verified)
@@ -2427,7 +2457,7 @@ process.stdout.write(JSON.stringify({before,now:[first,last],oldBytes,
             a = s.index('        stage = "postcheck"')
             b = s.index('        _check_screenshot(png, diagnostics',a)
             return s[:a]+s[b:]
-        actual = c03.RENDERER.read_bytes().decode('utf-8')
+        actual = _r109_source()
         start = actual.index('# Reuse INSTALL')
         end = actual.index('async def _take_samples(',start)
         self.assertEqual(protected(self.r1061),protected(actual[:start]+actual[end:]))
@@ -2467,3 +2497,548 @@ process.stdout.write(JSON.stringify({before,now:[first,last],oldBytes,
                       host_margin_ms=self.events[-1]['remaining_ms'],events=self.events,
                       browser_postcheck_ms=None,browser_mutation_ms=None,browser_remaining_ms=None)
         print('R109_OFFLINE='+json.dumps(result))
+
+
+class R11BoundaryTests(unittest.TestCase):
+    """Execute the candidate JS in bundled Node on inert trees, then replay
+    the compact rows in the actual stage statements. No launch or PNG output.
+    """
+    inputs = StabilityPairTests.inputs
+    _node_prelude = StabilityPairTests._node_prelude
+
+    @classmethod
+    def setUpClass(cls):
+        import asyncio, base64, math, re, time, playwright
+        from dataclasses import dataclass, fields, is_dataclass, asdict
+        from xml.dom import minidom, Node
+        from types import SimpleNamespace as Row
+        from playwright.async_api import TimeoutError as PlaywrightTimeoutError
+        cls.node = Path(playwright.__file__).parent/'driver'/('node.exe' if os.name=='nt' else 'node')
+        cls.signature = ''  # This harness runs INSTALL, which owns the signature.
+        tree = ast.parse(c03.RENDERER.read_bytes())
+        names = {'_DocumentTrace','_require','_sha','_digest','_immutable','_geometry','_box',
+                 '_overlap','_svg_structure','_compact_expected_dom','_index_resources',
+                 '_photo_reference','_read_sample','_frame','_send_svg','_load_resources',
+                 '_cleanup','_diagnostic_json_summary','_diagnostic_error_code'}
+        constants = {'_INSTALL','_INSTALL_PREFIX','_INSTALL_STEPS','_SAMPLE','_READ','_PROFILE'}
+        pieces = [n for n in tree.body if getattr(n,'name','') in names or
+                  (isinstance(n,ast.Assign) and n.targets[0].id in constants)]
+        render = next(n for n in tree.body if getattr(n,'name','')=='_render')
+        block = next(n for n in render.body if isinstance(n,ast.Try))
+        body = block.body
+        helpers = [n for n in render.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))]
+        first = next(i for i,n in enumerate(body) if ast.unparse(n).startswith("enter('document'"))
+        last = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('result = RenderedPngResult'))
+        # Exclude startup, renderer entry, real screenshot validator and result construction.
+        fn = ast.parse("""async def replay(page, context, composition, expected_dom, raw, profile, diagnostics):
+    deadline = time.monotonic()+60
+    stage, stage_start, stage_deadline = 'launch', time.monotonic(), deadline
+    verified = _index_resources(raw)
+    text_pins = {i.object_id:(t,h) for (i,h),t in zip(composition.text_sha256_by_identity,'ABC')}
+    protected = ()
+    temp_root = expected_alpha = None
+""").body[0]
+        fn.body += [n for n in helpers if n.name in ('check','finish_stage','enter','budget')]
+        fn.body += body[first:last] + ast.parse("finish_stage()\nreturn frames, post").body
+        startup = ast.parse("""async def acquisition(profile,diagnostics,async_playwright,profile_path):
+    deadline = time.monotonic()+60
+    stage, stage_start, stage_deadline = 'prepare', time.monotonic(), deadline
+    runtime = context = None
+    try:
+        enter("launch", profile.launch_timeout_ms)
+        await budget(start_driver,"launch.driver")
+        await budget(open_context,"launch.context")
+    finally:
+        await _cleanup(context,runtime,profile_path)
+""").body[0]
+        startup.body[-1:-1] = helpers
+
+        @dataclass(frozen=True)
+        class Usage:
+            family_name: str
+            postscript_name: str
+            is_custom_font: bool
+            glyph_count: int
+
+        cls.base = dict(asyncio=asyncio, base64=base64, re=re, math=math, hashlib=hashlib,
+                        json=json, sys=sys, Node=Node, minidom=minidom, time=time,
+                        fields=fields, is_dataclass=is_dataclass, asdict=asdict,
+                        PlatformFontUsage=Usage, PlaywrightTimeoutError=PlaywrightTimeoutError,
+                        BrowserFrameEvidence=lambda *r:r, BrowserTextEvidence=lambda *r:r)
+        cls.offline = compile(ast.Module(body=pieces+[fn,startup],type_ignores=[]),
+                              '<R11 OFFLINE BOUNDARIES>', 'exec')
+        exec(cls.offline, cls.base)
+        cls.load_js = ast.literal_eval(next(n for n in pieces if getattr(n,'name','')=='_load_resources')
+                                       .body[0].value.value.args[0])
+        cls.profile = Row(**cls.base['_PROFILE'])
+
+    def setUp(self):
+        self.ns = self.base.copy()
+        self.inputs((6,9,12,7))
+        self.records = []
+
+    def packet(self, change='', *, reject=None):
+        # Only the XML parser and DOM interfaces below are fixtures. Both
+        # INSTALL and each fresh reader run from the candidate source.
+        source = self.svg
+        if len(source)>2000000:
+            pad = 24611069 - len(source)
+            source = source.replace('<svg ', '<svg pad="' + '图'*24 + 'x'*(pad-31) + '" ', 1)
+            self.assertEqual((len(source),len(source.encode())),(24611069,24611117))
+        self.svg = source
+        self.expected = self.ns['_svg_structure'](source.encode())
+        verified = self.ns['_index_resources'](source)
+        compact = self.ns['_compact_expected_dom'](self.expected,self.comp,verified)
+        self.compact_expected = compact
+        prelude = self._node_prelude().replace('[tree,ids,pins,change]',
+                                               '[tree,ids,pins,change,src,expected,digest]')
+        script = prelude + """
+const install=""" + self.ns['_INSTALL'] + """;
+const read=""" + self.ns['_READ'] + """;
+const load=""" + self.load_js + r""";
+const get=document.getElementById;
+document.getElementById=id=>id==='photo'?photo:get(id);
+document.querySelectorAll=s=>s==='text'?texts:[photo,logo];
+document.importNode=n=>n;
+document.body={append(n){n.parentNode=this;n.isConnected=true}};
+root.contains=n=>root.childNodes.includes(n);
+const href=n=>n.attributes.find(a=>a.localName==='href');
+logo.href={baseVal:href(logo).value};
+fonts.load=async()=>[{status:'loaded'}];fonts.addEventListener=()=>{};
+class Image{async decode(){
+   if(change==='decode-swap')photo.href.baseVal=logo.href.baseVal;
+   this.naturalWidth=800;this.naturalHeight=800
+}}
+class DOMParser{parseFromString(s){
+ if(s!==src)throw Error('source');
+ return {documentElement:root,querySelector:()=>null}
+}}
+let observe;
+class MutationObserver{constructor(cb){observe=cb}observe(){}}
+let decoded=0;
+const decode=Uint8Array.fromBase64.bind(Uint8Array);
+Uint8Array.fromBase64=(...args)=>{decoded++;return decode(...args)};
+const marks=[];console.debug=m=>marks.push(JSON.parse(m.split('=')[1]).step);
+async function run(){
+ const parts=[], chunk=2097152;
+ for(let i=0;i<src.length;i+=chunk)parts.push(src.slice(i,i+chunk));
+ const start=performance.now();
+ install([parts,expected,digest]);
+ const installed=performance.now()-start;
+ const count=decoded;
+ if(parts.length || !marks.includes('complete'))throw Error('no handle');
+ const packets=[],ms=[];
+ async function snap(kind){
+   const at=performance.now();
+   packets.push(await read(parts,[ids,kind]));
+   ms.push(performance.now()-at);
+ }
+ if(change==='detached')root.isConnected=false;
+ if(change==='outside')document.getElementById=id=>id==='title'?{}:id==='photo'?photo:get(id);
+ if(change==='installed')texts[1].childNodes[0].data='X';
+ await snap('dom');
+ await load(parts);
+ if(change==='loaded')photo.namespaceURI='wrong';
+ if(change==='css')style.childNodes[0].data+=' ';
+ if(change==='absent')photo.attributes.splice(photo.attributes.indexOf(href(photo)),1);
+ if(change==='mime')photo.href.baseVal=href(photo).value=logo.href.baseVal;
+ if(change==='forged')photo.href.baseVal=logo.href.baseVal;
+ await snap('dom');
+ await snap('frame');
+ await snap('frame');
+ await snap('dom');
+ if(change==='moved')photo.x++;
+ if(change==='root')document.querySelector=s=>s==='svg'?{...root}:photo;
+ if(change==='same-role')photo.id='logo';
+ if(change==='font-final')style.childNodes[0].data+='x';
+ if(change==='transient'){photo.x++;observe([{}]);photo.x--}
+ await snap('frame');
+ if(change==='final')href(photo).namespaceURI='http://www.w3.org/1999/xlink';
+ if(change==='final-order')root.childNodes.reverse();
+ if(change==='photo-final')photo.href.baseVal=href(photo).value=photo.href.baseVal.replace('base64,A','base64,B');
+ await snap('dom');
+ return {packets,raf,decoded,count,installed,ms,mutations:window.__mutations}
+}
+run().then(result=>process.stdout.write(JSON.stringify(result)))
+.catch(e=>process.stdout.write(JSON.stringify({error:e.message})));
+"""
+        args = [self.expected,[i.object_id for i in self.comp.text_identities],self.sha,change,
+                source, compact,hashlib.sha256(source.encode()).hexdigest()]
+        result = subprocess.run([self.node,'-e',script],input=json.dumps(args).encode(),
+                                capture_output=True,timeout=40,check=True)
+        data = json.loads(result.stdout)
+        if reject:
+            self.assertEqual(data,{'error':reject},change)
+            return
+        self.assertNotIn('error',data, change)
+        self.assertEqual(data['raf'],3)
+        self.assertEqual(data['count'],len(set(self.sha)))
+        self.assertEqual(data['decoded'],data['count'])
+        for uri in verified:
+            self.assertNotIn(uri,result.stdout.decode())
+        return data
+
+    def replay(self, data, *, expire='', read_error=None, bad_font=False, stall=False):
+        import asyncio, base64, time
+        from types import SimpleNamespace as Row
+        shift = 0
+        def advance(point):
+            nonlocal shift
+            if point == expire:
+                shift += 60
+
+        def sink(row):
+            self.records.append(row)
+            advance(row['event']+'_'+row.get('label',row.get('stage','')))
+
+        counts = dict(decodes=0,encodes=0,resource_sha=0)
+        def decode(*a,**kw):
+            counts['decodes']+=1
+            return base64.b64decode(*a,**kw)
+        def encode(*a):
+            counts['encodes']+=1
+            return base64.b64encode(*a)
+        def digest(raw):
+            if raw==b'INERT_CAPTURE':
+                advance('screenshot_sha')
+            value = hashlib.sha256(raw).hexdigest()
+            counts['resource_sha']+=int(value in self.sha)
+            return value
+        def validate(*a,**kw):
+            self.calls.append('validate')
+            self.assertEqual(kw['capture_sha256'],hashlib.sha256(b'INERT_CAPTURE').hexdigest())
+            advance('png')
+        ns = dict(self.ns, time=Row(monotonic=lambda:time.monotonic()+shift),
+                  base64=Row(b64decode=decode,b64encode=encode), _sha=digest, _check_screenshot=validate)
+        exec(self.offline,ns)
+        ns['_sha']=digest
+        chunks, kinds, mutations = [], [], []
+        self.calls = []
+        self.records = []
+        self.counts, self.chunks = counts, chunks
+        async def rpc(expr, value=None):
+            if expr==self.load_js:
+                self.calls.append('load')
+                return
+            if 'parts.push' in expr:
+                chunks.append(value)
+                return len(chunks)
+            self.assertEqual(expr,ns['_READ'])
+            kinds.append(value[1])
+            self.calls.append('read.'+str(len(kinds)))
+            advance(self.calls[-1])
+            return data['packets'][len(kinds)-1]
+        async def dispose():
+            self.calls.append('release')
+            advance('release')
+        parts = Row(evaluate=rpc,dispose=dispose)
+        async def initial(expr,value):
+            self.calls.append('first')
+            chunks.append(value)
+            advance('first')
+            return parts
+        async def evaluate(expr,value=None):
+            if expr==ns['_INSTALL']:
+                handle,expect,pin = value
+                self.assertIs(handle,parts)
+                self.assertEqual(''.join(chunks),self.svg)
+                self.assertEqual(pin,hashlib.sha256(self.svg.encode()).hexdigest())
+                self.assertEqual(expect,self.compact_expected)
+                self.calls.append('install')
+                return
+            self.assertEqual(expr,'window.__mutations')
+            mutations.append(expr)
+            self.calls.append('mutation.'+str(len(mutations)))
+            if len(mutations)==1:
+                return 0
+            if read_error:
+                raise read_error
+            if stall:
+                await asyncio.Event().wait()
+            return data['mutations']
+        async def empty(*a,**kw):pass
+        async def screenshot(**kw):
+            self.calls.append('capture')
+            self.assertEqual(kw,dict(type='png',scale='css',omit_background=True,animations='allow',
+                             clip=dict(x=0,y=0,width=800,height=800),timeout=10000))
+            return b'INERT_CAPTURE'
+        async def send(method, params=None):
+            self.calls.append(method)
+            advance(method)
+            if method in ('DOM.enable','CSS.enable'):return
+            if method=='DOM.getDocument':return {'root':{'nodeId':100}}
+            if method=='DOM.querySelector':return {'nodeId':101}
+            self.assertEqual(method,'CSS.getPlatformFontsForNode')
+            return {'fonts':[dict(familyName='F',postScriptName='PS',glyphCount=1,
+                             isCustomFont=not (bad_font and self.calls.count(method)==4))]}
+        async def session(page):return Row(send=send)
+        page = Row(set_content=empty,evaluate=evaluate,evaluate_handle=initial,screenshot=screenshot)
+        trace = ns['_DocumentTrace'](sink=sink)
+        self.comp.svg_bytes=self.svg.encode()
+        self.comp.svg_sha256=hashlib.sha256(self.comp.svg_bytes).hexdigest()
+        profile = Row(**{**vars(self.profile),'postcheck_timeout_ms':40}) if stall else self.profile
+        frames, post = asyncio.run(ns['replay'](page,Row(new_cdp_session=session),self.comp,
+                                  self.expected,self.svg,profile,trace))
+        self.assertEqual(kinds,['dom','dom','frame','frame','dom','frame','dom'])
+        self.assertEqual(len(mutations),2)
+        self.assertEqual(self.calls.count('capture'),1)
+        self.assertLess(self.calls.index('capture'),self.calls.index('read.6'))
+        self.assertLess(self.calls.index('read.7'),self.calls.index('mutation.2'))
+        self.assertEqual(self.calls.count('DOM.getDocument'),3)
+        self.assertEqual(self.calls.count('CSS.getPlatformFontsForNode'),9)
+        self.assertEqual(frames,(post,post))
+        self.assertEqual(post[0],self.ns['_digest'](self.expected))
+        self.assertEqual(post[2],self.comp.image_sha256)
+        self.assertEqual(self.calls[-1],'validate')
+        for row in self.records:
+            if 'remaining_ms' in row:self.assertGreater(row['remaining_ms'],0)
+        return post
+
+    def test_bound_text_cannot_disagree_with_live_text_content(self):
+        data = self.packet()
+        for i, group in enumerate(data['packets']):
+            copy_data = copy.deepcopy(data)
+            item = copy_data['packets'][i][0]['texts'][0]
+            item['text' if isinstance(item,dict) else 1] = 'not the approved text'
+            with self.assertRaisesRegex(ValueError,'TEXT_SHA_MISMATCH'):
+                self.replay(copy_data)
+
+    def test_one_upload_and_fresh_samples(self):
+        data = self.packet()
+        self.replay(data)
+        self.assertEqual(self.counts,dict(decodes=4,encodes=4,resource_sha=4))
+        self.assertEqual(self.chunks,[self.svg])
+        self.assertEqual([r['stage'] for r in self.records if r['event']=='stage.end'],
+                         ['launch','document','resources','stability','screenshot','postcheck'])
+
+    def test_second_run_revalidates(self):
+        for _ in range(2):
+            self.replay(self.packet())
+            self.assertEqual(self.counts['decodes'],4)
+
+    def test_same_sha_isolated_by_mime(self):
+        self.inputs((6,9,12,7),alias_mime='image/png')
+        self.replay(self.packet())
+        self.assertEqual(self.counts['resource_sha'],3)
+        with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+            self.replay(self.packet('mime'))
+
+    def test_same_uri_different_owner(self):
+        self.inputs((6,9,12,7),alias_mime='image/jpeg')
+        self.replay(self.packet())
+        self.packet('same-role',reject='DOM_MISMATCH')
+        data=self.packet()
+        for n in (2,3):data['packets'][n][0]['photoId']='logo'
+        with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):self.replay(data)
+
+    def test_original_href_slot_and_pin_each_read(self):
+        data = self.packet()
+        for i,rows in enumerate(data['packets']):
+            for j in range(len(rows)):
+                for key in ('photoId','uri','dom'):
+                    changed = copy.deepcopy(data)
+                    sample = changed['packets'][i][j]
+                    if key=='uri':sample[key][1][2]='0'*64
+                    elif key=='dom':sample[key][4].reverse()
+                    else:sample[key]='logo'
+                    with self.subTest(i=i,j=j,key=key),self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+                        self.replay(changed)
+        with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):self.replay(self.packet('forged'))
+
+    def test_independent_fresh_dom_at_each_phase(self):
+        for point in ('installed','loaded','absent','final','final-order','node','order','text','logo'):
+            with self.subTest(point=point),self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+                self.replay(self.packet(point))
+
+    def test_pages_cannot_extend_resource_bindings(self):
+        for point in ('css','font','font-final','photo-final','detached','root','outside'):
+            with self.subTest(point=point):
+                self.packet(point,reject='DOM_MISMATCH')
+        self.packet('image',reject='COMPOSITION_MISMATCH')
+        self.packet('decode-swap',reject='COMPOSITION_MISMATCH')
+
+    def test_layout_and_platform_fonts(self):
+        for point in ('geometry','position','moved'):
+            with self.subTest(point=point),self.assertRaisesRegex(ValueError,'LAYOUT_UNSTABLE|STATE_CHANGED'):
+                self.replay(self.packet(point))
+        with self.assertRaisesRegex(ValueError,'FONT_NOT_VERIFIED'):
+            self.replay(self.packet(),bad_font=True)
+
+    def test_mutations_read_after_capture(self):
+        data=self.packet('transient')
+        self.assertEqual(data['mutations'],1)
+        for count in (1,False,None,0.0,-1):
+            with self.subTest(count=count),self.assertRaisesRegex(ValueError,'STATE_CHANGED'):
+                self.replay(dict(data,mutations=count))
+            self.assertNotIn('validate',self.calls)
+
+    def test_mutation_exception_and_cancel(self):
+        import asyncio
+        data=self.packet()
+        for error in (ValueError('read failure'),asyncio.CancelledError('cancel')):
+            with self.assertRaises(type(error)) as result:self.replay(data,read_error=error)
+            self.assertIs(result.exception,error)
+            self.assertNotIn('validate',self.calls)
+        with self.assertRaises(TimeoutError):self.replay(data,stall=True)
+        self.assertNotIn('validate',self.calls)
+
+    def test_zero_or_late_no_followup(self):
+        data=self.packet()
+        for point,forbidden in (
+                ('budget_document.svg_transfer','first'),('await.begin_document.svg_transfer','first'),
+                ('await.end_document.install_evaluate','read.1'),('read.1','load'),
+                ('stage.end_document','load'),('DOM.getDocument','DOM.querySelector'),
+                ('DOM.querySelector','CSS.getPlatformFontsForNode'),('screenshot_sha','read.6'),
+                ('read.3','read.4'),('read.7','release'),('release','mutation.2'),
+                ('await.begin_postcheck.mutations','mutation.2'),
+                ('postcheck.result_','validate'),('png',None),('stage.end_postcheck',None)):
+            with self.subTest(point=point),self.assertRaises(TimeoutError):self.replay(data,expire=point)
+            if forbidden is not None:self.assertNotIn(forbidden,self.calls)
+
+    def test_expired_send_no_second_part(self):
+        import asyncio
+        from types import SimpleNamespace as Row
+        sent=[]
+        async def initial(*args):sent.append(1);return Row(evaluate=initial)
+        def check():
+            if sent:raise TimeoutError
+        with self.assertRaises(TimeoutError):
+            asyncio.run(self.ns['_send_svg'](Row(evaluate_handle=initial),'A'*2097153,check))
+        self.assertEqual(sent,[1])
+
+    def test_acquired_handles_survive_deadline(self):
+        import asyncio
+        from types import SimpleNamespace as Row
+        for point in ('launch.driver','launch.context'):
+            now=[0]
+            calls=[]
+            def sink(event):
+                if event['event']=='await.end' and event['label']==point:now[0]=15
+            async def close():calls.append('close')
+            async def stop():calls.append('stop')
+            async def launch(*args,**kwargs):return Row(close=close)
+            async def start():return Row(stop=stop,chromium=Row(launch_persistent_context=launch))
+            ns=dict(self.ns,time=Row(monotonic=lambda:now[0]))
+            exec(self.offline,ns)
+            with self.assertRaises(TimeoutError):
+                asyncio.run(ns['acquisition'](self.profile,ns['_DocumentTrace'](sink=sink),
+                                             lambda:Row(start=start),'TEST_ONLY'))
+            self.assertEqual(calls,['stop'] if point=='launch.driver' else ['close','stop'])
+
+    def test_cleanup_cancel_still_stops_driver(self):
+        import asyncio
+        from types import SimpleNamespace as Row
+        calls=[]
+        original=asyncio.CancelledError('close')
+        async def close():raise original
+        async def stop():calls.append('stop')
+        with self.assertRaises(asyncio.CancelledError) as caught:
+            asyncio.run(self.ns['_cleanup'](Row(close=close),Row(stop=stop),'TEST_ONLY'))
+        self.assertIs(caught.exception,original)
+        self.assertEqual(calls,['stop'])
+
+    def test_guard_exact_uri_and_deadline(self):
+        import asyncio
+        from types import SimpleNamespace as Row
+        render=next(n for n in ast.parse(c03.RENDERER.read_bytes()).body if getattr(n,'name','')=='_render')
+        guard=next(n for n in ast.walk(render) if getattr(n,'name','')=='guard')
+        calls=[]
+        ns=dict(asyncio=asyncio,time=Row(monotonic=lambda:1),stage_deadline=2,
+                resources=frozenset([self.photo]))
+        exec(compile(ast.Module(body=[guard],type_ignores=[]),'<guard only>','exec'),ns)
+        async def allow():calls.append('allowed')
+        async def abort(reason):calls.append(reason)
+        def check(uri):
+            asyncio.run(ns['guard'](Row(request=Row(url=uri),continue_=allow,abort=abort)))
+        check(self.photo)
+        check(self.photo.replace('image/jpeg','image/png'))
+        check('#unexpected')
+        ns['stage_deadline']=1
+        check(self.photo)
+        self.assertEqual(calls,['allowed']+['blockedbyclient']*3)
+
+    def test_cleanup_rejects_late_synchronous_stop(self):
+        import asyncio
+        from types import SimpleNamespace as Row
+        now=[0]
+        ns=dict(self.ns,time=Row(monotonic=lambda:now[0]))
+        exec(self.offline,ns)
+        calls=[]
+        async def slow():
+            calls.append('close')
+            now[0]=5
+        async def stop():calls.append('unexpected')
+        errors=asyncio.run(ns['_cleanup'](Row(close=slow),Row(stop=stop),'TEST_ONLY'))
+        self.assertEqual(calls,['close'])
+        self.assertTrue(any('TimeoutError' in line for line in errors))
+
+    def test_exact_deadline_and_late_log(self):
+        import asyncio
+        from types import SimpleNamespace as Row
+        for expire in ('before','await.begin','await.end'):
+            now=[1 if expire=='before' else 0]
+            ns = dict(self.ns,time=Row(monotonic=lambda:now[0]))
+            exec(self.offline,ns)
+            calls=[]
+            def sink(row):
+                if row['event']==expire:now[0]=1
+            async def operation():calls.append('ran')
+            def factory():
+                calls.append('made')
+                return operation()
+            trace=ns['_DocumentTrace'](sink=sink)
+            with self.assertRaises(TimeoutError):
+                asyncio.run(trace.observe(factory,'TEST',deadline=1))
+            self.assertEqual(calls,['made','ran'] if expire=='await.end' else [])
+
+    def previous_bytes(self):
+        # Compare the exact f88b170 JS results for the SAME inert parsed tree.
+        StabilityPairTests.setUpClass()
+        old = StabilityPairTests()
+        script = old._node_prelude() + """
+const verify=""" + old.verify_js + """, take=""" + old.js + """, post=""" + old.post_ns['_POST_READ'] + r""";
+const sizes=[], payloads=[];
+function measure(data){
+  const json=JSON.stringify(data);
+  sizes.push(Buffer.byteLength(json));
+  payloads.push([...json.matchAll(/;base64,([A-Za-z0-9+/]+={0,2})/g)].reduce((n,m)=>n+m[1].length,0));
+}
+async function run(){
+  measure(verify(ids));measure(verify(ids));
+  measure(await take(ids));
+  measure(verify(ids));measure(post([ids,true]));measure(post([ids,false]));
+  process.stdout.write(JSON.stringify({sizes,payloads}));
+}
+run().catch(e=>{console.error(e);process.exitCode=1});
+"""
+        args=[self.expected,[i.object_id for i in self.comp.text_identities],self.sha,'']
+        output=subprocess.run([self.node,'-e',script],input=json.dumps(args).encode(),
+                              capture_output=True,check=True,timeout=60)
+        return json.loads(output.stdout)
+
+    def test_same_volume_offline(self):
+        import time, re
+        self.inputs((8261128,8158996,2029178,70))
+        data=self.packet()
+        previous=self.previous_bytes()
+        self.assertEqual(previous['payloads'],[24599172]*4+[0,0])
+        start=time.monotonic()
+        self.replay(data)
+        def size(v):return len(json.dumps(v,separators=(',',':'),ensure_ascii=False).encode())
+        rows = data['packets']
+        self.assertEqual(len(self.chunks),12)
+        self.assertEqual(''.join(self.chunks),self.svg)
+        self.assertEqual(self.counts,dict(decodes=4,encodes=4,resource_sha=4))
+        self.assertLess(sum(map(size,rows)),100000)
+        self.assertFalse(re.search(r';base64,[A-Za-z0-9+/]',json.dumps(rows)))
+        hits=[g[0]["reuseHits"] for g in rows]
+        self.assertEqual(hits,[5,12,17,22,27,32,37])
+        print('R11_OFFLINE='+json.dumps(dict(scope='INERT_DOM_REPLAY_NO_BROWSER_NOT_WIRE',
+            host_replay_ms=(time.monotonic()-start)*1000,svg_bytes=len(self.svg.encode()),
+            chunks=[len(x.encode()) for x in self.chunks],node_install_ms=data['installed'],
+            node_read_ms=data['ms'],node_decodes=data['decoded'],python=self.counts,
+            previous=previous,read_reply_bytes=list(map(size,rows)),reuse_hits=hits,
+            base64_returned=sum(len(body) for body in re.findall(
+                r";base64,([A-Za-z0-9+/]+={0,2})",json.dumps(rows))),
+            stage_records=[r for r in self.records if r['event']=='stage.end'],
+            browser_ms=None,wire_bytes=None)))
