@@ -211,13 +211,12 @@ class _DocumentTrace:
             self.event("await.end", label=label, status=status,
                        duration_ms=(time.monotonic() - started) * 1000)
 
-    def parameters(self, svg, expected):
+    def parameters(self, svg, expected, source_size, source_sha):
         started = time.monotonic()
         try:
             summary = _diagnostic_json_summary([svg, expected])
-            source_bytes = svg.encode("utf-8")
-            self.event("parameters", **summary, source_utf8_bytes=len(source_bytes),
-                       source_sha256=_sha(source_bytes),
+            self.event("parameters", **summary, source_utf8_bytes=source_size,
+                       source_sha256=source_sha,
                        python_summary_ms=(time.monotonic() - started) * 1000,
                        protocol_transfer_ms=None, execution_context_wait_ms=None,
                        missing_timing_reason="PUBLIC_EVALUATE_DOES_NOT_SEPARATE_TRANSPORT_AND_CONTEXT")
@@ -358,10 +357,23 @@ def _compact_expected_dom(expected, composition):
     return result
 
 
-_INSTALL = r"""([source, expected])=>{
+async def _send_svg(page, svg):
+    # Each large driver frame repeatedly copies its growing prefix. Keep one
+    # array handle in this page's main world, never a global or a string handle.
+    chars = 2 * 1024 * 1024
+    parts = await page.evaluate_handle("s => [s]", svg[:chars])
+    for count, offset in enumerate(range(chars, len(svg), chars), 2):
+        size = await parts.evaluate("(parts, s) => parts.push(s)", svg[offset:offset + chars])
+        _require(type(size) is int and size == count, "COMPOSITION_MISMATCH")
+    return parts
+
+
+_INSTALL = r"""([parts, expected, sourceSHA])=>{
  const mark=step=>{try{console.debug('C03_INSTALL_MARKER='+JSON.stringify({step,
    at_ms:performance.now(),ready_state:document.readyState,body_present:!!document.body}));}catch{}};
  mark('start');
+ const source=parts.join('');
+ if(resourceSHA(new TextEncoder().encode(source))!==sourceSHA)throw Error('COMPOSITION_MISMATCH');
  mark('parse.begin');
  const d=new DOMParser().parseFromString(source,'image/svg+xml');
  if(d.querySelector('parsererror'))throw Error('COMPOSITION_MISMATCH');
@@ -708,9 +720,20 @@ async def _render(composition, profile, raw, resources, protected):
         compact_expected_dom = _compact_expected_dom(expected_dom, composition)
         diagnostics.event("python.prepare", part="compact_expected_dom",
                           duration_ms=(time.monotonic() - preparation_started) * 1000)
-        diagnostics.parameters(svg, compact_expected_dom)
-        await budget(page.evaluate(_INSTALL, [svg, compact_expected_dom]), profile.document_timeout_ms,
-                     label="document.install_evaluate")
+        preparation_started = time.monotonic()
+        source_bytes = svg.encode("utf-8")
+        source_size, source_sha = len(source_bytes), _sha(source_bytes)
+        del source_bytes
+        diagnostics.event("python.prepare", part="svg_sha",
+                          duration_ms=(time.monotonic() - preparation_started) * 1000)
+        diagnostics.parameters(svg, compact_expected_dom, source_size, source_sha)
+        # Count transfer, INSTALL, disposal and the full DOM check against
+        # the same deadline. Context teardown owns any handles on failure.
+        parts = await budget(_send_svg(page, svg), profile.document_timeout_ms,
+                             label="document.svg_transfer")
+        await budget(page.evaluate(_INSTALL, [parts, compact_expected_dom, source_sha]),
+                     profile.document_timeout_ms, label="document.install_evaluate")
+        await budget(parts.dispose(), profile.document_timeout_ms, label="document.svg_release")
         await budget(_verify_dom(page, composition, expected_dom), profile.document_timeout_ms, label="document.verify_dom")
         stage = "resources"
         await budget(_load_resources(page), profile.resource_timeout_ms, label="resources.fonts_and_images")

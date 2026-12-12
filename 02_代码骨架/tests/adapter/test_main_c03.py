@@ -247,17 +247,23 @@ def _r04_1_renderer():
         'cab6cb1e37626eb7b1061092cab16e5323e76620:' + c03.RENDERER.relative_to(REPO).as_posix()], cwd=REPO))
 
 
+def _r06_renderer():
+    return ast.parse(subprocess.check_output(['git', 'show',
+        '121eb5a9080e2cf3a832f6148b0a46cf1405a077:' + c03.RENDERER.relative_to(REPO).as_posix()], cwd=REPO))
+
+
 class DocumentDiagnosticTests(unittest.TestCase):
     """Pure diagnostics/fake events only. No browser/renderer/pipeline execution."""
     def setUp(self):
         import asyncio, math, re, time
         from playwright.async_api import TimeoutError as PlaywrightTimeoutError
         tree=ast.parse(c03.RENDERER.read_bytes())
+        self.tree=tree
         selected=[]
         for node in tree.body:
             if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('_INSTALL_PREFIX','_INSTALL_STEPS') for t in node.targets):
                 selected.append(node)
-            if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)) and (node.name=='_sha' or node.name.startswith('_diagnostic_')):
+            if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)) and (node.name in ('_sha','_require','_send_svg') or node.name.startswith('_diagnostic_')):
                 selected.append(node)
             if isinstance(node,ast.ClassDef) and node.name=='_DocumentTrace':selected.append(node)
         self.ns=dict(asyncio=asyncio,math=math,re=re,time=time,hashlib=hashlib,json=json,sys=sys,PlaywrightTimeoutError=PlaywrightTimeoutError)
@@ -277,11 +283,11 @@ class DocumentDiagnosticTests(unittest.TestCase):
         self.assertEqual(result['format'],'SEMANTIC_JSON_NOT_WIRE_PAYLOAD')
     def test_parameter_contents_never_emitted(self):
         private='C:\\PRIVATE_ACCOUNT\\secret.ttf data:font/ttf;base64,PRIVATE_FONT'
-        self.trace.parameters(private,['text',private])
+        self.trace.parameters(private,['text',private],len(private.encode()),hashlib.sha256(private.encode()).hexdigest())
         logged=json.dumps(self.records);self.assertNotIn(private,logged);self.assertNotIn('PRIVATE_FONT',logged)
         self.assertIsNone(self.records[0]['protocol_transfer_ms']);self.assertIsNone(self.records[0]['execution_context_wait_ms'])
     def test_parameter_summary_error_is_diagnostic_only(self):
-        self.trace.parameters('TEST_ONLY',float('nan'))
+        self.trace.parameters('TEST_ONLY',float('nan'),9,hashlib.sha256(b'TEST_ONLY').hexdigest())
         self.assertEqual(self.records[-1]['event'],'exception')
     def test_install_marker_ready_state_and_delta(self):
         self.trace.console(self.marker(at=10));self.trace.console(self.marker('parse.begin',at=12))
@@ -379,7 +385,10 @@ class DocumentDiagnosticTests(unittest.TestCase):
         old=literal(REPO/'02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py')
         new=literal(c03.RENDERER)
         stripped='\n'.join(line for line in new.splitlines() if not line.lstrip().startswith(('const mark=step=>','at_ms:performance.now()',"mark('")))
-        # Only the signature comparison has a new representation.
+        # Remove just the R08 transport preamble. The DOM comparison is still R06.
+        stripped = stripped.replace('([parts, expected, sourceSHA])=>{', '([source, expected])=>{').replace(
+            " const source=parts.join('');\n if(resourceSHA(new TextEncoder().encode(source))!==sourceSHA)throw Error('COMPOSITION_MISMATCH');\n", "")
+
         start = stripped.index(' // Keep INSTALL synchronous')
         end = stripped.index(' window.__mutations=0;', start)
         comparison = " if(JSON.stringify(window.__svgSignature(root))!==JSON.stringify(expected))throw Error('DOM_MISMATCH');\n"
@@ -510,6 +519,127 @@ class DocumentDiagnosticTests(unittest.TestCase):
         self.assertEqual(trace_methods(before),trace_methods(after))
 
 
+    def _transfer_boundary(self, *, failure=None, wrong_ack=False, stall=False, on_install=None):
+        # Only the actual document budget and transport statements, never _render.
+        import asyncio
+        from types import SimpleNamespace
+        render = next(n for n in self.tree.body if getattr(n, 'name', '') == '_render')
+        budget = next(n for n in render.body if getattr(n, 'name', '') == 'budget')
+        body = next(n.body for n in render.body if isinstance(n, ast.Try))
+        start = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('source_bytes =')) - 1
+        stop = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('await budget(_verify_dom('))
+        fragment = ast.parse("""async def boundary(page, svg, compact_expected_dom, diagnostics, profile):
+    stage = budget_stage = 'document'
+    deadline = stage_deadline = time.monotonic() + profile.document_timeout_ms / 1000
+""").body[0]
+        fragment.body.extend([budget, *body[start:stop]])
+        self.ns['_INSTALL'] = next(ast.literal_eval(n.value) for n in self.tree.body
+                                   if isinstance(n, ast.Assign) and n.targets[0].id == '_INSTALL')
+        exec(compile(ast.Module(body=[fragment],type_ignores=[]), '<R08_TRANSFER>', 'exec'), self.ns)
+        trace, marker = self.trace, self.marker
+        class Parts:
+            async def evaluate(self, expr, value):
+                calls.append('push')
+                if failure is not None:
+                    raise failure
+                if stall:
+                    await asyncio.Event().wait()
+                chunks.append(value)
+                return 1 if wrong_ack else len(chunks)
+            async def dispose(self):
+                calls.append('dispose')
+        class Page:
+            async def evaluate_handle(self, expr, value):
+                calls.append('initial')
+                chunks.append(value)
+                return handle
+            async def evaluate(self, expr, args):
+                calls.append('install')
+                if on_install:
+                    raise on_install
+                self.received = (expr, args)
+                trace.console(marker())
+        self.calls = calls = []
+        self.chunks = chunks = []
+        self.handle = handle = Parts()
+        self.page = Page()
+        self.svg = 'a' * (2097152-1) + '图😀' + 'b' * 2097152
+        self.expected = ['text', '技术']
+        profile = SimpleNamespace(document_timeout_ms=500 if stall else 10000)
+        self.run_async(self.ns['boundary'](self.page, self.svg, self.expected, trace, profile))
+
+    def test_r08_exact_transfer_reference_sha_and_first_marker(self):
+        self._transfer_boundary()
+        self.assertEqual(self.calls, ['initial', 'push', 'push', 'install', 'dispose'])
+        self.assertEqual(list(map(len,self.chunks)), [2097152,2097152,1])
+        self.assertEqual(''.join(self.chunks), self.svg)
+        source = self.svg.encode()
+        digest = hashlib.sha256(source).hexdigest()
+        self.assertEqual(self.page.received, (self.ns['_INSTALL'], [self.handle, self.expected, digest]))
+        params = next(r for r in self.records if r['event']=='parameters')
+        self.assertEqual((params['source_utf8_bytes'],params['source_sha256']), (len(source),digest))
+        limits = [r for r in self.records if r['event']=='budget']
+        self.assertEqual([r['limit_ms'] for r in limits], [10000]*3)
+        self.assertEqual([r['remaining_ms'] for r in limits], sorted((r['remaining_ms'] for r in limits),reverse=True))
+        a,b,c = [r['elapsed_ms'] for r in self.records if r['event']=='await.begin']
+        first = next(r['elapsed_ms'] for r in self.records if r['event']=='install.marker' and r['step']=='start')
+        self.assertTrue(a <= b <= first <= c)
+        self.assertIsNone(params['protocol_transfer_ms'])
+        print('R08_METRICS='+json.dumps(dict(scope='PYTHON_IN_MEMORY_FIXTURE', transfer_to_marker_ms=first-a,
+              last_evaluate_to_marker_ms=first-b, events=self.records)))
+
+    def test_r08_context_lost_mid_transfer(self):
+        error = RuntimeError('Execution context was destroyed')
+        with self.assertRaises(RuntimeError) as caught:
+            self._transfer_boundary(failure=error)
+        self.assertIs(caught.exception, error)
+        self.assertEqual(self.calls, ['initial','push'])
+        self.assertEqual(self.records[-1]['status'],'FAILED')
+
+    def test_r08_invalid_append_ack(self):
+        with self.assertRaisesRegex(ValueError, 'COMPOSITION_MISMATCH'):
+            self._transfer_boundary(wrong_ack=True)
+        self.assertEqual(self.calls, ['initial','push'])
+
+    def test_r08_transfer_deadline_cancels_pending_push(self):
+        with self.assertRaises(TimeoutError):
+            self._transfer_boundary(stall=True)
+        self.assertEqual(self.calls, ['initial','push'])
+        self.assertTrue(self.records[-2]['chain'][0]['timeout'])
+        self.assertTrue(self.records[-2]['chain'][1]['cancelled'])
+
+    def test_r08_install_cancelled_no_followup_rpc(self):
+        import asyncio
+        with self.assertRaises(asyncio.CancelledError):
+            self._transfer_boundary(on_install=asyncio.CancelledError())
+        self.assertEqual(self.calls, ['initial','push','push','install'])
+        self.assertEqual(self.records[-1]['status'],'CANCELLED')
+
+    def test_r08_only_document_transfer_changed(self):
+        before, after = _r06_renderer(), self.tree
+        def named(tree, name):
+            return next(n for n in tree.body if getattr(n,'name','') == name)
+        def install(tree):
+            return next(n for n in tree.body if isinstance(n,ast.Assign) and n.targets[0].id=='_INSTALL')
+        old, new = install(before), install(after)
+        key = " mark('parse.begin');"
+        self.assertEqual(new.value.value.split(key,1)[1],old.value.value.split(key,1)[1])
+        new.value = old.value
+        after.body.remove(named(after,'_send_svg'))
+        for tree in (before, after):
+            trace = named(tree,'_DocumentTrace')
+            trace.body.remove(named(trace,'parameters'))
+            body = next(n.body for n in named(tree,'_render').body if isinstance(n,ast.Try))
+            a = next(i for i,n in enumerate(body) if "part='compact_expected_dom'" in ast.unparse(n))
+            b = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('await budget(_verify_dom('))
+            if tree is after:
+                self.assertEqual([ast.literal_eval(k.value) for n in body[a+1:b] for k in ast.walk(n)
+                                  if isinstance(k,ast.keyword) and k.arg=='label'],
+                                 ['document.svg_transfer','document.install_evaluate','document.svg_release'])
+            del body[a+1:b]
+        self.assertEqual(ast.dump(before),ast.dump(after))
+
+
 class InstallResourceTests(unittest.TestCase):
     """Run the literal INSTALL in bundled Node with in-memory DOM fixtures, never a browser."""
     @classmethod
@@ -518,6 +648,10 @@ class InstallResourceTests(unittest.TestCase):
         from xml.dom import Node, minidom
         cls.node = Path(playwright.__file__).parent / 'driver' / ('node.exe' if os.name == 'nt' else 'node')
         tree = ast.parse(c03.RENDERER.read_bytes())
+        sender = next(n for n in tree.body if getattr(n, 'name', '') == '_send_svg')
+        cls.initial, cls.push = [ast.literal_eval(n.args[0]) for n in ast.walk(sender)
+                                if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                                and n.func.attr in ('evaluate_handle', 'evaluate')]
         cls.install = next(ast.literal_eval(n.value) for n in tree.body
                            if isinstance(n, ast.Assign) and n.targets[0].id == '_INSTALL')
         names = {'_sha', '_require', '_svg_structure', '_compact_expected_dom', '_diagnostic_json_summary'}
@@ -544,12 +678,15 @@ class InstallResourceTests(unittest.TestCase):
         self.full = self.ns['_svg_structure'](self.svg.encode())
         self.expected = self.ns['_compact_expected_dom'](self.full, self.composition)
 
-    def check_install(self, source, expected=None, *, reject=False):
+    def check_install(self, source, expected=None, *, reject=False, damaged=None):
         # Only the DOM interfaces are fixtures. Parse the actual XML separately
         # from the trusted expectation and execute the candidate JS unchanged.
         actual = self.ns['_svg_structure'](source.encode())
         script = r"""
-const [tree,expected]=JSON.parse(require('fs').readFileSync(0,'utf8'));
+const [tree,expected,chunks,sha]=JSON.parse(require('fs').readFileSync(0,'utf8'));
+const initial=""" + self.initial + r""",push=""" + self.push + r""";
+const parts=initial(chunks[0]);
+for(let i=1;i<chunks.length;i++)if(push(parts,chunks[i])!==i+1)throw Error('bad append');
 function node(n){
   if(n[0]==='comment')return {nodeType:8,data:n[1]};
   if(n[0]==='text')return {nodeType:3,data:n[1]};
@@ -561,16 +698,30 @@ let appended=false,error=null;
 const marks=[],window={},document={readyState:'complete',body:{append(){appended=true;}},
   fonts:{addEventListener(){}},importNode:n=>n};
 class MutationObserver{observe(){}}
-class DOMParser{parseFromString(){return {documentElement:node(tree),querySelector:()=>null};}}
-console.debug=s=>marks.push(JSON.parse(s.split('=')[1]).step);
+class DOMParser{parseFromString(s){
+  if(require('crypto').createHash('sha256').update(s).digest('hex')!==sha)throw Error('wrong source at parser');
+  return {documentElement:node(tree),querySelector:()=>null};
+}}
+const times={};
+console.debug=s=>{const m=JSON.parse(s.split('=')[1]);marks.push(m.step);times[m.step]=m.at_ms;};
 const install=""" + self.install + r""";
-try{install(['fixture parsed separately',expected]);}catch(e){error=e.message;}
-process.stdout.write(JSON.stringify({error,appended,marks}));
+try{install([parts,expected,sha]);}catch(e){error=e.message;}
+process.stdout.write(JSON.stringify({error,appended,marks,times}));
 """
-        payload = json.dumps([actual, self.expected if expected is None else expected]).encode()
+        chunks = damaged if damaged is not None else [source[i:i+2097152] for i in range(0, len(source), 2097152)]
+        payload = json.dumps([actual, self.expected if expected is None else expected,
+                              chunks, hashlib.sha256(source.encode()).hexdigest()]).encode()
         result = subprocess.run([self.node, '-e', script], input=payload, capture_output=True,
                                 check=True, timeout=20)
         row = json.loads(result.stdout)
+        if damaged is not None:
+            self.assertEqual(row['error'], 'COMPOSITION_MISMATCH')
+            self.assertEqual(row['marks'], ['start'])
+            self.assertFalse(row['appended'])
+            return
+        if len(source) > 2097152:
+            print('R08_METRICS='+json.dumps(dict(scope='NODE_DOM_FIXTURE', chunks=len(chunks),
+                                                 browser_ms=None, js_markers_ms=row['times'])))
         self.assertEqual(row['error'], 'DOM_MISMATCH' if reject else None)
         self.assertEqual(row['appended'], not reject)
         if reject:
@@ -578,6 +729,12 @@ process.stdout.write(JSON.stringify({error,appended,marks}));
         else:
             self.assertEqual(row['marks'][-1], 'complete')
         return row['marks']
+
+    def test_r08_fragment_damage_rejected_before_parser(self):
+        a, b = self.svg[:50], self.svg[50:]
+        for parts in ([a], [b, a], [a, b, b], [a, b[:-1]+'!']):
+            with self.subTest(parts=len(parts)):
+                self.check_install(self.svg, damaged=parts)
 
     def test_font_references_in_css_and_original_tree_retained(self):
         self.assertEqual(self.full, self.ns['_svg_structure'](self.svg.encode()))
@@ -687,7 +844,7 @@ process.stdout.write(JSON.stringify({error,appended,marks}));
 
     def test_renderer_delta_only_install_boundary(self):
         old = _r04_1_renderer()
-        new = ast.parse(c03.RENDERER.read_bytes())
+        new = _r06_renderer()
         def render(tree):
             return next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef) and n.name=='_render')
         before, after = render(old), render(new)
