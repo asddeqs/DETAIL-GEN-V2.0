@@ -5,6 +5,7 @@ Job before resume. Never enumerates/kills unrelated Edge or WebView2 processes.
 """
 import ctypes as C
 from ctypes import wintypes as W
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 import json
 import base64
@@ -137,6 +138,31 @@ def _created(k, handle):
         handle, C.byref(a), C.byref(b), C.byref(c), C.byref(d)) else None
 
 
+@contextmanager
+def _control_directory(audit, cleanup_timeout):
+    directory = tempfile.TemporaryDirectory(prefix='main-edge61-control-')
+    path = directory.__enter__()
+    failure = (None, None, None)
+    try:
+        yield path
+    except BaseException as primary:
+        # Keep the original exception in flight, including cancellation.
+        failure = (type(primary), primary, primary.__traceback__)
+        raise
+    finally:
+        # Exceptional unwind can precede both Worker exit and the outer finally.
+        # Reuse any earlier signal deadline, never start a second cleanup window.
+        _begin_cleanup(audit, cleanup_timeout)
+        try:
+            directory.__exit__(*failure)
+        except BaseException as error:
+            # The final supervision gate rejects every cleanup error independently.
+            audit['cleanup_errors'].append({'step': 'control_directory_exit',
+                                            'error': str(error), **_error_record(error)})
+        finally:
+            _cleanup_expired(audit, 'control_directory_exit')
+
+
 def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, output_limit=16*1024*1024, _kernel_instance=None, _audit=None, observation=None):
     """Run a worker in an owned Job; timeout never retries or deletes published output.
 
@@ -205,6 +231,8 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
         current=tuple(sorted(seen))
         if current!=_audit.get('_last_checkpoint_members'):
             _audit['_last_checkpoint_members']=current;_checkpoint(_audit)
+        if '_cleanup_deadline' in _audit:
+            _cleanup_expired(_audit, 'record_job_members')
         return active
     try:
         check_bootstrap()
@@ -250,7 +278,7 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
         _checkpoint(_audit)
         check_bootstrap()
         close(child_in); close(child_out); close(child_err)
-        with tempfile.TemporaryDirectory(prefix='main-edge61-control-') as control:
+        with _control_directory(_audit, cleanup_timeout) as control:
             cancel = Path(control) / 'cancel'
             payload_request=dict(request,cancel_file=str(cancel))
             if observer:payload_request['process_observer_transport']=observer.bind_worker(pi.dwProcessId,stamp)
@@ -303,6 +331,7 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
                     _begin_cleanup(_audit, cleanup_timeout, observed_at=now)
                     if state != 0 and now < _reap_deadline(_audit, cleanup_timeout):
                         cancel.touch(exist_ok=False)
+                        _cleanup_expired(_audit, 'cancel_worker')
                 if state == 0:
                     _audit['exit_status']['signal_elapsed_seconds'] = now - started
                     break
@@ -314,6 +343,7 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
             natural_deadline = _begin_cleanup(_audit, cleanup_timeout, observed_at=now)
             if observer:
                 observer.stop(_reap_deadline(_audit,cleanup_timeout));observer_stopped=True
+                _cleanup_expired(_audit, 'observer_stop')
             while record() and time.monotonic() < _reap_deadline(_audit,cleanup_timeout):
                 time.sleep(0.02)
             remaining = record()
@@ -323,7 +353,9 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
             deadline = natural_deadline
             while record() and time.monotonic() < deadline: time.sleep(0.02)
             require(not record(), 'JOB_CLEANUP_UNVERIFIED', 'Owned Job still active')
-            for t in threads: t.join(max(0,natural_deadline-time.monotonic()))
+            for t in threads:
+                t.join(max(0,natural_deadline-time.monotonic()))
+                _cleanup_expired(_audit, 'join_worker_io')
             require(not any(t.is_alive() for t in threads) and not io_errors,
                     'WORKER_IO_FAILED', repr(io_errors))
             code = W.DWORD(); _check(k.GetExitCodeProcess(process, C.byref(code)), 'Read worker exit')
@@ -338,9 +370,12 @@ def _run_worker_impl(command, request, *, cwd, timeout=90, cleanup_timeout=5, ou
         if observer and not observer_stopped:
             try:observer.stop(cleanup_deadline)
             except BaseException as error:_audit['cleanup_errors'].append({'step':'observer_finally','error':str(error)})
+            finally:_cleanup_expired(_audit, 'observer_finally')
         # Even assignment failure cannot leave a suspended process behind.
         if process and not resumed:
-            k.TerminateProcess(process, 126); k.WaitForSingleObject(process, int(max(0,cleanup_deadline-time.monotonic())*1000))
+            k.TerminateProcess(process, 126)
+            k.WaitForSingleObject(process, int(max(0,cleanup_deadline-time.monotonic())*1000))
+            _cleanup_expired(_audit, 'suspended_worker_wait')
         if job:
             k.TerminateJobObject(job, 127)  # This handle owns only our candidate Job.
         if attrs: k.DeleteProcThreadAttributeList(attrs)
@@ -395,7 +430,10 @@ class _AuditedKernel:
                 return
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise Edge61Error('JOB_CLEANUP_UNVERIFIED','Owned Job still active')
+                # The last successful enumeration proved these members active.
+                # Reserve job_members=None for an inconclusive query.
+                self._cleanup_error('verify_job_empty_before_close', 'Owned Job still active')
+                return
             time.sleep(min(.02, remaining))
 
     def __getattr__(self,name):
@@ -407,6 +445,7 @@ class _AuditedKernel:
                 try:self._verify_job_empty()
                 except BaseException as exc:
                     self.audit['job_members']=None;self._cleanup_error('verify_job_empty_before_close',exc)
+                finally:_cleanup_expired(self.audit, 'verify_job_empty')
             if name=='CloseHandle' and args[0]==self.process:
                 try:
                     state=self.k.WaitForSingleObject(self.process,int(max(0,_begin_cleanup(self.audit,self.cleanup_timeout)-time.monotonic())*1000))
@@ -416,11 +455,15 @@ class _AuditedKernel:
                     if self.k.GetExitCodeProcess(self.process,C.byref(code)):
                         self.audit['exit_status']['worker_returncode']=code.value
                 except BaseException as exc:self._cleanup_error('worker_exit_query',exc)
+                finally:_cleanup_expired(self.audit, 'worker_exit_query')
             try:result=fn(*args)
             except BaseException as exc:
                 self.audit['api_errors'].append({'step':name,**_error_record(exc)})
                 if cleanup:self._cleanup_error(name,exc)
                 return 0xFFFFFFFF if name in ('WaitForSingleObject','ResumeThread') else 0
+            finally:
+                if cleanup and '_cleanup_deadline' in self.audit:
+                    _cleanup_expired(self.audit, name)
             if name=='CreateJobObjectW' and result:
                 self.job=result;self.audit['job_created']=True
             elif name=='CreateProcessW' and result:

@@ -212,6 +212,15 @@ class KernelFault:
         return call
 
 
+def isolated_supervisor():
+    """Local clock seam shared by the native cancellation and inert deadline tests."""
+    source = Path(_run_supervised.__code__.co_filename)
+    name = _run_supervised.__module__
+    scope = {'__name__': name, '__package__': name.rpartition('.')[0]}
+    exec(compile(source.read_bytes(), str(source), 'exec'), scope)
+    return scope
+
+
 @unittest.skipUnless(os.name=='nt','Native Windows Job tests')
 class StructuredJobAuditTests(unittest.TestCase):
     def run_code(self,code,*,fault=None,**options):
@@ -237,7 +246,29 @@ class StructuredJobAuditTests(unittest.TestCase):
         self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY')
     def test_soft_timeout_has_structured_receipt(self):
         code="import sys,json,time;from pathlib import Path;p=Path(json.load(sys.stdin)['cancel_file']);\nwhile not p.exists():time.sleep(.01)"
-        r=self.run_code(code,timeout=.2,cleanup_timeout=2);a=self.audit(r)
+        # Trigger the deadline after ResumeThread, independent of host startup latency.
+        # Use real native Job, control directory, cancellation file and cleanup time.
+        import time
+        from types import SimpleNamespace
+        scope = isolated_supervisor()
+        resumed_at = None
+
+        def checkpoint(row):
+            nonlocal resumed_at
+            if row['worker_resumed'] and resumed_at is None:
+                resumed_at = time.monotonic()
+
+        def clock():
+            return 0.0 if resumed_at is None else .2 + (time.monotonic() - resumed_at)
+
+        scope['time'] = SimpleNamespace(monotonic=clock, sleep=time.sleep)
+        r = scope['run_worker']([sys.executable, '-I', '-B', '-c', code], {}, cwd=REPO,
+                                timeout=.2, cleanup_timeout=2, audit_sink=checkpoint)
+        a = self.audit(r)
+        self.assertTrue(a['worker_resumed'])
+        self.assertTrue(a['exit_status']['worker_timed_out'])
+        self.assertFalse(r.forced_cleanup)
+        self.assertEqual(r.returncode, 0)
         self.assertEqual(r.reason,'TIMEOUT');self.assertEqual(a['cleanup_result'],'VERIFIED_EMPTY');self.assertTrue(a['manual_reconciliation_required'])
     def test_hard_timeout_cleans_only_owned_descendants(self):
         sentinel=subprocess.Popen([sys.executable,'-I','-B','-c','import time;time.sleep(2)'])
@@ -265,10 +296,18 @@ class StructuredJobAuditTests(unittest.TestCase):
         with self.assertRaises(Edge61Error) as caught:self.run_code('raise RuntimeError()',fault=KernelFault(_kernel(),'CreateJobObjectW'),timeout=5)
         a=self.audit(caught.exception);self.assertIsNone(a['worker_pid']);self.assertEqual(a['cleanup_result'],'NOT_STARTED')
     def test_cleanup_exception_does_not_mask_primary_failure(self):
+        # A 200 ms native bootstrap can expire before the worker is resumed.
+        # Exercise two distinct faults on a real owned Job without a startup race.
+        cleanup = KernelFault(_kernel(), 'TerminateJobObject', raise_cleanup=True)
+        fault = KernelFault(cleanup, 'SetInformationJobObject')
         with self.assertRaises(Edge61Error) as caught:
-            self.run_code('import time;time.sleep(30)',fault=KernelFault(_kernel(),'TerminateJobObject',raise_cleanup=True),timeout=.2,cleanup_timeout=.2)
-        self.assertEqual(caught.exception.code,'JOB_OPERATION_FAILED');a=self.audit(caught.exception)
-        self.assertTrue(a['cleanup_errors']);self.assertEqual(a['cleanup_result'],'FAILED_OR_UNVERIFIED')
+            self.run_code('raise RuntimeError("MUST_NOT_RUN")', fault=fault, timeout=.2, cleanup_timeout=.2)
+        self.assertTrue(fault.fired and cleanup.fired)
+        self.assertEqual(caught.exception.code, 'JOB_OPERATION_FAILED')
+        a = self.audit(caught.exception)
+        self.assertIn('Kill-on-close Job', a['primary_error']['message'])
+        self.assertIn('TEST_ONLY_CLEANUP_EXCEPTION', str(a['cleanup_errors']))
+        self.assertEqual(a['cleanup_result'], 'FAILED_OR_UNVERIFIED')
         self.assertTrue(a['manual_reconciliation_required'])
     def test_cleanup_error_never_returns_success(self):
         with self.assertRaises(Edge61Error) as caught:
@@ -336,18 +375,19 @@ class SupervisorDeadlineTests(unittest.TestCase):
     def setUp(self):
         import asyncio
         import threading
-        from contextlib import nullcontext
         from types import SimpleNamespace
 
-        source = Path(_run_supervised.__code__.co_filename)
-        name = _run_supervised.__module__
-        scope = {'__name__': name, '__package__': name.rpartition('.')[0]}
-        exec(compile(source.read_bytes(), str(source), 'exec'), scope)
+        scope = isolated_supervisor()
         self.supervise = scope['_run_supervised']
         self.now = 0.0
         self.exit_at = 89.990
         self.exit_code = 0
         self.empty_delay = self.audit_delay = self.after_signal_delay = 0.0
+        self.control_enter_at = self.control_delay = 0.0
+        self.control_error = self.query_error = None
+        self.control_events = []
+        self.active_member = False
+        self.assigned_at, self.running_fault_at = 89.990, 96.0
         self.signal_pending = False
         self.fault_checkpoint = None
         self.late_checkpoint = self.wait_expired = False
@@ -356,6 +396,22 @@ class SupervisorDeadlineTests(unittest.TestCase):
         self.snapshots, self.waits, self.cancels = [], [], []
         self.resumed = False
         case = self
+
+        class ControlDirectory:
+            def __init__(self, *, prefix):
+                case.assertEqual(prefix, 'main-edge61-control-')
+
+            def __enter__(self):
+                case.now = max(case.now, case.control_enter_at)
+                case.control_events.append(('enter', case.now))
+                return 'inert'
+
+            def __exit__(self, kind, error, tb):
+                case.control_events.append(('exit', case.now, kind, error, tb))
+                case.now += case.control_delay
+                if case.control_error is not None:
+                    raise case.control_error
+                return False
 
         class ControlPath(Path):
             def touch(self, **kwargs):
@@ -404,10 +460,16 @@ class SupervisorDeadlineTests(unittest.TestCase):
 
             def ResumeThread(self, handle):
                 case.resumed = True
-                case.now = max(case.now, 89.990)
+                case.now = max(case.now, case.assigned_at)
                 return 1
 
+            def OpenProcess(self, access, inherit, pid):
+                case.assertEqual(pid, 17)
+                return 117
+
             def WaitForSingleObject(self, handle, milliseconds):
+                if handle == 117:
+                    return 258
                 if self.exited:
                     return 0
                 case.waits.append((case.now, milliseconds))
@@ -425,13 +487,19 @@ class SupervisorDeadlineTests(unittest.TestCase):
                 return True
 
             def TerminateJobObject(self, *args):
-                self.closed = True
+                self.closed = self.exited = True
                 return True
 
             def QueryInformationJobObject(self, job, info, buffer, *args):
                 # The supervisor supplies a zeroed count. Delay the final empty check.
                 if self.closed:
                     case.now += case.empty_delay
+                    if case.query_error is not None:
+                        raise case.query_error
+                    if case.active_member:
+                        counts = ctypes.cast(buffer, ctypes.POINTER(ctypes.c_uint32))
+                        counts[0] = counts[1] = 1
+                        ctypes.c_size_t.from_buffer(buffer, 8).value = 17
                 return True
 
             def GetExitCodeProcess(self, handle, code):
@@ -450,7 +518,7 @@ class SupervisorDeadlineTests(unittest.TestCase):
         scope.update(time=SimpleNamespace(monotonic=clock),
                      _utc=lambda: str(self.now),
                      threading=SimpleNamespace(Thread=InertThread, Event=threading.Event),
-                     tempfile=SimpleNamespace(TemporaryDirectory=lambda **kw: nullcontext('inert')),
+                     tempfile=SimpleNamespace(TemporaryDirectory=ControlDirectory),
                      Path=ControlPath)
         self.kernel = Kernel
 
@@ -463,12 +531,12 @@ class SupervisorDeadlineTests(unittest.TestCase):
         elif self.fault_checkpoint == 'initial' and not data['job_created']:
             raise self.primary
         elif self.fault_checkpoint == 'running' and data['worker_resumed']:
-            self.now = 96.0
+            self.now = self.running_fault_at
             raise self.primary
         elif data['job_assigned'] and not data['worker_resumed']:
             before = sum(r['job_assigned'] and not r['worker_resumed'] for r in self.snapshots)
             if before == 1:
-                self.now = 89.990
+                self.now = self.assigned_at
             elif before == 2:
                 if self.late_checkpoint:
                     self.now = 90.005
@@ -520,7 +588,7 @@ class SupervisorDeadlineTests(unittest.TestCase):
         self.assertTrue(audit['cleanup_timed_out'])
         self.assertTrue(audit['cleanup_errors'])
         self.assertEqual(audit['exit_status']['worker_returncode'], 0)
-        self.assertEqual(bool(self.snapshots[-1]['cleanup_finished_at']), self.empty_delay < 5.0)
+        self.assertEqual(bool(self.snapshots[-1]['cleanup_finished_at']), self.control_delay + self.empty_delay < 5.0)
         self.assertEqual(audit['cleanup_finished_at'], str(self.now))
         self.assertNotEqual(self.snapshots[-1]['cleanup_result'], 'VERIFIED_EMPTY')
         self.assertTrue(self.snapshots[-1]['manual_reconciliation_required'])
@@ -634,6 +702,181 @@ class SupervisorDeadlineTests(unittest.TestCase):
         self.assertEqual(audit['primary_error']['type'], 'CancelledError')
         self.assertTrue(audit['cleanup_timed_out'])
         self.assertFalse(self.resumed)
+
+    def control_fault(self, delay, *, running=False, cancelled=False, denied=False):
+        self.assigned_at = self.running_fault_at = 2.5
+        self.control_delay = delay
+        self.primary = self.cancel_error if cancelled else Edge61Error('TEST_ORIGINAL', 'checkpoint original')
+        if running:
+            self.fault_checkpoint = 'running'
+        if denied:
+            self.control_error = PermissionError('directory denied')
+        exc, audit = self.rejected()
+        self.assertEqual(self.resumed, running)
+        self.assertEqual([event[0] for event in self.control_events], ['enter', 'exit'])
+        _, started, kind, original, tb = self.control_events[1]
+        self.assertIs(kind, type(self.primary))
+        self.assertIs(original, self.primary)
+        self.assertIsNotNone(tb)
+        self.assertIs(exc.__cause__, self.primary)
+        self.assertEqual(audit['primary_error']['type'], kind.__name__)
+        self.assertEqual(audit['primary_error']['message'], str(self.primary))
+        self.assertIn('in sink', audit['primary_error']['traceback'])
+        self.assertEqual(float(audit['cleanup_started_at']), started)
+        self.assertEqual(float(audit['cleanup_finished_at']), self.now)
+        self.assertAlmostEqual(audit['cleanup_elapsed_seconds'], self.now - started)
+        self.assertTrue(audit['job_empty_verified'])
+        self.assertEqual(audit['job_members'], [])
+        return exc, audit
+
+    def test_control_hard_timeout_termination_failure(self):
+        # Drive the original TerminateJobObject fault at the forced-reap boundary.
+        case = self
+
+        class Stalled(self.kernel):
+            def WaitForSingleObject(self, handle, milliseconds):
+                if self.closed:
+                    return super().WaitForSingleObject(handle, milliseconds)
+                case.now = 90.0 if not case.cancels else 94.5
+                return 258
+
+        fault = KernelFault(Stalled(), 'TerminateJobObject', raise_cleanup=True)
+        self.kernel = lambda: fault
+        exc, audit = self.rejected()
+        self.assertTrue(self.resumed and fault.fired)
+        self.assertEqual(self.cancels, [90.0])
+        self.assertTrue(audit['exit_status']['worker_timed_out'])
+        self.assertEqual(exc.code, 'JOB_OPERATION_FAILED')
+        self.assertIn('Terminate owned Job only', audit['primary_error']['message'])
+        self.assertIn('TEST_ONLY_CLEANUP_EXCEPTION', str(audit['cleanup_errors']))
+        self.assertEqual(audit['cleanup_result'], 'FAILED_OR_UNVERIFIED')
+        self.assertTrue(audit['job_empty_verified'])
+
+    def test_control_bootstrap_expired_before_resume(self):
+        # Cover the other outcome of the old 200 ms wall-clock race explicitly.
+        self.assigned_at = .190
+        self.control_enter_at = .200
+        with self.assertRaises(Edge61Error) as caught:
+            self.supervise([str(REPO/'inert.exe')], {}, cwd=REPO, timeout=.2, cleanup_timeout=2,
+                           kernel_factory=self.kernel, audit_sink=self.sink)
+        audit = caught.exception.evidence['supervision']
+        self.assertEqual(caught.exception.code, 'WORKER_TIMEOUT_INVALID')
+        self.assertFalse(self.resumed)
+        self.assertTrue(audit['exit_status']['worker_timed_out'])
+        self.assertTrue(audit['manual_reconciliation_required'])
+        self.assertEqual([e[0] for e in self.control_events], ['enter', 'exit'])
+        self.assertEqual(audit['cleanup_result'], 'VERIFIED_EMPTY')
+
+    def test_control_normal_exit_is_counted_once(self):
+        self.control_delay = 4.999
+        audit = self.execute().supervision
+        self.assertEqual([e[0] for e in self.control_events], ['enter', 'exit'])
+        self.assertEqual(self.control_events[1][2:], (None, None, None))
+        self.assertAlmostEqual(audit['cleanup_elapsed_seconds'], 4.999)
+        self.assertEqual(audit['cleanup_result'], 'VERIFIED_EMPTY')
+        self.assertIsNone(audit['primary_error'])
+        self.assertFalse(audit['manual_reconciliation_required'])
+        self.assertFalse(audit['cleanup_timed_out'])
+        self.assertEqual(audit['cleanup_errors'], [])
+
+    def test_control_exception_at_4_999_only_cleanup_passes(self):
+        exc, audit = self.control_fault(4.999)
+        self.assertEqual(exc.code, 'TEST_ORIGINAL')
+        self.assertFalse(audit['cleanup_timed_out'])
+        self.assertEqual(audit['cleanup_result'], 'VERIFIED_EMPTY')
+
+    def test_control_exception_at_5_000_is_late(self):
+        _, audit = self.control_fault(5.000)
+        self.assertTrue(audit['cleanup_timed_out'])
+        self.assertEqual(audit['cleanup_result'], 'FAILED_OR_UNVERIFIED')
+
+    def test_control_exception_at_5_005_before_resume(self):
+        exc, audit = self.control_fault(5.005)
+        self.assertEqual(exc.code, 'TEST_ORIGINAL')
+        self.assertTrue(audit['cleanup_timed_out'])
+        self.assertEqual(audit['cleanup_errors'][0]['step'], 'control_directory_exit')
+        self.assertEqual(audit['cleanup_result'], 'FAILED_OR_UNVERIFIED')
+        self.assertFalse(self.snapshots[-1]['cleanup_finished_at'])
+
+    def test_control_exception_at_5_005_running(self):
+        _, audit = self.control_fault(5.005, running=True)
+        self.assertTrue(audit['cleanup_timed_out'])
+        self.assertEqual(audit['cleanup_result'], 'FAILED_OR_UNVERIFIED')
+
+    def test_control_normal_worker_late_exit(self):
+        self.control_delay = 5.005
+        self.verify_late_cleanup()
+
+    def test_control_job_and_sink_share_deadline(self):
+        self.control_delay, self.empty_delay, self.audit_delay = 2.0, 1.0, 2.0
+        self.verify_late_cleanup()
+
+    def test_control_exception_then_empty_check_crosses_deadline(self):
+        self.empty_delay = 2.005
+        _, audit = self.control_fault(3.0)
+        self.assertTrue(audit['cleanup_timed_out'])
+        self.assertEqual(audit['cleanup_errors'][0]['step'], 'verify_job_empty')
+        self.assertFalse(self.snapshots[-1]['cleanup_finished_at'])
+
+    def test_control_exception_then_sink_crosses_deadline(self):
+        self.audit_delay = 1.005
+        _, audit = self.control_fault(4.0)
+        self.assertTrue(audit['cleanup_timed_out'])
+        self.assertEqual(audit['cleanup_errors'][0]['step'], 'persist_final_job_audit')
+        self.assertTrue(self.snapshots[-1]['cleanup_finished_at'])
+
+    def verify_directory_denied(self, audit):
+        self.assertEqual(audit['cleanup_result'], 'FAILED_OR_UNVERIFIED')
+        errors = [e for e in audit['cleanup_errors'] if e['step'] == 'control_directory_exit'
+                  and e.get('type') == 'PermissionError']
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(errors[0]['message'], 'directory denied')
+        self.assertIn('in __exit__', errors[0]['traceback'])
+
+    def test_control_denied_preserves_primary_and_sink_failure(self):
+        self.sink_error = OSError('sink denied')
+        exc, audit = self.control_fault(0, denied=True)
+        self.assertEqual(exc.code, 'TEST_ORIGINAL')
+        self.verify_directory_denied(audit)
+        self.assertIn('sink denied', str(audit['cleanup_errors']))
+
+    def test_control_denied_preserves_late_running_primary(self):
+        exc, audit = self.control_fault(5.005, running=True, denied=True)
+        self.assertEqual(exc.code, 'TEST_ORIGINAL')
+        self.assertTrue(audit['cleanup_timed_out'])
+        self.verify_directory_denied(audit)
+
+    def test_control_denied_preserves_cancellation(self):
+        exc, audit = self.control_fault(0.1, cancelled=True, denied=True)
+        self.assertIs(exc.__cause__, self.cancel_error)
+        self.verify_directory_denied(audit)
+
+    def test_control_denied_after_worker_success_blocks(self):
+        self.control_error = PermissionError('directory denied')
+        exc, audit = self.rejected()
+        self.assertEqual(exc.code, 'JOB_CLEANUP_UNVERIFIED')
+        self.assertEqual(audit['exit_status']['worker_returncode'], 0)
+        self.assertIsNone(audit['primary_error'])
+        self.assertFalse(audit['cleanup_timed_out'])
+        self.verify_directory_denied(audit)
+
+    def test_control_timeout_with_active_member(self):
+        self.control_delay, self.active_member = 5.005, True
+        exc, audit = self.rejected()
+        self.assertEqual(exc.code, 'JOB_CLEANUP_UNVERIFIED')
+        self.assertTrue(audit['cleanup_timed_out'])
+        self.assertFalse(audit['job_empty_verified'])
+        self.assertEqual(audit['job_members'], [17])
+        self.assertIn('Owned Job still active', str(audit['cleanup_errors']))
+
+    def test_control_missing_membership_evidence(self):
+        self.query_error = OSError('enumeration failed')
+        exc, audit = self.rejected()
+        self.assertEqual(exc.code, 'JOB_CLEANUP_UNVERIFIED')
+        self.assertIsNone(audit['job_members'])
+        self.assertFalse(audit['job_empty_verified'])
+        self.assertFalse(audit['cleanup_timed_out'])
+        self.assertIn('enumeration failed', str(audit['cleanup_errors']))
 
 
 if __name__=='__main__':unittest.main(verbosity=2)
