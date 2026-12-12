@@ -20,10 +20,11 @@ import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+import zlib
 from xml.dom import minidom, Node
 from importlib.metadata import version
 
-from PIL import Image
+from PIL import Image, ImageFile
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 
 from api import (BrowserFrameEvidence, BrowserTextEvidence, CompositionResult,
@@ -647,17 +648,122 @@ async def _load_resources(page):
     }""")
 
 
-def _check_screenshot(png, diagnostics, temp_root):
+def _photo_alpha(image, size, bit_depth):
+    """Return an independent coverage plane. Never modify a color pixel."""
+    image.load()
+    bands = image.getbands()
+    key = image.info.get("transparency")
+    # Pillow exposes 16-bit PNG alpha through an 8-bit band. Do not mistake
+    # a rounded 65534 for 65535 or silently truncate a 16-bit color key.
+    if "A" in bands or key is not None:
+        _require(bit_depth <= 8, "ALPHA_UNVERIFIED")
+    if "A" in bands:
+        alpha = image.getchannel("A")
+    elif key is None:
+        return b"\xff" * (size[0] * size[1])
+    elif image.mode == "P" and isinstance(key, (bytes, int)):
+        # PNG tRNS is a palette of opacity values, or one transparent index.
+        lut = list(key) if isinstance(key, bytes) else [0 if i == key else 255 for i in range(256)]
+        alpha = image.point(lut + [255] * (256 - len(lut)), "L")
+    else:
+        _require(image.mode in ("1", "L", "RGB"), "ALPHA_UNVERIFIED")
+        if image.mode == "L" and bit_depth < 8:
+            key = key * 255 // ((1 << bit_depth) - 1)
+        alpha = Image.frombytes("L", image.size, bytes(
+            0 if pixel == key else 255 for pixel in image.get_flattened_data()))
+    # Only the reference mask is projected. The screenshot is never resampled.
+    if alpha.size != size:
+        was_transparent = alpha.getextrema()[0] < 255
+        alpha = alpha.resize(size, Image.Resampling.BILINEAR)
+        _require(not was_transparent or alpha.getextrema()[0] < 255, "ALPHA_UNVERIFIED")
+    return alpha.tobytes()
+
+
+def _expected_alpha(composition, profile, dom):
+    """Use the independently SHA-bound, full-bleed MAIN-01 photo, never the screenshot."""
+    identity = composition.photo_identity
+    # This registered template has a transparent background, full-canvas photo
+    # and hidden logo. Do not infer coverage for another layout from its filename.
+    _require(identity.template_sha256 == "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488"
+             and identity.object_id == "mg-main-01-photo"
+             and profile.background_policy == "PRESERVE_ALPHA"
+             and (profile.width, profile.height, profile.device_scale_factor) == (800, 800, 1),
+             "ALPHA_UNVERIFIED")
+    photos = []
+    for group in dom[4]:
+        if group[0] != "element" or group[2] != "g":
+            continue
+        for node in group[4]:
+            if node[0] == "element" and node[2] == "image":
+                attrs = {k: v for _, k, v in node[3]}
+                if attrs.get("id") == identity.object_id:
+                    photos.append(attrs)
+    _require(len(photos) == 1, "ALPHA_UNVERIFIED")
+    photo = photos[0]
+    _require([photo.get(k) for k in ("x", "y", "width", "height", "preserveAspectRatio")]
+             == ["0", "0", "800", "800", "xMidYMid meet"], "ALPHA_UNVERIFIED")
+    data = base64.b64decode(photo["href"].split(",", 1)[1], validate=True)
+    _require(_sha(data) == composition.image_sha256, "IMAGE_SHA_MISMATCH")
+    with Image.open(BytesIO(data)) as source:
+        _require(source.width == source.height and not ImageFile.LOAD_TRUNCATED_IMAGES,
+                 "ALPHA_UNVERIFIED")
+        depth = data[24] if source.format == "PNG" else 8
+        return _photo_alpha(source, (profile.width, profile.height), depth)
+
+
+def _png_structure(data, mode):
+    """Check chunk framing and CRCs including IEND before accepting the stream."""
+    pos, seen_idat, ended_idat, palette = 8, False, False, False
+    while pos + 12 <= len(data):
+        length = int.from_bytes(data[pos:pos+4], "big")
+        end = pos + 12 + length
+        tag = data[pos+4:pos+8]
+        if end > len(data) or zlib.crc32(data[pos+4:end-4]) != int.from_bytes(data[end-4:end], "big"):
+            return False
+        if not re.fullmatch(b"[A-Za-z]{2}[A-Z][A-Za-z]", tag):
+            return False
+        if pos == 8:
+            if (tag != b"IHDR" or length != 13 or data[16:24] != (800).to_bytes(4, "big") * 2
+                    or data[24] not in ((8, 16) if mode == "RGB" else (8,))
+                    or data[25] != {"RGB": 2, "RGBA": 6}.get(mode)
+                    or data[26:28] != b"\x00\x00" or data[28] not in (0, 1)):
+                return False
+        elif tag == b"IDAT":
+            if ended_idat:
+                return False
+            seen_idat = True
+        elif tag == b"IEND":
+            return seen_idat and length == 0 and end == len(data)
+        else:
+            if tag == b"PLTE":
+                if palette or seen_idat or not 0 < length <= 768 or length % 3:
+                    return False
+                palette = True
+            elif tag[:1].isupper() or tag in (b"tRNS", b"acTL", b"fcTL", b"fdAT"):
+                return False
+            ended_idat = seen_idat
+        pos = end
+    return False
+
+
+def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sha256):
     """Inspect original bytes. Only rejected samples stay in this run's private TEMP."""
     header_ok = png.startswith(b"\x89PNG\r\n\x1a\n")
     iend_ok = png.endswith(b"\x00\x00\x00\x00IEND\xaeB\x60\x82")
     info = dict(screenshot_bytes=len(png), screenshot_sha256=_sha(png),
                 header_ok=header_ok, iend_ok=iend_ok, decode_status="NOT_ATTEMPTED",
                 format=None, size=None, mode=None, bands=None, bbox=None,
-                format_ok=None, size_ok=None, alpha_ok=None)
+                format_ok=None, size_ok=None, alpha_ok=None, mode_ok=None,
+                alpha_preserved=None, structure_ok=None, sha_ok=None)
     valid = False
     try:
-        _require(header_ok and iend_ok, "PNG_INVALID")
+        info["sha_ok"] = info["screenshot_sha256"] == capture_sha256
+        _require(info["sha_ok"], "OUTPUT_SHA_MISMATCH")
+        _require(header_ok and iend_ok and not ImageFile.LOAD_TRUNCATED_IMAGES, "PNG_INVALID")
+        _require(type(expected_alpha) is bytes and len(expected_alpha) == 800 * 800,
+                 "ALPHA_UNVERIFIED")
+        opaque = b"\xff" * (800 * 800)
+        info.update(alpha_required=expected_alpha != opaque, expected_alpha_sha256=_sha(expected_alpha))
         info["decode_status"] = "FAILED"
         with Image.open(BytesIO(png)) as image:
             image.load()
@@ -672,7 +778,18 @@ def _check_screenshot(png, diagnostics, temp_root):
             except Exception as exc:
                 # A diagnostic-only read must never change admission.
                 info["bbox_error"] = type(exc).__name__
-            valid = all((format_ok, size_ok, alpha_ok))
+            mode_ok = (image.mode, bands) in (("RGB", ("R", "G", "B")),
+                                              ("RGBA", ("R", "G", "B", "A")))
+            info.update(mode_ok=mode_ok, structure_ok=_png_structure(png, image.mode))
+            if mode_ok and size_ok:
+                # alpha_ok keeps its R08.3 meaning: physical A band present.
+                if alpha_ok:
+                    actual = image.getchannel("A").tobytes()
+                    # Never exempt text boxes or ignore small changes to a transparent region.
+                    info.update(alpha_preserved=actual == expected_alpha, actual_alpha_sha256=_sha(actual))
+                else:
+                    info["alpha_preserved"] = not info["alpha_required"]
+            valid = all((format_ok, size_ok, mode_ok, info["structure_ok"], info["alpha_preserved"]))
     finally:
         diagnostics.event("png.check", **info)
         if not valid:
@@ -727,6 +844,7 @@ async def _render(composition, profile, raw, resources, protected):
         return await diagnostics.observe(awaitable, label, deadline=min(stage_deadline, deadline))
 
     try:
+        expected_alpha = _expected_alpha(composition, profile, expected_dom)
         runtime = await budget(async_playwright().start(), profile.launch_timeout_ms)
         context = await budget(runtime.chromium.launch_persistent_context(
             str(profile_path), executable_path=profile.browser_executable, chromium_sandbox=True,
@@ -801,12 +919,14 @@ async def _render(composition, profile, raw, resources, protected):
         png = await budget(page.screenshot(type="png", scale="css", omit_background=True,
                            animations="allow", clip={"x": 0, "y": 0, "width": 800, "height": 800},
                            timeout=profile.screenshot_timeout_ms), profile.screenshot_timeout_ms)
+        capture_sha256 = _sha(png)
         stage = "postcheck"
         post = await budget(_frame(page, cdp, composition, protected, expected=expected_dom), profile.postcheck_timeout_ms)
         await budget(_verify_dom(page, composition, expected_dom), profile.postcheck_timeout_ms)
         _require(post == frames[1] and await budget(page.evaluate("window.__mutations"), profile.postcheck_timeout_ms) == 0,
                  "STATE_CHANGED_DURING_CAPTURE")
-        _check_screenshot(png, diagnostics, temp_root)
+        _check_screenshot(png, diagnostics, temp_root,
+                          expected_alpha=expected_alpha, capture_sha256=capture_sha256)
         result = (png, frames, post, browser_info)
     except TimeoutError as exc:
         primary = RenderExecutionError(stage, "EXECUTION_TIMEOUT", ())

@@ -209,10 +209,10 @@ class PersistentAndJobTests(C03Fixture):
         self.error('C03_PATH_INVALID',lambda:c03._local(self.root/'a'/'..'/'b'))
 
 
-def png_fixture(width=800,height=800):
+def png_fixture(width=800,height=800,*,color_type=6):
     # In-memory integrity fixture only; never written to disk or called a render.
     def chunk(kind,data):return len(data).to_bytes(4,'big')+kind+data+zlib.crc32(kind+data).to_bytes(4,'big')
-    return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',width,height,8,6,0,0,0))+chunk(b'IDAT',b'TEST_ONLY_NOT_DECODED')+chunk(b'IEND',b'')
+    return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',width,height,8,color_type,0,0,0))+chunk(b'IDAT',b'TEST_ONLY_NOT_DECODED')+chunk(b'IEND',b'')
 
 
 class PngGuardTests(unittest.TestCase):
@@ -247,13 +247,20 @@ def _r08_source():
         cwd=REPO).decode('utf-8')
 
 
+def _r08_3_source():
+    return subprocess.check_output(['git', 'show',
+        '0bcce69a2532e1e0c0278c09df4e58a6ae2575a0:' + c03.RENDERER.relative_to(REPO).as_posix()],
+        cwd=REPO).decode('utf-8')
+
+
 class ScreenshotDiagnosticTests(unittest.TestCase):
     """Offline decoded Pillow fixtures and inert byte tokens. No capture or PNG encoder."""
 
     @classmethod
     def setUpClass(cls):
         from io import BytesIO
-        import time
+        from PIL import ImageFile
+        import base64, re, time
         cls.previous = _r08_source()
         cls.current = c03.RENDERER.read_bytes().decode('utf-8')
         # Run the original four statements as the oracle with the same test inputs.
@@ -263,10 +270,12 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         first = next(i for i, n in enumerate(body) if ast.unparse(n).startswith('_require(png.startswith'))
         original = ast.parse('def original(png): pass').body[0]
         original.body = body[first:first + 2]
-        keep = {'_require', '_sha', '_DocumentTrace', '_check_screenshot'}
+        keep = {'_require', '_sha', '_DocumentTrace', '_check_screenshot',
+                '_expected_alpha', '_photo_alpha', '_png_structure'}
         selected = [n for n in ast.parse(cls.current).body if getattr(n, 'name', '') in keep]
         cls.code = compile(ast.Module(body=selected+[original], type_ignores=[]), '<PNG checks>', 'exec')
-        cls.helpers = dict(BytesIO=BytesIO, hashlib=hashlib, os=os, time=time, json=json, sys=sys)
+        cls.helpers = dict(BytesIO=BytesIO, hashlib=hashlib, os=os, time=time, json=json, sys=sys,
+                           base64=base64, re=re, zlib=zlib, ImageFile=ImageFile)
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -274,7 +283,8 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.retained = self.root / 'c03-rejected-screenshot.bin'
 
-    def compare(self, data, decoder, *, fill_log=False, bad_sink=False):
+    def compare(self, data, decoder, *, fill_log=False, bad_sink=False, expected_alpha=bytes(800*800),
+                capture_sha256=None, same_as_before=True):
         ns = dict(self.helpers, Image=decoder)
         exec(self.code, ns)
         records = []
@@ -292,9 +302,13 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
             except Exception as exc:
                 return type(exc), str(exc)
             return None
-        baseline = outcome(ns['original'], data)
-        actual = outcome(ns['_check_screenshot'], data, trace, self.root)
-        self.assertEqual(actual, baseline)
+        baseline = outcome(ns['original'], data) if same_as_before else None
+        def validate():
+            ns['_check_screenshot'](data, trace, self.root, expected_alpha=expected_alpha,
+                capture_sha256=hashlib.sha256(data).hexdigest() if capture_sha256 is None else capture_sha256)
+        actual = outcome(validate)
+        if same_as_before:
+            self.assertEqual(actual, baseline)
         events = [e for e in records if e['event'].startswith('png.')]
         self.assertEqual([e['event'] for e in events],
                          ['png.check'] + (['png.retention'] if actual else []))
@@ -316,13 +330,16 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         from types import SimpleNamespace
         # Explicit fixture format. Only the Pillow raster operations are real.
         # png_fixture() is intentionally undecodable, never represented as a screenshot.
-        data = png_fixture(*size)
+        data = png_fixture(*size, color_type=2 if mode == 'RGB' else 6)
         def open_fixture(stream):
             self.assertEqual(stream.getvalue(), data)
             obj = Image.new(mode, size, 0 if empty else 'white')
             obj.format = fmt
             return obj
-        info, result, last = self.compare(data, SimpleNamespace(open=open_fixture), **kwargs)
+        # The old RGB rejection cases still require transparency, independently of the result.
+        expected = bytes(800*800) if empty or not flags[2] else b'\xff' * (800*800)
+        info, result, last = self.compare(data, SimpleNamespace(open=open_fixture),
+                                          expected_alpha=expected, **kwargs)
         self.assertEqual(result, None if all(flags) else (ValueError, 'PNG_INVALID'))
         self.assertEqual(info['decode_status'], 'LOADED')
         self.assertEqual((info['format'], info['size'], info['mode'], info['bands']),
@@ -335,7 +352,7 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
     def test_rgba_accepted(self):
         self.decoded((True, True, True))
 
-    def test_rgb_alpha_only_rejected(self):
+    def test_rgb_rejected_when_alpha_required(self):
         self.assertTrue(self.decoded((True, True, False), mode='RGB')['verified'])
 
     def test_size_only_rejected(self):
@@ -392,7 +409,7 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
             def load(self): pass
             def getbands(self): return ('R','G','B')
             def getbbox(self): raise OSError('TEST_ONLY_PRIVATE_DATA')
-        row, error, last = self.compare(png_fixture(), SimpleNamespace(open=lambda stream: Raster()))
+        row, error, last = self.compare(png_fixture(color_type=2), SimpleNamespace(open=lambda stream: Raster()))
         self.assertEqual(error, (ValueError, 'PNG_INVALID'))
         self.assertEqual(row['bbox_error'], 'OSError')
         self.assertFalse(row['alpha_ok'])
@@ -404,16 +421,209 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
     def test_sink_failure_preserves_original_error(self):
         self.decoded((True, True, False), mode='RGB', bad_sink=True)
 
+    def alpha_from_input(self, photo, *, width="800", pin=None, policy="PRESERVE_ALPHA"):
+        """A separate pre-capture source fixture. No screenshot is passed here."""
+        from types import SimpleNamespace
+        import base64
+        src = b'independent test-only input'
+        identity = SimpleNamespace(object_id='mg-main-01-photo', template_sha256=
+            'fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488')
+        composition = SimpleNamespace(photo_identity=identity, image_sha256=pin or hashlib.sha256(src).hexdigest())
+        profile = SimpleNamespace(width=800, height=800, device_scale_factor=1, background_policy=policy)
+        attrs = dict(id=identity.object_id, x="0", y="0", width=width, height="800",
+                     preserveAspectRatio="xMidYMid meet", href='data:image/png;base64,'+base64.b64encode(src).decode())
+        node = ['element', 'svg', 'image', [['', k, v] for k, v in attrs.items()], []]
+        dom = ['element', 'svg', 'svg', [], [['element', 'svg', 'g', [], [node]]]]
+        def decode(stream):
+            self.assertEqual(stream.read(), src)
+            return photo
+        from PIL import Image
+        ns = dict(self.helpers, Image=SimpleNamespace(open=decode, Resampling=Image.Resampling,
+                                                      frombytes=Image.frombytes))
+        exec(self.code, ns)
+        return ns['_expected_alpha'](composition, profile, dom)
+
+    def contract(self, source, captured, *, accept, error='PNG_INVALID', payload=None, **kwargs):
+        from types import SimpleNamespace
+        expected = self.alpha_from_input(source)
+        if payload is None:
+            payload = png_fixture(color_type=2 if captured.mode=='RGB' else 6)
+        def decode(stream):
+            self.assertEqual(stream.read(), payload)
+            captured.format = 'PNG'
+            return captured
+        info, result, last = self.compare(payload, SimpleNamespace(open=decode), same_as_before=False,
+                                          expected_alpha=expected, **kwargs)
+        self.assertEqual(result, None if accept else (ValueError, error))
+        if not accept:
+            self.assertTrue(last['verified'])
+        return info
+
+    def test_r09_rgb_opaque_photo(self):
+        from PIL import Image
+        info = self.contract(Image.new('RGB', (1254,1254)), Image.new('RGB', (800,800)), accept=True)
+        self.assertFalse(info['alpha_ok'])
+        self.assertFalse(info['alpha_required'])
+        self.assertTrue(info['alpha_preserved'] and info['structure_ok'] and info['sha_ok'])
+
+    def test_r09_rgba_opaque_output(self):
+        from PIL import Image
+        info = self.contract(Image.new('RGB', (800,800)), Image.new('RGBA', (800,800), 'white'), accept=True)
+        self.assertTrue(info['alpha_ok'] and info['alpha_preserved'])
+        self.assertFalse(info['alpha_required'])
+
+    def test_r09_unused_opaque_source_alpha_allows_rgb(self):
+        from PIL import Image
+        self.contract(Image.new('RGBA', (800,800), 'white'), Image.new('RGB', (800,800)), accept=True)
+
+    def test_r09_fully_transparent(self):
+        from PIL import Image
+        info = self.contract(Image.new('RGBA', (800,800)), Image.new('RGBA', (800,800)), accept=True)
+        self.assertTrue(info['alpha_required'] and info['alpha_preserved'])
+        self.assertIsNone(info['bbox'])
+
+    def test_r09_partial_transparency_preserved(self):
+        from PIL import Image
+        src = Image.new('RGBA', (800,800), 'white')
+        out = Image.new('RGBA', (800,800), 'white')
+        src.putpixel((30,17), (0,0,0,96))
+        out.putpixel((30,17), (8,9,10,96))
+        info = self.contract(src, out, accept=True)
+        self.assertTrue(info['alpha_required'])
+        self.assertEqual(info['actual_alpha_sha256'], info['expected_alpha_sha256'])
+
+    def test_r09_single_transparent_pixel_lost_to_rgb(self):
+        from PIL import Image
+        src = Image.new('RGBA', (800,800), 'white')
+        src.putpixel((799,799), (0,0,0,254))
+        info = self.contract(src, Image.new('RGB', (800,800)), accept=False)
+        self.assertTrue(info['mode_ok'] and info['structure_ok'] and info['alpha_required'])
+        self.assertFalse(info['alpha_preserved'])
+
+    def test_r09_transparent_background_filled_opaque(self):
+        from PIL import Image
+        info = self.contract(Image.new('RGBA', (800,800)), Image.new('RGBA', (800,800), 'white'), accept=False)
+        self.assertTrue(info['alpha_ok'] and info['alpha_required'])
+        self.assertFalse(info['alpha_preserved'])
+
+    def test_r09_alpha_moved_same_histogram(self):
+        from PIL import Image
+        src = Image.new('RGBA', (800,800), 'white')
+        out = Image.new('RGBA', (800,800), 'white')
+        src.putpixel((1,3), (0,0,0,0))
+        out.putpixel((3,1), (0,0,0,0))
+        info = self.contract(src, out, accept=False)
+        self.assertNotEqual(info['actual_alpha_sha256'], info['expected_alpha_sha256'])
+
+    def test_r09_some_transparency_remains_but_one_region_lost(self):
+        from PIL import Image
+        src = Image.new('RGBA', (800,800), (0,0,0,88))
+        out = Image.new('RGBA', (800,800), (0,0,0,88))
+        out.putpixel((400,400), (0,0,0,255))
+        self.assertFalse(self.contract(src, out, accept=False)['alpha_preserved'])
+
+    def test_r09_hidden_color_key_not_treated_as_opaque_rgb(self):
+        from PIL import Image
+        src = Image.new('RGB', (800,800), 'white')
+        src.info['transparency'] = (0,0,0)
+        src.putpixel((10,15), (0,0,0))
+        self.assertTrue(self.contract(src, Image.new('RGB', (800,800)), accept=False)['alpha_required'])
+
+    def test_r09_palette_alpha_positions(self):
+        from PIL import Image
+        photo = Image.new('P', (800,800))
+        photo.info['transparency'] = bytes([255, 85])
+        photo.putpixel((7,23), 1)
+        mask = self.alpha_from_input(photo)
+        self.assertEqual(mask[23*800+7], 85)
+        self.assertEqual(mask.count(255), len(mask)-1)
+
+    def test_r09_invalid_reference_rejected_before_capture(self):
+        from PIL import Image
+        for changes, reason in [({'width':'799'}, 'ALPHA_UNVERIFIED'),
+                                ({'policy':'FLATTEN'}, 'ALPHA_UNVERIFIED'),
+                                ({'pin':'0'*64}, 'IMAGE_SHA_MISMATCH')]:
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, reason):
+                self.alpha_from_input(Image.new('RGB', (800,800)), **changes)
+
+    def test_r09_scaled_uniform_opacity(self):
+        from PIL import Image
+        self.contract(Image.new('RGBA', (16,16), (0,0,0,115)),
+                      Image.new('RGBA', (800,800), (8,9,10,115)), accept=True)
+
+    def test_r09_downscaling_cannot_silently_erase_transparency(self):
+        from PIL import Image
+        photo = Image.new('RGBA', (1600,1600), 'white')
+        photo.putpixel((12,14), (0,0,0,254))
+        with self.assertRaisesRegex(ValueError, 'ALPHA_UNVERIFIED'):
+            self.alpha_from_input(photo)
+
+    def test_r09_no_rounded_high_depth_alpha(self):
+        from PIL import Image
+        ns = dict(self.helpers, Image=Image)
+        exec(self.code, ns)
+        with self.assertRaisesRegex(ValueError, 'ALPHA_UNVERIFIED'):
+            ns['_photo_alpha'](Image.new('RGBA', (1,1), 'white'), (800,800), 16)
+
+    def test_r09_missing_independent_alpha_never_defaults_to_opaque(self):
+        from PIL import Image
+        row, error, _ = self.compare(png_fixture(color_type=2), Image,
+                                     expected_alpha=None, same_as_before=False)
+        self.assertEqual(error, (ValueError, 'ALPHA_UNVERIFIED'))
+        self.assertEqual(row['decode_status'], 'NOT_ATTEMPTED')
+
+    def test_r09_bad_capture_sha(self):
+        from PIL import Image
+        info = self.contract(Image.new('RGB', (800,800)), Image.new('RGB', (800,800)),
+                             capture_sha256='0'*64, accept=False, error='OUTPUT_SHA_MISMATCH')
+        self.assertFalse(info['sha_ok'])
+
+    def test_r09_corrupt_crc_rejected_before_publication(self):
+        from PIL import Image
+        data = bytearray(png_fixture())
+        data[-13] ^= 1
+        info = self.contract(Image.new('RGB', (800,800)), Image.new('RGBA', (800,800), 'white'),
+                             payload=bytes(data), accept=False)
+        self.assertTrue(info['alpha_preserved'])
+        self.assertFalse(info['structure_ok'])
+
+    def test_r09_extra_iend_rejected(self):
+        from PIL import Image
+        data = png_fixture()
+        info = self.contract(Image.new('RGB', (800,800)), Image.new('RGBA', (800,800), 'white'),
+                             payload=data+data[-12:], accept=False)
+        self.assertFalse(info['structure_ok'])
+
+    def test_r09_other_modes_not_admitted(self):
+        from PIL import Image
+        info = self.contract(Image.new('RGB', (800,800)), Image.new('LA', (800,800), (0,255)), accept=False)
+        self.assertFalse(info['mode_ok'])
+
+    def test_r09_only_output_contract_changed(self):
+        old, new = _r08_3_source(), self.current
+        def unchanged(s):
+            return s[:s.index('def _check_screenshot(')] + s[s.index('async def _render('):]
+        stripped = new[:new.index('def _photo_alpha(')] + new[new.index('async def _render('):]
+        stripped = stripped.replace('import zlib\n', '').replace('from PIL import Image, ImageFile', 'from PIL import Image')
+        stripped = stripped.replace('        expected_alpha = _expected_alpha(composition, profile, expected_dom)\n', '')
+        stripped = stripped.replace('        capture_sha256 = _sha(png)\n', '')
+        stripped = stripped.replace('temp_root,\n                          expected_alpha=expected_alpha, capture_sha256=capture_sha256)', 'temp_root)')
+        self.assertEqual(stripped, unchanged(old))
+        self.assertLess(new.index('expected_alpha = _expected_alpha('), new.index('png = await budget(page.screenshot('))
+        for op in ('.convert(', '.putalpha(', '.save('):
+            self.assertNotIn(op, new[new.index('def _photo_alpha('):new.index('async def _render(')])
+
     def test_only_png_boundary_and_critical_log_slots_changed(self):
         a = self.previous.index('        _require(png.startswith(')
         b = self.previous.index('        result = (png, frames, post, browser_info)', a)
         expected = self.previous[:a] + '        _check_screenshot(png, diagnostics, temp_root)\n' + self.previous[b:]
         expected = expected.replace('and name != "diagnostics.end":',
             'and name not in ("diagnostics.end", "png.check", "png.retention"):')
-        start = self.current.index('def _check_screenshot(')
-        end = self.current.index('async def _render(', start)
-        self.assertEqual(self.current[:start]+self.current[end:], expected)
-        self.assertEqual([n.name for n in ast.parse(self.current[start:end]).body], ['_check_screenshot'])
+        historical = _r08_3_source()
+        start = historical.index('def _check_screenshot(')
+        end = historical.index('async def _render(', start)
+        self.assertEqual(historical[:start]+historical[end:], expected)
+        self.assertEqual([n.name for n in ast.parse(historical[start:end]).body], ['_check_screenshot'])
 
 
 def _r04_1_renderer():
