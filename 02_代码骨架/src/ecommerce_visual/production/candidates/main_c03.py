@@ -191,17 +191,34 @@ try:
  env={'python':'.'.join(map(str,sys.version_info[:3])),'pillow':PIL.__version__,'freetype':features.version_module('freetype2'),'raqm':features.check_feature('raqm')}
  if env!=request['environment'] or version('playwright')!=request['profile']['driver_version']:raise ValueError('ENVIRONMENT_MISMATCH')
  if any(not Path(m.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()) for m in (PIL,playwright)):raise ImportError('DEPENDENCY_ORIGIN_MISMATCH')
- config=request['config'];ident=lambda x:api.TemplateIdentity(**x);fonts={}
- for row in config['font_bindings']:
-  b=dict(row['binding']);b['font_source_ref']=api.FontSourceRef(**b['font_source_ref']);b['trusted_source']=api.FontBindingSource(**b['trusted_source'])
-  fonts[ident(row['identity'])]=api.FontBinding(**b)
+ carousel=request['identity']['module']=='CAROUSEL'
+ if carousel:
+  # Application sources are distinct from the eight-file runtime. The host
+  # passes the approved application digest out of band in the worker command.
+  app=Path(sys.argv[2]).resolve(strict=True)
+  pins=request['application_pins']
+  if hashlib.sha256(canonical(pins)).hexdigest()!=sys.argv[3]:raise ValueError('APPLICATION_PIN_MISMATCH')
+  for rel,pin in pins.items():
+   path=(app/rel).resolve(strict=True)
+   if not path.is_relative_to(app) or hashlib.sha256(path.read_bytes()).hexdigest()!=pin:raise ValueError('APPLICATION_SOURCE_CHANGED')
+  sys.path.append(str(app))
+  from ecommerce_visual.production.carousel.services import p03_offline
+  if Path(p03_offline.__file__).resolve()!=app/'ecommerce_visual/production/carousel/services/p03_offline.py':raise ImportError('APPLICATION_ORIGIN_MISMATCH')
+ else:
+  config=request['config'];ident=lambda x:api.TemplateIdentity(**x);fonts={}
+  for row in config['font_bindings']:
+   b=dict(row['binding']);b['font_source_ref']=api.FontSourceRef(**b['font_source_ref']);b['trusted_source']=api.FontBindingSource(**b['trusted_source'])
+   fonts[ident(row['identity'])]=api.FontBinding(**b)
  threading.Thread(target=watch,daemon=True).start()
  with contextlib.redirect_stdout(sys.stderr):
-  pipeline=functions.create_png_pipeline(root_bindings=config['root_bindings'],registered_identities=tuple(ident(x) for x in config['registered_identities']),
-   font_bindings=fonts,approved_text_by_identity={ident(x['identity']):x['text'] for x in config['approved_text_by_identity']},
-   profile=api.RenderProfile(**request['profile']),output_root=Path(config['output_root']))
-  saved=pipeline(ident(request['photo_identity']),image_bytes=base64.b64decode(request['image'],validate=True),image_sha256=request['image_sha256'],
-   text_by_identity={ident(x['identity']):x['text'] for x in request['texts']},filename=request['filename'])
+  if carousel:
+   saved,ownership=p03_offline._worker_carousel(request)
+  else:
+   pipeline=functions.create_png_pipeline(root_bindings=config['root_bindings'],registered_identities=tuple(ident(x) for x in config['registered_identities']),
+    font_bindings=fonts,approved_text_by_identity={ident(x['identity']):x['text'] for x in config['approved_text_by_identity']},
+    profile=api.RenderProfile(**request['profile']),output_root=Path(config['output_root']))
+   saved=pipeline(ident(request['photo_identity']),image_bytes=base64.b64decode(request['image'],validate=True),image_sha256=request['image_sha256'],
+    text_by_identity={ident(x['identity']):x['text'] for x in request['texts']},filename=request['filename'])
  sources()
  for name,m in tuple(sys.modules.items()):
   if name in ('api','functions') or name.startswith('modules.'):
@@ -218,6 +235,7 @@ try:
   'byte_count':saved.byte_count,'width':saved.width,'height':saved.height,'disk_sha256':saved.disk_sha256,'memory_sha256':saved.memory_sha256,
   'output_sha256':hashlib.sha256(data).hexdigest(),'png_decode_verified':fmt=='PNG' and dimensions==[800,800],
   'source_pins':request['pins'],'render_evidence':evidence,'environment':env}
+ if carousel:result['carousel']=ownership
 except BaseException as exc:
  failure=getattr(exc,'evidence',None)
  result={'ok':False,'message':str(exc),'error_type':type(exc).__name__,'code':getattr(exc,'code',None),'traceback':traceback.format_exc(),

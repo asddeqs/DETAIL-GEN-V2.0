@@ -44,11 +44,14 @@ class RunStateStore:
     Database file identity + immutable, externally pinned enrollment anchor detect
     ordinary deletion/recreation. Never delete rows or reset a store on corruption.
     """
+    _schema = 'main-edge61-run-state/1'
+    _task_identity = staticmethod(_identity)
+
     def __init__(self, path, *, anchor_path, expected_anchor_sha256):
         self.path=_paths(path);self.anchor_path=_paths(anchor_path)
         self.expected_anchor_sha256=expected_anchor_sha256
         self.anchor=pinned_json(self.anchor_path,expected_anchor_sha256)
-        require(self.anchor.get('schema')=='main-edge61-run-state/1','STATE_ANCHOR_INVALID','Wrong enrollment')
+        require(self.anchor.get('schema')==self._schema,'STATE_ANCHOR_INVALID','Wrong enrollment')
         self._check_files()
 
     @classmethod
@@ -80,7 +83,7 @@ class RunStateStore:
                 c.execute('INSERT INTO meta VALUES (?,?)',('store_id',store_id))
             info=path.stat()
             require(info.st_dev!=0 and info.st_ino!=0,'STATE_FILE_ID_UNAVAILABLE','Reliable database file identity required')
-            anchor={'schema':'main-edge61-run-state/1','store_id':store_id,'generation':nonce,
+            anchor={'schema':cls._schema,'store_id':store_id,'generation':nonce,
                     'device':info.st_dev,'file_id':info.st_ino,'created_at':_now()}
             with anchor_path.open('xb') as f:
                 f.write((_json(anchor)+'\n').encode('utf-8'));f.flush();os.fsync(f.fileno())
@@ -150,7 +153,7 @@ class RunStateStore:
                   (run_id,at,kind,body,prev,h))
 
     def _gate(self,c,identity):
-        ident=_identity(identity);rows=c.execute('SELECT * FROM runs WHERE task_id=? OR run_id=?',
+        ident=self._task_identity(identity);rows=c.execute('SELECT * FROM runs WHERE task_id=? OR run_id=?',
                                                (identity.task_id,identity.run_id)).fetchall()
         logical={k:v for k,v in ident.items() if k!='run_id'}
         for row in rows:
@@ -209,7 +212,7 @@ class RunStateStore:
             self._event(c,row['run_id'],state,{'attempt':ticket['attempt'],'receipt':receipt})
 
     def read(self,identity):
-        _identity(identity)
+        self._task_identity(identity)
         with self._transaction() as c:
             row=c.execute('SELECT * FROM runs WHERE run_id=?',(identity.run_id,)).fetchone()
             if row is None:return None
@@ -220,7 +223,7 @@ class RunStateStore:
 
     def reconcile(self,identity,*,record_path,expected_sha256):
         """Pinned human record + current artifact and receipt checks; no reset/delete API."""
-        record=pinned_json(record_path,expected_sha256);ident=_identity(identity)
+        record=pinned_json(record_path,expected_sha256);ident=self._task_identity(identity)
         require(record.get('decision') in ('ALLOW_RETRY','CLOSE_NO_RETRY') and
                 record.get('identity')==ident and record.get('store_id')==self.store_id and
                 record.get('state_anchor_sha256')==self.expected_anchor_sha256 and

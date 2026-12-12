@@ -910,7 +910,7 @@ def verify_render_input(composition, profile, *, binding, task, plan, template_b
                            plan=plan, template_bytes=template_bytes)
 
 
-def _bound_dom_resources(composition, profile, binding, task, plan, template_bytes):
+def _bound_dom_resources(composition, profile, binding, task, plan, template_bytes, *, for_worker=False):
     """Compute DOM and resources only. Content equality does not prove origin."""
     from ecommerce_visual.adapters.legacy.main.source_pins import SOURCE_PINS
     from ecommerce_visual.production.candidates.mcs_identity import FrozenTask, TaskIdentity
@@ -975,7 +975,8 @@ def _bound_dom_resources(composition, profile, binding, task, plan, template_byt
         _require(b.bound_result is None, "EXTERNAL_RESULT_FORBIDDEN")
 
     # Resolve the trusted node before the legacy input checker indexes it.
-    _, verified, _, _ = _inputs(composition, profile)
+    prepared = _inputs(composition, profile)
+    verified = prepared[1]
     live = ET.fromstring(composition.svg_bytes)
     live_meta = json.loads(live.find(svg + "metadata").text)
     _require(all(live_meta[k] == meta[k] for k in ("slot", "logical_root", "relative_path",
@@ -997,7 +998,11 @@ def _bound_dom_resources(composition, profile, binding, task, plan, template_byt
              and all((i.object_id, text_pins[i], fonts[i].weight, fonts[i].font_sha256)
                      == (r["node_id"], _sha(r["text"].encode()), r["weight"], r["font_sha256"])
                      for i, r in zip(composition.text_identities, rows)), "TEXT_BINDING_INVALID")
-    return _svg_structure(composition.svg_bytes), verified
+    dom = _svg_structure(composition.svg_bytes)
+    if for_worker:
+        _require(task.module == "CAROUSEL", "TASK_BINDING_INVALID")
+        return dom, prepared
+    return dom, verified
 
 
 def _expected_alpha(composition, profile, dom, verified, *, binding=None, task=None,
@@ -1193,7 +1198,7 @@ def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sh
     _require(valid, "PNG_INVALID")
 
 
-async def _render(composition, profile, raw, verified, protected, text_pins):
+async def _render(composition, profile, raw, verified, protected, text_pins, *, carousel_binding=None):
     context = runtime = None
     temp_root=Path(os.environ.get("MAIN_C03_TEMP_ROOT",""))
     _require(temp_root.is_absolute() and temp_root.is_dir() and not temp_root.is_symlink()
@@ -1259,7 +1264,13 @@ async def _render(composition, profile, raw, verified, protected, text_pins):
         diagnostics.event("python.prepare", part="expected_dom",
                           duration_ms=(time.monotonic() - preparation_started) * 1000)
         check()
-        expected_alpha = _expected_alpha(composition, profile, expected_dom, verified)
+        if carousel_binding is None:
+            expected_alpha = _expected_alpha(composition, profile, expected_dom, verified)
+        else:
+            # Only the internal P03 worker supplies the binding checked against
+            # its own frozen request and the current composition before handoff.
+            expected_alpha = _expected_alpha(composition, profile, expected_dom, verified,
+                                             binding=carousel_binding)
         check()
         # An exact URI already passed strict decoding and SHA in _inputs.
         resources = frozenset(verified)

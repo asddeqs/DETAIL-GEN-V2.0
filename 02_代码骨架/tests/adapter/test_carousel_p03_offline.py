@@ -884,3 +884,316 @@ class CarouselTests(unittest.TestCase):
                     self.assertEqual(receipt.identity.to_dict(), originals[i].read()["identity"])
                     self.assertEqual(receipt.svg_sha256 is None, i in failed)
                 print("R038_FINAL", mode, failed)
+
+    def _r04_inputs(self, suffix="r04", count=1):
+        # Only temporary synthetic requests. No owner grants or production store.
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name).resolve()
+        for name in ("outputs", "scratch", "journal", "anchors"):
+            (root / name).mkdir()
+        store = p.CarouselRunStateStore.create(root / "journal" / "test.db",
+                                               anchor_path=root / "anchors" / "test.json",
+                                               store_id="SYNTHETIC-P03")
+        deny = root / "NOT_A_GRANT.json"
+        deny.write_text('{"scope":"TEST_ONLY","approved":false}', encoding="utf8")
+        lock = root / "fixture.lock"
+        lock.write_bytes(b"offline lock fixture")
+        output = root / "outputs"
+        cases = [fixture(output, i, suffix) for i in range(count)]
+        config = dict(product_id="SYNTHETIC", original_root=self.templates,
+                      template_root=self.templates, font_root=self.fonts, output_root=output,
+                      runtime_root=root / "runtime", python=Path(sys.executable),
+                      dependency_lock_path=lock, temp_root=root / "scratch", state_store=store,
+                      svg_sha256s={x.template_id: "0" * 64 for x, _ in cases},
+                      grants={x.template_id: (deny, sha(deny.read_bytes())) for x, _ in cases})
+        return tuple(x.freeze() for x, _ in cases), {x.template_id: b for x, b in cases}, config
+
+    def test_r04_authorization_and_state_isolation(self):
+        plans, assets, config = self._r04_inputs()
+        store = config["state_store"]
+        identity = p.TaskIdentity(**plans[0].read()["identity"])
+        main = replace(identity, module="MAIN", slot="MAIN-01")
+        with self.assertRaisesRegex(Exception, "STATE_ANCHOR_INVALID"):
+            p.RunStateStore(store.path, anchor_path=store.anchor_path,
+                            expected_anchor_sha256=store.expected_anchor_sha256)
+        with self.assertRaisesRegex(Exception, "STATE_IDENTITY_INVALID"):
+            store.check_available(main)
+        with patch.object(p.c03, "run_worker") as start:
+            with self.assertRaisesRegex(p.TaskError, "CAROUSEL_NOT_AUTHORIZED"):
+                p.run_carousel_batch(plans, assets, **config)
+            with self.assertRaisesRegex(p.TaskError, "ASSET_MISMATCH"):
+                p.run_carousel_batch(plans, {"CAR-01": b"changed"}, **config)
+            with self.assertRaisesRegex(p.TaskError, "ORDER_INVALID"):
+                p.run_carousel_batch((p.freeze_candidate(main, {}),), assets, **config)
+            with self.assertRaisesRegex(p.TaskError, "BATCH_INVALID"):
+                p.run_carousel_batch(plans * 5, assets, **config)
+            start.assert_not_called()
+        self.assertIsNone(store.read(identity))
+        main_store = p.RunStateStore.create(store.path.with_name("main-test.db"),
+                                             anchor_path=store.anchor_path.with_name("main-test.json"),
+                                             store_id="SYNTHETIC-MAIN")
+        with self.assertRaisesRegex(Exception, "STATE_IDENTITY_INVALID"):
+            main_store.read(identity)
+        with self.assertRaisesRegex(Exception, "STATE_ANCHOR_INVALID"):
+            p.CarouselRunStateStore(main_store.path, anchor_path=main_store.anchor_path,
+                                    expected_anchor_sha256=main_store.expected_anchor_sha256)
+        with self.assertRaisesRegex(p.TaskError, "STATE_STORE_REQUIRED"):
+            p.run_carousel_batch(plans, assets, **dict(config, state_store=main_store))
+        self.assertIsNone(main_store.read(main))
+        self.assertFalse(config["runtime_root"].exists())
+        self.assertFalse(any(config["output_root"].iterdir()))
+
+    def test_r04_authorization_contract_only(self):
+        # Only exercise comparisons on in-memory schema examples. No live grant.
+        from datetime import datetime, timedelta, timezone
+        plans, assets, config = self._r04_inputs()
+        with patch.object(p, "_authorize_carousel", side_effect=ValueError("stop")) as stop:
+            with self.assertRaisesRegex(ValueError, "stop"):
+                p.run_carousel_batch(plans, assets, **config)
+        request = stop.call_args.args[0]
+        ctx = request["context"]
+        now = datetime.now(timezone.utc)
+        review = dict(module_id="CAROUSEL", decision="REVIEW_PASS", code_commit="1" * 40,
+                      application_pins=request["application_pins"], source_pins=request["pins"])
+        approval = dict(technical_only=True, approved=True, plan=request["plan"],
+                        ownership=request["ownership"], font_pins=ctx["font_pins"])
+        ref = dict(path="IN_MEMORY_TEST_ONLY", sha256="0" * 64)
+        example = dict(schema="carousel-p03-technical/1", scope="ONE_CAROUSEL_TECHNICAL_OUTPUT",
+                       approved=True, allow_browser=True, allow_png=True, allow_production=False,
+                       max_runs=1, max_retries=0, identity=request["identity"],
+                       ownership=request["ownership"], context=ctx, source_pins=request["pins"],
+                       application_pins=request["application_pins"], code_commit=review["code_commit"],
+                       profile_sha256=sha(p.c03.canonical(request["profile"])),
+                       state_store_id=ctx["state_store_id"], state_anchor_sha256=ctx["state_anchor_sha256"],
+                       not_before=now.isoformat(), expires_at=(now + timedelta(minutes=2)).isoformat(),
+                       independent_review=ref, technical_asset_approval=ref)
+        with patch.object(p.c03, "pinned_json", side_effect=[example, review, approval]):
+            self.assertIs(p._authorize_carousel(request), example)
+        for key, value in (("max_retries", 1), ("allow_production", True), ("expires_at", now.isoformat()),
+                           ("ownership", dict(request["ownership"], output_order=2)),
+                           ("identity", dict(request["identity"], run_id="changed")),
+                           ("state_store_id", "MAIN"), ("source_pins", {})):
+            with self.subTest(key=key), patch.object(p.c03, "pinned_json", side_effect=[
+                    dict(example, **{key: value}), review, approval]):
+                with self.assertRaises(p.TaskError):
+                    p._authorize_carousel(request)
+        for index, field in ((1, "decision"), (2, "plan"), (2, "font_pins"), (2, "ownership")):
+            records = [example, review, approval]
+            records[index] = dict(records[index], **{field: None})
+            with patch.object(p.c03, "pinned_json", side_effect=records):
+                with self.assertRaises(p.TaskError):
+                    p._authorize_carousel(request)
+
+    def test_r04_unmodified_worker_denies_unapproved_request(self):
+        # Isolate the host gate to exercise the real child denial and durable failure.
+        plans, assets, config = self._r04_inputs()
+        store = config["state_store"]
+        task = p.TaskIdentity(**plans[0].read()["identity"])
+        with patch.object(p, "_authorize_carousel", side_effect=_test_only_host):
+            with self.assertRaisesRegex(Exception, "CAROUSEL_NOT_AUTHORIZED"):
+                p.run_carousel_batch(plans, assets, **config)
+        row = store.read(task)
+        self.assertEqual(row["state"], "UNKNOWN_EXECUTION")
+        self.assertTrue(row["manual_reconciliation_required"])
+        audit = row["receipt"]["original_evidence"]["supervision"]
+        self.assertEqual(audit["cleanup_result"], "VERIFIED_EMPTY")
+        self.assertTrue(audit["worker_exit_verified"])
+        self.assertFalse(list(config["output_root"].rglob("*.png")))
+        with self.assertRaisesRegex(Exception, "RECONCILIATION_REQUIRED"):
+            store.check_available(task)
+        print("R04_DENIED", task.slot, row["state"], audit["cleanup_result"])
+
+    def test_r04_worker_receipts(self):
+        import inspect
+        from ecommerce_visual.production.candidates import main_edge61_supervisor as supervisor
+        plans, assets, config = self._r04_inputs(count=4)
+        store = config["state_store"]
+        output = config["output_root"]
+        for plan in plans:
+            ident = plan.read()["identity"]
+            slot = ident["slot"]
+            item = p._request_item(plan, assets[slot])
+            result = p.compose_offline(item, plan, assets[slot], output_root=output,
+                                       template_root=self.templates, font_root=self.fonts)
+            config["svg_sha256s"][slot] = sha(result.svg_bytes)
+            del result
+
+        def simulate(command, request, **kwargs):
+            self.assertEqual(command[4], p.c03.WORKER)
+            self.assertEqual((kwargs["timeout"], kwargs["cleanup_timeout"]), (90, 5))
+            self.assertEqual(request["identity"]["module"], "CAROUSEL")
+            self.assertNotIn("result", request)
+            bootstrap = (inspect.getsource(_test_only_host) + inspect.getsource(_test_only_driver)
+                         + "\n_test_only_driver()\n")
+            offline = command[:4] + [bootstrap + command[4]] + command[5:]
+            if sys.flags.optimize:
+                offline.insert(1, "-O")
+            return supervisor.run_worker(offline, request, **kwargs)
+
+        with patch.object(p, "_authorize_carousel", side_effect=_test_only_host), \
+             patch.object(p.c03, "run_worker", side_effect=simulate) as starts:
+            first = p.run_carousel_batch(plans, assets, **config)
+            repeat, data = fixture(output, 0, "r04-repeat")
+            self.assertEqual(data, assets["CAR-01"])
+            records = first + p.run_carousel_batch((repeat.freeze(),), assets, **config)
+            for n, (r, plan) in enumerate(zip(records, plans + (repeat.freeze(),), strict=True)):
+                task = p.TaskIdentity(**plan.read()["identity"])
+                target = p.output_for(output, task)
+                self.assertEqual((r["module_id"], r["product_id"], r["task_id"], r["run_id"]),
+                                 ("CAROUSEL", "SYNTHETIC", task.task_id, task.run_id))
+                self.assertEqual((r["plan_id"], r["output_order"], r["output_path"]),
+                                 (plan.sha256, n % 4 + 1, str(target)))
+                self.assertEqual(r["png_sha256"], sha(target.read_bytes()))
+                self.assertEqual(r["asset_sha256"], sha(assets[task.slot]))
+                self.assertEqual(r["svg_sha256"], config["svg_sha256s"][task.slot])
+                self.assertEqual(r["execution_state"], "COMPLETED")
+                self.assertEqual(store.read(task)["state"], "COMPLETED")
+                self.assertEqual(r["cleanup_status"], "VERIFIED_EMPTY")
+                self.assertEqual(r["render_evidence"]["protocol_version"], "OFFLINE_TEST_ONLY")
+                audit = r["supervision"]
+                self.assertEqual(audit["job_members"], [])
+                self.assertLess(audit["cleanup_elapsed_seconds"], 5)
+                self.assertTrue(audit["worker_exit_verified"])
+                self.assertLess(audit["exit_status"]["signal_elapsed_seconds"], 90)
+                print("R04_JOB", json.dumps({k: audit[k] for k in (
+                    "job_id", "worker_pid", "worker_exit_verified", "exit_status", "job_members",
+                    "cleanup_result", "cleanup_timed_out", "cleanup_elapsed_seconds",
+                    "manual_reconciliation_required")}, sort_keys=True))
+                print("R04_SYNTHETIC", json.dumps({k: r[k] for k in (
+                    "template_id", "template_sha256", "photo_node_id", "task_id", "run_id", "plan_id",
+                    "output_order", "asset_sha256", "svg_sha256", "png_sha256", "width", "height",
+                    "byte_count", "integrity_status", "cleanup_status")}, sort_keys=True))
+            for key in ("plan_id", "task_id", "run_id", "output_path"):
+                self.assertEqual(len({r[key] for r in records}), 5)
+            self.assertEqual(first[0]["png_sha256"], records[-1]["png_sha256"])
+            self.assertEqual(len({r["png_sha256"] for r in records}), 4)
+            before = [sha(Path(r["output_path"]).read_bytes()) for r in records]
+            with self.assertRaisesRegex(Exception, "OUTPUT_EXISTS"):
+                p.run_carousel_batch(plans, assets, **config)
+            self.assertEqual(starts.call_count, 5)
+            self.assertEqual(before, [sha(Path(r["output_path"]).read_bytes()) for r in records])
+        self.assertFalse(any(config["temp_root"].iterdir()))
+
+    def test_r04_disk_integrity(self):
+        from ecommerce_visual.adapters.legacy.main import c03_browser_render as render
+        from test_main_c03 import _test_chunk
+        import zlib
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / "fixture.bin"
+        stream = BytesIO()
+        Image.new("RGBA", (800, 800), (4, 3, 2, 128)).save(stream, "PNG")
+        data = stream.getvalue()
+        alpha = bytes([128]) * 640000
+
+        def check(blob, expected, wanted, left=60):
+            path.write_bytes(blob)
+            p._check_carousel_disk(render, path, expected, wanted, path.parent, time.monotonic()+left)
+
+        check(data, sha(data), alpha)
+        with self.assertRaisesRegex(ValueError, "PNG_INVALID"):
+            check(data, sha(data), bytes([255])*640000)
+        with self.assertRaisesRegex(p.TaskError, "OUTPUT_SHA_MISMATCH"):
+            check(data, "0"*64, alpha)
+        with self.assertRaises(TimeoutError):
+            check(data, sha(data), alpha, 0)
+        pos = data.index(b"IDAT")
+        size = int.from_bytes(data[pos-4:pos], "big")
+        raw = data[pos+4:pos+4+size]
+        for broken in (raw[:-4], raw[:-1]+bytes([raw[-1]^1]), zlib.compress(b"x")):
+            damaged = data[:pos-4] + _test_chunk(b"IDAT", broken) + data[pos+8+size:]
+            with self.assertRaises((ValueError, OSError)):
+                check(damaged, sha(damaged), alpha)
+
+    def test_r04_foreign_reply_and_cleanup_failure(self):
+        from ecommerce_visual.production.candidates.main_edge61_supervisor import WorkerResult
+        for failure in ("foreign", "cleanup_timeout", "worker_timeout", "bad_path"):
+            with self.subTest(failure=failure):
+                plans, assets, config = self._r04_inputs(suffix=failure)
+                task = p.TaskIdentity(**plans[0].read()["identity"])
+
+                def fault(command, request, **kwargs):
+                    ownership = dict(request["ownership"])
+                    path = ownership["output_path"]
+                    if failure == "foreign":
+                        ownership["plan_id"] = "0" * 64
+                    if failure == "bad_path":
+                        path = "different"
+                    audit = dict(worker_budget_seconds=90, cleanup_budget_seconds=5,
+                                 cleanup_elapsed_seconds=5 if failure == "cleanup_timeout" else 0.1,
+                                 job_members=[], cleanup_result="VERIFIED_EMPTY", cleanup_errors=[],
+                                 worker_exit_verified=True, job_empty_verified=True,
+                                 cleanup_timed_out=False, manual_reconciliation_required=False)
+                    reply = dict(ok=True, identity=request["identity"], carousel=ownership,
+                                 request_sha256=request["request_sha256"], target_path=path,
+                                 source_pins=request["pins"], environment=request["environment"])
+                    reason = "TIMEOUT" if failure == "worker_timeout" else "NORMAL"
+                    return WorkerResult(json.dumps(reply), "", 0, reason, True, (), False, 1, audit)
+
+                code = dict(cleanup_timeout="JOB_CLEANUP_UNVERIFIED", worker_timeout="UNKNOWN_EXECUTION")
+                with patch.object(p, "_authorize_carousel", side_effect=_test_only_host), \
+                     patch.object(p.c03, "run_worker", side_effect=fault) as run:
+                    with self.assertRaisesRegex(p.c03.Edge61Error, code.get(failure, "RETURN_IDENTITY_MISMATCH")):
+                        p.run_carousel_batch(plans, assets, **config)
+                    run.assert_called_once()
+                row = config["state_store"].read(task)
+                self.assertEqual(row["state"], "UNKNOWN_EXECUTION")
+                self.assertTrue(row["manual_reconciliation_required"])
+                self.assertFalse(any(config["output_root"].rglob("*.png")))
+                print("R04_FAULT", failure, row["state"], row["receipt"]["original_error_code"])
+
+
+def _test_only_host(request):
+    # This test double runs only for the synthetic product with a denied grant.
+    from pathlib import Path
+    if (request["identity"]["product_id"] != "SYNTHETIC"
+            or Path(request["grant_path"]).read_bytes() != b'{"scope":"TEST_ONLY","approved":false}'):
+        raise ValueError("synthetic fixture only")
+    return dict(code_commit="OFFLINE_TEST_ONLY", state_store_id=request["context"]["state_store_id"],
+                state_anchor_sha256=request["context"]["state_anchor_sha256"])
+
+
+def _test_only_driver():
+    # Installed by this test only in the short-lived test process. Never start a driver.
+    import sys
+    from io import BytesIO
+    from pathlib import Path
+    from unittest.mock import Mock
+    sys.path.insert(0, str(Path(sys.argv[1])))
+    sys.path.append(str(Path(sys.argv[2])))
+    from PIL import Image
+    from api import BrowserFrameEvidence, RenderedPngResult
+    from modules import browser_render as render
+    from ecommerce_visual.production.carousel.services import p03_offline
+    p03_offline._authorize_carousel = _test_only_host
+    render.async_playwright = Mock(side_effect=ValueError("TEST_STOP_BEFORE_DRIVER"))
+    original = render._render
+
+    async def synthetic(composition, profile, *args, carousel_binding):
+        # Actually reach the original pre-launch Alpha gate. Stop at the very
+        # first Playwright call, then use a solid test raster only for the save path.
+        try:
+            await original(composition, profile, *args, carousel_binding=carousel_binding)
+        except ValueError as exc:
+            if str(exc) != "TEST_STOP_BEFORE_DRIVER":
+                raise
+        else:
+            raise RuntimeError("driver stub was not reached")
+        render.async_playwright.assert_called_once()
+        data = BytesIO()
+        Image.new("RGB", (800, 800), (int(composition.image_sha256[:4], 16) % 255, 4, 8)).save(data, "PNG")
+        blob = data.getvalue()
+        digest = render._sha(blob)
+        render._check_screenshot(blob, render._DocumentTrace(), Path.cwd(),
+                                 expected_alpha=carousel_binding.expected_alpha,
+                                 capture_sha256=digest, check=lambda: None)
+        frame = BrowserFrameEvidence("SYNTHETIC", (), composition.image_sha256, (0, 0, 800, 800),
+                                     (96, 96), (1, 0, 0, 1, 0, 0), "fixture", "fixture")
+        return RenderedPngResult(composition, profile, render._digest(render.asdict(profile)),
+                                 blob, digest, 800, 800, profile.browser_version, profile.browser_sha256,
+                                 profile.driver_version, "OFFLINE_TEST_ONLY", "fixture",
+                                 tuple(f.font_sha256 for _, f in composition.font_bindings),
+                                 render.LICENSE_SHA, (frame, frame), frame)
+
+    render._render = synthetic
