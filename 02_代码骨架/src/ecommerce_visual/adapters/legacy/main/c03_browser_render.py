@@ -604,6 +604,70 @@ _SAMPLE = r"""(ids, signature = window.__svgSignature) => {
 }"""
 
 
+# Reuse INSTALL's exact strict Base64 decoder and synchronous SHA-256. No
+# WebCrypto/secure-context assumption, page-global cache or new resource pins.
+_POST_READ = r"""([ids,frame])=>{
+""" + _INSTALL[_INSTALL.index(" function resourceSHA(bytes){"):_INSTALL.index(" mark('resource_sha.begin')")] + r"""
+ const photo=document.querySelector('[data-role="photography"]');
+ if(!photo)throw Error('DOM_MISMATCH');
+ const row=frame?(""" + _SAMPLE + r""")(ids):{
+   dom:window.__svgSignature(document.querySelector('svg')),
+   texts:ids.map(id=>{const n=document.getElementById(id);return [id,n?n.textContent:null];}),
+   photoId:photo.id,uri:photo.href.baseVal
+ };
+ const start=performance.now();
+ row.dom=compact(row.dom);
+ row.uri=compact(row.uri);
+ row.resourceMs=performance.now()-start;
+ return row;
+}"""
+
+
+async def _read_post_dom(page, composition, expected, compact_expected, diagnostics, *, frame):
+    """Take a new snapshot on each call. Only validated resource strings are interned."""
+    if frame:
+        await page.evaluate("()=>new Promise(r=>requestAnimationFrame(r))")
+    ids = [i.object_id for i in composition.text_identities]
+    row = await page.evaluate(_POST_READ, [ids, frame])
+    returned_bytes = _diagnostic_json_summary(row)["semantic_json_utf8_bytes"]
+    resource_ms = row.pop("resourceMs")
+    started = time.monotonic()
+    _require(row["dom"] == compact_expected, "DOM_MISMATCH")
+    compared = time.monotonic()
+    photo_id = composition.photo_identity.object_id
+    _require(row["photoId"] == photo_id, "DOM_MISMATCH")
+    photos = []
+
+    def resolve(current, source):
+        # The compact tree just matched the independent input at every position.
+        # MIME, literal prefixes/suffixes, byte lengths and SHA all participate.
+        if type(source) is str:
+            return current if type(current) is str else source
+        if len(current) == 5 and current[0] == "element" and ["", "id", photo_id] in current[3]:
+            _require(current[1:3] == ["http://www.w3.org/2000/svg", "image"], "DOM_MISMATCH")
+            hrefs = [(i, ns, val) for i, (ns, key, val) in enumerate(current[3]) if key == "href"]
+            _require(len(hrefs) == 1 and hrefs[0][1] in ("", "http://www.w3.org/1999/xlink")
+                     and hrefs[0][2] == row["uri"], "DOM_MISMATCH")
+            photos.append(source[3][hrefs[0][0]][2])
+        return [resolve(v, original) for v, original in zip(current, source, strict=True)]
+
+    row["dom"] = resolve(row["dom"], expected)
+    _require(len(photos) == 1, "DOM_MISMATCH")
+    row["uri"] = photos[0]
+    if not frame:
+        # Same independent text checks as _verify_dom, without its unused full-tree digest.
+        _require(row["dom"] == expected and len(row["texts"]) == len(composition.text_sha256_by_identity),
+                 "DOM_MISMATCH")
+        for (identity, digest), (object_id, text) in zip(composition.text_sha256_by_identity, row["texts"]):
+            _require(object_id == identity.object_id and type(text) is str
+                     and _sha(text.encode("utf-8")) == digest, "TEXT_SHA_MISMATCH")
+    diagnostics.event("postcheck.sample", kind="frame" if frame else "verify_dom",
+                      semantic_json_bytes=returned_bytes, resource_sha_ms=resource_ms,
+                      dom_compare_ms=(compared - started) * 1000,
+                      reference_ms=(time.monotonic() - compared) * 1000)
+    return row
+
+
 async def _take_samples(page, identities, approved, diagnostics, *, expected_dom, photo_id):
     def photo_href(dom):
         # Resolve the bound SVG image by identity, never by resource-table order.
@@ -1123,10 +1187,23 @@ async def _render(composition, profile, raw, verified, protected):
                            timeout=profile.screenshot_timeout_ms), profile.screenshot_timeout_ms)
         capture_sha256 = _sha(png)
         stage = "postcheck"
-        post = await budget(_frame(page, cdp, composition, protected, expected=expected_dom), profile.postcheck_timeout_ms)
-        await budget(_verify_dom(page, composition, expected_dom), profile.postcheck_timeout_ms)
-        _require(post == frames[1] and await budget(page.evaluate("window.__mutations"), profile.postcheck_timeout_ms) == 0,
-                 "STATE_CHANGED_DURING_CAPTURE")
+        sample = await budget(_read_post_dom(page, composition, expected_dom, compact_expected_dom,
+                                             diagnostics, frame=True),
+                              profile.postcheck_timeout_ms, label="postcheck.sample_frame")
+        post = await budget(_frame(page, cdp, composition, protected, sample, expected_dom),
+                            profile.postcheck_timeout_ms, label="postcheck.frame")
+        await budget(_read_post_dom(page, composition, expected_dom, compact_expected_dom,
+                                    diagnostics, frame=False),
+                     profile.postcheck_timeout_ms, label="postcheck.verify_dom")
+        _require(post == frames[1], "STATE_CHANGED_DURING_CAPTURE")
+        mutations = await budget(page.evaluate("window.__mutations"), profile.postcheck_timeout_ms,
+                                 label="postcheck.mutations")
+        remaining_ms = (stage_deadline - time.monotonic()) * 1000
+        diagnostics.event("postcheck.result", remaining_ms=remaining_ms,
+                          mutations=mutations if type(mutations) is int else None)
+        if remaining_ms <= 0:
+            raise TimeoutError
+        _require(type(mutations) is int and mutations == 0, "STATE_CHANGED_DURING_CAPTURE")
         _check_screenshot(png, diagnostics, temp_root,
                           expected_alpha=expected_alpha, capture_sha256=capture_sha256)
         result = (png, frames, post, browser_info)

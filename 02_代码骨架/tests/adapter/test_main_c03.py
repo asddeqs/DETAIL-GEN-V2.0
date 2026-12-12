@@ -1792,6 +1792,33 @@ class StabilityPairTests(unittest.TestCase):
         exec(compile(ast.Module(body=[named(cls.tree,n) for n in names]+[boundary],type_ignores=[]),
                      '<PAIR ONLY>', 'exec'), cls.ns)
         cls.profile = SimpleNamespace(stability_timeout_ms=5000)
+        cls.r1061 = subprocess.check_output(['git','show',
+            'f90fc584b7451e58e04f37b76a8016f7fd326c4e:' + c03.RENDERER.relative_to(REPO).as_posix()],
+            cwd=REPO).decode('utf-8')
+        base = ast.parse(cls.r1061)
+        original = named(base, '_verify_dom')
+        cls.verify_js = ast.literal_eval(original.body[0].value.value.args[0])
+        cls.post_ns = dict(cls.ns, _INSTALL=install)
+        read_script = next(n for n in cls.tree.body if isinstance(n,ast.Assign)
+                           and n.targets[0].id == '_POST_READ')
+        post_fn = named(cls.tree, '_read_post_dom')
+        exec(compile(ast.Module(body=[read_script,post_fn,original],type_ignores=[]),
+                     '<POST READ ONLY>', 'exec'), cls.post_ns)
+        for tree, label in ((base, 'pre_change'), (cls.tree, 'post_change')):
+            render = named(tree, '_render')
+            body = next(n.body for n in render.body if isinstance(n, ast.Try))
+            start = next(i for i,n in enumerate(body) if ast.unparse(n) == "stage = 'postcheck'")
+            stop = next(i for i,n in enumerate(body) if ast.unparse(n).startswith('_check_screenshot('))
+            fn = ast.parse("""async def replay(page, cdp, composition, expected_dom, compact_expected_dom,
+                                     diagnostics, profile, frames):
+    protected = ()
+    deadline = time.monotonic() + 60
+    budget_stage = "screenshot"
+    stage_deadline = time.monotonic() + 10
+""").body[0]
+            fn.name = label
+            fn.body += [named(render, 'budget'), *body[start:stop], ast.parse('return post').body[0]]
+            exec(compile(ast.Module(body=[fn],type_ignores=[]), '<POSTCHECK ONLY>', 'exec'), cls.post_ns)
 
     def setUp(self):
         self.inputs((6, 9, 12, 7))
@@ -1826,14 +1853,12 @@ class StabilityPairTests(unittest.TestCase):
             measurements=[Row(template_identity=i,allowed_box=(0,0,800,800)) for i in ids])
         self.expected = self.ns['_svg_structure'](svg.encode())
         verified = self.ns['_index_resources'](svg)
-        self.ns['_compact_expected_dom'](self.expected, self.comp, verified)
+        self.compact_expected = self.ns['_compact_expected_dom'](self.expected, self.comp, verified)
         self.approved = {digest for _,digest in verified.values()}
         self.events, self.calls = [], []
 
-    def capture(self, change='', *, baseline=False, blocked=False):
-        # A controlled RAF queue mutates the live nodes between callbacks.
-        # Use the renderer's actual signature, geometry reads and result packing.
-        script = r"""
+    def _node_prelude(self):
+        return r"""
 const [tree,ids,pins,change]=JSON.parse(require('fs').readFileSync(0,'utf8'));
 const window={__renderEvents:[],__decodedImages:{get(){return {naturalWidth:800,naturalHeight:800}}}};
 """ + self.signature + r"""
@@ -1874,7 +1899,11 @@ function requestAnimationFrame(cb){
   }
   queueMicrotask(cb);
 }
-const take=""" + (self.old_js if baseline else self.js) + r""";
+"""
+
+    def capture(self, change='', *, baseline=False, blocked=False):
+        # A controlled RAF queue mutates the live nodes between callbacks.
+        script = self._node_prelude() + """const take=""" + (self.old_js if baseline else self.js) + r""";
 const start=performance.now();
 take(ids).then(result=>{
   const js=performance.now()-start, data=JSON.stringify(result);
@@ -2144,7 +2173,8 @@ take(ids).then(result=>{
             last = next(i for i,n in enumerate(body) if ast.unparse(n)=="stage = 'screenshot'")
             del body[first+1:last]
             return ast.dump(tree)
-        self.assertEqual(frozen(self.before, baseline=True),frozen(self.tree))
+        # Isolate the R10.5/6.1 change. R10.9 checks all subsequent non-postcheck bytes separately.
+        self.assertEqual(frozen(self.before, baseline=True),frozen(ast.parse(self.r1061)))
         self.assertEqual(self.js.count('requestAnimationFrame('),2)
         self.assertNotIn('setTimeout',self.js)
 
@@ -2178,3 +2208,262 @@ take(ids).then(result=>{
               dom_signature_ms=samples['dom_signature_ms'],evidence_compare_ms=compare['comparison_ms'],
               offline_frame_check_ms=compare['frame_check_ms'],offline_pair_ms=self.events[-1]['duration_ms'],
               playwright_transport_ms=None,real_stability_ms=None)))
+
+    def post_packet(self, change='', *, phase='final'):
+        # Exercise both actual postcheck scripts against the same offline DOM.
+        # Keep a pre-change reference to compare return sizes and frame evidence.
+        script = self._node_prelude() + r"""
+const sample=""" + self.ns['_SAMPLE'] + r""", verify=""" + self.verify_js + r""";
+const read=""" + self.post_ns['_POST_READ'] + r""";
+const size=x=>Buffer.byteLength(JSON.stringify(x));
+const clock=()=>performance.now();
+const start=clock(), before=[sample(ids),verify(ids)], oldEnd=clock();
+const [when,mutation]=change.split(':');
+function mutate(){
+  const href=photo.attributes.find(a=>a.localName==='href');
+  switch(mutation){
+    case 'node':root.childNodes.push(node(['text','new']));break;
+    case 'order':root.childNodes.reverse();break;
+    case 'text':texts[0].childNodes[0].data='Z';break;
+    case 'attr':photo.attributes.push({namespaceURI:'',localName:'x',value:'1'});break;
+    case 'ns':photo.namespaceURI='urn:modified';break;
+    case 'xlink':href.namespaceURI='http://www.w3.org/1999/xlink';break;
+    case 'font':style.childNodes[0].data=style.childNodes[0].data.replace('base64,A','base64,B');break;
+    case 'photo':photo.href.baseVal=href.value=href.value.replace('base64,A','base64,B');break;
+    case 'alias':photo.href.baseVal=logo.attributes[0].value;break;
+    case 'role':photo.id='logo';break;
+    case 'moved':photo.x++;break;
+  }
+}
+if(when==='frame')mutate();
+const postStart=clock(), first=read([ids,true]);
+if(when==='final')mutate();
+const last=read([ids,false]), postEnd=clock();
+const sizes=()=>[before.map(size),[first,last].map(size)];
+const [oldBytes,newBytes]=sizes();
+process.stdout.write(JSON.stringify({before,now:[first,last],oldBytes,
+                                     jsReadsMs:[oldEnd-start,postEnd-postStart],
+                                     newBytes}));
+"""
+        args = [self.expected,[i.object_id for i in self.comp.text_identities],self.sha,phase+':'+change]
+        result = subprocess.run([self.node,'-e',script],input=json.dumps(args).encode(),
+                                capture_output=True,timeout=30)
+        self.assertEqual(result.returncode,0,result.stderr[:300])
+        return json.loads(result.stdout)
+
+    def post_replay(self, packet, *, count=0, error=None, expire=False, baseline=False):
+        import asyncio, time
+        from types import SimpleNamespace as Row
+        ns = self.post_ns
+        ids = [i.object_id for i in self.comp.text_identities]
+        self.events, self.calls, self.reads = [], [], []
+        self.counter_ms = None
+        async def evaluate(expr, args=None):
+            if 'new Promise(r=>requestAnimationFrame(r))' in expr:
+                self.reads.append('raf')
+                return
+            if expr == 'window.__mutations':
+                t = time.perf_counter()
+                self.reads.append('mutations')
+                if error is not None:
+                    raise error
+                self.counter_ms = (time.perf_counter()-t)*1000
+                return count
+            if baseline:
+                self.assertEqual(args,ids)
+                self.assertIn(expr,(self.ns['_SAMPLE'],self.verify_js))
+                return packet['before'][int(expr==self.verify_js)]
+            self.assertEqual(expr,ns['_POST_READ'])
+            self.assertEqual(args[0],ids)
+            self.reads.append('frame' if args[1] else 'final')
+            return copy.deepcopy(packet['now'][0 if args[1] else 1])
+
+        async def send(method, args=None):
+            self.calls.append(method)
+            if method=='DOM.getDocument':
+                return {'root':{'nodeId':100}}
+            if method=='DOM.querySelector':
+                return {'nodeId':101}
+            self.assertEqual(method,'CSS.getPlatformFontsForNode')
+            return {'fonts':[dict(familyName='F',postScriptName='PS',isCustomFont=True,glyphCount=1)]}
+
+        def sink(event):
+            self.events.append(event)
+            if expire and event['event']=='await.end' and event['label']=='postcheck.verify_dom':
+                # Consume only the fixture's remaining budget after the second read.
+                time.sleep(.05)
+        async def run():
+            page,cdp = Row(evaluate=evaluate),Row(send=send)
+            previous = await ns['_frame'](page,cdp,self.comp,(),packet['before'][0],self.expected)
+            self.calls.clear()
+            profile = Row(postcheck_timeout_ms=35 if expire else 5000)
+            fn = ns['pre_change' if baseline else 'post_change']
+            start = time.monotonic()
+            actual = await fn(page,cdp,self.comp,self.expected,self.compact_expected,
+                              ns['_DocumentTrace'](sink=sink),profile,(previous,previous))
+            self.replay_ms = (time.monotonic()-start)*1000
+            self.assertEqual(actual,previous)
+            return actual
+        return asyncio.run(run())
+
+    def test_r109_fresh_independent_reads_and_fonts(self):
+        packet = self.post_packet()
+        self.post_replay(packet)
+        self.assertEqual(self.reads,['raf','frame','final','mutations'])
+        self.assertEqual(self.calls,['DOM.getDocument']+
+                         ['DOM.querySelector','CSS.getPlatformFontsForNode']*3)
+        self.assertEqual([e['kind'] for e in self.events if e['event']=='postcheck.sample'],
+                         ['frame','verify_dom'])
+        self.assertEqual(self.events[-1]['mutations'],0)
+        self.assertGreater(self.events[-1]['remaining_ms'],0)
+        self.assertNotIn('base64,',json.dumps(self.events))
+        for row in packet['now']:
+            self.assertEqual(row['uri'],['data:image/jpeg;base64,',['sha256',12,self.sha[2]],''])
+            self.assertNotRegex(json.dumps(row),r'base64,[A-Za-z0-9+/]')
+
+    def changed_after_shot(self, change):
+        for phase in ('frame','final'):
+            with self.subTest(phase=phase,change=change):
+                packet = self.post_packet(change,phase=phase)
+                with self.assertRaisesRegex(ValueError,'^DOM_MISMATCH$'):
+                    self.post_replay(packet)
+                self.assertEqual(self.reads,['raf','frame']+(['final'] if phase=='final' else []))
+
+    def test_r109_node_and_order(self):
+        self.changed_after_shot('node')
+        self.changed_after_shot('order')
+
+    def test_r109_text(self):
+        self.changed_after_shot('text')
+        packet = self.post_packet()
+        packet['now'][1]['texts'][0][1] = 'Z'
+        with self.assertRaisesRegex(ValueError,'TEXT_SHA_MISMATCH'):
+            self.post_replay(packet)
+
+    def test_r109_attribute(self):
+        self.changed_after_shot('attr')
+
+    def test_r109_xml_namespaces(self):
+        self.changed_after_shot('ns')
+        self.changed_after_shot('xlink')
+
+    def test_r109_photo_bytes(self):
+        self.changed_after_shot('photo')
+
+    def test_r109_font_bytes(self):
+        self.changed_after_shot('font')
+
+    def test_r109_wrong_href_same_sha_different_mime(self):
+        self.inputs((6,9,12,7),alias_mime='image/png')
+        self.assertEqual(self.sha[2],self.sha[3])
+        self.changed_after_shot('alias')
+
+    def test_r109_same_uri_wrong_node(self):
+        self.inputs((6,9,12,7),alias_mime='image/jpeg')
+        self.post_replay(self.post_packet())
+        self.changed_after_shot('role')
+
+    def test_r109_geometry_after_capture(self):
+        with self.assertRaisesRegex(ValueError,'STATE_CHANGED_DURING_CAPTURE'):
+            self.post_replay(self.post_packet('moved',phase='frame'))
+
+    def test_r109_independent_sha_and_slot(self):
+        packet = self.post_packet()
+        for i in [0,1]:
+            for change in ('digest','size','missing','uri','swap'):
+                with self.subTest(phase=i,change=change):
+                    copy_ = copy.deepcopy(packet)
+                    row = copy_['now'][i]
+                    nodes = row['dom'][4]
+                    attr = nodes[1][3][0]
+                    self.assertEqual(attr[1],'href')
+                    self.assertEqual(attr[2][1],['sha256',12,self.sha[2]])
+                    if change=='digest':attr[2][1][2]='0'*64
+                    if change=='size':attr[2][1][1]+=1
+                    if change=='missing':nodes[1][3].pop(0)
+                    if change=='uri':row['uri'][1][2]=self.sha[3]
+                    if change=='swap':attr[2]=row['uri']=nodes[2][3][0][2]
+                    with self.assertRaisesRegex(ValueError,'^DOM_MISMATCH$'):
+                        self.post_replay(copy_)
+
+    def test_r109_reference_is_run_local(self):
+        packet = self.post_packet()
+        self.post_replay(packet)
+        self.inputs((6,9,15,7))
+        replaced = self.post_packet()
+        replaced['now'] = packet['now']
+        with self.assertRaisesRegex(ValueError,'DOM_MISMATCH'):
+            self.post_replay(replaced)
+        self.post_replay(self.post_packet())
+
+    def test_r109_transient_mutations_and_invalid_counter(self):
+        packet = self.post_packet()
+        for value in (1,7,None,False,'0',-1):
+            with self.subTest(count=value),self.assertRaisesRegex(ValueError,'STATE_CHANGED_DURING_CAPTURE'):
+                self.post_replay(packet,count=value)
+            self.assertEqual(self.reads[-1],'mutations')
+
+    def test_r109_mutation_read_errors_and_cancellation(self):
+        import asyncio
+        from playwright.async_api import TimeoutError as PlaywrightTimeoutError
+        packet = self.post_packet()
+        for error in (RuntimeError('read failed'),PlaywrightTimeoutError('protocol'),
+                      asyncio.CancelledError('cancelled')):
+            with self.subTest(error=type(error).__name__),self.assertRaises(type(error)) as caught:
+                self.post_replay(packet,error=error)
+            self.assertIs(caught.exception,error)
+            self.assertEqual(self.reads.count('mutations'),1)
+
+    def test_r109_mutation_zero_budget_blocks_without_rpc(self):
+        with self.assertRaises(TimeoutError):
+            self.post_replay(self.post_packet(),expire=True)
+        self.assertEqual(self.reads,['raf','frame','final'])
+        budget = [e for e in self.events if e['event']=='budget']
+        self.assertEqual((budget[-1]['label'],budget[-1]['remaining_ms']),('postcheck.mutations',0))
+        self.assertTrue(all(e['limit_ms']==35 for e in budget))
+
+    def test_r109_unchanged_outside_postcheck(self):
+        def protected(s):
+            a = s.index('        stage = "postcheck"')
+            b = s.index('        _check_screenshot(png, diagnostics',a)
+            return s[:a]+s[b:]
+        actual = c03.RENDERER.read_bytes().decode('utf-8')
+        start = actual.index('# Reuse INSTALL')
+        end = actual.index('async def _take_samples(',start)
+        self.assertEqual(protected(self.r1061),protected(actual[:start]+actual[end:]))
+        self.assertEqual([n.name for n in ast.parse(actual[start:end]).body if hasattr(n,'name')],
+                         ['_read_post_dom'])
+
+    def test_r109_offline_payload_and_timing(self):
+        self.inputs((8261128,8158996,2029178,70))
+        packet = self.post_packet()
+        old = self.post_replay(packet,baseline=True)
+        old_ms,old_counter = self.replay_ms,self.counter_ms
+        self.assertEqual(old,self.post_replay(packet))
+        self.assertNotRegex(json.dumps(packet['now']),r'base64,[A-Za-z0-9+/]')
+        self.assertEqual(sum(e['semantic_json_bytes'] for e in self.events if e['event']=='postcheck.sample'),
+                         sum(packet['newBytes']))
+        self.assertGreater(sum(packet['oldBytes'])-sum(packet['newBytes']),24590000)
+        # Direct Python checks over the old return values, separate from the replay clock.
+        import re, time
+        def payload(row):
+            return sum(map(len,re.findall(r'base64,([A-Za-z0-9+/=]+)',json.dumps(row))))
+        raw = packet['before'][0]
+        started = time.perf_counter()
+        self.assertEqual(raw['dom'],self.expected)
+        self.assertEqual(packet['before'][1]['structure'],self.expected)
+        compared = time.perf_counter()
+        self.assertEqual(raw['uri'],self.photo)
+        self.assertEqual(self.ns['_sha'](self.ns['base64'].b64decode(
+            raw['uri'].split(',',1)[1],validate=True)),self.comp.image_sha256)
+        checked = time.perf_counter()
+        self.assertEqual(list(map(payload,packet['before'])),[27304744,24599172])
+        self.assertEqual(list(map(payload,packet['now'])),[0,0])
+        result = dict(scope='OFFLINE_NODE_SYNTHETIC_AND_PYTHON_REPLAY',before=packet['oldBytes'],
+                      after=packet['newBytes'],js_read_ms=packet['jsReadsMs'],
+                      old_compare_ms=(compared-started)*1000,old_uri_check_ms=(checked-compared)*1000,
+                      fixture_counter_ms=[old_counter,self.counter_ms],baseline_host_margin_ms=5000-old_ms,
+                      baseline_host_ms=old_ms,host_ms=self.replay_ms,
+                      host_margin_ms=self.events[-1]['remaining_ms'],events=self.events,
+                      browser_postcheck_ms=None,browser_mutation_ms=None,browser_remaining_ms=None)
+        print('R109_OFFLINE='+json.dumps(result))
