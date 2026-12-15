@@ -171,19 +171,55 @@ class SourceAssemblyTests(C03Fixture):
         for name in ('_photo_alpha','_expected_alpha','_png_structure',
                      '_svg_structure','_compact_expected_dom','_diagnostic_json_summary'):
             self.assertEqual(ast.dump(next(x for x in baseline.body if getattr(x,'name','')==name)),n[name])
-        # The only changes at the PNG boundary are explicit clock checks.
+        # Compare the PNG guard after removing additive clock and diagnostic calls.
         png = copy.deepcopy(next(x for x in new.body if getattr(x,'name','')=='_check_screenshot'))
         self.assertEqual(png.args.kwonlyargs.pop().arg,'check')
         png.args.kw_defaults.pop()
+        events = [x for x in ast.walk(png) if isinstance(x, ast.Call)
+                  and ast.unparse(x.func) == 'diagnostics.event' and x.args
+                  and isinstance(x.args[0], ast.Constant) and x.args[0].value == 'png.check']
+        self.assertEqual(len(events), 1)
+        rows = [entry for entry in events[0].keywords if entry.arg == 'checks']
+        self.assertEqual([ast.unparse(entry.value) for entry in rows],
+                         ['_png_capture_rows(info, capture_sha256)'])
+        events[0].keywords.remove(rows[0])
+        decode_block = next(x for x in ast.walk(png) if isinstance(x, ast.With))
+        expected_decode = ast.parse("""\
+image.load()
+info['decode_status'] = 'LOADED'
+try:
+    check()
+except TimeoutError:
+    info['post_decode_budget'] = 'EXPIRED'
+    raise
+else:
+    info['post_decode_budget'] = 'WITHIN_BUDGET'
+""").body
+        self.assertEqual([ast.dump(x) for x in decode_block.body[:3]],
+                         [ast.dump(x) for x in expected_decode])
+        del decode_block.body[1:3]
+        metadata = next(x.value for x in decode_block.body if isinstance(x, ast.Expr)
+                        and isinstance(x.value, ast.Call) and ast.unparse(x.value.func) == 'info.update')
+        metadata.keywords.insert(0, ast.keyword(arg='decode_status', value=ast.Constant(value='LOADED')))
         for node in ast.walk(png):
             if isinstance(getattr(node,'body',None),list):
                 node.body[:] = [x for x in node.body if ast.unparse(x) != 'check()']
         self.assertEqual(ast.dump(png),ast.dump(next(x for x in baseline.body
                          if getattr(x,'name','')=='_check_screenshot')))
         def profile(tree):
-            return next(ast.dump(x) for x in tree.body if isinstance(x,ast.Assign)
-                        and x.targets[0].id=='_PROFILE')
-        self.assertEqual(profile(new),profile(baseline))
+            return next(x for x in tree.body if isinstance(x, ast.Assign)
+                        and x.targets[0].id == '_PROFILE')
+
+        # Compare against R10.9 plus the exact Edge 159 candidate identity.
+        expected_profile = copy.deepcopy(profile(baseline))
+        edge_159 = {
+            'browser_version': '159.0.4402.55',
+            'browser_sha256': '16a60fd58dc3af1437acd28130f0b14e5bdeffb270ab2bebf2be5b40cdf7ff43',
+        }
+        for field in expected_profile.value.keywords:
+            if field.arg in edge_159:
+                field.value = ast.Constant(value=edge_159[field.arg])
+        self.assertEqual(ast.dump(profile(new)), ast.dump(expected_profile))
         self.assertNotIn('_processes',n);self.assertNotIn('_sandbox',n)
     def test_launch_call_and_sandbox_unchanged(self):
         def call(p):return [ast.dump(x) for x in ast.walk(ast.parse(p.read_bytes())) if isinstance(x,ast.Call) and isinstance(x.func,ast.Attribute) and x.func.attr=='launch_persistent_context']
@@ -455,7 +491,7 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         first = next(i for i, n in enumerate(body) if ast.unparse(n).startswith('_require(png.startswith'))
         original = ast.parse('def original(png): pass').body[0]
         original.body = body[first:first + 2]
-        keep = {'_require', '_sha', '_DocumentTrace', '_check_screenshot',
+        keep = {'_require', '_sha', '_DocumentTrace', '_check_screenshot', '_png_capture_rows',
                 '_expected_alpha', '_index_resources', '_photo_alpha', '_png_structure'}
         selected = [n for n in ast.parse(cls.current).body if getattr(n, 'name', '') in keep]
         cls.code = compile(ast.Module(body=selected+[original], type_ignores=[]), '<PNG checks>', 'exec')
@@ -469,7 +505,7 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         self.retained = self.root / 'c03-rejected-screenshot.bin'
 
     def compare(self, data, decoder, *, fill_log=False, bad_sink=False, expected_alpha=bytes(800*800),
-                capture_sha256=None, same_as_before=True, raster_fixture=False):
+                capture_sha256=None, same_as_before=True, raster_fixture=False, budget_check=lambda: None):
         ns = dict(self.helpers, Image=decoder)
         if raster_fixture:
             # Pair the existing simulated Image.open with unframed test rows.
@@ -506,7 +542,7 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
             return None
         baseline = outcome(ns['original'], data) if same_as_before else None
         def validate():
-            ns['_check_screenshot'](data, trace, self.root, expected_alpha=expected_alpha, check=lambda:None,
+            ns['_check_screenshot'](data, trace, self.root, expected_alpha=expected_alpha, check=budget_check,
                 capture_sha256=hashlib.sha256(data).hexdigest() if capture_sha256 is None else capture_sha256)
         actual = outcome(validate)
         if same_as_before:
@@ -566,6 +602,76 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
     def test_all_failed_flags_present_even_after_first_failure(self):
         self.decoded((False, False, False), fmt='JPEG', mode='RGB', size=(400,400))
 
+    def test_matrix_reports_wrong_dimensions_and_missing_alpha_together(self):
+        from PIL import Image
+        data = self.helpers['BytesIO']()
+        Image.new('RGB', (799, 800)).save(data, format='PNG')
+        info, error, _ = self.compare(data.getvalue(), Image)
+        self.assertEqual(error, (ValueError, 'PNG_INVALID'))
+        rows = {row['check']: row for row in info['checks']}
+        self.assertEqual(rows['dimensions'], dict(check='dimensions', phase='CAPTURE',
+                         expected=[800, 800], actual=[799, 800], status='FAIL', reason='PNG_DIMENSIONS_MISMATCH'))
+        self.assertEqual(rows['alpha_channel']['status'], 'FAIL')
+        self.assertEqual(rows['alpha_channel']['reason'], 'PNG_ALPHA_CHANNEL_MISSING')
+        self.assertEqual(rows['alpha_pixels']['status'], 'NOT_CHECKED')
+        self.assertEqual(rows['alpha_pixels']['reason'], 'SIZE_OR_MODE_MISMATCH')
+
+    def test_matrix_allows_rgb_for_opaque_reference(self):
+        from PIL import Image
+        data = self.helpers['BytesIO']()
+        Image.new('RGB', (800, 800)).save(data, format='PNG')
+        info, error, _ = self.compare(data.getvalue(), Image, expected_alpha=b'\xff' * (800*800),
+                                      same_as_before=False)
+        self.assertIsNone(error)
+        rows = {row['check']: row for row in info['checks']}
+        self.assertEqual(rows['decode']['status'], 'PASS')
+        self.assertEqual(rows['post_decode_budget']['status'], 'PASS')
+        self.assertEqual(rows['dimensions']['status'], 'PASS')
+        self.assertEqual(rows['alpha_channel']['expected'], 'OPTIONAL')
+        self.assertEqual(rows['alpha_channel']['status'], 'PASS')
+        self.assertEqual(rows['alpha_pixels']['status'], 'PASS')
+
+    def check_decode_timeout(self, deadline_check, decode_status, budget_status, budget_reason):
+        from PIL import Image
+        data = self.helpers['BytesIO']()
+        Image.new('RGB', (800, 800)).save(data, format='PNG')
+        calls = 0
+
+        def check():
+            nonlocal calls
+            calls += 1
+            if calls == deadline_check:
+                raise TimeoutError('TEST_ONLY_DEADLINE')
+
+        info, error, retention = self.compare(
+            data.getvalue(), Image, expected_alpha=b'\xff' * (800 * 800),
+            same_as_before=False, budget_check=check)
+        self.assertEqual(error, (TimeoutError, 'TEST_ONLY_DEADLINE'))
+        self.assertEqual(calls, deadline_check)
+        self.assertTrue(retention['verified'])
+        rows = {row['check']: row for row in info['checks']}
+        self.assertEqual(rows['decode']['status'], decode_status)
+        self.assertNotEqual(rows['decode']['reason'], 'PNG_DECODE_FAILED')
+        self.assertEqual(rows['post_decode_budget']['status'], budget_status)
+        self.assertEqual(rows['post_decode_budget']['reason'], budget_reason)
+        self.assertEqual(rows['dimensions']['status'], 'NOT_CHECKED')
+
+    def test_matrix_timeout_before_decode(self):
+        self.check_decode_timeout(2, 'NOT_CHECKED', 'NOT_CHECKED', 'DECODE_OR_PRIOR_CHECK_INCOMPLETE')
+
+    def test_matrix_timeout_after_successful_decode(self):
+        self.check_decode_timeout(3, 'PASS', 'FAIL', 'PNG_POST_DECODE_BUDGET_EXPIRED')
+
+    def test_matrix_keeps_header_failure_and_unchecked_dimensions_separate(self):
+        from PIL import Image
+        info, error, _ = self.compare(b'', Image)
+        self.assertEqual(error, (ValueError, 'PNG_INVALID'))
+        rows = {row['check']: row for row in info['checks']}
+        self.assertEqual(rows['png_header']['status'], 'FAIL')
+        self.assertEqual(rows['decode']['status'], 'NOT_CHECKED')
+        self.assertEqual(rows['dimensions']['status'], 'NOT_CHECKED')
+        self.assertIsNone(rows['dimensions']['actual'])
+
     def test_empty_bbox_is_not_a_new_rejection(self):
         self.decoded((True, True, True), empty=True)
 
@@ -592,6 +698,11 @@ class ScreenshotDiagnosticTests(unittest.TestCase):
         row, error, last = self.compare(png_fixture(), Image)
         self.assertTrue(issubclass(error[0], OSError))
         self.assertEqual(row['decode_status'], 'FAILED')
+        rows = {item['check']: item for item in row['checks']}
+        self.assertEqual(rows['decode']['status'], 'FAIL')
+        self.assertEqual(rows['decode']['reason'], 'PNG_DECODE_FAILED')
+        self.assertEqual(rows['post_decode_budget']['status'], 'NOT_CHECKED')
+        self.assertEqual(rows['dimensions']['status'], 'NOT_CHECKED')
         self.assertIsNone(row['alpha_ok'])
         self.assertTrue(last['verified'])
 

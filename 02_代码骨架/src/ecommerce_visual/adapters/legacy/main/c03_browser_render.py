@@ -983,6 +983,39 @@ def _png_structure(data, mode):
     return False
 
 
+def _png_capture_rows(info, capture_sha256):
+    """Expose the existing checks without changing which bytes are accepted."""
+    def row(name, expected, actual, matched, reason, not_checked="DECODE_OR_PRIOR_CHECK_INCOMPLETE"):
+        return dict(check=name, phase="CAPTURE", expected=expected, actual=actual,
+                    status="NOT_CHECKED" if matched is None else "PASS" if matched else "FAIL",
+                    reason=not_checked if matched is None else reason if matched is False else None)
+
+    alpha_required = info.get("alpha_required")
+    has_alpha = info["alpha_ok"]
+    alpha_present = (not alpha_required or has_alpha) if alpha_required is not None and has_alpha is not None else None
+    size = list(info["size"]) if info["size"] is not None else None
+    decode = {"LOADED": True, "FAILED": False}.get(info["decode_status"])
+    budget = info.get("post_decode_budget")
+    budget_ok = {"WITHIN_BUDGET": True, "EXPIRED": False}.get(budget)
+    return [
+        row("sha256", capture_sha256, info["screenshot_sha256"], info["sha_ok"], "OUTPUT_SHA_MISMATCH"),
+        row("png_header", True, info["header_ok"], info["header_ok"], "PNG_HEADER_INVALID"),
+        row("png_iend", True, info["iend_ok"], info["iend_ok"], "PNG_IEND_INVALID"),
+        row("decode", "LOADED", info["decode_status"], decode, "PNG_DECODE_FAILED"),
+        row("post_decode_budget", "WITHIN_BUDGET", budget, budget_ok, "PNG_POST_DECODE_BUDGET_EXPIRED"),
+        row("format", "PNG", info["format"], info["format_ok"], "PNG_FORMAT_MISMATCH"),
+        row("dimensions", [800, 800], size, info["size_ok"], "PNG_DIMENSIONS_MISMATCH"),
+        row("mode", ["RGB", "RGBA"], info["mode"], info["mode_ok"], "PNG_MODE_UNSUPPORTED"),
+        row("alpha_channel", "REQUIRED" if alpha_required else "OPTIONAL" if alpha_required is False else None,
+            has_alpha, alpha_present, "PNG_ALPHA_CHANNEL_MISSING"),
+        row("alpha_pixels", info.get("expected_alpha_sha256"),
+            info.get("actual_alpha_sha256"), info["alpha_preserved"], "PNG_ALPHA_NOT_PRESERVED",
+            "SIZE_OR_MODE_MISMATCH" if info["size_ok"] is False or info["mode_ok"] is False
+            else "DECODE_OR_PRIOR_CHECK_INCOMPLETE"),
+        row("structure", True, info["structure_ok"], info["structure_ok"], "PNG_STRUCTURE_INVALID"),
+    ]
+
+
 def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sha256, check):
     """Inspect original bytes. Only rejected samples stay in this run's private TEMP."""
     header_ok = png.startswith(b"\x89PNG\r\n\x1a\n")
@@ -1006,12 +1039,19 @@ def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sh
         info["decode_status"] = "FAILED"
         with Image.open(BytesIO(png)) as image:
             image.load()
-            check()
+            info["decode_status"] = "LOADED"
+            try:
+                check()
+            except TimeoutError:
+                info["post_decode_budget"] = "EXPIRED"
+                raise
+            else:
+                info["post_decode_budget"] = "WITHIN_BUDGET"
             fmt, size, bands = image.format, image.size, image.getbands()
             format_ok = fmt == "PNG"
             size_ok = size == (800, 800)
             alpha_ok = "A" in bands
-            info.update(decode_status="LOADED", format=fmt, size=size, mode=image.mode,
+            info.update(format=fmt, size=size, mode=image.mode,
                         bands=bands, format_ok=format_ok, size_ok=size_ok, alpha_ok=alpha_ok)
             try:
                 info["bbox"] = image.getbbox()
@@ -1033,7 +1073,7 @@ def _check_screenshot(png, diagnostics, temp_root, *, expected_alpha, capture_sh
                     info["alpha_preserved"] = not info["alpha_required"]
             valid = all((format_ok, size_ok, mode_ok, info["structure_ok"], info["alpha_preserved"]))
     finally:
-        diagnostics.event("png.check", **info)
+        diagnostics.event("png.check", checks=_png_capture_rows(info, capture_sha256), **info)
         if not valid:
             # Never publish a rejected capture, overwrite evidence, or mask the failure.
             try:
