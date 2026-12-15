@@ -35,8 +35,8 @@ from modules.text_fill import FONT_FILES, LICENSE_SHA
 _PROFILE = dict(
     profile_id="MAIN-C03-EDGE61", driver_name="playwright-python", driver_version="1.65.3",
     browser_channel="msedge", browser_executable=r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-    browser_version="158.0.4370.61",
-    browser_sha256="a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+    browser_version="159.0.4402.55",
+    browser_sha256="16a60fd58dc3af1437acd28130f0b14e5bdeffb270ab2bebf2be5b40cdf7ff43",
     width=800, height=800, device_scale_factor=1, zoom=1, locale="zh-CN",
     timezone_id="Asia/Shanghai", color_scheme="light", reduced_motion="reduce",
     headless=True, sandbox=True, network_policy="DENY_EXTERNAL",
