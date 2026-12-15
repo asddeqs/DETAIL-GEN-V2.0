@@ -1,0 +1,19 @@
+{
+ "version": "SYNTHETIC_ONLY/1",
+ "images": [
+  {
+   "id": "SIM-REFERENCE-A",
+   "hex": "50330a3120310a3235350a3132332034352036370a",
+   "sha256": "c9f808975c557f46af6185c7eebcae139f0f6301b684435788127b3ace69316c"
+  }
+ ],
+ "directions": [
+  "SIM-REF-35",
+  "REF-Y",
+  "SIM-CENTER",
+  "SIM-WARM",
+  "ORIG-DIR",
+  "BG-REF",
+  "SIM-REFERENCE-B"
+ ]
+}

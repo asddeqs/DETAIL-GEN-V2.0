@@ -1,0 +1,425 @@
+{
+ "approval_status": "SIM_CONFIRMED",
+ "bindings": {
+  "camera.iso": {
+   "authorization_ref": "SIM-INITIAL",
+   "binding_id": "76f7b72d8e06adabaf6c8495fb631f94f3fa605f04528c9a102949e393174db6",
+   "binding_version": "VISUAL_PARAMETER_BINDING_R01_1",
+   "constraint_level": "VARIABLE",
+   "created_at": "2026-12-12T15:15:22.857577+00:00",
+   "current_value_ref": [
+    2,
+    "camera.iso",
+    "fd3e5dc620f6ab7c1726e28a779e2f4bca5f561b3959a7aaf999c5dbe8b9484b"
+   ],
+   "image_slot_id": "IMG-1",
+   "light_role": null,
+   "light_source_id": null,
+   "light_source_type": null,
+   "measurement_scope": {
+    "basis": null,
+    "basis_ref": null,
+    "canonical_crop_identity": null,
+    "crop": null,
+    "method": "拍摄感光度，不能仅从图像观察反推",
+    "target": "FRAME",
+    "unit": null
+   },
+   "modification_permission": "VARIABLE",
+   "parameter_id": "camera.iso",
+   "parent_version": 1,
+   "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "product_id": "SIM-P",
+   "production_line": "SKU",
+   "record_sha256": "b07ec1841fab0c7d28f78115f7876afcd1cc350a0b02162e50d6e575dd1120d1",
+   "requiredness": "OPTIONAL",
+   "resolved_requiredness": "OPTIONAL",
+   "sku_id": "SIM-S1",
+   "specification_id": "94c75055b46f0248520825f97cd51055cbb3d2189729ccdf73ea62e8c22639d3",
+   "specification_version": 2,
+   "subject_id": null,
+   "subject_role": null,
+   "subject_type": null,
+   "task_id": "SIM-SKU",
+   "value_state": "CONFIRMED"
+  },
+  "composition.aspect_ratio": {
+   "authorization_ref": "SIM-INITIAL",
+   "binding_id": "516278e179a1a03481c6c0846d718eb598bbd253770c7165b22e1f50c8e2a039",
+   "binding_version": "VISUAL_PARAMETER_BINDING_R01_1",
+   "constraint_level": "VARIABLE",
+   "created_at": "2026-12-12T15:15:22.857577+00:00",
+   "current_value_ref": [
+    2,
+    "composition.aspect_ratio",
+    "25e15248cd927a3017d8c192eace24d2a5291227c0f1f03ce00d998ea96747c2"
+   ],
+   "image_slot_id": "IMG-1",
+   "light_role": null,
+   "light_source_id": null,
+   "light_source_type": null,
+   "measurement_scope": {
+    "basis": null,
+    "basis_ref": null,
+    "canonical_crop_identity": null,
+    "crop": null,
+    "method": "有效裁切区宽高比，两个正整数以半角冒号分隔",
+    "target": "FRAME",
+    "unit": null
+   },
+   "modification_permission": "VARIABLE",
+   "parameter_id": "composition.aspect_ratio",
+   "parent_version": 1,
+   "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "product_id": "SIM-P",
+   "production_line": "SKU",
+   "record_sha256": "6cfe6f548f8e1ab567e49af7a9c2952fb24661755ae4cc90a8240dc7bdf8e285",
+   "requiredness": "OPTIONAL",
+   "resolved_requiredness": "OPTIONAL",
+   "sku_id": "SIM-S1",
+   "specification_id": "94c75055b46f0248520825f97cd51055cbb3d2189729ccdf73ea62e8c22639d3",
+   "specification_version": 2,
+   "subject_id": null,
+   "subject_role": null,
+   "subject_type": null,
+   "task_id": "SIM-SKU",
+   "value_state": "CONFIRMED"
+  },
+  "composition.crop_boundary": {
+   "authorization_ref": "SIM-ee264b1e9630b9389339140af3df50b7d18119b87781753129f4ddc6982b2e5b",
+   "binding_id": "63d66ab4548a86e12b83d99eef05744124bceb8776753568326cd5e48894116a",
+   "binding_version": "VISUAL_PARAMETER_BINDING_R01_1",
+   "constraint_level": "VARIABLE",
+   "created_at": "2026-12-12T15:15:22.857577+00:00",
+   "current_value_ref": [
+    2,
+    "composition.crop_boundary",
+    "14df638d83220b941792b559d44bf325d2eb63b3334d18eb6ab15a83da174d06"
+   ],
+   "image_slot_id": "IMG-1",
+   "light_role": null,
+   "light_source_id": null,
+   "light_source_type": null,
+   "measurement_scope": {
+    "basis": null,
+    "basis_ref": null,
+    "canonical_crop_identity": null,
+    "crop": null,
+    "method": "原始画布左上角为原点，整数像素，向右向下为正。宽高为正，右下为开区间",
+    "target": "FRAME",
+    "unit": null
+   },
+   "modification_permission": "VARIABLE",
+   "parameter_id": "composition.crop_boundary",
+   "parent_version": 1,
+   "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "product_id": "SIM-P",
+   "production_line": "SKU",
+   "record_sha256": "272dd67cc1f0d48a831f8eb8aa1811900142a9fb821d5f611ec0c96e673e29e2",
+   "requiredness": "OPTIONAL",
+   "resolved_requiredness": "OPTIONAL",
+   "sku_id": "SIM-S1",
+   "specification_id": "94c75055b46f0248520825f97cd51055cbb3d2189729ccdf73ea62e8c22639d3",
+   "specification_version": 2,
+   "subject_id": null,
+   "subject_role": null,
+   "subject_type": null,
+   "task_id": "SIM-SKU",
+   "value_state": "CONFIRMED"
+  },
+  "composition.product_occupancy": {
+   "authorization_ref": "SIM-ee264b1e9630b9389339140af3df50b7d18119b87781753129f4ddc6982b2e5b",
+   "binding_id": "c444ae4b6018bc6da15ebceddd2365eca3408bec9de16ee40ec4b765c487b970",
+   "binding_version": "VISUAL_PARAMETER_BINDING_R01_1",
+   "constraint_level": "SOFT",
+   "created_at": "2026-12-12T15:15:22.857577+00:00",
+   "current_value_ref": [
+    2,
+    "composition.product_occupancy",
+    "b5910d8b0f879c42521c0a84523e5ad1f237a14f5610df4a18aff5b52f6d6137"
+   ],
+   "image_slot_id": "IMG-1",
+   "light_role": null,
+   "light_source_id": null,
+   "light_source_type": null,
+   "measurement_scope": {
+    "basis": {
+     "canonical_crop_identity": "e1af411474c636404e027c24a38cf74036cdcbe5cebcfb813a97f599c7fab7a7",
+     "coordinate_frame": "SIM-800x1000-px",
+     "denominator": "crop_area",
+     "measurement_basis_identity": "e9b793120f452656002398b08717bcfbac7f5638121fa72c6b9dc4fc12e3e645",
+     "measurement_definition": "visible_union_area/crop_area",
+     "measurement_geometry": [
+      0,
+      0,
+      640,
+      800
+     ],
+     "measurement_unit": "%",
+     "measurement_version": "JR-R02/1",
+     "scope": {
+      "image_slot_id": "IMG-1",
+      "product_id": "SIM-P",
+      "production_line": "SKU",
+      "sku_id": "SIM-S1",
+      "task_id": "SIM-SKU"
+     },
+     "source_asset_sha256": "4c4a58f4eec6d42a86452e7cdae5b21f0b7696cbe694ebf061459e69c516921f",
+     "subject_id": "PRODUCT",
+     "transformation_chain": []
+    },
+    "basis_ref": null,
+    "canonical_crop_identity": "e1af411474c636404e027c24a38cf74036cdcbe5cebcfb813a97f599c7fab7a7",
+    "crop": [
+     0,
+     0,
+     640,
+     800
+    ],
+    "method": "visible_union_area/crop_area",
+    "target": "PRODUCT",
+    "unit": "%"
+   },
+   "modification_permission": "SOFT",
+   "parameter_id": "composition.product_occupancy",
+   "parent_version": 1,
+   "policy_sha256": "dae6ff142cfd76ea14af3126f89e3d19849d52367c1c629a42224a7134a0f7f2",
+   "product_id": "SIM-P",
+   "production_line": "SKU",
+   "record_sha256": "31532cde391e20bc89ffcb27c0d00c455adc05ae47bf1c6ccfbe8f3399e968c5",
+   "requiredness": "REQUIRED",
+   "resolved_requiredness": "REQUIRED",
+   "sku_id": "SIM-S1",
+   "specification_id": "94c75055b46f0248520825f97cd51055cbb3d2189729ccdf73ea62e8c22639d3",
+   "specification_version": 2,
+   "subject_id": "PRODUCT",
+   "subject_role": "GOODS",
+   "subject_type": "PRODUCT",
+   "task_id": "SIM-SKU",
+   "value_state": "CONFIRMED"
+  }
+ },
+ "confirmed_requirements": [],
+ "event": {
+  "actor": "SIM-EDITOR",
+  "authorization_ref": "SIM-ee264b1e9630b9389339140af3df50b7d18119b87781753129f4ddc6982b2e5b",
+  "changed_keys": [
+   "composition.crop_boundary",
+   "composition.product_occupancy"
+  ],
+  "confirmation_set": [],
+  "created_at": "2026-12-12T15:15:22.857577+00:00",
+  "end": 10,
+  "measurement": {
+   "affected_hard_parameters": [],
+   "authorization_ref": "SIM-ee264b1e9630b9389339140af3df50b7d18119b87781753129f4ddc6982b2e5b",
+   "basis_changes": [
+    "composition.product_occupancy"
+   ],
+   "evidence_sha256": "3ce5b90f913fe4f742c44002f8a230cee46fae69314a770fc7f15d0649f259dd",
+   "modification_reason": "SYNTHETIC_ONLY · independent",
+   "new_crop_identity": "e1af411474c636404e027c24a38cf74036cdcbe5cebcfb813a97f599c7fab7a7",
+   "new_measurement_basis": {
+    "composition.product_occupancy": {
+     "canonical_crop_identity": "e1af411474c636404e027c24a38cf74036cdcbe5cebcfb813a97f599c7fab7a7",
+     "coordinate_frame": "SIM-800x1000-px",
+     "denominator": "crop_area",
+     "measurement_basis_identity": "e9b793120f452656002398b08717bcfbac7f5638121fa72c6b9dc4fc12e3e645",
+     "measurement_definition": "visible_union_area/crop_area",
+     "measurement_geometry": [
+      0,
+      0,
+      640,
+      800
+     ],
+     "measurement_unit": "%",
+     "measurement_version": "JR-R02/1",
+     "scope": {
+      "image_slot_id": "IMG-1",
+      "product_id": "SIM-P",
+      "production_line": "SKU",
+      "sku_id": "SIM-S1",
+      "task_id": "SIM-SKU"
+     },
+     "source_asset_sha256": "4c4a58f4eec6d42a86452e7cdae5b21f0b7696cbe694ebf061459e69c516921f",
+     "subject_id": "PRODUCT",
+     "transformation_chain": []
+    }
+   },
+   "new_specification_version": 2,
+   "original_crop_identity": "590bc6b97d616935b905261c3f33762ba2e279cc1a4a8de0fa641fb6cba5d4a2",
+   "original_measurement_basis": {
+    "composition.product_occupancy": {
+     "canonical_crop_identity": "590bc6b97d616935b905261c3f33762ba2e279cc1a4a8de0fa641fb6cba5d4a2",
+     "coordinate_frame": "SIM-800x1000-px",
+     "denominator": "crop_area",
+     "measurement_basis_identity": "dec79dee6c84b70b5cd7657600167341d8bff6631219affb497a43c122ad7164",
+     "measurement_definition": "visible_union_area/crop_area",
+     "measurement_geometry": [
+      0,
+      0,
+      800,
+      1000
+     ],
+     "measurement_unit": "%",
+     "measurement_version": "JR-R02/1",
+     "scope": {
+      "image_slot_id": "IMG-1",
+      "product_id": "SIM-P",
+      "production_line": "SKU",
+      "sku_id": "SIM-S1",
+      "task_id": "SIM-SKU"
+     },
+     "source_asset_sha256": "4c4a58f4eec6d42a86452e7cdae5b21f0b7696cbe694ebf061459e69c516921f",
+     "subject_id": "PRODUCT",
+     "transformation_chain": []
+    }
+   },
+   "original_specification_version": 1,
+   "parent_version": 1,
+   "reconfirmation_status": "NOT_REQUIRED",
+   "reconfirmed_bases": []
+  },
+  "parent_sha256": "d22555e6b46dc7b2e361d055de7cc52302ef8e0c1f8dd1e84ce3f55440e49798",
+  "parent_version": 1,
+  "policy_version": "VISUAL_PARAMETER_BINDING_R01_1",
+  "reason": "SYNTHETIC_ONLY · independent",
+  "reconfirm": {},
+  "references": {},
+  "renew": [],
+  "restore": null,
+  "scope": {
+   "image_slot_id": "IMG-1",
+   "product_id": "SIM-P",
+   "production_line": "SKU",
+   "sku_id": "SIM-S1",
+   "task_id": "SIM-SKU"
+  },
+  "start": 1,
+  "targets": {
+   "composition.crop_boundary": [
+    "FRAME",
+    null,
+    "FULL"
+   ]
+  },
+  "visibility": "INTACT"
+ },
+ "facts": {
+  "color": "black",
+  "function": "display sample",
+  "material": "rubber",
+  "package_quantity": 1,
+  "package_unit": "piece",
+  "part": "SIM-P/shell",
+  "scope": {
+   "image_slot_id": "IMG-1",
+   "product_id": "SIM-P",
+   "production_line": "SKU",
+   "sku_id": "SIM-S1",
+   "task_id": "SIM-SKU"
+  },
+  "size": "120 mm",
+  "sku_spec": "SIM-S1",
+  "source_ref": "SIM-FACT-SKU1",
+  "status": "SYNTHETIC_VERIFIED",
+  "structure": "one piece",
+  "version": "1"
+ },
+ "parameters": {
+  "camera.iso": {
+   "applicability": {
+    "image_slot_id": "IMG-1",
+    "product_id": "SIM-P",
+    "production_line": "SKU",
+    "sku_id": "SIM-S1",
+    "target_id": "FRAME",
+    "task_id": "SIM-SKU"
+   },
+   "constraint_level": "VARIABLE",
+   "default_status": "NONE",
+   "evidence_ref": "SIM-INITIAL",
+   "evidence_status": "DECLARED",
+   "parameter_id": "iso",
+   "parameter_unit": null,
+   "parameter_value": 100,
+   "profile_id": "SKU_VISUAL_PROFILE",
+   "profile_version": "R01.1-design",
+   "source_type": "USER"
+  },
+  "composition.aspect_ratio": {
+   "applicability": {
+    "image_slot_id": "IMG-1",
+    "product_id": "SIM-P",
+    "production_line": "SKU",
+    "sku_id": "SIM-S1",
+    "target_id": "FRAME",
+    "task_id": "SIM-SKU"
+   },
+   "constraint_level": "VARIABLE",
+   "default_status": "NONE",
+   "evidence_ref": "SIM-INITIAL",
+   "evidence_status": "DECLARED",
+   "parameter_id": "aspect_ratio",
+   "parameter_unit": null,
+   "parameter_value": "4:5",
+   "profile_id": "SKU_VISUAL_PROFILE",
+   "profile_version": "R01.1-design",
+   "source_type": "USER"
+  },
+  "composition.crop_boundary": {
+   "applicability": {
+    "image_slot_id": "IMG-1",
+    "product_id": "SIM-P",
+    "production_line": "SKU",
+    "sku_id": "SIM-S1",
+    "target_id": "FRAME",
+    "task_id": "SIM-SKU"
+   },
+   "constraint_level": "VARIABLE",
+   "default_status": "NONE",
+   "evidence_ref": "SIM-ee264b1e9630b9389339140af3df50b7d18119b87781753129f4ddc6982b2e5b",
+   "evidence_status": "DECLARED",
+   "parameter_id": "crop_boundary",
+   "parameter_unit": null,
+   "parameter_value": {
+    "height": 800,
+    "width": 640,
+    "x": 0,
+    "y": 0
+   },
+   "profile_id": "SKU_VISUAL_PROFILE",
+   "profile_version": "R01.1-design",
+   "source_type": "USER"
+  },
+  "composition.product_occupancy": {
+   "applicability": {
+    "image_slot_id": "IMG-1",
+    "product_id": "SIM-P",
+    "production_line": "SKU",
+    "sku_id": "SIM-S1",
+    "target_id": "PRODUCT",
+    "task_id": "SIM-SKU"
+   },
+   "constraint_level": "SOFT",
+   "default_status": "NONE",
+   "evidence_ref": "SIM-ee264b1e9630b9389339140af3df50b7d18119b87781753129f4ddc6982b2e5b",
+   "evidence_status": "DECLARED",
+   "parameter_id": "product_occupancy",
+   "parameter_unit": "%",
+   "parameter_value": 35,
+   "profile_id": "SKU_VISUAL_PROFILE",
+   "profile_version": "R01.1-design",
+   "source_type": "USER"
+  }
+ },
+ "scope": {
+  "image_slot_id": "IMG-1",
+  "product_id": "SIM-P",
+  "production_line": "SKU",
+  "sku_id": "SIM-S1",
+  "task_id": "SIM-SKU"
+ },
+ "synthetic_only": true,
+ "version": 2
+}

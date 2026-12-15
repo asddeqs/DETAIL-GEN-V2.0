@@ -1,0 +1,108 @@
+[
+  {
+    "id": "target/product_overlap_same",
+    "group": "target",
+    "path": null,
+    "fn": "validate_scope",
+    "args": [
+      [
+        {
+          "path": "composition.subject_occupancy",
+          "target": "PRODUCT",
+          "value": 35,
+          "unit": "%",
+          "light_id": null,
+          "basis_ref": null
+        },
+        {
+          "path": "composition.product_occupancy",
+          "target": "PRODUCT",
+          "value": 35,
+          "unit": "%",
+          "light_id": null,
+          "basis_ref": null
+        }
+      ]
+    ],
+    "kwargs": {
+      "target_kinds": {
+        "FRAME": "FRAME",
+        "PERSON": "PERSON",
+        "PERSON_B": "PERSON",
+        "PRODUCT": "PRODUCT",
+        "GRIP": "PART",
+        "SCENE": "SCENE"
+      },
+      "light_roles": {
+        "KEY_A": "KEY",
+        "KEY_B": "KEY",
+        "RIM_A": "RIM",
+        "FILL_A": "FILL",
+        "AMBIENT_A": "AMBIENT"
+      },
+      "canvas": {
+        "width": 800,
+        "height": 1000
+      },
+      "references": {}
+    },
+    "expected": "ALLOW",
+    "actual": {
+      "return": null
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "target/product_overlap_conflict",
+    "group": "target",
+    "path": null,
+    "fn": "validate_scope",
+    "args": [
+      [
+        {
+          "path": "composition.subject_occupancy",
+          "target": "PRODUCT",
+          "value": 35,
+          "unit": "%",
+          "light_id": null,
+          "basis_ref": null
+        },
+        {
+          "path": "composition.product_occupancy",
+          "target": "PRODUCT",
+          "value": 85,
+          "unit": "%",
+          "light_id": null,
+          "basis_ref": null
+        }
+      ]
+    ],
+    "kwargs": {
+      "target_kinds": {
+        "FRAME": "FRAME",
+        "PERSON": "PERSON",
+        "PERSON_B": "PERSON",
+        "PRODUCT": "PRODUCT",
+        "GRIP": "PART",
+        "SCENE": "SCENE"
+      },
+      "light_roles": {
+        "KEY_A": "KEY",
+        "KEY_B": "KEY",
+        "RIM_A": "RIM",
+        "FILL_A": "FILL",
+        "AMBIENT_A": "AMBIENT"
+      },
+      "canvas": {
+        "width": 800,
+        "height": 1000
+      },
+      "references": {}
+    },
+    "expected": "REJECT",
+    "actual": {
+      "return": null
+    },
+    "status": "FAIL"
+  }
+]

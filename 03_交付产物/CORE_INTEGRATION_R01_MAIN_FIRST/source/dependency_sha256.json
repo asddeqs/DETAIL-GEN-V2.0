@@ -1,0 +1,418 @@
+{
+ "live/src/ecommerce_visual/repositories/product/reader.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/repositories/product/reader.py",
+  "sha256": "9c081a79408bc0e8dfe25db89299592fcd3bd0522d42eaec2a54c6e72d511002"
+ },
+ "live/src/ecommerce_visual/repositories/product/repository.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/repositories/product/repository.py",
+  "sha256": "833acf3477b1b91e7f989308dfa58a45a8b670af00a5254674b212d1839c81e4"
+ },
+ "live/src/ecommerce_visual/repositories/product/sku_source.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/repositories/product/sku_source.py",
+  "sha256": "7e8dcac7213595e29d1215a3ab69a63eeae7768893ad3f30a1901db743117a81"
+ },
+ "live/src/ecommerce_visual/repositories/asset/reader.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/repositories/asset/reader.py",
+  "sha256": "1533fe347a6111d0c5754118a3c4fad8043a4a3d3094de1f172d6b0cc01b442b"
+ },
+ "live/src/ecommerce_visual/repositories/asset/registry.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/repositories/asset/registry.py",
+  "sha256": "be9078bd4a2d5a887997e69f124e666eb2adf55256d8cdd5898d87bb89944a7c"
+ },
+ "live/src/ecommerce_visual/adapters/resources/library_refs.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/adapters/resources/library_refs.py",
+  "sha256": "53b6a59f729e4915cc7e949f03fdf99c0bca4fc75222320e820d2d9e1c2a31dc"
+ },
+ "live/src/ecommerce_visual/adapters/resources/template_refs.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/adapters/resources/template_refs.py",
+  "sha256": "02237f7cf17b29cd00620a2113a31bb08f708973b42ff6d758710ecfe5605858"
+ },
+ "live/src/ecommerce_visual/infrastructure/paths/path_resolver.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/infrastructure/paths/path_resolver.py",
+  "sha256": "3cdb742de4971a8aca617f4fa2db17f411c2e85454d9c32e0ea8162a9263ca35"
+ },
+ "live/src/ecommerce_visual/models/asset/asset_model.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/models/asset/asset_model.py",
+  "sha256": "48c4d492eee9a54f05358d64b8df51746d4447f59d9c7bca115a063a506852cf"
+ },
+ "live/src/ecommerce_visual/validators/asset/registry_validator.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/validators/asset/registry_validator.py",
+  "sha256": "cde0d0d85d7270062dbf1a9de2ae93aceba62f36edfc8d9e75506e26333e2236"
+ },
+ "live/src/ecommerce_visual/product_constraints/color.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/color.py",
+  "sha256": "89350a328ed73de22cc9fcc58c717538848946898e5be494f555dcbf76d02da8",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/color.py"
+ },
+ "live/src/ecommerce_visual/product_constraints/evaluator.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/evaluator.py",
+  "sha256": "29ea606a6d2da4a6249f1f7f18896bcb22c43ecd3761b25a287de1360b3f105b",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/evaluator.py"
+ },
+ "live/src/ecommerce_visual/product_constraints/evidence.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/evidence.py",
+  "sha256": "952fccbcc7fb904ea1bad3e4cfefb7efa444f3146a367bfb46e5e3dbc3a92045",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/evidence.py"
+ },
+ "live/src/ecommerce_visual/product_constraints/material.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/material.py",
+  "sha256": "15fdbfcf9e980d20c2057516ac67914723bfd8e5c6fb713e355203f4772cb3e1",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/material.py"
+ },
+ "live/src/ecommerce_visual/product_constraints/specification.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/specification.py",
+  "sha256": "9e2f13384f8467b6638c33987a31e3fb434a3d8d37b443730f6fe56156fb0a30",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/specification.py"
+ },
+ "live/src/ecommerce_visual/product_constraints/structure.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/structure.py",
+  "sha256": "a4d784f7be406a757c9a039b437579d160e1a87330c7804fa26ade5d9e69f4e4",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/structure.py"
+ },
+ "live/src/ecommerce_visual/product_facts/core.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_facts/core.py",
+  "sha256": "be74b02bc31b25b380ce2a6753747b2d1b14b5b8ae7435ce85995d6a7132d4bd"
+ },
+ "live/src/ecommerce_visual/product_facts/task_facts.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_facts/task_facts.py",
+  "sha256": "4b3cecccf49408c9ebec7d1b8882c087e26d83610f6b7cf61341c8b964afa963"
+ },
+ "live/src/ecommerce_visual/product_facts/__init__.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_facts/__init__.py",
+  "sha256": "fac31d412c31cf3146c9030a80fb4c9dd1110697307416407a93e8409937dc18"
+ },
+ "live/src/ecommerce_visual/quality/engine_r01/core.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/core.py",
+  "sha256": "3274c28658538d950336f662bdeeccddd0f886f069068d916a535499f34cb501"
+ },
+ "live/src/ecommerce_visual/quality/engine_r01/detectors.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/detectors.py",
+  "sha256": "3ce4edb4877490039c8aa959c972ae9d2667f704a237691ba2826129934a65b5"
+ },
+ "live/src/ecommerce_visual/quality/engine_r01/legacy_image_details.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/legacy_image_details.py",
+  "sha256": "b8ea14022ba6ad268c51af37105d4fc9dc843f2793eb2dcbecde9cebcdb3f2e9"
+ },
+ "live/src/ecommerce_visual/quality/engine_r01/profiles.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/profiles.py",
+  "sha256": "7431da172658f37f7760e9a147ebba12bf57d45674d593acb85aa5b692f93c3e"
+ },
+ "live/src/ecommerce_visual/quality/engine_r01/__init__.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/__init__.py",
+  "sha256": "7192cee3e538c81017877c568a5d8ccfb94767f0fb136c5c61d1930eeef7eba1"
+ },
+ "live/src/ecommerce_visual/delivery/engine_r01/archive_tools.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/archive_tools.py",
+  "sha256": "dbf00d2ac1e14cc6dc4bbe7c976366b7f32999335d5234d768bdace6a7ee6990"
+ },
+ "live/src/ecommerce_visual/delivery/engine_r01/core.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/core.py",
+  "sha256": "a8459add26b9bc034ca6afe5ec28fa01108272161a792ad65795fabeb5d6810b"
+ },
+ "live/src/ecommerce_visual/delivery/engine_r01/legacy_files.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/legacy_files.py",
+  "sha256": "9e73550936be98219e4c6e636acfd61d7ec39d8f8207a5e33c4398576d98436d"
+ },
+ "live/src/ecommerce_visual/delivery/engine_r01/profiles.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/profiles.py",
+  "sha256": "8563641540fa07b9cb1a48a223794c7c8246c67c9086edd3ef03376f924ac410"
+ },
+ "live/src/ecommerce_visual/delivery/engine_r01/__init__.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/__init__.py",
+  "sha256": "eea7e529a7abe9f7bce72059be2b4901053db9c3df37c1557e2f62afcc98427a"
+ },
+ "live/src/ecommerce_visual/schemas/asset/registry.v2.schema.json": {
+  "source": "02_代码骨架/src/ecommerce_visual/schemas/asset/registry.v2.schema.json",
+  "sha256": "d0f64ec17e4e910eebcd4207b2ce2343f559ddba3d0037b04f357c7c2d240bc7"
+ },
+ "live/src/ecommerce_visual/production/candidates/mcs_identity.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py",
+  "sha256": "60e7dcc6909d5a486b08eff8052747a880cea6d040d716f43e144cfba50adcd7"
+ },
+ "live/tests/unit/test_product_repository.py": {
+  "source": "02_代码骨架/tests/unit/test_product_repository.py",
+  "sha256": "8b89c6f5f7e23f419dce78d7762f72fe433512845ce73f878b3fde33e5510dde"
+ },
+ "live/tests/unit/test_sku_authority_source.py": {
+  "source": "02_代码骨架/tests/unit/test_sku_authority_source.py",
+  "sha256": "43d72fe2fe5bd849b8bd14cfb22f72449492715c866052463c5314fe9f1f3799"
+ },
+ "live/tests/unit/test_pc02_stage2.py": {
+  "source": "02_代码骨架/tests/unit/test_pc02_stage2.py",
+  "sha256": "b81c7566aefd8180047263d2999842ead43311c8c0160a3c30635bd4c9164cf9"
+ },
+ "live/tests/unit/test_pc02_structure.py": {
+  "source": "02_代码骨架/tests/unit/test_pc02_structure.py",
+  "sha256": "c2b692ca23757a3977916120e61c0e5834901b124972af918e226f6af60d0c4c"
+ },
+ "live/tests/adapter/test_template_refs.py": {
+  "source": "02_代码骨架/tests/adapter/test_template_refs.py",
+  "sha256": "595b1486bd4492e4c9cb2c6c8ca86063873e5c0e370764311ba6cf9a4ecd4aeb"
+ },
+ "reviewed/src/ecommerce_visual/repositories/product/reader.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/repositories/product/reader.py",
+  "sha256": "9c081a79408bc0e8dfe25db89299592fcd3bd0522d42eaec2a54c6e72d511002"
+ },
+ "reviewed/src/ecommerce_visual/repositories/product/repository.py": {
+  "source": "03_交付产物/V2_P2_TRUST_PC01_SKU_MINIMAL_ACCEPTANCE_R03/lab/legacy/src/ecommerce_visual/repositories/product/repository.py",
+  "sha256": "f7498af826f91fcc6ba5d342d3d5482c47b2324b54f39c6e5f447f7e22e069b3"
+ },
+ "reviewed/src/ecommerce_visual/repositories/product/sku_source.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/repositories/product/sku_source.py",
+  "sha256": "7e8dcac7213595e29d1215a3ab69a63eeae7768893ad3f30a1901db743117a81"
+ },
+ "reviewed/src/ecommerce_visual/infrastructure/paths/path_resolver.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/infrastructure/paths/path_resolver.py",
+  "sha256": "3cdb742de4971a8aca617f4fa2db17f411c2e85454d9c32e0ea8162a9263ca35"
+ },
+ "reviewed/src/ecommerce_visual/product_constraints/color.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/color.py",
+  "sha256": "89350a328ed73de22cc9fcc58c717538848946898e5be494f555dcbf76d02da8",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/color.py"
+ },
+ "reviewed/src/ecommerce_visual/product_constraints/evaluator.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/evaluator.py",
+  "sha256": "29ea606a6d2da4a6249f1f7f18896bcb22c43ecd3761b25a287de1360b3f105b",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/evaluator.py"
+ },
+ "reviewed/src/ecommerce_visual/product_constraints/evidence.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/evidence.py",
+  "sha256": "952fccbcc7fb904ea1bad3e4cfefb7efa444f3146a367bfb46e5e3dbc3a92045",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/evidence.py"
+ },
+ "reviewed/src/ecommerce_visual/product_constraints/material.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/material.py",
+  "sha256": "15fdbfcf9e980d20c2057516ac67914723bfd8e5c6fb713e355203f4772cb3e1",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/material.py"
+ },
+ "reviewed/src/ecommerce_visual/product_constraints/specification.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/specification.py",
+  "sha256": "9e2f13384f8467b6638c33987a31e3fb434a3d8d37b443730f6fe56156fb0a30",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/specification.py"
+ },
+ "reviewed/src/ecommerce_visual/product_constraints/structure.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_constraints/structure.py",
+  "sha256": "a4d784f7be406a757c9a039b437579d160e1a87330c7804fa26ade5d9e69f4e4",
+  "archive_copy": "03_交付产物/V2_PC02_STAGE2_LOCK_03_04_05_R01_1/candidate/lab/src/ecommerce_visual/product_constraints/structure.py"
+ },
+ "reviewed/src/ecommerce_visual/product_facts/core.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_facts/core.py",
+  "sha256": "be74b02bc31b25b380ce2a6753747b2d1b14b5b8ae7435ce85995d6a7132d4bd"
+ },
+ "reviewed/src/ecommerce_visual/product_facts/task_facts.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_facts/task_facts.py",
+  "sha256": "4b3cecccf49408c9ebec7d1b8882c087e26d83610f6b7cf61341c8b964afa963"
+ },
+ "reviewed/src/ecommerce_visual/product_facts/__init__.py": {
+  "source": "02_代码骨架/src/ecommerce_visual/product_facts/__init__.py",
+  "sha256": "fac31d412c31cf3146c9030a80fb4c9dd1110697307416407a93e8409937dc18"
+ },
+ "visual/BASE_VISUAL_SPECIFICATION.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/BASE_VISUAL_SPECIFICATION.json",
+  "sha256": "7cf8339ecfb89a8bd90965eca68358fe5e616a6a536b6ca6bb6f51b364e409e9"
+ },
+ "visual/binding_rules.py": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/binding_rules.py",
+  "sha256": "4552bd97d471374f7415aa53ae5a29dfa97640d97b84b9cb31236bb54d5fb748"
+ },
+ "visual/change_rules.py": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/change_rules.py",
+  "sha256": "ae544f045026e30cdb26b61d1c93f013b3c5c5ee6359e15ae9a004e4669ac9d3"
+ },
+ "visual/empty_arrays.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/empty_arrays.json",
+  "sha256": "06c98089fc1afa5675bcb3543e4a21f95d102636b6456afa8f93f6fe3c72f45b"
+ },
+ "visual/fixture_pins.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/fixture_pins.json",
+  "sha256": "75c41c79421ca9689dc50c8686dce94de1e42e1b7fd96470d787a30a81876ba1"
+ },
+ "visual/handoff_rules.py": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/handoff_rules.py",
+  "sha256": "fff37e45b67f5358780796f95b4fd2e781535440b78a3d3987e8075c7e345f3d"
+ },
+ "visual/interface_routes.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/interface_routes.json",
+  "sha256": "a6909cd9a3615e7c328eaed7764eda9f90469b28354ee3b37e8f47d4a6b8b9fd"
+ },
+ "visual/overlap.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/overlap.json",
+  "sha256": "99420428157004d44f556bf47e29b58aed89bd098b3d339830ca1760c660906f"
+ },
+ "visual/param_rules.py": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/param_rules.py",
+  "sha256": "b2bfa6b49bcdc261f3f07d27bd623ccf1a1b4fb8d81768a96496365180a3063d"
+ },
+ "visual/profile_rules.py": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/profile_rules.py",
+  "sha256": "49987f749c04d5b2237e73aa5d9e0fa5a74c43a975656a6ad8efe87b30344cff"
+ },
+ "visual/R02_old.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/R02_old.json",
+  "sha256": "bc561e3eb06cc88142848e78a9b770b94232af48814998c4b4178274abcd7085"
+ },
+ "visual/REFERENCE_INHERITANCE_MATRIX.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/REFERENCE_INHERITANCE_MATRIX.json",
+  "sha256": "73cdb53fd57650281f3d1925f37acf14614d9ee39560949667c879e4e0b08495"
+ },
+ "visual/ref_rules.py": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/ref_rules.py",
+  "sha256": "107e9739652dd0b89946c8ec75196c33392e3709c66c0e82114aabb288ecba0e"
+ },
+ "visual/replay.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/replay.json",
+  "sha256": "b1a49983864abb49126b36f7687e6043a25e04da63cf5319e20d2a41e047eecd"
+ },
+ "visual/soft_sources.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/soft_sources.json",
+  "sha256": "2aacadf18bbe89b2039c8beeca742240b8adcbac84f0c0cf6aa5540bd3e6aa49"
+ },
+ "visual/soft_sources.py": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/soft_sources.py",
+  "sha256": "4bc96958e793d8758b376a15f1ed0cb77a24ed9f312af8c8fd328fca92cbb477"
+ },
+ "visual/VISUAL_PARAMETER_SCHEMA_R01_1.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/VISUAL_PARAMETER_SCHEMA_R01_1.json",
+  "sha256": "842efb025077fcc14ab8e0a6a32615ed50749f93bd7a509b31fbfcdf2b7ce3aa"
+ },
+ "visual/contract/来源索引.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/contract/来源索引.json",
+  "sha256": "39762591f7136158e1b9386a3f14e66d64061a93347abb6e5f7d2245c7833d81"
+ },
+ "visual/history/coverage.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/history/coverage.json",
+  "sha256": "e123d4b27367c3889525d8d6ee6417729361fb7395fd4c2d905b74b27c351f10"
+ },
+ "visual/profiles/CAROUSEL_VISUAL_PROFILE.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/profiles/CAROUSEL_VISUAL_PROFILE.json",
+  "sha256": "006e0c971e4b2028f4446b74782221ef9a7d4433e97e442d31d6a08286a0882e"
+ },
+ "visual/profiles/DETAIL_VISUAL_PROFILE.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/profiles/DETAIL_VISUAL_PROFILE.json",
+  "sha256": "835f9e5504867d0dc702b1fa4fa2448bcb51b3e22d12059d3344c1cf3deaa3cb"
+ },
+ "visual/profiles/MAIN_VISUAL_PROFILE.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/profiles/MAIN_VISUAL_PROFILE.json",
+  "sha256": "da8236729c603ab730cc0bf1fa7b684f2385acda56485b4ebc9a8373dc264d91"
+ },
+ "visual/profiles/SKU_VISUAL_PROFILE.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/profiles/SKU_VISUAL_PROFILE.json",
+  "sha256": "03d678c74c28715a62fb1899603aaece8d05c15d1715cc8a03f79a8f5480d9ca"
+ },
+ "visual/reference_fixtures/ledger.json": {
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/reference_fixtures/ledger.json",
+  "sha256": "bf5fb376fce5387e0dd9760d7c4e50c34d9e5afb68c38051f2254d8b80a19a7d"
+ },
+ "compiler/compiler.py": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/compiler.py",
+  "sha256": "0a5c5552930e0ca87ca4f8568490271122842b8a1eaa560334de830c86b95e4b"
+ },
+ "compiler/contracts.py": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/contracts.py",
+  "sha256": "2433caeba51566480fd0037f1a51b0ad3f720662f65cd5c0fbcf5f832238c29b"
+ },
+ "compiler/core.py": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/core.py",
+  "sha256": "123aad60b10f7efb8665f6926a958e64a317d25321936d90415b98edc5dfcfd0"
+ },
+ "compiler/source_bindings.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/source_bindings.json",
+  "sha256": "130ad3b5dfca7647b0a44caf634b08900a927b648d3d922b3cb435a866dc4088"
+ },
+ "compiler/VERSION.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/VERSION.json",
+  "sha256": "395912c36c5ccf8c2103ac88e5e76e6fee97913cba1586d3a2f69cf47454c622"
+ },
+ "compiler/examples/MAIN_zh.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/examples/MAIN_zh.json",
+  "sha256": "725425c09671576fab0c561d56e3215c836508cfaa5c55a926738b6046e5d9e0"
+ },
+ "compiler/profiles/index.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/profiles/index.json",
+  "sha256": "dd0fa843957b7a0b64ff018e5f4e8244cb99a231794485fb1eec912b157aa14a"
+ },
+ "compiler/resources/AUTHORITY_ORIGINS.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/resources/AUTHORITY_ORIGINS.json",
+  "sha256": "22e26abeb2bbd20ef858c1e92536d0f6e2f6debba0f11bf63033e4cb513449c3"
+ },
+ "compiler/profiles/CAROUSEL/en.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/profiles/CAROUSEL/en.json",
+  "sha256": "7363a1366a27e88cb91da091887caa646a222ec5d9584f3b776825f1d882f854"
+ },
+ "compiler/profiles/CAROUSEL/zh.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/profiles/CAROUSEL/zh.json",
+  "sha256": "b50140056735ccf57ccb4e227c32ce99b442c063e38c20f5c22b3b13a3aedc54"
+ },
+ "compiler/profiles/DETAIL/en.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/profiles/DETAIL/en.json",
+  "sha256": "7647e32452f3acfe21437f1037caaa3c4ef474007984a37266dc8f4c5cc7bad6"
+ },
+ "compiler/profiles/DETAIL/zh.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/profiles/DETAIL/zh.json",
+  "sha256": "3d3197ec7502fc0f2c990b6404b34298a8d67f4ffdaecd8684224bc712c5f595"
+ },
+ "compiler/profiles/MAIN/en.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/profiles/MAIN/en.json",
+  "sha256": "c7dd5bdf1195276b9396fb1ee70701626fdcf229c6b574a24fb6c26c51303f39"
+ },
+ "compiler/profiles/MAIN/zh.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/profiles/MAIN/zh.json",
+  "sha256": "310d559f8a53b86547a6a1003a378994f9f49392d98e86b463feaf0fda7a34b0"
+ },
+ "compiler/profiles/SKU/en.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/profiles/SKU/en.json",
+  "sha256": "36931e8a5ff2d3ee977714daff43fd4af43eaa54dc3fc2dd8320c4e120494973"
+ },
+ "compiler/profiles/SKU/zh.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/profiles/SKU/zh.json",
+  "sha256": "7f0c30dab90528e7ec5fa3aee9aa15304bbf68511f53f2dc28bba3095bb11236"
+ },
+ "compiler/resources/history/B3-3最终Prompt模板_V1.0.md": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/resources/history/B3-3最终Prompt模板_V1.0.md",
+  "sha256": "af4784fa322af09f9fd8add0aa00b7096a3824d5fd29aab0cea6ee74cede3c06"
+ },
+ "compiler/resources/native/registry.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/resources/native/registry.json",
+  "sha256": "5dd8b1e1c923ef731168b85cd36fafe5e9a555ca6c1cbc82551426764296972c"
+ },
+ "compiler/resources/native/schema.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/resources/native/schema.json",
+  "sha256": "10a53ff5c4bd59983173681f370b3f138c27ad9e20a56e235e87bfba80b93e5e"
+ },
+ "compiler/resources/history/R03_profiles/CAROUSEL/1.0.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/resources/history/R03_profiles/CAROUSEL/1.0.json",
+  "sha256": "deb266d8b57abf7a5553a0f59ae01f17518c04e1c2329395fef8beeb59b76321"
+ },
+ "compiler/resources/history/R03_profiles/DETAIL/1.0.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/resources/history/R03_profiles/DETAIL/1.0.json",
+  "sha256": "10108481ddf49d691998af83a3a80970320aeb8354bfee1aa20b909ae642cc4b"
+ },
+ "compiler/resources/history/R03_profiles/MAIN/1.0.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/resources/history/R03_profiles/MAIN/1.0.json",
+  "sha256": "d11217c36af34dadbb3ad6b19059d2cbaa0ba8e3997d9ae67943000077adab8c"
+ },
+ "compiler/resources/history/R03_profiles/SKU/1.0.json": {
+  "source": "03_交付产物/V2_PROMPT_COMPILER_EVC_FINGERPRINT_V3_R01/source/resources/history/R03_profiles/SKU/1.0.json",
+  "sha256": "9ce0e83e1e79ad7cad5a6eab16671ec818865c58756ada66060380dfcfd5213e"
+ },
+ "reviewed/src/ecommerce_visual/schemas/asset/registry.v2.schema.json": {
+  "source": "02_代码骨架/src/ecommerce_visual/schemas/asset/registry.v2.schema.json",
+  "sha256": "d0f64ec17e4e910eebcd4207b2ce2343f559ddba3d0037b04f357c7c2d240bc7"
+ },
+ "visual/reference_fixtures/A.ppm": {
+  "sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/reference_fixtures/A.ppm"
+ },
+ "visual/reference_fixtures/alias.ppm": {
+  "sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/reference_fixtures/alias.ppm"
+ },
+ "visual/reference_fixtures/B.ppm": {
+  "sha256": "e5838990157cb5fa811dde580c6fb13083bbd8f7cb62906ff8cdfe4e3f500f41",
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/reference_fixtures/B.ppm"
+ },
+ "visual/reference_fixtures/C.ppm": {
+  "sha256": "0ac04483c1c27df38fcc61d14f147d1ebed65a3300e8ed9421c6155b11db6454",
+  "source": "03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/reference_fixtures/C.ppm"
+ }
+}

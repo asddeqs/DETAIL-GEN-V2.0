@@ -1,0 +1,14 @@
+{
+ "create_png_pipeline": {
+  "name": "create_png_pipeline",
+  "line": 173,
+  "signature": "*, root_bindings, registered_identities, font_bindings, approved_text_by_identity, profile, output_root",
+  "returns": null
+ },
+ "render_and_save": {
+  "name": "render_and_save",
+  "line": 214,
+  "signature": "photo_identity, *, image_bytes, image_sha256, text_by_identity, filename",
+  "returns": null
+ }
+}

@@ -1,0 +1,644 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "context": {
+    "task_id": "SIM-TASK",
+    "product_id": "SIM-P1",
+    "image_slot_id": "SIM-C2",
+    "production_line": "CAROUSEL"
+  },
+  "profile": "CAROUSEL_VISUAL_PROFILE",
+  "profile_version": "R01.1-design",
+  "images": {
+    "A": {
+      "reference_id": "A",
+      "original_path_or_uri": "reference_fixtures/A.ppm",
+      "file_sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+      "media_type": "image/x-portable-pixmap",
+      "file_size": 94,
+      "source_type": "SYNTHETIC_FIXTURE",
+      "source_status": "SYNTHETIC_ONLY",
+      "applicable_profile": "CAROUSEL_VISUAL_PROFILE",
+      "reference_role": "LIGHT",
+      "version": "1",
+      "approval_status": "SYNTHETIC_AUTHORIZED"
+    },
+    "B": {
+      "reference_id": "B",
+      "original_path_or_uri": "reference_fixtures/B.ppm",
+      "file_sha256": "e5838990157cb5fa811dde580c6fb13083bbd8f7cb62906ff8cdfe4e3f500f41",
+      "media_type": "image/x-portable-pixmap",
+      "file_size": 100,
+      "source_type": "SYNTHETIC_FIXTURE",
+      "source_status": "SYNTHETIC_ONLY",
+      "applicable_profile": "CAROUSEL_VISUAL_PROFILE",
+      "reference_role": "LIGHT",
+      "version": "1",
+      "approval_status": "SYNTHETIC_AUTHORIZED"
+    },
+    "C": {
+      "reference_id": "C",
+      "original_path_or_uri": "reference_fixtures/C.ppm",
+      "file_sha256": "0ac04483c1c27df38fcc61d14f147d1ebed65a3300e8ed9421c6155b11db6454",
+      "media_type": "image/x-portable-pixmap",
+      "file_size": 88,
+      "source_type": "SYNTHETIC_FIXTURE",
+      "source_status": "SYNTHETIC_ONLY",
+      "applicable_profile": "CAROUSEL_VISUAL_PROFILE",
+      "reference_role": "COMPOSITION",
+      "version": "1",
+      "approval_status": "SYNTHETIC_AUTHORIZED"
+    },
+    "A_ALIAS": {
+      "reference_id": "A_ALIAS",
+      "original_path_or_uri": "reference_fixtures/alias.ppm",
+      "file_sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+      "media_type": "image/x-portable-pixmap",
+      "file_size": 94,
+      "source_type": "SYNTHETIC_FIXTURE",
+      "source_status": "SYNTHETIC_ONLY",
+      "applicable_profile": "CAROUSEL_VISUAL_PROFILE",
+      "reference_role": "LIGHT",
+      "version": "1",
+      "approval_status": "SYNTHETIC_AUTHORIZED"
+    },
+    "A_COPY": {
+      "reference_id": "A_COPY",
+      "original_path_or_uri": "reference_fixtures/alias.ppm",
+      "file_sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+      "media_type": "image/x-portable-pixmap",
+      "file_size": 94,
+      "source_type": "SYNTHETIC_FIXTURE",
+      "source_status": "SYNTHETIC_ONLY",
+      "applicable_profile": "CAROUSEL_VISUAL_PROFILE",
+      "reference_role": "COMPOSITION",
+      "version": "1",
+      "approval_status": "SYNTHETIC_AUTHORIZED"
+    },
+    "REVOKED": {
+      "reference_id": "REVOKED",
+      "original_path_or_uri": "reference_fixtures/B.ppm",
+      "file_sha256": "e5838990157cb5fa811dde580c6fb13083bbd8f7cb62906ff8cdfe4e3f500f41",
+      "media_type": "image/x-portable-pixmap",
+      "file_size": 100,
+      "source_type": "SYNTHETIC_FIXTURE",
+      "source_status": "SYNTHETIC_ONLY",
+      "applicable_profile": "CAROUSEL_VISUAL_PROFILE",
+      "reference_role": "LIGHT",
+      "version": "1",
+      "approval_status": "REVOKED"
+    },
+    "MISSING_GRANT": {
+      "reference_id": "MISSING_GRANT",
+      "original_path_or_uri": "reference_fixtures/B.ppm",
+      "file_sha256": "e5838990157cb5fa811dde580c6fb13083bbd8f7cb62906ff8cdfe4e3f500f41",
+      "media_type": "image/x-portable-pixmap",
+      "file_size": 100,
+      "source_type": "SYNTHETIC_FIXTURE",
+      "source_status": "SYNTHETIC_ONLY",
+      "applicable_profile": "CAROUSEL_VISUAL_PROFILE",
+      "reference_role": "LIGHT",
+      "version": "1",
+      "approval_status": "NOT_VERIFIED"
+    }
+  },
+  "grants": {
+    "SIM-TASK": {
+      "A": [
+        "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+        "1",
+        "LIGHT"
+      ],
+      "B": [
+        "e5838990157cb5fa811dde580c6fb13083bbd8f7cb62906ff8cdfe4e3f500f41",
+        "1",
+        "LIGHT"
+      ],
+      "C": [
+        "0ac04483c1c27df38fcc61d14f147d1ebed65a3300e8ed9421c6155b11db6454",
+        "1",
+        "COMPOSITION"
+      ],
+      "A_ALIAS": [
+        "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+        "1",
+        "LIGHT"
+      ],
+      "A_COPY": [
+        "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+        "1",
+        "COMPOSITION"
+      ]
+    },
+    "SIM-TASK-2": {
+      "A": [
+        "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+        "1",
+        "LIGHT"
+      ],
+      "B": [
+        "e5838990157cb5fa811dde580c6fb13083bbd8f7cb62906ff8cdfe4e3f500f41",
+        "1",
+        "LIGHT"
+      ],
+      "C": [
+        "0ac04483c1c27df38fcc61d14f147d1ebed65a3300e8ed9421c6155b11db6454",
+        "1",
+        "COMPOSITION"
+      ],
+      "A_ALIAS": [
+        "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+        "1",
+        "LIGHT"
+      ],
+      "A_COPY": [
+        "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+        "1",
+        "COMPOSITION"
+      ]
+    }
+  },
+  "evidence": {
+    "A-LIGHT": {
+      "path": "lighting.light_quality",
+      "claim": {
+        "parameter_id": "light_quality",
+        "parameter_value": "SOFT",
+        "parameter_unit": null,
+        "constraint_level": "SOFT",
+        "evidence_status": "OBSERVED",
+        "evidence_ref": "A-LIGHT",
+        "source_type": "REFERENCE",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "KEY"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_REFERENCE",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:full-frame/A-LIGHT",
+      "reference_id": "A",
+      "file_sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+      "version": "1"
+    },
+    "B-LIGHT": {
+      "path": "lighting.light_quality",
+      "claim": {
+        "parameter_id": "light_quality",
+        "parameter_value": "DIFFUSED",
+        "parameter_unit": null,
+        "constraint_level": "SOFT",
+        "evidence_status": "OBSERVED",
+        "evidence_ref": "B-LIGHT",
+        "source_type": "REFERENCE",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "KEY"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_REFERENCE",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:full-frame/B-LIGHT",
+      "reference_id": "B",
+      "file_sha256": "e5838990157cb5fa811dde580c6fb13083bbd8f7cb62906ff8cdfe4e3f500f41",
+      "version": "1"
+    },
+    "A-FOCAL": {
+      "path": "camera.focal_length",
+      "claim": {
+        "parameter_id": "focal_length",
+        "parameter_value": "50",
+        "parameter_unit": "mm",
+        "constraint_level": "SOFT",
+        "evidence_status": "INFERRED",
+        "evidence_ref": "A-FOCAL",
+        "source_type": "ESTIMATE",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "FRAME"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_ESTIMATE",
+      "confirmation": "PENDING",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:full-frame/A-FOCAL",
+      "reference_id": "A",
+      "file_sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+      "version": "1"
+    },
+    "USER-FOCAL": {
+      "path": "camera.focal_length",
+      "claim": {
+        "parameter_id": "focal_length",
+        "parameter_value": "50",
+        "parameter_unit": "mm",
+        "constraint_level": "SOFT",
+        "evidence_status": "DECLARED",
+        "evidence_ref": "USER-FOCAL",
+        "source_type": "USER",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "FRAME"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_USER",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v05"
+      ],
+      "locator": "SYNTHETIC:directive/USER-FOCAL",
+      "confirmed_from": {
+        "evidence_ref": "A-FOCAL",
+        "parent_version": "v04",
+        "revision": "v05",
+        "claim": {
+          "parameter_id": "focal_length",
+          "parameter_value": "50",
+          "parameter_unit": "mm",
+          "constraint_level": "SOFT",
+          "evidence_status": "INFERRED",
+          "evidence_ref": "A-FOCAL",
+          "source_type": "ESTIMATE",
+          "profile_id": "CAROUSEL_VISUAL_PROFILE",
+          "profile_version": "R01.1-design",
+          "applicability": {
+            "task_id": "SIM-TASK",
+            "product_id": "SIM-P1",
+            "image_slot_id": "SIM-C2",
+            "production_line": "CAROUSEL",
+            "target_id": "FRAME"
+          },
+          "default_status": "NONE"
+        }
+      }
+    },
+    "USER-COUNT": {
+      "path": "composition.subject_count",
+      "claim": {
+        "parameter_id": "subject_count",
+        "parameter_value": 1,
+        "parameter_unit": null,
+        "constraint_level": "HARD",
+        "evidence_status": "DECLARED",
+        "evidence_ref": "USER-COUNT",
+        "source_type": "USER",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "PERSON"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_USER",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:directive/USER-COUNT"
+    },
+    "USER-POS": {
+      "path": "composition.subject_position",
+      "claim": {
+        "parameter_id": "subject_position",
+        "parameter_value": "靠左",
+        "parameter_unit": null,
+        "constraint_level": "HARD",
+        "evidence_status": "DECLARED",
+        "evidence_ref": "USER-POS",
+        "source_type": "USER",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "PERSON"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_USER",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:directive/USER-POS"
+    },
+    "TASK-BG": {
+      "path": "color.background_color",
+      "claim": {
+        "parameter_id": "background_color",
+        "parameter_value": "浅灰",
+        "parameter_unit": null,
+        "constraint_level": "SOFT",
+        "evidence_status": "DECLARED",
+        "evidence_ref": "TASK-BG",
+        "source_type": "TASK",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "FRAME"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_TASK",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:directive/TASK-BG"
+    },
+    "USER-ISO": {
+      "path": "camera.iso",
+      "claim": {
+        "parameter_id": "iso",
+        "parameter_value": 800,
+        "parameter_unit": null,
+        "constraint_level": "VARIABLE",
+        "evidence_status": "DECLARED",
+        "evidence_ref": "USER-ISO",
+        "source_type": "USER",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "FRAME"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_USER",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:directive/USER-ISO"
+    },
+    "USER-WAIT": {
+      "path": "camera.iso",
+      "claim": {
+        "parameter_id": "iso",
+        "parameter_value": 100,
+        "parameter_unit": null,
+        "constraint_level": "VARIABLE",
+        "evidence_status": "DECLARED",
+        "evidence_ref": "USER-WAIT",
+        "source_type": "USER",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "FRAME"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_USER",
+      "confirmation": "PENDING",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:directive/USER-WAIT"
+    },
+    "A-COUNT": {
+      "path": "composition.subject_count",
+      "claim": {
+        "parameter_id": "subject_count",
+        "parameter_value": 1,
+        "parameter_unit": null,
+        "constraint_level": "SOFT",
+        "evidence_status": "OBSERVED",
+        "evidence_ref": "A-COUNT",
+        "source_type": "REFERENCE",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "PERSON"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_REFERENCE",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:full-frame/A-COUNT",
+      "reference_id": "A",
+      "file_sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+      "version": "1"
+    },
+    "B-COUNT": {
+      "path": "composition.subject_count",
+      "claim": {
+        "parameter_id": "subject_count",
+        "parameter_value": 2,
+        "parameter_unit": null,
+        "constraint_level": "SOFT",
+        "evidence_status": "OBSERVED",
+        "evidence_ref": "B-COUNT",
+        "source_type": "REFERENCE",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "PERSON"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_REFERENCE",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:full-frame/B-COUNT",
+      "reference_id": "B",
+      "file_sha256": "e5838990157cb5fa811dde580c6fb13083bbd8f7cb62906ff8cdfe4e3f500f41",
+      "version": "1"
+    },
+    "C-FRAME": {
+      "path": "composition.subject_position",
+      "claim": {
+        "parameter_id": "subject_position",
+        "parameter_value": "靠左",
+        "parameter_unit": null,
+        "constraint_level": "SOFT",
+        "evidence_status": "OBSERVED",
+        "evidence_ref": "C-FRAME",
+        "source_type": "REFERENCE",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "PERSON"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_REFERENCE",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:full-frame/C-FRAME",
+      "reference_id": "C",
+      "file_sha256": "0ac04483c1c27df38fcc61d14f147d1ebed65a3300e8ed9421c6155b11db6454",
+      "version": "1"
+    },
+    "A-KEY": {
+      "path": "lighting.key_light_direction",
+      "claim": {
+        "parameter_id": "key_light_direction",
+        "parameter_value": "画面左前方",
+        "parameter_unit": null,
+        "constraint_level": "SOFT",
+        "evidence_status": "OBSERVED",
+        "evidence_ref": "A-KEY",
+        "source_type": "REFERENCE",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "KEY"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_REFERENCE",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:full-frame/A-KEY",
+      "reference_id": "A",
+      "file_sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+      "version": "1"
+    },
+    "A-DEPTH": {
+      "path": "camera.depth_of_field",
+      "claim": {
+        "parameter_id": "depth_of_field",
+        "parameter_value": "浅景深",
+        "parameter_unit": null,
+        "constraint_level": "SOFT",
+        "evidence_status": "OBSERVED",
+        "evidence_ref": "A-DEPTH",
+        "source_type": "REFERENCE",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "FRAME"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_REFERENCE",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:full-frame/A-DEPTH",
+      "reference_id": "A",
+      "file_sha256": "881902df8c1018f8e291f73a6de91b1d5ce035c56c9eaffe9585302023c23e5d",
+      "version": "1"
+    },
+    "USER-OTHER": {
+      "path": "camera.focal_length",
+      "claim": {
+        "parameter_id": "focal_length",
+        "parameter_value": "85",
+        "parameter_unit": "mm",
+        "constraint_level": "SOFT",
+        "evidence_status": "DECLARED",
+        "evidence_ref": "USER-OTHER",
+        "source_type": "USER",
+        "profile_id": "CAROUSEL_VISUAL_PROFILE",
+        "profile_version": "R01.1-design",
+        "applicability": {
+          "task_id": "SIM-TASK",
+          "product_id": "SIM-P1",
+          "image_slot_id": "SIM-C2",
+          "production_line": "CAROUSEL",
+          "target_id": "FRAME"
+        },
+        "default_status": "NONE"
+      },
+      "authority": "SYNTHETIC_USER",
+      "confirmation": "SYNTHETIC_CONFIRMED",
+      "valid_revisions": [
+        "v04",
+        "v05"
+      ],
+      "locator": "SYNTHETIC:directive/USER-OTHER"
+    }
+  }
+}

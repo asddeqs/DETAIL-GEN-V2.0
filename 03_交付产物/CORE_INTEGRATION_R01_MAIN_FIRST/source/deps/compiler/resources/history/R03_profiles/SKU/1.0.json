@@ -1,0 +1,35 @@
+{
+  "profile_id": "R03-SKU",
+  "profile_version": "1.0",
+  "production_line": "SKU",
+  "required_fact_kinds": [
+    "material",
+    "structure",
+    "color",
+    "size",
+    "packaging_quantity",
+    "function",
+    "detail"
+  ],
+  "required_visual_categories": [
+    "audience",
+    "model",
+    "action",
+    "scene",
+    "lighting",
+    "composition",
+    "color_system",
+    "style",
+    "camera",
+    "visual_reference"
+  ],
+  "native_route": "SKU",
+  "identity_fields": [
+    "task_id",
+    "image_slot_id",
+    "sku_id"
+  ],
+  "projection_consumer": "IMAGE",
+  "approval_status": "CANDIDATE_ONLY",
+  "batch_independence": false
+}
