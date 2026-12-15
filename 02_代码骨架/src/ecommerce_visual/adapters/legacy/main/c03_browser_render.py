@@ -916,6 +916,48 @@ def _expected_alpha(composition, profile, dom, verified):
         return _photo_alpha(source, (profile.width, profile.height), depth)
 
 
+def _expected_layout_alpha(composition, profile, dom, verified):
+    """Validate the pinned HX57 layout's opaque backdrop or use the original proof."""
+    identity = composition.photo_identity
+    if identity.template_sha256 != "991f9bca867346caf829b9fab2f33be6054e9763058f719af45bb366ab87a464":
+        return _expected_alpha(composition, profile, dom, verified)
+    _require(identity.object_id == "mg-main-01-photo"
+             and profile.background_policy == "PRESERVE_ALPHA"
+             and (profile.width, profile.height, profile.device_scale_factor) == (800, 800, 1),
+             "ALPHA_UNVERIFIED")
+    backgrounds, photos = [], []
+    for index, node in enumerate(dom[4]):
+        if node[0] != "element":
+            continue
+        if node[2] == "rect":
+            attrs = {name: value for _, name, value in node[3]}
+            if attrs.get("id") == "mg-main-01-background":
+                backgrounds.append((index, attrs))
+        elif node[2] == "g":
+            for child in node[4]:
+                if child[0] == "element" and child[2] == "image":
+                    attrs = {name: value for _, name, value in child[3]}
+                    if attrs.get("id") == identity.object_id:
+                        photos.append((index, attrs))
+    _require(len(backgrounds) == 1 and len(photos) == 1, "ALPHA_UNVERIFIED")
+    background_index, background = backgrounds[0]
+    photo_index, photo = photos[0]
+    # An exact opaque rect covers the full canvas before any photo pixels.
+    _require(background_index < photo_index and background == {
+        "id": "mg-main-01-background", "x": "0", "y": "0",
+        "width": "800", "height": "800", "fill": "#FFFFFF",
+    }, "ALPHA_UNVERIFIED")
+    _require(tuple(photo.get(key) for key in ("x", "y", "width", "height", "preserveAspectRatio"))
+             == ("145", "0", "510", "510", "xMidYMid meet"), "ALPHA_UNVERIFIED")
+    entry = verified.get(photo.get("href"))
+    _require(entry is not None and entry[1] == composition.image_sha256, "IMAGE_SHA_MISMATCH")
+    with Image.open(BytesIO(entry[0])) as source:
+        _require(source.width == source.height and not ImageFile.LOAD_TRUNCATED_IMAGES,
+                 "ALPHA_UNVERIFIED")
+        source.load()
+    return b"\xff" * (profile.width * profile.height)
+
+
 def _png_structure(data, mode):
     """After the signature check, verify chunk CRCs and one bounded zlib stream."""
     pos, seen_idat, ended_idat, palette = 8, False, False, False
@@ -1158,7 +1200,7 @@ async def _render(composition, profile, raw, verified, protected, text_pins):
         diagnostics.event("python.prepare", part="expected_dom",
                           duration_ms=(time.monotonic() - preparation_started) * 1000)
         check()
-        expected_alpha = _expected_alpha(composition, profile, expected_dom, verified)
+        expected_alpha = _expected_layout_alpha(composition, profile, expected_dom, verified)
         check()
         # An exact URI already passed strict decoding and SHA in _inputs.
         resources = frozenset(verified)
