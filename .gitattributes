@@ -14,3 +14,9 @@
 02_代码骨架/tools/b02_m02_stage1.py text eol=lf
 02_代码骨架/src/ecommerce_visual/production/detail/receipt_integration_r01.py text eol=lf
 02_代码骨架/tools/b021_receipt_trial.py text eol=lf
+# Preserve reviewed SKU and asset dependency byte identities across checkouts.
+02_代码骨架/src/ecommerce_visual/repositories/product/reader.py -text
+02_代码骨架/src/ecommerce_visual/repositories/product/repository.py -text
+02_代码骨架/src/ecommerce_visual/repositories/product/sku_source.py -text
+02_代码骨架/src/ecommerce_visual/infrastructure/paths/path_resolver.py text eol=crlf
+02_代码骨架/src/ecommerce_visual/schemas/asset/registry.v2.schema.json text eol=crlf
