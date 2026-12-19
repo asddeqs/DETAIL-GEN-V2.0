@@ -1,0 +1,723 @@
+{
+  "version": "main-imagegen-pc03-host/1-candidate",
+  "status": "BLOCKED",
+  "identity": {
+    "product_id": "HX57",
+    "sku_id": "HX57-M-1PC",
+    "production_line": "MAIN",
+    "image_slot_id": "MAIN-01",
+    "task_id": "HX57-MAIN01-CODEX-9EAB33091D27",
+    "run_id": "HX57-IMAGEGEN-9EAB33091D27"
+  },
+  "pc01": {
+    "source_digest": "215eb23b2d86cc622ba0336ec8ae48ec75b6a02d6c95a55a106a0ea528c0e3d1",
+    "repository_snapshot_id": "0225195826a097d7f87016518eb799d6114bb29fcd89c7961e8ee0ac1b232ba4",
+    "facts": {
+      "product_id": "HX57",
+      "sku_id": "HX57-M-1PC",
+      "size": "M",
+      "pieces": 1
+    },
+    "source_authority": "SYNTHETIC_TEST_ONLY",
+    "pc01_assembly": "pc01-r09.4-p2-833acf-local-review/1",
+    "status": "PC01_IDENTITY_MATCH",
+    "identity": {
+      "product_id": "HX57",
+      "task_id": "HX57-MAIN01-CODEX-9EAB33091D27",
+      "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+      "module": "MAIN",
+      "slot": "MAIN-01",
+      "sku_id": null
+    },
+    "sales_sku_id": "HX57-M-1PC",
+    "host_sha256": "c710cda7098e86c1adc068d12cf3f7292c7d7063f1fa02df19811bb0e35c7352",
+    "prompt_sha256": "cfd32454ec07c0407666efaa64baeb3961de85e313501d71132d32b29ba34af2",
+    "production_authorized": false
+  },
+  "pc03": {
+    "version": "product-pc03/5-admission-candidate",
+    "mode": "SYNTHETIC_TEST_ONLY",
+    "checked_work_order": {
+      "image_slot_id": "MAIN-01",
+      "product_id": "HX57",
+      "production_line": "MAIN",
+      "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+      "sku_id": "HX57-M-1PC",
+      "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+    },
+    "checks": [
+      {
+        "gate": "PRODUCT_IDENTITY",
+        "status": "PASS",
+        "reasons": []
+      },
+      {
+        "gate": "PRODUCT_CONSTRAINTS",
+        "status": "BLOCKED",
+        "reasons": [
+          "PC03_PC02_BLOCKED",
+          "PC03_CONSTRAINTS_INCOMPLETE",
+          "REVIEW_NOT_PINNED"
+        ]
+      },
+      {
+        "gate": "VISUAL_REFERENCES",
+        "status": "PASS",
+        "reasons": []
+      },
+      {
+        "gate": "VISUAL_CONSTRAINTS",
+        "status": "BLOCKED",
+        "reasons": [
+          "PC03_VISUAL_USE_PENDING",
+          "PC03_VISUAL_RULES_NOT_READY",
+          "STYLE:REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "gate": "PROMPT_CONSTRAINTS",
+        "status": "BLOCKED",
+        "reasons": [
+          "PC03_PRIOR_STEPS_BLOCKED",
+          "PC03_COMPILED_REQUEST_MISSING"
+        ]
+      }
+    ],
+    "content_binding": {
+      "version": "product-work-order-content/1-candidate",
+      "task_context": {
+        "product_id": "HX57",
+        "production_line": "MAIN",
+        "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+        "sku_id": "HX57-M-1PC",
+        "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+      },
+      "fingerprint_version": "product-content-fingerprint/1-candidate",
+      "product_sha256": "360d3e711ccaa02c2fce25ebb9bdcacc791c769b9551efb5987a8199c13b7ab1",
+      "sku_sha256": "7debca6ec005fb91f9cd28c0f49f3c53d8194b4c26142d89225876b0859ed3cf",
+      "binding_sha256": "b7a067c2ef3d1084e8a028d23f339285351152d13d28ae27c3c8bc3f776cbd28"
+    },
+    "constraint_handoff_ready": false,
+    "constraint_decision": "BLOCKED",
+    "constraint_block_reasons": [
+      "PC03_PC02_BLOCKED",
+      "PC03_CONSTRAINTS_INCOMPLETE",
+      "REVIEW_NOT_PINNED",
+      "PC03_VISUAL_USE_PENDING",
+      "PC03_VISUAL_RULES_NOT_READY",
+      "STYLE:REVIEW_REQUIRED",
+      "PC03_PRIOR_STEPS_BLOCKED",
+      "PC03_COMPILED_REQUEST_MISSING"
+    ],
+    "submission_block_reasons": [
+      "PC03_FINAL_COMPILED_REQUEST_NOT_VERIFIED",
+      "PC03_PRODUCTION_AUTHORITY_NOT_VERIFIED",
+      "PC03_CONTROL_CAPABILITY_NOT_VERIFIED"
+    ],
+    "generation_decision": "BLOCKED",
+    "submission_authorized": false,
+    "generation_authorized": false,
+    "production_ready": false,
+    "upstream": {
+      "version": "product-pc03/4-prompt-candidate",
+      "mode": "SYNTHETIC_TEST_ONLY",
+      "prior": {
+        "version": "product-pc03/3-visual-candidate",
+        "mode": "SYNTHETIC_TEST_ONLY",
+        "checked_work_order": {
+          "image_slot_id": "MAIN-01",
+          "product_id": "HX57",
+          "production_line": "MAIN",
+          "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+          "sku_id": "HX57-M-1PC",
+          "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+        },
+        "visual_plan_digest": "e435e9264774434739e2fd553fb76e6555501b4cf5ea8af903e6f7c8f1e33b1c",
+        "product_identity": {
+          "version": "product-pc03/2-identity-candidate",
+          "mode": "SYNTHETIC_TEST_ONLY",
+          "work_order": {
+            "product_id": "HX57",
+            "production_line": "MAIN",
+            "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+            "sku_id": "HX57-M-1PC",
+            "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+          },
+          "task_type": "MAIN",
+          "source_digest": "5f406da407f89009fc48c5316928ce1250a14bf2468419b70434d80fe1364545",
+          "content_binding": {
+            "version": "product-work-order-content/1-candidate",
+            "task_context": {
+              "product_id": "HX57",
+              "production_line": "MAIN",
+              "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+              "sku_id": "HX57-M-1PC",
+              "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+            },
+            "fingerprint_version": "product-content-fingerprint/1-candidate",
+            "product_sha256": "360d3e711ccaa02c2fce25ebb9bdcacc791c769b9551efb5987a8199c13b7ab1",
+            "sku_sha256": "7debca6ec005fb91f9cd28c0f49f3c53d8194b4c26142d89225876b0859ed3cf",
+            "binding_sha256": "b7a067c2ef3d1084e8a028d23f339285351152d13d28ae27c3c8bc3f776cbd28"
+          },
+          "binding_mode": "CONTENT",
+          "proposal_digest": "e71a5b728dae2e0b44a2d8af7a240478a08a18fdbb25bba791ccd3faec65c385",
+          "pc02_handoff_ready": false,
+          "handoff_block_reasons": [
+            "PC03_PC02_BLOCKED",
+            "PC03_CONSTRAINTS_INCOMPLETE"
+          ],
+          "upstream": {
+            "version": "product-pc02/2-candidate",
+            "pc01": {
+              "version": "product-pc01/1-candidate",
+              "status": "PC01_IDENTITY_MATCH",
+              "task_context": {
+                "product_id": "HX57",
+                "production_line": "MAIN",
+                "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+                "sku_id": "HX57-M-1PC",
+                "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+              },
+              "facts": [
+                {
+                  "attribute": "product_id",
+                  "authoritative_value": "HX57",
+                  "contract_version": "product-constraint-visual-tolerance/0.2.0-draft",
+                  "evidence_status": "UNVERIFIED",
+                  "fact_id": "cc91df56929354d296d2d8015eaabff4cc071d69a0181ca15c0253bd89139c0e",
+                  "kind": "FACT_SNAPSHOT",
+                  "mode": "READ_ONLY_CANDIDATE",
+                  "product_id": "HX57",
+                  "scope_ref": null,
+                  "sku_id": "HX57-M-1PC",
+                  "source_field": "/product_id",
+                  "source_ref": {
+                    "relative_path": "商品主档/HX57.local-r01.json",
+                    "root": "PRODUCT_ROOT",
+                    "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+                    "version": "migration-product-catalog/1-local-review"
+                  },
+                  "source_sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+                  "source_version": "migration-product-catalog/1-local-review"
+                },
+                {
+                  "attribute": "color",
+                  "authoritative_value": "实拍深色主体＋浅粉双条纹；正式色名待定",
+                  "contract_version": "product-constraint-visual-tolerance/0.2.0-draft",
+                  "evidence_status": "UNVERIFIED",
+                  "fact_id": "5052649c4f76297f1670557c2c768dd8ce683fd2e5f5bc67ca979d352711cca0",
+                  "kind": "FACT_SNAPSHOT",
+                  "mode": "READ_ONLY_CANDIDATE",
+                  "product_id": "HX57",
+                  "scope_ref": null,
+                  "sku_id": "HX57-M-1PC",
+                  "source_field": "/color",
+                  "source_ref": {
+                    "relative_path": "商品主档/HX57.local-r01.json",
+                    "root": "PRODUCT_ROOT",
+                    "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+                    "version": "migration-product-catalog/1-local-review"
+                  },
+                  "source_sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+                  "source_version": "migration-product-catalog/1-local-review"
+                },
+                {
+                  "attribute": "sku_id",
+                  "authoritative_value": "HX57-M-1PC",
+                  "contract_version": "product-constraint-visual-tolerance/0.2.0-draft",
+                  "evidence_status": "UNVERIFIED",
+                  "fact_id": "19056e4913d58dac108fb3d81ec4d5caa164511acb78e10fdd27c89673641e1b",
+                  "kind": "FACT_SNAPSHOT",
+                  "mode": "READ_ONLY_CANDIDATE",
+                  "product_id": "HX57",
+                  "scope_ref": null,
+                  "sku_id": "HX57-M-1PC",
+                  "source_field": "/records/1/sku_id",
+                  "source_ref": {
+                    "relative_path": "SKU资料/local-r01/skus.json",
+                    "root": "PRODUCT_ROOT",
+                    "sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+                    "version": "sku-authority-read/0.1.0"
+                  },
+                  "source_sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+                  "source_version": "sku-authority-read/0.1.0"
+                },
+                {
+                  "attribute": "size",
+                  "authoritative_value": "M",
+                  "contract_version": "product-constraint-visual-tolerance/0.2.0-draft",
+                  "evidence_status": "UNVERIFIED",
+                  "fact_id": "b1f7c3ed4bc6b8698e999dd0c5cf0b0caa5aab3127f7b032e53e2a8e2c8d4351",
+                  "kind": "FACT_SNAPSHOT",
+                  "mode": "READ_ONLY_CANDIDATE",
+                  "product_id": "HX57",
+                  "scope_ref": null,
+                  "sku_id": "HX57-M-1PC",
+                  "source_field": "/records/1/size_or_spec",
+                  "source_ref": {
+                    "relative_path": "SKU资料/local-r01/skus.json",
+                    "root": "PRODUCT_ROOT",
+                    "sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+                    "version": "sku-authority-read/0.1.0"
+                  },
+                  "source_sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+                  "source_version": "sku-authority-read/0.1.0"
+                },
+                {
+                  "attribute": "pieces",
+                  "authoritative_value": 1,
+                  "contract_version": "product-constraint-visual-tolerance/0.2.0-draft",
+                  "evidence_status": "UNVERIFIED",
+                  "fact_id": "fdb6a39a63a510d6d840f5f2aad9911b4f8c5cb95726979bbdadcf60b54c2aeb",
+                  "kind": "FACT_SNAPSHOT",
+                  "mode": "READ_ONLY_CANDIDATE",
+                  "product_id": "HX57",
+                  "scope_ref": null,
+                  "sku_id": "HX57-M-1PC",
+                  "source_field": "/records/1/packaging/pieces_per_sales_unit",
+                  "source_ref": {
+                    "relative_path": "SKU资料/local-r01/skus.json",
+                    "root": "PRODUCT_ROOT",
+                    "sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+                    "version": "sku-authority-read/0.1.0"
+                  },
+                  "source_sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+                  "source_version": "sku-authority-read/0.1.0"
+                },
+                {
+                  "attribute": "sku_color",
+                  "authoritative_value": "实拍深色主体＋浅粉双条纹；正式色名待定",
+                  "contract_version": "product-constraint-visual-tolerance/0.2.0-draft",
+                  "evidence_status": "UNVERIFIED",
+                  "fact_id": "b9a0b140fc67c22dd6324069c95b94433a3c951304f5539acf56b8653fc07e0c",
+                  "kind": "FACT_SNAPSHOT",
+                  "mode": "READ_ONLY_CANDIDATE",
+                  "product_id": "HX57",
+                  "scope_ref": null,
+                  "sku_id": "HX57-M-1PC",
+                  "source_field": "/records/1/color",
+                  "source_ref": {
+                    "relative_path": "SKU资料/local-r01/skus.json",
+                    "root": "PRODUCT_ROOT",
+                    "sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+                    "version": "sku-authority-read/0.1.0"
+                  },
+                  "source_sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+                  "source_version": "sku-authority-read/0.1.0"
+                }
+              ],
+              "content_binding": {
+                "version": "product-work-order-content/1-candidate",
+                "task_context": {
+                  "product_id": "HX57",
+                  "production_line": "MAIN",
+                  "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+                  "sku_id": "HX57-M-1PC",
+                  "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+                },
+                "fingerprint_version": "product-content-fingerprint/1-candidate",
+                "product_sha256": "360d3e711ccaa02c2fce25ebb9bdcacc791c769b9551efb5987a8199c13b7ab1",
+                "sku_sha256": "7debca6ec005fb91f9cd28c0f49f3c53d8194b4c26142d89225876b0859ed3cf",
+                "binding_sha256": "b7a067c2ef3d1084e8a028d23f339285351152d13d28ae27c3c8bc3f776cbd28"
+              },
+              "source_digest": "5f406da407f89009fc48c5316928ce1250a14bf2468419b70434d80fe1364545",
+              "source_mode": "SYNTHETIC_TEST_ONLY",
+              "public_query_snapshot": "f7e9685aa7dcf6f550f9ac6384b2471c872a8f565a4538e26166a9bdb8bf9404",
+              "pc01_repository_snapshot": "651cb385d5e25faf8b3fbb285a0715171be433f21659a25094294efb97efca61",
+              "sku_status": "REGISTERED",
+              "production_authorized": false
+            },
+            "pc02": {
+              "version": "pc02-engine/1.2-candidate",
+              "evaluator_version": "pc02-evaluator/1.2-candidate",
+              "mode": "SYNTHETIC_TEST_ONLY",
+              "line": "MAIN",
+              "evaluation_id": "14578c5d-a9a7-4c87-a1eb-5524025d3852",
+              "product_id": "HX57",
+              "sku_id": "HX57-M-1PC",
+              "task_type": "MAIN",
+              "task_scope": {
+                "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+                "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+              },
+              "repository_snapshot_id": "651cb385d5e25faf8b3fbb285a0715171be433f21659a25094294efb97efca61",
+              "source_digest": "5f406da407f89009fc48c5316928ce1250a14bf2468419b70434d80fe1364545",
+              "required_lock_ids": [
+                "LOCK-01",
+                "LOCK-02",
+                "LOCK-03",
+                "LOCK-04"
+              ],
+              "locks_without_result": [
+                "LOCK-02",
+                "LOCK-03",
+                "LOCK-04"
+              ],
+              "lock_results": [
+                {
+                  "product_id": "HX57",
+                  "sku_id": "HX57-M-1PC",
+                  "task_type": "MAIN",
+                  "lock_id": "LOCK-01",
+                  "fact_status": "VERIFIED",
+                  "evidence_reference": {
+                    "relative_path": "商品主档/HX57.local-r01.json",
+                    "root": "PRODUCT_ROOT",
+                    "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+                    "version": "migration-product-catalog/1-local-review"
+                  },
+                  "evidence_sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+                  "facts": [],
+                  "decision": "LOCK_REQUIREMENTS_MET",
+                  "block_reasons": [],
+                  "production_ready": false,
+                  "generation_authorized": false,
+                  "numeric_thresholds": "DISABLED"
+                }
+              ],
+              "fact_states": {
+                "LOCK-01": {
+                  "fact_status": "VERIFIED",
+                  "items": []
+                }
+              },
+              "evidence_references": [
+                {
+                  "lock_id": "LOCK-01",
+                  "role": "requested_master",
+                  "attribute": null,
+                  "reference": {
+                    "root": "PRODUCT_ROOT",
+                    "relative_path": "商品主档/HX57.local-r01.json",
+                    "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+                    "version": "migration-product-catalog/1-local-review"
+                  },
+                  "version": "migration-product-catalog/1-local-review",
+                  "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a"
+                },
+                {
+                  "lock_id": "LOCK-01",
+                  "role": "lock_evidence",
+                  "attribute": null,
+                  "reference": {
+                    "relative_path": "商品主档/HX57.local-r01.json",
+                    "root": "PRODUCT_ROOT",
+                    "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+                    "version": "migration-product-catalog/1-local-review"
+                  },
+                  "version": "migration-product-catalog/1-local-review",
+                  "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a"
+                }
+              ],
+              "block_reasons": [
+                "REVIEW_NOT_PINNED"
+              ],
+              "evaluator_fact_status": "UNVERIFIED",
+              "error": null,
+              "overall_decision": "BLOCKED",
+              "generation_authorized": false,
+              "production_ready": false,
+              "numeric_thresholds": "DISABLED",
+              "content_binding": {
+                "version": "product-work-order-content/1-candidate",
+                "task_context": {
+                  "product_id": "HX57",
+                  "production_line": "MAIN",
+                  "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+                  "sku_id": "HX57-M-1PC",
+                  "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+                },
+                "fingerprint_version": "product-content-fingerprint/1-candidate",
+                "product_sha256": "360d3e711ccaa02c2fce25ebb9bdcacc791c769b9551efb5987a8199c13b7ab1",
+                "sku_sha256": "7debca6ec005fb91f9cd28c0f49f3c53d8194b4c26142d89225876b0859ed3cf",
+                "binding_sha256": "b7a067c2ef3d1084e8a028d23f339285351152d13d28ae27c3c8bc3f776cbd28"
+              }
+            },
+            "source_questions": [
+              {
+                "field": "structure",
+                "message": "请补充商品结构及各部件登记资料。"
+              },
+              {
+                "field": "materials",
+                "message": "请补充商品材质，未确认前不要在图片中宣传具体成分。"
+              },
+              {
+                "field": "component_colors",
+                "message": "请补充商品各部件的颜色资料。"
+              },
+              {
+                "field": "measurements",
+                "message": "如需制作尺寸对比图，请补充实测尺寸。"
+              }
+            ],
+            "generation_authorized": false,
+            "production_ready": false
+          },
+          "submission_block_reasons": [
+            "PC03_FINAL_COMPILED_REQUEST_NOT_VERIFIED",
+            "PC03_PRODUCTION_AUTHORITY_NOT_VERIFIED",
+            "PC03_CONTROL_CAPABILITY_NOT_VERIFIED"
+          ],
+          "submission_authorized": false,
+          "generation_authorized": false,
+          "production_ready": false,
+          "identity_ready": true,
+          "identity_block_reasons": [],
+          "checked_work_order": {
+            "image_slot_id": "MAIN-01",
+            "product_id": "HX57",
+            "production_line": "MAIN",
+            "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+            "sku_id": "HX57-M-1PC",
+            "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+          },
+          "expected_specification": {
+            "pieces_per_sales_unit": 1,
+            "size_or_spec": "M"
+          }
+        },
+        "visual": {
+          "version": "visual-constraint-review/1-candidate",
+          "task_context": {
+            "image_slot_id": "MAIN-01",
+            "product_id": "HX57",
+            "production_line": "MAIN",
+            "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+            "sku_id": "HX57-M-1PC",
+            "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+          },
+          "requirements_digest": "aecbe3908008b29f5366e9cb6ae764498b46ee39ade9b188008b905654b4c805",
+          "product_evidence": {
+            "catalog_sha256": "234c1b86cec388ca5dc8977c3114134e7feac74f3ea24be6988c5dc4f646473a",
+            "repository_snapshot_id": "f7e9685aa7dcf6f550f9ac6384b2471c872a8f565a4538e26166a9bdb8bf9404",
+            "master_ref": {
+              "root": "PRODUCT_ROOT",
+              "relative_path": "商品主档/HX57.local-r01.json",
+              "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+              "version": "migration-product-catalog/1-local-review"
+            },
+            "sku_source_ref": {
+              "root": "PRODUCT_ROOT",
+              "relative_path": "SKU资料/local-r01/skus.json",
+              "sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+              "version": "sku-authority-read/0.1.0"
+            },
+            "source_scope": "SYNTHETIC_TEST_ONLY"
+          },
+          "content_binding": {
+            "version": "product-work-order-content/1-candidate",
+            "task_context": {
+              "product_id": "HX57",
+              "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+              "production_line": "MAIN",
+              "sku_id": "HX57-M-1PC",
+              "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+            },
+            "fingerprint_version": "product-content-fingerprint/1-candidate",
+            "product_sha256": "360d3e711ccaa02c2fce25ebb9bdcacc791c769b9551efb5987a8199c13b7ab1",
+            "sku_sha256": "7debca6ec005fb91f9cd28c0f49f3c53d8194b4c26142d89225876b0859ed3cf",
+            "binding_sha256": "b7a067c2ef3d1084e8a028d23f339285351152d13d28ae27c3c8bc3f776cbd28"
+          },
+          "roles": {
+            "PHOTO": {
+              "role": "PHOTO",
+              "requested_context": {
+                "image_slot_id": "MAIN-01",
+                "product_id": "HX57",
+                "production_line": "MAIN",
+                "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+                "sku_id": "HX57-M-1PC",
+                "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+              },
+              "evidence": [
+                {
+                  "asset_id": "HX57-PHOTO-019-MAIN01-SQUARE",
+                  "asset_name": "HX57 MAIN-01 square photo input",
+                  "product_id": "HX57",
+                  "sku_id": "HX57-M-1PC",
+                  "version": "R02",
+                  "sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14",
+                  "file_path": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\02_产品素材库\\产品参考图\\HX57\\photo-main01-square.png",
+                  "asset_type": "REAL_PRODUCT_PHOTO",
+                  "use_status": "MATERIAL_SCOPE_MATCH",
+                  "material_authorized": true,
+                  "usage_restrictions": [
+                    "仅限 HX57 M 码单只装（HX57-M-1PC）的 MAIN-01 正式上架主图素材"
+                  ]
+                }
+              ],
+              "use_status": "MATERIAL_SCOPE_MATCH",
+              "production_authorized": false
+            },
+            "STYLE": {
+              "role": "STYLE",
+              "reference": {
+                "asset_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+                "version": "R04",
+                "sha256": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981"
+              },
+              "asset_product_id": "HX57",
+              "requested_context": {
+                "image_slot_id": "MAIN-01",
+                "product_id": "HX57",
+                "production_line": "MAIN",
+                "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+                "sku_id": "HX57-M-1PC",
+                "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+              },
+              "use_status": "REVIEW_REQUIRED",
+              "evidence": {
+                "reference": {
+                  "asset_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+                  "version": "R04",
+                  "sha256": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981"
+                },
+                "asset_product_id": "HX57",
+                "category": "STYLE_REFERENCE",
+                "tags": [
+                  "中性",
+                  "浅灰",
+                  "白色"
+                ],
+                "palette": {
+                  "color_system": "中性",
+                  "primary_colors": [
+                    "浅灰"
+                  ],
+                  "secondary_colors": [
+                    "白色"
+                  ]
+                },
+                "uses": [
+                  "lighting",
+                  "tone"
+                ],
+                "file_path": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\04_风格与视觉知识库\\风格组合\\HX57\\HX57-R04-style.jpg",
+                "use_status": "REVIEW_REQUIRED",
+                "approval_ref": null,
+                "usage_restrictions": [
+                  "严格按原图职责",
+                  "不得继承别款商品事实",
+                  "不代表外部素材版权或成品发布已核验",
+                  "Original restricted scopes: HX57/MAIN_SAMPLE_R04, HX57/REFERENCE_PLANNING"
+                ]
+              },
+              "production_authorized": false
+            },
+            "TEMPLATE": {
+              "role": "TEMPLATE",
+              "reference": {
+                "asset_id": "HX57-MAIN01-R02.2",
+                "version": "R02.2.1",
+                "sha256": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8"
+              },
+              "requested_context": {
+                "image_slot_id": "MAIN-01",
+                "product_id": "HX57",
+                "production_line": "MAIN",
+                "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+                "sku_id": "HX57-M-1PC",
+                "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+              },
+              "use_status": "MATERIAL_SCOPE_MATCH",
+              "evidence": {
+                "template_id": "HX57-MAIN01-R02.2",
+                "version": "R02.2.1",
+                "production_line": "MAIN",
+                "module_scope": "MAIN-01",
+                "canvas_ratio": {
+                  "height": 800,
+                  "view_box": [
+                    0,
+                    0,
+                    800,
+                    800
+                  ],
+                  "width": 800
+                },
+                "source_ref": {
+                  "relative_path": "主图模板/R02.2.1/MAIN-01-R02.2.1.svg",
+                  "root": "TEMPLATE_ROOT",
+                  "sha256": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8"
+                },
+                "product_slot_count": 1,
+                "inspection_status": "DESCRIPTOR_INSPECTED",
+                "use_status": "MATERIAL_SCOPE_MATCH",
+                "source_status": "APPROVED"
+              },
+              "production_authorized": false
+            }
+          },
+          "role_blockers": {},
+          "pending_use": {
+            "STYLE": [
+              "REVIEW_REQUIRED"
+            ]
+          },
+          "all_requested_references_matched": true,
+          "visual_rule_status": "CANDIDATE_REVIEW_REQUIRED",
+          "visual_constraints_ready": false,
+          "generation_authorized": false,
+          "production_ready": false
+        },
+        "visual_reference_ready": true,
+        "visual_constraints_ready": false,
+        "visual_block_reasons": [
+          "PC03_VISUAL_USE_PENDING",
+          "PC03_VISUAL_RULES_NOT_READY"
+        ],
+        "prior_steps_ready": false,
+        "submission_authorized": false,
+        "generation_authorized": false,
+        "production_ready": false
+      },
+      "prompt": null,
+      "prompt_constraints_ready": false,
+      "block_reasons": [
+        "PC03_PRIOR_STEPS_BLOCKED",
+        "PC03_COMPILED_REQUEST_MISSING"
+      ],
+      "submission_authorized": false,
+      "generation_authorized": false,
+      "production_ready": false
+    }
+  },
+  "content_binding": {
+    "version": "product-work-order-content/1-candidate",
+    "task_context": {
+      "product_id": "HX57",
+      "production_line": "MAIN",
+      "run_id": "HX57-IMAGEGEN-9EAB33091D27",
+      "sku_id": "HX57-M-1PC",
+      "task_id": "HX57-MAIN01-CODEX-9EAB33091D27"
+    },
+    "fingerprint_version": "product-content-fingerprint/1-candidate",
+    "product_sha256": "360d3e711ccaa02c2fce25ebb9bdcacc791c769b9551efb5987a8199c13b7ab1",
+    "sku_sha256": "7debca6ec005fb91f9cd28c0f49f3c53d8194b4c26142d89225876b0859ed3cf",
+    "binding_sha256": "b7a067c2ef3d1084e8a028d23f339285351152d13d28ae27c3c8bc3f776cbd28"
+  },
+  "entry_binding_reasons": [
+    "MAIN_PC03_REFERENCE_BINDING_MISMATCH"
+  ],
+  "block_reasons": [
+    "PC03_PC02_BLOCKED",
+    "PC03_CONSTRAINTS_INCOMPLETE",
+    "REVIEW_NOT_PINNED",
+    "PC03_VISUAL_USE_PENDING",
+    "PC03_VISUAL_RULES_NOT_READY",
+    "STYLE:REVIEW_REQUIRED",
+    "PC03_PRIOR_STEPS_BLOCKED",
+    "PC03_COMPILED_REQUEST_MISSING",
+    "MAIN_PC03_REFERENCE_BINDING_MISMATCH",
+    "PC03_FINAL_COMPILED_REQUEST_NOT_VERIFIED",
+    "PC03_PRODUCTION_AUTHORITY_NOT_VERIFIED",
+    "PC03_CONTROL_CAPABILITY_NOT_VERIFIED"
+  ],
+  "constraint_handoff_ready": false,
+  "preparation_reserved": false,
+  "imagegen_calls": 0,
+  "submission_authorized": false,
+  "generation_authorized": false,
+  "production_authorized": false
+}

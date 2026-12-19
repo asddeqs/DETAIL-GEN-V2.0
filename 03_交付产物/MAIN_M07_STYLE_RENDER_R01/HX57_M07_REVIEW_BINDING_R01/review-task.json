@@ -1,0 +1,105 @@
+{
+  "background_pixels": "CHANGED",
+  "bound_at": "2026-12-16T07:36:26.918112+00:00",
+  "browser_launches": 0,
+  "c03_offline_preflight": {
+    "approval_sha256": "970374366025161b30f4761b0b5a58ffa0f6204ece7df3da8e47a803e340d52d",
+    "binding": {
+      "background_mask_sha256": "67305da13c98abffe46d66aa9e3c950d31ea6c91e0444d01f5dbc0b95d2c2395",
+      "m07_sha256": "2aef4697f18cbd2fe9b542102023647c5383d6e7d9469bc52846393a8b0e5f96",
+      "photo_sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14",
+      "style_ref": {
+        "resource_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+        "sha256": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981",
+        "version": "R04"
+      },
+      "task": {
+        "image_slot_id": "MAIN-01",
+        "product_id": "HX57",
+        "production_line": "MAIN",
+        "run_id": "HX57-MAIN01-R04-STYLE-F1BBBFC4426A",
+        "sku_id": "HX57-M-1PC",
+        "task_id": "HX57-M-1PC-MAIN01-R022-FIX-TASK-11520F988928"
+      }
+    },
+    "color_system": "中性",
+    "composition_sha256": "145937726a0f81ae4a6831c7ad7bb6945bc2702f62611de6ecb519d35fc080e2",
+    "light_direction": "左侧",
+    "request_sha256": "6abeb34059445466acd500ecb17df193af4eba4a0b22b411d2b1f362c1ff0de7",
+    "scope": "MAIN01_REVIEW_BACKGROUND_LIGHT_AND_TONE",
+    "styled_photo_sha256": "cb1fc8cac1ddfcacf9adc9c16b6013a469eaaf4788e40ca7bf12f083c0543cda"
+  },
+  "delivery_authorized": false,
+  "evidence_directory": "HX57-MAIN01-R04-STYLE-F1BBBFC4426A",
+  "identity": {
+    "module": "MAIN",
+    "product_id": "HX57",
+    "run_id": "HX57-MAIN01-R04-STYLE-F1BBBFC4426A",
+    "sku_id": null,
+    "slot": "MAIN-01",
+    "task_id": "HX57-M-1PC-MAIN01-R022-FIX-TASK-11520F988928"
+  },
+  "inputs": {
+    "background_mask_sha256": "67305da13c98abffe46d66aa9e3c950d31ea6c91e0444d01f5dbc0b95d2c2395",
+    "m07_sha256": "2aef4697f18cbd2fe9b542102023647c5383d6e7d9469bc52846393a8b0e5f96",
+    "photo_sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14",
+    "style_ref": {
+      "resource_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+      "sha256": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981",
+      "version": "R04"
+    },
+    "task": {
+      "image_slot_id": "MAIN-01",
+      "product_id": "HX57",
+      "production_line": "MAIN",
+      "run_id": "HX57-MAIN01-R04-STYLE-F1BBBFC4426A",
+      "sku_id": "HX57-M-1PC",
+      "task_id": "HX57-M-1PC-MAIN01-R022-FIX-TASK-11520F988928"
+    }
+  },
+  "m07_file_sha256": "5da44d8acc547de9ad414feee50096988e93dcf4a2e791b27b5a31f8a594530d",
+  "m07_snapshot_sha256": "a086b5ad5c87eb87f5c192cf6969d2dafce140fb0bd4b3f5770cff68ac860739",
+  "m07_trace": {
+    "m03_light": {
+      "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981"
+    },
+    "m03_photo": {
+      "asset_id": "HX57-PHOTO-019-MAIN01-SQUARE",
+      "inherit": [
+        "appearance",
+        "structure",
+        "color"
+      ],
+      "role": "product",
+      "sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14"
+    },
+    "m07_light": {
+      "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981"
+    },
+    "m07_outputs": [
+      "parameters",
+      "style"
+    ],
+    "status": "M07_ACCEPTED_TEST_ONLY",
+    "task": {
+      "image_slot_id": "MAIN-01",
+      "product_id": "HX57",
+      "production_line": "MAIN",
+      "run_id": "HX57-MAIN01-R04-STYLE-F1BBBFC4426A",
+      "sku_id": "HX57-M-1PC",
+      "task_id": "HX57-M-1PC-MAIN01-R022-FIX-TASK-11520F988928"
+    }
+  },
+  "mask_file": "HX57_R02_BACKGROUND_MASK_R01/HX57-R02-background-mask.png",
+  "new_png": false,
+  "owner_approval_sha256": "6173841f1df88722b4b990c93a99d44535b4b89769043c35495fa612cabaf6b3",
+  "photo_resource_id": "HX57-PHOTO-019-MAIN01-SQUARE",
+  "photo_version": "R02",
+  "protected_pixels": "UNCHANGED",
+  "publication_authorized": false,
+  "qa_submission": false,
+  "render_calls": 0,
+  "schema": "main-m07-review-task/1",
+  "source_task_sha256": "1230ea4d12aeb20dc8efb41c98d408662f8f3bb8b5f2b0fef0f7719f23b23785",
+  "status": "PENDING_RENDER_REVIEW"
+}

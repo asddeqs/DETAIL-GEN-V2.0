@@ -1,0 +1,33 @@
+{
+  "parameters": {
+    "camera_angle": "平视",
+    "color_system": "中性",
+    "composition": "{\n \"base\": \"主体居中\",\n \"bindings\": {\n  \"composition.aspect_ratio\": [\n   \"1:1\",\n   null\n  ],\n  \"composition.crop_boundary\": [\n   {\n    \"height\": 800,\n    \"width\": 800,\n    \"x\": 0,\n    \"y\": 0\n   },\n   null\n  ],\n  \"composition.text_safe_area\": [\n   {\n    \"height\": 100,\n    \"width\": 480,\n    \"x\": 20,\n    \"y\": 10\n   },\n   null\n  ],\n  \"composition.visual_center\": [\n   \"商品正面\",\n   null\n  ]\n }\n}",
+    "contrast": "适中",
+    "depth_of_field": "主体清晰",
+    "environment_mood": "浅灰背景",
+    "exposure": "{\n \"base\": \"均衡\",\n \"bindings\": {\n  \"camera.iso\": [\n   100,\n   null\n  ]\n }\n}",
+    "lens_language": "标准视角",
+    "light_direction": "{\n \"base\": \"左侧\",\n \"bindings\": {\n  \"lighting.key_light_direction\": [\n   \"左侧\",\n   null\n  ]\n }\n}",
+    "light_intensity": "柔和",
+    "lighting_system": "自然光",
+    "material_rendering": "\"FLOW_TEST_PLACEHOLDER | 主体面料成分待补\"",
+    "primary_colors": [
+      "浅灰"
+    ],
+    "secondary_colors": [
+      "白色"
+    ],
+    "shadow_character": "浅阴影"
+  },
+  "style": {
+    "confirmation_status": "CONFIRMED",
+    "style_keywords": [
+      "简洁",
+      "自然"
+    ],
+    "style_name": "静物摄影",
+    "style_source": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+    "style_version": "R04"
+  }
+}
