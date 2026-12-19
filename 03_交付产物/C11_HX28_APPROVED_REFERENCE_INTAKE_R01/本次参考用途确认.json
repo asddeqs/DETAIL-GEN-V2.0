@@ -1,0 +1,27 @@
+{
+  "status": "APPROVED",
+  "approval_kind": "USER_CONFIRMED_REFERENCE_INTAKE",
+  "recorded_date": "2026-12-15",
+  "source": "当前会话",
+  "confirmation_text": "我批准了 你开始做吧",
+  "approved_use": "HX28 MAIN-01 只参考所选风格图的光照和色调",
+  "binding": {
+    "task": {
+      "task_id": "HX28-MAIN-01-REFERENCE-20261215-R01",
+      "product_id": "HX28",
+      "production_line": "MAIN",
+      "image_slot_id": "MAIN-01"
+    },
+    "asset": {
+      "asset_id": "AST-a8b07ce7-2bc9-4665-baa6-2c5668d8357d",
+      "version": "GLOBAL_LIBRARY_R02",
+      "sha256": "e8ccbf502b39426e92edfc9a67272150151611741d717b5c54862b22329eb2be"
+    },
+    "role": "light",
+    "uses": [
+      "lighting",
+      "tone"
+    ]
+  },
+  "native_runtime_grant": false
+}

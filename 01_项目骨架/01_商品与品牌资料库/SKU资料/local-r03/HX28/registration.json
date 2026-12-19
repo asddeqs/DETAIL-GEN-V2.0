@@ -1,0 +1,52 @@
+{
+  "version": "sku-registration/1-candidate",
+  "decision": "REGISTER_SKU_IDENTIFIERS",
+  "product_id": "HX28",
+  "base_master_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "商品主档/HX28.local-r02.json",
+    "sha256": "c2078b1969a74712327a4ac3bba21b621f48cc66f92a34a46d82a91bd9de478c",
+    "version": "migration-product-catalog/1-local-review"
+  },
+  "owner_authorization": {
+    "date": "2026-12-18",
+    "request": "正式登记这两个 SKU 编号",
+    "scope": "HX28 蓝色 M 码单只装及双只装编号登记"
+  },
+  "skus": [
+    {
+      "sku_id": "HX28-BLUE-M-1PC",
+      "size": "M",
+      "piece_count": 1,
+      "display_name": "M码｜单只装",
+      "color": "蓝色"
+    },
+    {
+      "sku_id": "HX28-BLUE-M-2PC",
+      "size": "M",
+      "piece_count": 2,
+      "display_name": "M码｜一对装（2只）",
+      "color": "蓝色"
+    }
+  ],
+  "source_facts": {
+    "sales_color": "蓝色",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "packs": [
+      {
+        "name": "单只装",
+        "quantity": 1
+      },
+      {
+        "name": "一对装",
+        "quantity": 2
+      }
+    ],
+    "confirmation_source": "02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json"
+  },
+  "formal_release": false
+}

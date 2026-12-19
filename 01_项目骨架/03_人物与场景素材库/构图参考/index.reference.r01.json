@@ -1,0 +1,52 @@
+{
+  "kind": "COMPOSITION",
+  "entries": [
+    {
+      "product_id": "HX57",
+      "backend": "SCENE_DOCUMENT",
+      "reference": {
+        "asset_id": "HX57_HOME_SEATED",
+        "version": "R04",
+        "sha256": "2efa95d6ee21d9b50427af1b4e735915189d78a14033ab0dab6a63a80d11edb5"
+      },
+      "source_ref": {
+        "root": "RESOURCE_ROOT",
+        "relative_path": "场景库/HX57/historical-scene-input.json",
+        "sha256": "2efa95d6ee21d9b50427af1b4e735915189d78a14033ab0dab6a63a80d11edb5"
+      },
+      "provenance": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/07_商品摄影与展示参考/HX57_原始实拍/产品约束与参考拼板_R04/scene_input.json"
+      },
+      "tags": [
+        "正斜侧视角",
+        "左侧留白"
+      ],
+      "excerpt": "Slight front-oblique elevated camera, full sleeve 40-45% image height center-right, calm left negative space at least 45%."
+    },
+    {
+      "product_id": "HX28",
+      "backend": "STYLE",
+      "tags": [
+        "暖米色配色",
+        "构图"
+      ],
+      "reference": {
+        "asset_id": "AST-a38fb96d-a0c4-4718-aed5-074d1365a3d9",
+        "version": "GLOBAL_LIBRARY_R02",
+        "sha256": "46d62e595c473f082efd2a85361082544e067824a55378eef4240529d9168a85"
+      },
+      "style_tags": [
+        "暖米色配色",
+        "构图"
+      ],
+      "uses": [
+        "composition"
+      ]
+    }
+  ],
+  "style_catalog": {
+    "relative_path": "../../04_风格与视觉知识库/catalog.style.r01.json",
+    "sha256": "4e3ffdbd60f6bf365a0cee80d90d2d15b42c4cd08f0dbb96f6f54ca88905c703"
+  }
+}

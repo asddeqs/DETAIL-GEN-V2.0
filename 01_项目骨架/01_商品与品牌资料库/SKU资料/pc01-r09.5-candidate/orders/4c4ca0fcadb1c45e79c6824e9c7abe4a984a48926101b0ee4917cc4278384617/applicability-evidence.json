@@ -1,0 +1,8 @@
+{
+  "version": "R1",
+  "record_type": "SKU_MASTER_APPLICABILITY",
+  "scope": "SYNTHETIC_TEST_ONLY",
+  "binding_sha256": "6e5357b8a4474da059653a0457f2b9b7074171955a86be2b4fc85eb5359b3619",
+  "master_color_sha256": "fb80b4aa16ce9b3be7f4f48d856afb73d70942682b17f04e8fc09510676c0d6b",
+  "sku_color_sha256": "fb80b4aa16ce9b3be7f4f48d856afb73d70942682b17f04e8fc09510676c0d6b"
+}

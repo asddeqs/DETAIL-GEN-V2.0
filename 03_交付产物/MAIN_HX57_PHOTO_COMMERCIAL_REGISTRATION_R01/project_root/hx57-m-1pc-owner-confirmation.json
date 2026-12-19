@@ -1,0 +1,22 @@
+{
+  "confirmed_text": "正面佩戴图，M 码单只装",
+  "observed_at": "2026-12-15T16:40:32.999669+08:00",
+  "source": "Current user confirmation",
+  "product_id": "HX57",
+  "sku_id": "HX57-M-1PC",
+  "asset_id": "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c",
+  "original_photo_sha256": "df67974729d70764e18c59c27de35bf55ad290d2e80bc8d10fdd5366f6d0b9f1",
+  "photo_member": "assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/07_商品摄影与展示参考/HX57_原始实拍/正面佩戴图.jpg",
+  "product_member": "assets/F_PRODUCT_LIBRARY/商品资料/HX57/01_商品主档/product.json",
+  "sku_record": {
+    "sku_id": "HX57-M-1PC",
+    "size": "M",
+    "piece_count": 1,
+    "display_name": "M码｜单只装",
+    "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+    "leg_circumference_cm": null
+  },
+  "use": "HX57 MAIN real-input linkage and technical review",
+  "production_release": false,
+  "published_catalog": false
+}

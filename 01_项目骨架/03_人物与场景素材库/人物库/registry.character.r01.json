@@ -1,0 +1,54 @@
+{
+  "schema_version": "v2.asset-registry/1.0.0",
+  "registry_id": "COMPANY-CHARACTER-R01",
+  "created_at": "2026-12-16T09:19:33.813349+00:00",
+  "assets": [
+    {
+      "approval_source": "03_交付产物/CHARACTER_QUERY_SHARED_R01/source_evidence/HX28-CAST-01-MAIN-TEST.json",
+      "asset_id": "HX28-CAST-01",
+      "asset_name": "HX28 fictional model turnaround",
+      "asset_type": "VISUAL_REFERENCE",
+      "category": "CHARACTER",
+      "created_at": "2026-12-16T09:19:33.813349+00:00",
+      "evidence_level": "UNVERIFIED",
+      "product_id": "HX28",
+      "provenance": "ImageGen; fictional adult; front, side and back",
+      "relative_path": "人物外观/HX28/HX28-CAST-01-R01.png",
+      "resource_root": "RESOURCE_ROOT",
+      "sha256": "271a0e079192200f8e157a4610dc01b0fd86e9c87e6bffd1dfcdba2285ce946f",
+      "sku_id": null,
+      "source": "IMAGE_GEN_TOOL",
+      "source_refs": [
+        {
+          "relative_path": "03_交付产物/CHARACTER_QUERY_SHARED_R01/source_evidence/HX28-CAST-01-MAIN-TEST.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "4a3424cb9c057cb5f2d26157abfb61d08c0ae4d4acd86762d8b5186ae744697c"
+        },
+        {
+          "relative_path": "03_交付产物/CHARACTER_QUERY_SHARED_R01/source_evidence/HX28-CAST-01-CAROUSEL-TEST.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "6240643ae746d89eaf96c4cb4bffe3be96ef9d525caadc95d1be89b44dcef8e3"
+        },
+        {
+          "relative_path": "03_交付产物/CHARACTER_QUERY_SHARED_R01/source_evidence/HX28-CAST-01-DETAIL-TEST.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "ab87a64c38eb120f2f5a12a8bc14ba3d99de32ccbf253c5272a6f4b3aedca09d"
+        },
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/CHARACTER_QUERY_SHARED_R01/source_evidence/registry.original.json",
+          "sha256": "39f6cb439338c9303f22b5d845f6bd1737b3fdafd902c8e79d890e3ab7ff7061"
+        }
+      ],
+      "status": "APPROVED_SCOPE",
+      "usage_permission": "ALLOW_SCOPE",
+      "usage_restrictions": [
+        "Technical template tests only"
+      ],
+      "usage_scope": [
+        "TECHNICAL_PREVIEW"
+      ],
+      "version": "R01"
+    }
+  ]
+}

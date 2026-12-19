@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" id="mg-car-02-root" role="img" aria-labelledby="mg-car-02-description">
+  <title id="mg-car-02-description">CAR-02 empty editable master template</title>
+  <metadata id="mg-car-02-metadata">{
+  "logical_root": "MAIN_PROJECT_ROOT",
+  "relative_path": "templates/carousel/CAR-02.svg",
+  "template_version": "G1-03-R01",
+  "template_sha256": null,
+  "sha256_policy": "Compute SHA-256 of the complete saved baseline bytes externally; never write the digest into those same bytes. Bind each object_id with these four identity components.",
+  "slot": "CAR-02",
+  "status": "READY_FOR_REVIEW",
+  "canvas_choice": "800x800 user-authorized fallback from five 800x800 references; final platform export remains unconfirmed.",
+  "layout_authority": "User decision 2026-12-02: all text at bottom; overrides CAR-01/CAR-04 right-side text only. MAIN three lines; carousel two lines; no upper-right category object.",
+  "baseline_spec": "B-SPEC-03",
+  "business_baseline": "A-BUSINESS-02",
+  "mapping_baseline": "C-MAPPING-03",
+  "reference_zip_sha256": "3cc9521345aeafbc3bfb2020a4f2f6e233e2088e576e2725113a514d8ce159ca",
+  "reference_image": "1比1主图_3.jpg",
+  "reference_scope": "Layout spacing and hierarchy only; no brand, copy, product image or photographic/color style reused.",
+  "photo_placeholder": "Transparent 1x1 PNG; not a product asset; replace only the photo image href with reviewed photography.",
+  "logo_placeholder": "Transparent 1x1 PNG; logo layer hidden pending authorized source and separate visibility decision.",
+  "text_policy": "Empty leaf text objects; populate approved exact copy only. Font sizes are layout proposals, sans-serif is an unapproved preview fallback; font file/license and actual glyph measurements remain unconfirmed.",
+  "photo_fit": "xMidYMid meet; no automatic crop. Approved photography must match the 1:1 canvas or receive explicit crop review.",
+  "subject_safe_box": [
+    24,
+    132,
+    752,
+    508
+  ],
+  "subject_safe_box_status": "Layout proposal only; future photograph must be reviewed against this box.",
+  "text_box": [
+    24,
+    665,
+    752,
+    115
+  ],
+  "content_status": "UNFILLED_NOT_FOR_PRODUCTION"
+}</metadata>
+  <defs id="mg-car-02-defs">
+    <clipPath id="mg-car-02-photo-clip" clipPathUnits="userSpaceOnUse">
+      <rect id="mg-car-02-photo-clip-rect" x="0" y="0" width="800" height="800"/>
+    </clipPath>
+  </defs>
+  <rect id="mg-car-02-background" x="0" y="0" width="800" height="800" fill="none"/>
+  <g id="mg-car-02-photo-layer" clip-path="url(#mg-car-02-photo-clip)">
+    <image id="mg-car-02-photo" x="0" y="0" width="800" height="800" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==" data-role="photography" data-content-status="EMPTY_PLACEHOLDER"/>
+  </g>
+  <g id="mg-car-02-fixed-design" display="none">
+    <rect id="mg-car-02-text-support" x="24" y="665" width="752" height="115" fill="none"/>
+  </g>
+  <g id="mg-car-02-title" data-role="approved-copy">
+    <text id="mg-car-02-headline" x="400" y="714" text-anchor="middle" font-family="sans-serif" font-size="42" fill="#000000" data-max-width="752" data-content-status="PENDING_APPROVED_COPY"></text>
+    <text id="mg-car-02-subline" x="400" y="755" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#000000" data-max-width="752" data-content-status="PENDING_APPROVED_COPY"></text>
+  </g>
+  <g id="mg-car-02-logo-layer" display="none" data-role="optional-authorized-logo">
+    <image id="mg-car-02-canvas-logo" x="18" y="21" width="207" height="93" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==" data-content-status="EMPTY_PLACEHOLDER"/>
+  </g>
+  <g id="mg-car-02-guides" display="none" fill="none" pointer-events="none" aria-hidden="true">
+    <rect id="mg-car-02-subject-guide" x="24" y="132" width="752" height="508"/>
+    <rect id="mg-car-02-text-guide" x="24" y="665" width="752" height="115"/>
+    <rect id="mg-car-02-logo-guide" x="18" y="21" width="207" height="93"/>
+  </g>
+</svg>

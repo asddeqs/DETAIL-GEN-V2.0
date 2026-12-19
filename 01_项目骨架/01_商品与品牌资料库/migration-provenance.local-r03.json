@@ -1,0 +1,18 @@
+{
+  "version": "R1",
+  "base_config_sha256": "234c1b86cec388ca5dc8977c3114134e7feac74f3ea24be6988c5dc4f646473a",
+  "product_id": "HX28",
+  "base_master_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "商品主档/HX28.local-r02.json",
+    "sha256": "c2078b1969a74712327a4ac3bba21b621f48cc66f92a34a46d82a91bd9de478c",
+    "version": "migration-product-catalog/1-local-review"
+  },
+  "registration_sha256": "25f44e18e58d3378d690a506a06bbd2766546dc6c47d3186b52944b4aa989033",
+  "registered_sku_ids": [
+    "HX28-BLUE-M-1PC",
+    "HX28-BLUE-M-2PC"
+  ],
+  "sku_status": "REGISTERED",
+  "scope": "SYNTHETIC_TEST_ONLY"
+}

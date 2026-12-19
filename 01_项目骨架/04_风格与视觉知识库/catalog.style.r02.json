@@ -1,0 +1,70 @@
+{
+  "registry_file": "registry.style.r02.json",
+  "registry_ref": {
+    "root": "PROJECT_ROOT",
+    "relative_path": "01_项目骨架/04_风格与视觉知识库/registry.style.r02.json"
+  },
+  "device_config": "../13_跨设备与运行环境/公司电脑/device.company.style.r01.json",
+  "expected_config_sha256": "cdb39ceb79be63ba3630c9b1f1b8fb08b062b724f2be6ba7f710ce0a5281751e",
+  "expected_device_id": "company-style-r01",
+  "expected_registry_sha256": "2662ad04a5bcda8fb360de0782123561248cd63c846e327c72b63cf5440bd976",
+  "style_tags": {
+    "AST-a8b07ce7-2bc9-4665-baa6-2c5668d8357d": {
+      "reference": {
+        "asset_id": "AST-a8b07ce7-2bc9-4665-baa6-2c5668d8357d",
+        "version": "GLOBAL_LIBRARY_R02",
+        "sha256": "e8ccbf502b39426e92edfc9a67272150151611741d717b5c54862b22329eb2be"
+      },
+      "tags": [
+        "暖中性材质",
+        "窗光",
+        "自然投影"
+      ],
+      "uses": [
+        "lighting",
+        "tone"
+      ]
+    },
+    "AST-a38fb96d-a0c4-4718-aed5-074d1365a3d9": {
+      "reference": {
+        "asset_id": "AST-a38fb96d-a0c4-4718-aed5-074d1365a3d9",
+        "version": "GLOBAL_LIBRARY_R02",
+        "sha256": "46d62e595c473f082efd2a85361082544e067824a55378eef4240529d9168a85"
+      },
+      "tags": [
+        "暖米色配色",
+        "窗边空间",
+        "构图"
+      ],
+      "uses": [
+        "tone",
+        "composition"
+      ]
+    },
+    "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7": {
+      "reference": {
+        "asset_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+        "version": "R04",
+        "sha256": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981"
+      },
+      "tags": [
+        "中性",
+        "浅灰",
+        "白色"
+      ],
+      "uses": [
+        "lighting",
+        "tone"
+      ],
+      "palette": {
+        "color_system": "中性",
+        "primary_colors": [
+          "浅灰"
+        ],
+        "secondary_colors": [
+          "白色"
+        ]
+      }
+    }
+  }
+}

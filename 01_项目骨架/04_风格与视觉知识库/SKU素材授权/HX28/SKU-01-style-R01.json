@@ -1,0 +1,24 @@
+{
+  "version": "style-use-approval/1-candidate",
+  "scope": "OFFLINE_SKU_REFERENCE_CHECK",
+  "decision": "APPROVED",
+  "binding": {
+    "task_scope": {
+      "product_id": "HX28",
+      "sku_id": "HX28-BLUE-M-1PC",
+      "production_line": "SKU",
+      "image_slot_id": "SKU-01"
+    },
+    "style": {
+      "resource_id": "AST-a8b07ce7-2bc9-4665-baa6-2c5668d8357d",
+      "version": "GLOBAL_LIBRARY_R02",
+      "sha256": "e8ccbf502b39426e92edfc9a67272150151611741d717b5c54862b22329eb2be"
+    },
+    "style_uses": [
+      "lighting",
+      "tone"
+    ]
+  },
+  "output_authorized": false,
+  "commercial_release": false
+}

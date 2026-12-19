@@ -1,0 +1,30 @@
+{
+  "binding": {
+    "image_slot_id": "MAIN-01",
+    "product_id": "HX57",
+    "production_line": "MAIN",
+    "sku_id": "HX57-M-1PC",
+    "template_ref": {
+      "resource_id": "HX57-MAIN01-R02.2",
+      "sha256": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8",
+      "version": "R02.2.1"
+    }
+  },
+  "binding_instruction": "把我之前的商用批准绑定到这个版本。先不出图。",
+  "correction_scope": "只修正三个空文字槽的占位属性，保留原排版、内嵌占位图及渲染时使用的 HarmonyOS Sans SC 字体。",
+  "decision": "APPROVED",
+  "previous_approval": {
+    "ref": "03_交付产物\\MAIN_HX57_R022_FONT_LICENSE_R01\\HX57-R02.2-商用批准_R01.json",
+    "sha256": "f42dd11f6fcdda48ac280234ac9d59deb030d8b679b67e7693e12d0d718f4f1a",
+    "template_ref": {
+      "resource_id": "HX57-MAIN01-R02.2",
+      "sha256": "e5d74cfc588b094bcac7d99c311bee4c6fd2c68cde0a8dd2a4beafe41a3b29ce",
+      "version": "R02.2"
+    }
+  },
+  "recorded_at": "2026-12-16T03:43:28.230253+00:00",
+  "source": "原商用批准及本次版本绑定指令",
+  "use": "COMMERCIAL_LISTING_MAIN_IMAGE",
+  "user_confirmation": "这次也同意用它做 HX57 M 码单只装的正式上架主图。",
+  "version": "hx57-main-template-commercial-approval/1"
+}

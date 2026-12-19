@@ -1,0 +1,97 @@
+{
+  "scope": "READ_ONLY_STYLE_PILOT",
+  "authority_registry_sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0",
+  "authority_record_count": 577,
+  "archive_name": "08_迁移包_R01.zip",
+  "archive_sha256_from_prior_verified_delivery": "806dabe62811a1f66a099e7b937c26a878928227bfaef2fedfc9b04ea7ba54e2",
+  "mapping_basis": "V2_ASSET_LIBRARIES_TEMPLATE_INTEGRATION_R01/03_STYLE_逐类映射.md",
+  "historical_approval": {
+    "assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json": {
+      "product_id": "HX28",
+      "scope": "本次集中登记、原始参考调用和一张新主图小样；不授予上架或成图验收",
+      "formal_release": false
+    }
+  },
+  "assets": {
+    "AST-a8b07ce7-2bc9-4665-baa6-2c5668d8357d": {
+      "authority_pointer": "/assets/567",
+      "legacy_identity": {
+        "archive_sha256": "806dabe62811a1f66a099e7b937c26a878928227bfaef2fedfc9b04ea7ba54e2",
+        "member_path": "portable_review/V1_DATA/02-全局资产与数据/02-统一资产索引/asset_registry.json",
+        "member_sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca",
+        "registry_id": "REG-94d44e92-65a7-4e8b-a883-9f282735b6fc",
+        "record_pointer": "/assets/567",
+        "asset_id": "AST-a8b07ce7-2bc9-4665-baa6-2c5668d8357d",
+        "version": "GLOBAL_LIBRARY_R02",
+        "asset_sha256": "e8ccbf502b39426e92edfc9a67272150151611741d717b5c54862b22329eb2be",
+        "legacy_record_payload_sha256": "8aeb6b1eacabedc81a932e70436d13107885159fb8e835d72df48806db1c7731",
+        "declared_original_source_sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0"
+      },
+      "archive_image_member": "assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/02_风格与色彩体系参考/wabi sabi.jpg",
+      "image_sha256": "e8ccbf502b39426e92edfc9a67272150151611741d717b5c54862b22329eb2be",
+      "size_bytes": 14799,
+      "image_dimensions": [
+        235,
+        353
+      ],
+      "historical_approval_member": "assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json",
+      "historical_approval_sha256": "ac87f5d339032db2a6f262842b25d705945b11c5d2538df0b670d99e4c5854fa",
+      "historical_approval_scope": "本次集中登记、原始参考调用和一张新主图小样；不授予上架或成图验收",
+      "formal_release": false,
+      "historical_scope": [
+        "HX28七图策划及本次MAIN-01主图小样；职责：只参考暖中性材质、窗光和自然投影；不复制家具和植物清单"
+      ],
+      "historical_restrictions": [
+        "仅角色参考，不能定义HX28商品事实",
+        "不使用之前生成的图片，不继承其他商品、面孔或衣物"
+      ],
+      "pilot_category": "STYLE",
+      "pilot_tags_from_historical_scope": [
+        "暖中性材质",
+        "窗光",
+        "自然投影"
+      ],
+      "record_match": true
+    },
+    "AST-a38fb96d-a0c4-4718-aed5-074d1365a3d9": {
+      "authority_pointer": "/assets/566",
+      "legacy_identity": {
+        "archive_sha256": "806dabe62811a1f66a099e7b937c26a878928227bfaef2fedfc9b04ea7ba54e2",
+        "member_path": "portable_review/V1_DATA/02-全局资产与数据/02-统一资产索引/asset_registry.json",
+        "member_sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca",
+        "registry_id": "REG-94d44e92-65a7-4e8b-a883-9f282735b6fc",
+        "record_pointer": "/assets/566",
+        "asset_id": "AST-a38fb96d-a0c4-4718-aed5-074d1365a3d9",
+        "version": "GLOBAL_LIBRARY_R02",
+        "asset_sha256": "46d62e595c473f082efd2a85361082544e067824a55378eef4240529d9168a85",
+        "legacy_record_payload_sha256": "7d7953564ba7fe10fcc048b0f680a568a172dbb06e764b13aa58789820572a1c",
+        "declared_original_source_sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0"
+      },
+      "archive_image_member": "assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/05_版式与构图参考/轮播图拍摄视角和构图.jpg",
+      "image_sha256": "46d62e595c473f082efd2a85361082544e067824a55378eef4240529d9168a85",
+      "size_bytes": 78325,
+      "image_dimensions": [
+        736,
+        1104
+      ],
+      "historical_approval_member": "assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json",
+      "historical_approval_sha256": "ac87f5d339032db2a6f262842b25d705945b11c5d2538df0b670d99e4c5854fa",
+      "historical_approval_scope": "本次集中登记、原始参考调用和一张新主图小样；不授予上架或成图验收",
+      "formal_release": false,
+      "historical_scope": [
+        "HX28七图策划及本次MAIN-01主图小样；职责：只参考暖米色配色、窗边空间及构图；不复制长裤、人物面孔、杯子和其他道具"
+      ],
+      "historical_restrictions": [
+        "仅角色参考，不能定义HX28商品事实",
+        "不使用之前生成的图片，不继承其他商品、面孔或衣物"
+      ],
+      "pilot_category": "STYLE",
+      "pilot_tags_from_historical_scope": [
+        "暖米色配色",
+        "窗边空间",
+        "构图"
+      ],
+      "record_match": true
+    }
+  }
+}

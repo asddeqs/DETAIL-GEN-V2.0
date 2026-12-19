@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" id="mg-main-01-root" role="img" aria-labelledby="mg-main-01-description">
+  <title id="mg-main-01-description">MAIN-01 full-canvas scene template candidate R02.3</title>
+  <metadata id="mg-main-01-metadata">{
+  "logical_root": "MAIN_PROJECT_ROOT",
+  "relative_path": "templates/main/MAIN-01.svg",
+  "template_version": "R02.3",
+  "template_sha256": null,
+  "sha256_policy": "Compute SHA-256 of the complete saved baseline bytes externally; never write the digest into those same bytes. Bind each object_id with these four identity components.",
+  "slot": "MAIN-01",
+  "status": "CANDIDATE",
+  "canvas_choice": "800x800 inherited from R02.2.1; full-canvas scene candidate.",
+  "layout_authority": "R02.3 development candidate derived from R02.2.1; text anchors and hidden logo retained; native render review pending.",
+  "baseline_spec": "B-SPEC-03",
+  "business_baseline": "A-BUSINESS-02",
+  "mapping_baseline": "C-MAPPING-03",
+  "reference_zip_sha256": "3cc9521345aeafbc3bfb2020a4f2f6e233e2088e576e2725113a514d8ce159ca",
+  "reference_image": "1比1主图_1.jpg",
+  "reference_scope": "Layout spacing and hierarchy only; no brand, copy, product image or photographic/color style reused.",
+  "photo_placeholder": "Transparent 1x1 PNG; not a product asset; replace only the photo image href with reviewed photography.",
+  "logo_placeholder": "Transparent 1x1 PNG; logo layer hidden pending authorized source and separate visibility decision.",
+  "text_policy": "Existing empty leaf text objects and runtime HarmonyOS font bindings retained; contrast over scene needs review.",
+  "photo_fit": "xMidYMid meet; opaque square scene image must use full 800x800 photo frame; no crop, distortion or white padding.",
+  "subject_safe_box": [
+    24,
+    132,
+    752,
+    368
+  ],
+  "subject_safe_box_status": "Inherited layout proposal; keep product out of the lower text zone and verify scene composition before delivery.",
+  "text_box": [
+    24,
+    518,
+    752,
+    262
+  ],
+  "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+  "derived_from": {
+    "relative_path": "主图模板/R02.2.1/MAIN-01-R02.2.1.svg",
+    "sha256": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8"
+  }
+}</metadata>
+  <defs id="mg-main-01-defs">
+  </defs>
+  <rect id="mg-main-01-background" x="0" y="0" width="800" height="800" fill="none"/>
+  <g id="mg-main-01-photo-layer">
+    <image id="mg-main-01-photo" x="0" y="0" width="800" height="800" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==" data-role="photography" data-content-status="EMPTY_PLACEHOLDER"/>
+  </g>
+  <g id="mg-main-01-fixed-design" display="none">
+    <rect id="mg-main-01-text-support" x="24" y="518" width="752" height="262" fill="none"/>
+  </g>
+  <g id="mg-main-01-title" data-role="approved-copy">
+    <text id="mg-main-01-category" x="400" y="548" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#000000" data-max-width="752" data-content-status="PENDING_APPROVED_COPY"></text>
+    <text id="mg-main-01-headline" x="400" y="650" text-anchor="middle" font-family="sans-serif" font-size="64" fill="#000000" data-max-width="752" data-content-status="PENDING_APPROVED_COPY"></text>
+    <text id="mg-main-01-subline" x="400" y="740" text-anchor="middle" font-family="sans-serif" font-size="38" fill="#000000" data-max-width="752" data-content-status="PENDING_APPROVED_COPY"></text>
+  </g>
+  <g id="mg-main-01-logo-layer" display="none" data-role="optional-authorized-logo">
+    <image id="mg-main-01-canvas-logo" x="18" y="21" width="207" height="93" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==" data-content-status="EMPTY_PLACEHOLDER"/>
+  </g>
+  <g id="mg-main-01-guides" display="none" fill="none" pointer-events="none" aria-hidden="true">
+    <rect id="mg-main-01-subject-guide" x="24" y="132" width="752" height="368"/>
+    <rect id="mg-main-01-text-guide" x="24" y="518" width="752" height="262"/>
+    <rect id="mg-main-01-logo-guide" x="18" y="21" width="207" height="93"/>
+  </g>
+</svg>

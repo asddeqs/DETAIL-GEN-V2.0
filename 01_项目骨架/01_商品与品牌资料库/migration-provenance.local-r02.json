@@ -1,0 +1,10 @@
+{
+  "version": "R1",
+  "base_config_sha256": "1935ca767ba4de0d8c219690093b254b1ab47417c4b5750b7f795e1e677fc7d2",
+  "product_id": "HX28",
+  "source_sha256": "a616c8610ab76807bd31dfb3a7602077bd4d88011ca06945fa0a325f86fc67ef",
+  "source_formal_release": false,
+  "registered_sku_ids": [],
+  "sku_status": "SOURCE_SKU_IDS_MISSING",
+  "scope": "SYNTHETIC_TEST_ONLY"
+}

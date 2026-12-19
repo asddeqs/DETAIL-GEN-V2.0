@@ -1,0 +1,33 @@
+{
+  "version": "sku-master-applicability/0.1.0",
+  "bindings": [
+    {
+      "product_id": "HX57",
+      "sku_id": "HX57-L-2PC",
+      "task_scope": {
+        "task_id": "HX57-CATALOG-L-2PC",
+        "run_id": "HX57-CATALOG-L-2PC-RUN-01"
+      },
+      "master_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "商品主档/HX57.local-r01.json",
+        "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+        "version": "migration-product-catalog/1-local-review"
+      },
+      "sku_source_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r01/skus.json",
+        "sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+        "version": "sku-authority-read/0.1.0"
+      },
+      "sku_record_sha256": "831699c018ad500747884bbde9967d119e7881f5f83a4f0e6e6d5faa67bc77d4",
+      "fact_profile": "synthetic-master-color/0.1.0",
+      "evidence_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r01/orders/448b7697d655ede1d95d90f82ead5ea57c3fa4a58d9390d45f43d0e9e02b4744/applicability-evidence.json",
+        "sha256": "a7b7e1d2c11c4452e9f862c231d2dc826fa0ea724e7b5331a55a367629f917b5",
+        "version": "R1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": "scene-reference-catalog/1-candidate",
+  "device_config": "../13_跨设备与运行环境/公司电脑/device.company.scene-reference.r01.json",
+  "device_sha256": "09e03b22d16d613449227e85c15845aff924aadb4ef7fdd058f9a1a900799b8b",
+  "device_id": "company-scene-reference-r01",
+  "indexes": {
+    "CHARACTER": {
+      "relative_path": "人物库/index.reference.r01.json",
+      "sha256": "1d0260f9de7cd00a104a642bdb54acfb9690514501ab34977b57224c4a23a2d4"
+    },
+    "ACTION": {
+      "relative_path": "动作库/index.reference.r01.json",
+      "sha256": "ea2659acaf20269d694a0cb3b7edb9026d3e39ce1a59970d9f6beb90b2fa6543"
+    },
+    "SCENE": {
+      "relative_path": "场景库/index.reference.r01.json",
+      "sha256": "4df45147aa83414359b8855ad4294ea58d274a865bd544c814c6027e821c31eb"
+    },
+    "ENVIRONMENT": {
+      "relative_path": "环境库/index.reference.r01.json",
+      "sha256": "0c32bced2ce46b658293b9083a2c06585535c1eb839ddfba744c64211111e905"
+    },
+    "COMPOSITION": {
+      "relative_path": "构图参考/index.reference.r01.json",
+      "sha256": "97333adb2db3188ee9781f65113ba7fb358a5b98532fa8c95751fa96f3e9808d"
+    },
+    "LIGHTING": {
+      "relative_path": "光影参考/index.reference.r01.json",
+      "sha256": "50660fc084a9a8853ef445e3e839ac8a5cf9dc6653bc5b0ccc840ff6505dc7b0"
+    }
+  }
+}

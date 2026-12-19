@@ -1,0 +1,213 @@
+{
+  "version": "sku-authority-read/0.1.0",
+  "records": [
+    {
+      "product_id": "HX57",
+      "sku_id": "HX57-S-1PC",
+      "task_scope": null,
+      "packaging": {
+        "pieces_per_sales_unit": 1,
+        "unit": "piece",
+        "sales_unit_label": "S码｜单只装"
+      },
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "size_or_spec": "S",
+      "field_sources": {
+        "product_id": "/records/0/product_id",
+        "sku_id": "/records/0/sku_id",
+        "task_scope": "/records/0/task_scope",
+        "packaging": "/records/0/packaging",
+        "color": "/records/0/color",
+        "size_or_spec": "/records/0/size_or_spec"
+      },
+      "ownership_review_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r01/ownership-0.json",
+        "sha256": "0d96b5976aa8dd27bb8d6ea0c34c709729d78db52b759a31da268d8f8b0f7ba7",
+        "version": "R1"
+      }
+    },
+    {
+      "product_id": "HX57",
+      "sku_id": "HX57-M-1PC",
+      "task_scope": null,
+      "packaging": {
+        "pieces_per_sales_unit": 1,
+        "unit": "piece",
+        "sales_unit_label": "M码｜单只装"
+      },
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "size_or_spec": "M",
+      "field_sources": {
+        "product_id": "/records/1/product_id",
+        "sku_id": "/records/1/sku_id",
+        "task_scope": "/records/1/task_scope",
+        "packaging": "/records/1/packaging",
+        "color": "/records/1/color",
+        "size_or_spec": "/records/1/size_or_spec"
+      },
+      "ownership_review_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r01/ownership-1.json",
+        "sha256": "352c11dd157946ea99db464c4101f8dd05be60f9533c9f7b4670751057944a56",
+        "version": "R1"
+      }
+    },
+    {
+      "product_id": "HX57",
+      "sku_id": "HX57-L-1PC",
+      "task_scope": null,
+      "packaging": {
+        "pieces_per_sales_unit": 1,
+        "unit": "piece",
+        "sales_unit_label": "L码｜单只装"
+      },
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "size_or_spec": "L",
+      "field_sources": {
+        "product_id": "/records/2/product_id",
+        "sku_id": "/records/2/sku_id",
+        "task_scope": "/records/2/task_scope",
+        "packaging": "/records/2/packaging",
+        "color": "/records/2/color",
+        "size_or_spec": "/records/2/size_or_spec"
+      },
+      "ownership_review_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r01/ownership-2.json",
+        "sha256": "e3e2eab391088153dbd58fbfc3143b39cfd2f894030485fa770608e4353137bb",
+        "version": "R1"
+      }
+    },
+    {
+      "product_id": "HX57",
+      "sku_id": "HX57-S-2PC",
+      "task_scope": null,
+      "packaging": {
+        "pieces_per_sales_unit": 2,
+        "unit": "piece",
+        "sales_unit_label": "S码｜一对装（2只）"
+      },
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "size_or_spec": "S",
+      "field_sources": {
+        "product_id": "/records/3/product_id",
+        "sku_id": "/records/3/sku_id",
+        "task_scope": "/records/3/task_scope",
+        "packaging": "/records/3/packaging",
+        "color": "/records/3/color",
+        "size_or_spec": "/records/3/size_or_spec"
+      },
+      "ownership_review_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r01/ownership-3.json",
+        "sha256": "ec5a8dc2d86132958085c1b76f95b65f85eb920a5bc1176eea951810c50f7304",
+        "version": "R1"
+      }
+    },
+    {
+      "product_id": "HX57",
+      "sku_id": "HX57-M-2PC",
+      "task_scope": null,
+      "packaging": {
+        "pieces_per_sales_unit": 2,
+        "unit": "piece",
+        "sales_unit_label": "M码｜一对装（2只）"
+      },
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "size_or_spec": "M",
+      "field_sources": {
+        "product_id": "/records/4/product_id",
+        "sku_id": "/records/4/sku_id",
+        "task_scope": "/records/4/task_scope",
+        "packaging": "/records/4/packaging",
+        "color": "/records/4/color",
+        "size_or_spec": "/records/4/size_or_spec"
+      },
+      "ownership_review_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r01/ownership-4.json",
+        "sha256": "463bb0d8c590d3c384c4deacde8eac11ab5da77f7fbc0a0aa4d7c87d36226308",
+        "version": "R1"
+      }
+    },
+    {
+      "product_id": "HX57",
+      "sku_id": "HX57-L-2PC",
+      "task_scope": null,
+      "packaging": {
+        "pieces_per_sales_unit": 2,
+        "unit": "piece",
+        "sales_unit_label": "L码｜一对装（2只）"
+      },
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "size_or_spec": "L",
+      "field_sources": {
+        "product_id": "/records/5/product_id",
+        "sku_id": "/records/5/sku_id",
+        "task_scope": "/records/5/task_scope",
+        "packaging": "/records/5/packaging",
+        "color": "/records/5/color",
+        "size_or_spec": "/records/5/size_or_spec"
+      },
+      "ownership_review_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r01/ownership-5.json",
+        "sha256": "aea8bc0dbd5e1695915fbda72d25c8d1189936df7752e8974825d9b9f24b2e9a",
+        "version": "R1"
+      }
+    },
+    {
+      "product_id": "HX28",
+      "sku_id": "HX28-BLUE-M-1PC",
+      "task_scope": null,
+      "packaging": {
+        "pieces_per_sales_unit": 1,
+        "unit": "piece",
+        "sales_unit_label": "M码｜单只装"
+      },
+      "color": "蓝色",
+      "size_or_spec": "M",
+      "field_sources": {
+        "product_id": "/records/6/product_id",
+        "sku_id": "/records/6/sku_id",
+        "task_scope": "/records/6/task_scope",
+        "packaging": "/records/6/packaging",
+        "color": "/records/6/color",
+        "size_or_spec": "/records/6/size_or_spec"
+      },
+      "ownership_review_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r03/HX28/ownership-6.json",
+        "sha256": "2f5dc5e822dbdd0bc5e070753c2d6d0ed3110d365f3df378872e15868c76222d",
+        "version": "R1"
+      }
+    },
+    {
+      "product_id": "HX28",
+      "sku_id": "HX28-BLUE-M-2PC",
+      "task_scope": null,
+      "packaging": {
+        "pieces_per_sales_unit": 2,
+        "unit": "piece",
+        "sales_unit_label": "M码｜一对装（2只）"
+      },
+      "color": "蓝色",
+      "size_or_spec": "M",
+      "field_sources": {
+        "product_id": "/records/7/product_id",
+        "sku_id": "/records/7/sku_id",
+        "task_scope": "/records/7/task_scope",
+        "packaging": "/records/7/packaging",
+        "color": "/records/7/color",
+        "size_or_spec": "/records/7/size_or_spec"
+      },
+      "ownership_review_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r03/HX28/ownership-7.json",
+        "sha256": "3c51d83e57d89a3f48869c98d307d993150fe497ae004d49e7edd96890872876",
+        "version": "R1"
+      }
+    }
+  ]
+}

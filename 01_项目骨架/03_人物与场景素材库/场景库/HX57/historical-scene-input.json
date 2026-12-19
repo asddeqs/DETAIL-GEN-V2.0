@@ -1,0 +1,32 @@
+{
+  "task_id": "HX57_MAIN_SAMPLE_R04_GLOBAL",
+  "product_id": "HX57",
+  "page_id": "MAIN-01",
+  "base_prompt": "Create ONE square ecommerce hero sample photograph. References 1-3 are three paired boards containing SIX original HX57 photographs: board1 flat-lay and front wearing; board2 left and right profiles; board3 left and right obliques. They solely define product shape, proportions, dark knit, exactly two pale pink upper stripes, dark thin lower cuff and knee coverage. Reference4 contains TWO style originals: left wabi sabi for muted warm-neutral ivory/warm-gray home, matte materials and soft window light; right grain blur ONLY for very subtle fine photographic grain, never its blue backdrop, cosmetic jar, typography or specular material. Reference5 seated pose ONLY: borrow sitting on the seat, hands lightly supporting on either side, legs naturally extending diagonally forward. Adapt to ivory home sofa and bare supported feet, no copied identity, black dress, shoes or outdoor concrete. Fresh photograph of an adult woman in cream long sleeves and loose warm-gray shorts seated on ivory sofa. Crop shoulders down to feet, one HX57 on near knee and other leg bare, legs uncrossed and product unobstructed. Slight front-oblique elevated camera, full sleeve 40-45% image height center-right, calm left negative space at least 45%. Soft upper-left window light approximately 5000K, neutral warm ivory #F4F1EC and warm-gray #E7E0D6, muted taupe #B8ADA0; retain real dark product and pale pink stripes. Sofa only furnishing. Real skin texture, convincing hands, feet and knee anatomy; fine knit sharp despite subtle grain. No old generated image used, no collage output, no text, logo, watermark, accessory, book, plant, medical illustration, heating glow or hard light. PRODUCT CONSTRAINTS FROM REGISTERED LIBRARY JSON: 深色针织主体，禁止按暖背景染成棕色/肤色; 上口恰好两道浅粉色横条，条纹宽度/间距/位置按实拍; 下口保持实拍包边，不新增粉条; 外层针织分区、轮廓长宽、上下收口和真实长度比例; 内侧点状结构仅按本品内里实拍可见部分呈现. Forbidden inheritance: 肤色护膝的颜色与中央椭圆分区; 其他款Logo、内绒、绑带、支撑片或硬护垫; 历史商品审批、旧任务身份、SKU与参数. Render one fresh photograph only.",
+  "scene_binding": {
+    "policy_path": "11-全局前置约束/11_全局场景约束.json",
+    "policy_version": "1.0.0",
+    "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+    "applicable": true,
+    "scene_kind": "LIFESTYLE",
+    "scene_id": "HX57_HOME_SEATED",
+    "audience_id": "ADULT_HOME",
+    "audience_description": "成年女性居家穿戴展示",
+    "place": "简洁米白暖灰居家",
+    "activity": "参考库内坐姿动作：坐在沙发，双手轻支撑两侧，双腿自然朝前斜伸、双脚落地，近腿佩戴一只HX57",
+    "objects": [
+      {
+        "object_id": "sofa",
+        "name": "米白沙发",
+        "quantity": 1,
+        "category": "FURNITURE",
+        "purpose": "居家休息标志物",
+        "placement": "人物身后与身下"
+      }
+    ],
+    "marker_ids": [
+      "sofa"
+    ],
+    "identity_explanation": "沙发与自然休息姿态表达居家穿戴场景"
+  }
+}

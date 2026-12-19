@@ -1,0 +1,107 @@
+{
+  "schema_version": "v2.asset-registry/1.0.0",
+  "registry_id": "COMPANY-ACTION-R01",
+  "created_at": "2026-12-17T00:00:00+08:00",
+  "assets": [
+    {
+      "asset_id": "AST-ea26c049-07a3-459c-9a58-419d70d5486f",
+      "asset_name": "HX57_R04_坐姿动作.webp",
+      "asset_type": "ACTION_REFERENCE",
+      "product_id": "HX57",
+      "sku_id": null,
+      "sha256": "d0c0a31988c9f9f3139f89811762297857dcc603b1f6450865c565742fe117d9",
+      "version": "R04",
+      "source": "<DEVICE_PATH_REMOVED> (2)_修复工作副本<DEVICE_PATH_REMOVED>",
+      "provenance": "本次用户授权HX57专用约束/参考登记；拼板为原图并排，非AI成品；原有资产权限记录保持原样",
+      "evidence_level": "USER_CONFIRMED_SCOPE",
+      "created_at": "2026-12-03T03:20:52.644937+00:00",
+      "category": "ACTION",
+      "resource_root": "RESOURCE_ROOT",
+      "relative_path": "动作库/原始素材/d0c0a31988c9-坐姿动作.webp",
+      "status": "REFERENCE_ONLY",
+      "usage_permission": "REVIEW_REQUIRED",
+      "usage_scope": [],
+      "usage_restrictions": [
+        "严格按原图职责",
+        "不得继承别款商品事实",
+        "不代表外部素材版权或成品发布已核验",
+        "仅参考动作；禁止继承人物身份或其他商品事实",
+        "历史用途：HX57/MAIN_SAMPLE_R04；HX57/REFERENCE_PLANNING"
+      ],
+      "source_refs": [
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/PRODUCT_ASSET_QUERY_SHARED_R02/source_evidence/hx28-legacy-registry-evidence.json",
+          "sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca",
+          "field": "/assets/565"
+        }
+      ]
+    },
+    {
+      "asset_id": "AST-93417a10-04da-4110-bd75-65ee6d25b17d",
+      "asset_name": "HX28本次引用：坐姿动作.webp",
+      "asset_type": "ACTION_REFERENCE",
+      "product_id": "HX28",
+      "sku_id": null,
+      "sha256": "d0c0a31988c9f9f3139f89811762297857dcc603b1f6450865c565742fe117d9",
+      "version": "GLOBAL_LIBRARY_R02",
+      "source": "AST-053fcb35-46c5-4c14-be98-e9105f9cf07c",
+      "provenance": "全局素材库现有原始参考；本次HX28范围单独登记，不修改其他商品历史权限",
+      "evidence_level": "DOCUMENTED_VISUAL",
+      "created_at": "2026-12-03T03:22:02.605Z",
+      "category": "ACTION",
+      "resource_root": "RESOURCE_ROOT",
+      "relative_path": "动作库/原始素材/d0c0a31988c9-坐姿动作.webp",
+      "status": "REFERENCE_ONLY",
+      "usage_permission": "REVIEW_REQUIRED",
+      "usage_scope": [],
+      "usage_restrictions": [
+        "仅角色参考，不能定义HX28商品事实",
+        "不使用之前生成的图片，不继承其他商品、面孔或衣物",
+        "仅参考动作；禁止继承人物身份或其他商品事实",
+        "历史用途：HX28七图策划及本次MAIN-01主图小样；职责：只参考坐姿躯干与双腿斜向前伸的空间关系，膝部自然弯曲、双腿分开、手在身体两侧；不复制脸、年龄呈现、黑裙、丝袜、鞋、户外长凳或环境"
+      ],
+      "source_refs": [
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/PRODUCT_ASSET_QUERY_SHARED_R02/source_evidence/hx28-legacy-registry-evidence.json",
+          "sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca",
+          "field": "/assets/568"
+        }
+      ]
+    },
+    {
+      "asset_id": "AST-b25daf82-f764-4424-82e8-9804605bbf8f",
+      "asset_name": "坐姿动作1.webp",
+      "asset_type": "ACTION_REFERENCE",
+      "product_id": "HX28",
+      "sku_id": null,
+      "sha256": "21dae111da486d17caccc7cebddab46a13908642f7696a3091e87eb13d381f90",
+      "version": "HX28_R03",
+      "source": "<DEVICE_PATH_REMOVED>",
+      "provenance": "用户指定待入库目录；原始外部来源与使用授权未核实",
+      "evidence_level": "UNVERIFIED",
+      "created_at": "2026-12-03T03:28:35.037Z",
+      "category": "ACTION",
+      "resource_root": "RESOURCE_ROOT",
+      "relative_path": "动作库/原始素材/21dae111da48-坐姿动作1.webp",
+      "status": "REFERENCE_ONLY",
+      "usage_permission": "REVIEW_REQUIRED",
+      "usage_scope": [],
+      "usage_restrictions": [
+        "不复制高跟鞋、原人物、丝袜、文字、原商品或背景",
+        "只参考动作，不定义商品事实；不作为成图验收",
+        "仅参考动作；禁止继承人物身份或其他商品事实",
+        "历史用途：仅HX28本次CAROUSEL-03的坐姿膝腿与阅读互动动作参考"
+      ],
+      "source_refs": [
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/PRODUCT_ASSET_QUERY_SHARED_R02/source_evidence/hx28-legacy-registry-evidence.json",
+          "sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca",
+          "field": "/assets/575"
+        }
+      ]
+    }
+  ]
+}

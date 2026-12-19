@@ -1,0 +1,52 @@
+{
+  "kind": "ACTION",
+  "entries": [
+    {
+      "product_id": "HX57",
+      "backend": "ACTION",
+      "tags": [
+        "坐姿",
+        "双腿前伸"
+      ],
+      "reference": {
+        "asset_id": "AST-ea26c049-07a3-459c-9a58-419d70d5486f",
+        "version": "R04",
+        "sha256": "d0c0a31988c9f9f3139f89811762297857dcc603b1f6450865c565742fe117d9"
+      }
+    },
+    {
+      "product_id": "HX28",
+      "backend": "ACTION",
+      "tags": [
+        "坐姿",
+        "双腿前伸"
+      ],
+      "reference": {
+        "asset_id": "AST-93417a10-04da-4110-bd75-65ee6d25b17d",
+        "version": "GLOBAL_LIBRARY_R02",
+        "sha256": "d0c0a31988c9f9f3139f89811762297857dcc603b1f6450865c565742fe117d9"
+      }
+    },
+    {
+      "product_id": "HX28",
+      "backend": "ACTION",
+      "tags": [
+        "坐姿",
+        "阅读互动"
+      ],
+      "reference": {
+        "asset_id": "AST-b25daf82-f764-4424-82e8-9804605bbf8f",
+        "version": "HX28_R03",
+        "sha256": "21dae111da486d17caccc7cebddab46a13908642f7696a3091e87eb13d381f90"
+      }
+    }
+  ],
+  "registry": {
+    "relative_path": "registry.action.r01.json",
+    "registry_ref": {
+      "root": "PROJECT_ROOT",
+      "relative_path": "01_项目骨架/03_人物与场景素材库/动作库/registry.action.r01.json"
+    },
+    "sha256": "b6e63084ffe01f99026bb23eb135c872822e9cdcc0f982b28723ec2e1bf0d301"
+  }
+}

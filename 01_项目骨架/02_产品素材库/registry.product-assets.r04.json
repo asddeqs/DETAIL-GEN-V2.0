@@ -1,0 +1,279 @@
+{
+  "schema_version": "v2.asset-registry/1.0.0",
+  "registry_id": "COMPANY-PRODUCT-ASSETS-R04",
+  "created_at": "2026-12-16T04:02:25.835380+00:00",
+  "assets": [
+    {
+      "approval_source": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/HX57-MAIN-01-实拍素材上架用途批准_R01.json",
+      "asset_id": "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c",
+      "asset_name": "HX57_正面佩戴图.jpg",
+      "asset_type": "REAL_PRODUCT_PHOTO",
+      "category": "PRODUCT_ASSET",
+      "created_at": "2026-12-15T16:40:32.999669+08:00",
+      "evidence_level": "USER_CONFIRMED_SCOPE",
+      "product_id": "HX57",
+      "provenance": "Exact original archive bytes; SKU association confirmed by user",
+      "relative_path": "产品实拍/HX57/正面佩戴图.jpg",
+      "resource_root": "RESOURCE_ROOT",
+      "sha256": "df67974729d70764e18c59c27de35bf55ad290d2e80bc8d10fdd5366f6d0b9f1",
+      "sku_id": "HX57-M-1PC",
+      "source": "V1_ARCHIVE_REAL_PRODUCT_PHOTO",
+      "source_refs": [
+        {
+          "field": "HX57-M-1PC",
+          "relative_path": "03_交付产物/MAIN_M02_FORMAL_INPUT_R01/HX28_HX57迁移主档验收_R01/originals/HX57-product.original.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/hx57-m-1pc-owner-confirmation.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "5455fabf6f6ec87cb849edf2eebd13fdb0ac88492e8afd43e064702ce18ab889"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/HX57-MAIN-01-实拍素材上架用途批准_R01.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "1ee1a831d3ef2ef4c713b203fad4b0b4107c42ffed81c2a11fe207c14acf3f7b"
+        }
+      ],
+      "status": "APPROVED_SCOPE",
+      "usage_permission": "ALLOW_SCOPE",
+      "usage_restrictions": [
+        "仅限 HX57 M 码单只装（HX57-M-1PC）的 MAIN-01 正式上架主图素材"
+      ],
+      "usage_scope": [
+        "PRODUCT_REFERENCE",
+        "TASK_GENERATION"
+      ],
+      "version": "R02"
+    },
+    {
+      "approval_source": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/HX57-MAIN-01-实拍素材上架用途批准_R01.json",
+      "asset_id": "HX57-PHOTO-019-MAIN01-SQUARE",
+      "asset_name": "HX57 MAIN-01 square photo input",
+      "asset_type": "REAL_PRODUCT_PHOTO",
+      "category": "PRODUCT_ASSET",
+      "created_at": "2026-12-15T16:40:32.999669+08:00",
+      "evidence_level": "USER_CONFIRMED_SCOPE",
+      "product_id": "HX57",
+      "provenance": "Source EXIF orientation applied; opaque light-gray padding verified against every original display pixel",
+      "relative_path": "产品参考图/HX57/photo-main01-square.png",
+      "resource_root": "RESOURCE_ROOT",
+      "sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14",
+      "sku_id": "HX57-M-1PC",
+      "source": "HX57_LOCAL_MAIN01_TECHNICAL_DERIVATIVE",
+      "source_asset_ids": [
+        "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c"
+      ],
+      "source_asset_sha256": "df67974729d70764e18c59c27de35bf55ad290d2e80bc8d10fdd5366f6d0b9f1",
+      "source_refs": [
+        {
+          "field": "HX57-M-1PC",
+          "relative_path": "03_交付产物/MAIN_M02_FORMAL_INPUT_R01/HX28_HX57迁移主档验收_R01/originals/HX57-product.original.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/hx57-m-1pc-owner-confirmation.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "5455fabf6f6ec87cb849edf2eebd13fdb0ac88492e8afd43e064702ce18ab889"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/main01-square-derivation.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "4a6e978fcf55dd449cc8a2c89506cbe56e19cfa9d4f934ba42273aaadac39b2a"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/HX57-MAIN-01-实拍素材上架用途批准_R01.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "1ee1a831d3ef2ef4c713b203fad4b0b4107c42ffed81c2a11fe207c14acf3f7b"
+        }
+      ],
+      "status": "APPROVED_SCOPE",
+      "usage_permission": "ALLOW_SCOPE",
+      "usage_restrictions": [
+        "仅限 HX57 M 码单只装（HX57-M-1PC）的 MAIN-01 正式上架主图素材"
+      ],
+      "usage_scope": [
+        "PRODUCT_REFERENCE",
+        "TASK_GENERATION"
+      ],
+      "version": "R02"
+    },
+    {
+      "approval_source": "01_项目骨架/02_产品素材库/SKU素材登记/HX28/SKU-01-R01.json",
+      "asset_id": "AST-0f5edfa2-f865-4822-b7c8-63b6378dade1",
+      "asset_name": "正面佩戴图.jpg",
+      "asset_type": "REAL_PRODUCT_PHOTO",
+      "category": "PRODUCT_ASSET",
+      "created_at": "2026-12-03T03:16:32.571Z",
+      "evidence_level": "DOCUMENTED_VISUAL",
+      "product_id": "HX28",
+      "provenance": "本次旧库登记；实拍复制逐文件SHA核验；商品字段和使用边界见用户登记依据",
+      "relative_path": "产品实拍/HX28/正面佩戴图.jpg",
+      "resource_root": "RESOURCE_ROOT",
+      "sha256": "b8aebfe98bd1138cd33516e4bd26892b6cdd68a3280f74fcf0e45c2f997620e4",
+      "sku_id": "HX28-BLUE-M-1PC",
+      "source": "用户指定<DEVICE_PATH_REMOVED>",
+      "source_refs": [
+        {
+          "field": "/assets/548",
+          "relative_path": "03_交付产物/PRODUCT_ASSET_QUERY_SHARED_R02/source_evidence/hx28-legacy-registry-evidence.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca"
+        },
+        {
+          "relative_path": "03_交付产物/PRODUCT_ASSET_QUERY_SHARED_R02/source_evidence/HX28-BLUE-M-1PC-正面佩戴图-隔离绑定.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "e4c17e41bdd77f74ea543aca233d7d580a13e7e24280e08263a63c9f62b30324"
+        },
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "01_项目骨架/02_产品素材库/SKU素材登记/HX28/SKU-01-R01.json",
+          "sha256": "3c1c0c5e07eb7c439fbf8e6981aa50fa72fb3d7a96360d16a4d6cb62d82a889b"
+        }
+      ],
+      "status": "APPROVED_SCOPE",
+      "usage_permission": "ALLOW_SCOPE",
+      "usage_restrictions": [
+        "仅本图可见结构、颜色、材质外观和佩戴比例；不推断尺寸、成分、功效或不可见结构",
+        "原图不是商业成品；不迁移腿模、桌椅背景或其他商品",
+        "本次登记不表示成图或上架通过",
+        "新增授权仅用于对应 SKU 槽位的原始商品参考；不授权出图、商用发布或从照片推断尺码。"
+      ],
+      "usage_scope": [
+        "PRODUCT_REFERENCE",
+        "TASK_GENERATION"
+      ],
+      "version": "OLD_LIBRARY_R01"
+    },
+    {
+      "approval_source": "02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json",
+      "asset_id": "AST-5170a9b2-6cea-4ada-9a4e-bb7d8558f76a",
+      "asset_name": "细节波浪纹防滑.jpg",
+      "asset_type": "REAL_PRODUCT_PHOTO",
+      "category": "PRODUCT_ASSET",
+      "created_at": "2026-12-03T03:16:32.571Z",
+      "evidence_level": "DOCUMENTED_VISUAL",
+      "product_id": "HX28",
+      "provenance": "本次旧库登记；实拍复制逐文件SHA核验；商品字段和使用边界见用户登记依据",
+      "relative_path": "产品细节/HX28/细节波浪纹防滑.jpg",
+      "resource_root": "RESOURCE_ROOT",
+      "sha256": "36d29b8c4fddaa6edd43343af911204e925a69d762243abe107429e94db988ef",
+      "sku_id": null,
+      "source": "用户指定<DEVICE_PATH_REMOVED>",
+      "source_refs": [
+        {
+          "field": "/assets/536",
+          "relative_path": "03_交付产物/PRODUCT_ASSET_QUERY_SHARED_R02/source_evidence/hx28-legacy-registry-evidence.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca"
+        }
+      ],
+      "status": "APPROVED_SCOPE",
+      "usage_permission": "REVIEW_REQUIRED",
+      "usage_restrictions": [
+        "仅本图可见结构、颜色、材质外观和佩戴比例；不推断尺寸、成分、功效或不可见结构",
+        "原图不是商业成品；不迁移腿模、桌椅背景或其他商品",
+        "本次登记不表示成图或上架通过"
+      ],
+      "usage_scope": [],
+      "version": "OLD_LIBRARY_R01"
+    },
+    {
+      "asset_id": "AST-1ff60668-eee9-47af-a96c-1d13be6311b1",
+      "asset_name": "正面.jpg",
+      "asset_type": "REAL_PRODUCT_PHOTO",
+      "product_id": "HX28",
+      "sku_id": "HX28-BLUE-M-2PC",
+      "relative_path": "产品实拍/HX28/正面.jpg",
+      "sha256": "c1800a6954a9a85375dab90500ab87865cd03feb375a50ee0ee676d7d4846b88",
+      "source": "用户指定<DEVICE_PATH_REMOVED>",
+      "provenance": "本次旧库登记；实拍复制逐文件SHA核验；商品字段和使用边界见用户登记依据",
+      "evidence_level": "DOCUMENTED_VISUAL",
+      "usage_scope": [
+        "PRODUCT_REFERENCE",
+        "TASK_GENERATION"
+      ],
+      "usage_restrictions": [
+        "仅本图可见结构、颜色、材质外观和佩戴比例；不推断尺寸、成分、功效或不可见结构",
+        "原图不是商业成品；不迁移腿模、桌椅背景或其他商品",
+        "本次登记不表示成图或上架通过",
+        "新增授权仅用于对应 SKU 槽位的原始商品参考；不授权出图、商用发布或从照片推断尺码。"
+      ],
+      "usage_permission": "ALLOW_SCOPE",
+      "version": "OLD_LIBRARY_R01",
+      "status": "APPROVED_SCOPE",
+      "created_at": "2026-12-03T03:16:32.571Z",
+      "approval_source": "01_项目骨架/02_产品素材库/SKU素材登记/HX28/SKU-02-R01.json",
+      "category": "PRODUCT_ASSET",
+      "resource_root": "RESOURCE_ROOT",
+      "source_refs": [
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/PRODUCT_ASSET_QUERY_SHARED_R02/source_evidence/hx28-legacy-registry-evidence.json",
+          "sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca",
+          "field": "/assets/545"
+        },
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "01_项目骨架/02_产品素材库/SKU素材登记/HX28/SKU-02-R01.json",
+          "sha256": "2fa327ecdf37c4571f30153ca3bda26a8bb04f7949dd9009cac5cb04dbfa3687"
+        }
+      ]
+    },
+    {
+      "asset_id": "AST-e5fa1834-8af0-5014-abcc-6e25b75c9a53",
+      "asset_name": "HX28蓝色护膝共享主体原始参考（正面.jpg）",
+      "asset_type": "REAL_PRODUCT_PHOTO",
+      "product_id": "HX28",
+      "sku_id": null,
+      "relative_path": "产品实拍/HX28/正面.jpg",
+      "sha256": "c1800a6954a9a85375dab90500ab87865cd03feb375a50ee0ee676d7d4846b88",
+      "source": "用户指定<DEVICE_PATH_REMOVED>",
+      "provenance": "本次旧库登记；实拍复制逐文件SHA核验；商品字段和使用边界见用户登记依据；由现有双只装正面实拍原件登记为共享商品主体参考，保留原始证据与字节。",
+      "evidence_level": "DOCUMENTED_VISUAL",
+      "usage_scope": [
+        "PRODUCT_REFERENCE",
+        "TASK_GENERATION"
+      ],
+      "usage_restrictions": [
+        "仅本图可见结构、颜色、材质外观和佩戴比例；不推断尺寸、成分、功效或不可见结构",
+        "原图不是商业成品；不迁移腿模、桌椅背景或其他商品",
+        "本次登记不表示成图或上架通过",
+        "新增授权仅用于对应 SKU 槽位的原始商品参考；不授权出图、商用发布或从照片推断尺码。",
+        "仅授权HX28蓝色M码单只装与双只装SKU商品参考；原始照片含两只平放护膝，须提取并审核一个完整单品主体；禁止整张双只装照片当成一个单品重复摆放。"
+      ],
+      "usage_permission": "ALLOW_SCOPE",
+      "version": "SHARED_SUBJECT_R01",
+      "status": "APPROVED_SCOPE",
+      "created_at": "2026-12-03T03:16:32.571Z",
+      "approval_source": "01_项目骨架/02_产品素材库/SKU素材登记/HX28/SHARED-SUBJECT-R01.json",
+      "category": "PRODUCT_ASSET",
+      "resource_root": "RESOURCE_ROOT",
+      "source_refs": [
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/PRODUCT_ASSET_QUERY_SHARED_R02/source_evidence/hx28-legacy-registry-evidence.json",
+          "sha256": "557603be6f90226f6374e18f894d2f03015970d585ebf2591a76b5229a120fca",
+          "field": "/assets/545"
+        },
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "01_项目骨架/02_产品素材库/SKU素材登记/HX28/SKU-02-R01.json",
+          "sha256": "2fa327ecdf37c4571f30153ca3bda26a8bb04f7949dd9009cac5cb04dbfa3687"
+        },
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "01_项目骨架/02_产品素材库/registry.product-assets.r03.json",
+          "sha256": "d56c7ddc2f35cc6bfbb1cd12db68f3d6437f4003a4264ed95dcaa2c1c585aa79"
+        },
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "01_项目骨架/02_产品素材库/SKU素材登记/HX28/SHARED-SUBJECT-R01.json",
+          "sha256": "70085ed93d742df5479dd3da5db04df8cdcafbfa5f5338355da96bfa71a89e6f"
+        }
+      ]
+    }
+  ]
+}

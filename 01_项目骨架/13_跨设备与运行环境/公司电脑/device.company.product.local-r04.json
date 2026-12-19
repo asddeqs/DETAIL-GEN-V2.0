@@ -1,0 +1,35 @@
+{
+  "version": "migration-product-catalog/1-local-review",
+  "device_id": "company-local-migration-r01",
+  "scope": "SYNTHETIC_TEST_ONLY",
+  "roots": {
+    "PRODUCT_ROOT": "../../01_商品与品牌资料库"
+  },
+  "descriptor_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "descriptor.local-r03.json",
+    "sha256": "8aac1ef6f85b15dd71a0505cdf707fc292d9a764e699d33349001f86d6652811",
+    "version": "product-source-descriptor/1.0.0"
+  },
+  "sku_source_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "SKU资料/local-r03/skus.json",
+    "sha256": "9322a0b903a0327ffd103207e03e96ed84be860d1e3b9c10a230b0905b42f5a9",
+    "version": "sku-authority-read/0.1.0"
+  },
+  "sku_authority_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "SKU资料/local-r03/authority.json",
+    "sha256": "51e16aae338e51437a6ec33d5b4bdd62b442d4405c92cabc236096c0759786b7",
+    "version": "R1"
+  },
+  "catalog_revision": "r04",
+  "registered_fact_confirmations": {
+    "HX28": {
+      "root": "PRODUCT_ROOT",
+      "relative_path": "商品事实确认候选/8ee54935e11a255951608cb895ccbef0d022164c8eb52c51a8a3c42f7d5037d8/registration-facts.json",
+      "sha256": "8ee54935e11a255951608cb895ccbef0d022164c8eb52c51a8a3c42f7d5037d8",
+      "version": "registered-product-facts/1-candidate"
+    }
+  }
+}

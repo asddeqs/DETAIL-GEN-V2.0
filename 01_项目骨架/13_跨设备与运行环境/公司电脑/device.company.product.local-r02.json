@@ -1,0 +1,27 @@
+{
+  "version": "migration-product-catalog/1-local-review",
+  "device_id": "company-local-migration-r01",
+  "scope": "SYNTHETIC_TEST_ONLY",
+  "roots": {
+    "PRODUCT_ROOT": "../../01_商品与品牌资料库"
+  },
+  "descriptor_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "descriptor.local-r02.json",
+    "sha256": "fc0386434691e549dc74dec1c87f792eff80868ed9603a7e7f51b50299875a45",
+    "version": "product-source-descriptor/1.0.0"
+  },
+  "sku_source_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "SKU资料/local-r01/skus.json",
+    "sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+    "version": "sku-authority-read/0.1.0"
+  },
+  "sku_authority_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "SKU资料/local-r01/authority.json",
+    "sha256": "43e4692d3bfd02dbcc1805d34fd5cc20453747223cbad316fdfdd705c5eea2d3",
+    "version": "R1"
+  },
+  "catalog_revision": "r02"
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": "v2.asset-registry/1.0.0",
+  "registry_id": "COMPANY-STYLE-R01",
+  "created_at": "2026-12-15T00:00:00+08:00",
+  "assets": [
+    {
+      "asset_id": "AST-a8b07ce7-2bc9-4665-baa6-2c5668d8357d",
+      "asset_name": "HX28本次引用：wabi sabi.jpg",
+      "asset_type": "STYLE_REFERENCE",
+      "product_id": "HX28",
+      "sku_id": null,
+      "relative_path": "风格分类/HX28/wabi-sabi.jpg",
+      "sha256": "e8ccbf502b39426e92edfc9a67272150151611741d717b5c54862b22329eb2be",
+      "source": "AST-ea743e90-106b-4c08-9963-87b9a58c0d0a",
+      "provenance": "全局素材库现有原始参考；本次HX28范围单独登记，不修改其他商品历史权限",
+      "evidence_level": "DOCUMENTED_VISUAL",
+      "usage_restrictions": [
+        "仅角色参考，不能定义HX28商品事实",
+        "不使用之前生成的图片，不继承其他商品、面孔或衣物"
+      ],
+      "version": "GLOBAL_LIBRARY_R02",
+      "status": "APPROVED_SCOPE",
+      "created_at": "2026-12-03T03:22:02.605Z",
+      "category": "STYLE",
+      "resource_root": "RESOURCE_ROOT",
+      "source_refs": [
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/C10_V2_STYLE_REGISTRY_PILOT_R01/来源与用途证据.json",
+          "sha256": "117b9663e8812cc92061df2f46de55e531b61192f6041824419260872c7152c5",
+          "field": "/assets/AST-a8b07ce7-2bc9-4665-baa6-2c5668d8357d"
+        },
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/C11_HX28_APPROVED_REFERENCE_INTAKE_R01/本次参考用途确认.json",
+          "sha256": "cc4adedd5d54b433a7fc8804c6ee847451d3a2672788224e822c718ad1b23795"
+        }
+      ],
+      "usage_permission": "REVIEW_REQUIRED",
+      "usage_scope": []
+    },
+    {
+      "asset_id": "AST-a38fb96d-a0c4-4718-aed5-074d1365a3d9",
+      "asset_name": "HX28本次引用：轮播图拍摄视角和构图.jpg",
+      "asset_type": "STYLE_REFERENCE",
+      "product_id": "HX28",
+      "sku_id": null,
+      "relative_path": "构图规则/HX28/carousel-composition.jpg",
+      "sha256": "46d62e595c473f082efd2a85361082544e067824a55378eef4240529d9168a85",
+      "source": "AST-baf74409-5887-4fb3-87b0-e55e8e8687c8",
+      "provenance": "全局素材库现有原始参考；本次HX28范围单独登记，不修改其他商品历史权限",
+      "evidence_level": "DOCUMENTED_VISUAL",
+      "usage_restrictions": [
+        "仅角色参考，不能定义HX28商品事实",
+        "不使用之前生成的图片，不继承其他商品、面孔或衣物"
+      ],
+      "version": "GLOBAL_LIBRARY_R02",
+      "status": "APPROVED_SCOPE",
+      "created_at": "2026-12-03T03:22:02.605Z",
+      "category": "STYLE",
+      "resource_root": "RESOURCE_ROOT",
+      "source_refs": [
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/C10_V2_STYLE_REGISTRY_PILOT_R01/来源与用途证据.json",
+          "sha256": "117b9663e8812cc92061df2f46de55e531b61192f6041824419260872c7152c5",
+          "field": "/assets/AST-a38fb96d-a0c4-4718-aed5-074d1365a3d9"
+        }
+      ],
+      "usage_permission": "REVIEW_REQUIRED",
+      "usage_scope": []
+    },
+    {
+      "asset_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+      "asset_name": "HX57_R04_STYLE.jpg",
+      "asset_type": "STYLE_REFERENCE",
+      "category": "STYLE_REFERENCE",
+      "created_at": "2026-12-03T03:20:52.644937+00:00",
+      "evidence_level": "USER_CONFIRMED_SCOPE",
+      "product_id": "HX57",
+      "provenance": "本次用户授权HX57专用约束/参考登记；拼板为原图并排，非AI成品；原有资产权限记录保持原样",
+      "relative_path": "风格组合/HX57/HX57-R04-style.jpg",
+      "resource_root": "RESOURCE_ROOT",
+      "sha256": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981",
+      "sku_id": null,
+      "source": "<DEVICE_PATH_REMOVED> (2)_修复工作副本<DEVICE_PATH_REMOVED>",
+      "source_refs": [
+        {
+          "field": "Original scoped style registration",
+          "relative_path": "03_交付产物/STYLE_QUERY_SHARED_R01/source_evidence/original-style-record.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "d4dff192965a7c80733320fb9934063e783c8a6ebb3779c83e6a760e181b5734"
+        },
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/MAIN_HX57_FOUR_LIBRARY_FLOW_R01/HX57本次素材使用批准_R01.json",
+          "sha256": "14045f83de8460cec13db8a60d1629b919222f7a39992a1d4ddd9f66491c2eb7"
+        },
+        {
+          "root": "PROJECT_ROOT",
+          "relative_path": "03_交付产物/HX57_CAROUSEL_INPUT_SELECTION_R01/HX57-selection.json",
+          "sha256": "1276a9736d4681620382549e2463cd3ff127d1ab346618eae552166adef144bc"
+        }
+      ],
+      "status": "REFERENCE_ONLY",
+      "usage_permission": "REVIEW_REQUIRED",
+      "usage_restrictions": [
+        "严格按原图职责",
+        "不得继承别款商品事实",
+        "不代表外部素材版权或成品发布已核验",
+        "Original restricted scopes: HX57/MAIN_SAMPLE_R04, HX57/REFERENCE_PLANNING"
+      ],
+      "usage_scope": [],
+      "version": "R04"
+    }
+  ]
+}

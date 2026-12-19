@@ -1,0 +1,49 @@
+{
+  "kind": "ENVIRONMENT",
+  "entries": [
+    {
+      "product_id": "HX57",
+      "backend": "SCENE_DOCUMENT",
+      "reference": {
+        "asset_id": "HX57_HOME_SEATED",
+        "version": "R04",
+        "sha256": "2efa95d6ee21d9b50427af1b4e735915189d78a14033ab0dab6a63a80d11edb5"
+      },
+      "source_ref": {
+        "root": "RESOURCE_ROOT",
+        "relative_path": "场景库/HX57/historical-scene-input.json",
+        "sha256": "2efa95d6ee21d9b50427af1b4e735915189d78a14033ab0dab6a63a80d11edb5"
+      },
+      "provenance": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/07_商品摄影与展示参考/HX57_原始实拍/产品约束与参考拼板_R04/scene_input.json"
+      },
+      "tags": [
+        "居家",
+        "米白沙发"
+      ]
+    },
+    {
+      "product_id": "HX28",
+      "backend": "SCENE_DOCUMENT",
+      "reference": {
+        "asset_id": "HX28_HOME_SEATED_R02",
+        "version": "R02",
+        "sha256": "a8f75ee7be805408b5c6c4f78915b67ef47dcb40a6130c576dca122416b8318b"
+      },
+      "source_ref": {
+        "root": "RESOURCE_ROOT",
+        "relative_path": "场景库/HX28/historical-scene-input.json",
+        "sha256": "a8f75ee7be805408b5c6c4f78915b67ef47dcb40a6130c576dca122416b8318b"
+      },
+      "provenance": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/06_本次主图小样_R02/scene_input.json"
+      },
+      "tags": [
+        "居家",
+        "米白沙发"
+      ]
+    }
+  ]
+}

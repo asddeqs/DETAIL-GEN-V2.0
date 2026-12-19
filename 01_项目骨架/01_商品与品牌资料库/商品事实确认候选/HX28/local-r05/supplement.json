@@ -1,0 +1,114 @@
+{
+  "version": "registered-product-supplement/1-candidate",
+  "product_id": "HX28",
+  "master_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "商品主档/HX28.local-r05.json",
+    "sha256": "15ed6ed4804907788e16e567dc48c9483f8f8d4508223b155a9b020b51380be3",
+    "version": "migration-product-catalog/1-local-review"
+  },
+  "facts": {
+    "structure": {
+      "product_type": "套筒式针织护膝",
+      "components": {
+        "body": {
+          "component_id": "body",
+          "component_name": "套筒式针织主体（保留两侧不同织区及织纹）",
+          "component_status": "PRESENT",
+          "quantity": 1,
+          "position": "膝部整体",
+          "connection": [],
+          "depends_on": []
+        },
+        "upper_cuff": {
+          "component_id": "upper_cuff",
+          "component_name": "上口织区",
+          "component_status": "PRESENT",
+          "quantity": 1,
+          "position": "上口",
+          "connection": [
+            "body"
+          ],
+          "depends_on": [
+            "body"
+          ]
+        },
+        "lower_cuff": {
+          "component_id": "lower_cuff",
+          "component_name": "下口织区",
+          "component_status": "PRESENT",
+          "quantity": 1,
+          "position": "下口",
+          "connection": [
+            "body"
+          ],
+          "depends_on": [
+            "body"
+          ]
+        },
+        "oval_zone": {
+          "component_id": "oval_zone",
+          "component_name": "浅色椭圆织区",
+          "component_status": "PRESENT",
+          "quantity": 1,
+          "position": "膝部正面",
+          "connection": [
+            "body"
+          ],
+          "depends_on": [
+            "body"
+          ]
+        },
+        "wave_zone": {
+          "component_id": "wave_zone",
+          "component_name": "波浪状条纹织区参考（材质未知）",
+          "component_status": "PRESENT",
+          "quantity": 1,
+          "position": "上口内侧",
+          "connection": [
+            "upper_cuff"
+          ],
+          "depends_on": [
+            "upper_cuff"
+          ]
+        }
+      }
+    },
+    "materials": {
+      "body": {
+        "main": {
+          "category": "针织纤维",
+          "assembly": {
+            "relation": "BLEND",
+            "members": [
+              "锦纶",
+              "氨纶"
+            ]
+          }
+        }
+      }
+    },
+    "component_colors": {
+      "body": {
+        "main": "蓝色"
+      }
+    }
+  },
+  "production_authorized": false,
+  "historical_reference": {
+    "archive": "08_迁移包_R01.zip",
+    "path": "assets/V1_DATA/02-全局资产与数据/05-全局素材库/04-产品约束/HX28/02_产品约束/current/HX28_CONSTRAINT_R02.json",
+    "sha256": "753111cce43086f1bc65ca3b7f48072473ae380f6b814cbf86a725a2f5111529",
+    "scope": [
+      "MAIN",
+      "CAROUSEL",
+      "SKU"
+    ]
+  },
+  "owner_confirmation": "锦纶、氨纶 不知道 我想的是材质不要这么严格",
+  "unknown_materials": [
+    "纤维比例",
+    "上口内侧波浪条纹材质"
+  ],
+  "usage_scope": "Four-line local facts audit; unknown material and ratios may not be claimed"
+}

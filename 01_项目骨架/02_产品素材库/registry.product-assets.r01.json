@@ -1,0 +1,104 @@
+{
+  "schema_version": "v2.asset-registry/1.0.0",
+  "registry_id": "COMPANY-PRODUCT-ASSETS-R01",
+  "created_at": "2026-12-16T04:02:25.835380+00:00",
+  "assets": [
+    {
+      "approval_source": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/HX57-MAIN-01-实拍素材上架用途批准_R01.json",
+      "asset_id": "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c",
+      "asset_name": "HX57_正面佩戴图.jpg",
+      "asset_type": "REAL_PRODUCT_PHOTO",
+      "category": "PRODUCT_ASSET",
+      "created_at": "2026-12-15T16:40:32.999669+08:00",
+      "evidence_level": "USER_CONFIRMED_SCOPE",
+      "product_id": "HX57",
+      "provenance": "Exact original archive bytes; SKU association confirmed by user",
+      "relative_path": "产品实拍/HX57/正面佩戴图.jpg",
+      "resource_root": "RESOURCE_ROOT",
+      "sha256": "df67974729d70764e18c59c27de35bf55ad290d2e80bc8d10fdd5366f6d0b9f1",
+      "sku_id": "HX57-M-1PC",
+      "source": "V1_ARCHIVE_REAL_PRODUCT_PHOTO",
+      "source_refs": [
+        {
+          "field": "HX57-M-1PC",
+          "relative_path": "03_交付产物/MAIN_M02_FORMAL_INPUT_R01/HX28_HX57迁移主档验收_R01/originals/HX57-product.original.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/hx57-m-1pc-owner-confirmation.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "5455fabf6f6ec87cb849edf2eebd13fdb0ac88492e8afd43e064702ce18ab889"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/HX57-MAIN-01-实拍素材上架用途批准_R01.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "1ee1a831d3ef2ef4c713b203fad4b0b4107c42ffed81c2a11fe207c14acf3f7b"
+        }
+      ],
+      "status": "APPROVED_SCOPE",
+      "usage_permission": "ALLOW_SCOPE",
+      "usage_restrictions": [
+        "仅限 HX57 M 码单只装（HX57-M-1PC）的 MAIN-01 正式上架主图素材"
+      ],
+      "usage_scope": [
+        "PRODUCT_REFERENCE",
+        "TASK_GENERATION"
+      ],
+      "version": "R02"
+    },
+    {
+      "approval_source": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/HX57-MAIN-01-实拍素材上架用途批准_R01.json",
+      "asset_id": "HX57-PHOTO-019-MAIN01-SQUARE",
+      "asset_name": "HX57 MAIN-01 square photo input",
+      "asset_type": "REAL_PRODUCT_PHOTO",
+      "category": "PRODUCT_ASSET",
+      "created_at": "2026-12-15T16:40:32.999669+08:00",
+      "evidence_level": "USER_CONFIRMED_SCOPE",
+      "product_id": "HX57",
+      "provenance": "Source EXIF orientation applied; opaque light-gray padding verified against every original display pixel",
+      "relative_path": "产品参考图/HX57/photo-main01-square.png",
+      "resource_root": "RESOURCE_ROOT",
+      "sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14",
+      "sku_id": "HX57-M-1PC",
+      "source": "HX57_LOCAL_MAIN01_TECHNICAL_DERIVATIVE",
+      "source_asset_ids": [
+        "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c"
+      ],
+      "source_asset_sha256": "df67974729d70764e18c59c27de35bf55ad290d2e80bc8d10fdd5366f6d0b9f1",
+      "source_refs": [
+        {
+          "field": "HX57-M-1PC",
+          "relative_path": "03_交付产物/MAIN_M02_FORMAL_INPUT_R01/HX28_HX57迁移主档验收_R01/originals/HX57-product.original.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/hx57-m-1pc-owner-confirmation.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "5455fabf6f6ec87cb849edf2eebd13fdb0ac88492e8afd43e064702ce18ab889"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/main01-square-derivation.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "4a6e978fcf55dd449cc8a2c89506cbe56e19cfa9d4f934ba42273aaadac39b2a"
+        },
+        {
+          "relative_path": "03_交付产物/MAIN_HX57_PHOTO_COMMERCIAL_REGISTRATION_R01/project_root/HX57-MAIN-01-实拍素材上架用途批准_R01.json",
+          "root": "PROJECT_ROOT",
+          "sha256": "1ee1a831d3ef2ef4c713b203fad4b0b4107c42ffed81c2a11fe207c14acf3f7b"
+        }
+      ],
+      "status": "APPROVED_SCOPE",
+      "usage_permission": "ALLOW_SCOPE",
+      "usage_restrictions": [
+        "仅限 HX57 M 码单只装（HX57-M-1PC）的 MAIN-01 正式上架主图素材"
+      ],
+      "usage_scope": [
+        "PRODUCT_REFERENCE",
+        "TASK_GENERATION"
+      ],
+      "version": "R02"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": "sku-master-applicability/0.1.0",
+  "bindings": [
+    {
+      "product_id": "HX28",
+      "sku_id": "HX28-BLUE-M-2PC",
+      "task_scope": {
+        "task_id": "ORDER-c130a8c0582e59b9990e86f67dcfaf33-SKU-SKU-02-a92e8039532a5c8e941c7979680455df",
+        "run_id": "ORDER-c130a8c0582e59b9990e86f67dcfaf33-SKU-SKU-02-a92e8039532a5c8e941c7979680455df-RUN-01"
+      },
+      "master_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "商品主档/HX28.local-r05.json",
+        "sha256": "15ed6ed4804907788e16e567dc48c9483f8f8d4508223b155a9b020b51380be3",
+        "version": "migration-product-catalog/1-local-review"
+      },
+      "sku_source_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/local-r03/skus.json",
+        "sha256": "9322a0b903a0327ffd103207e03e96ed84be860d1e3b9c10a230b0905b42f5a9",
+        "version": "sku-authority-read/0.1.0"
+      },
+      "sku_record_sha256": "a8eb6b10b70849cf16356efa79dccec0bdcf4e2f8313619cf529556bde7ec69f",
+      "fact_profile": "synthetic-master-color/0.1.0",
+      "evidence_ref": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "SKU资料/pc01-r09.5-candidate/orders/f9b5e74057844ea7ca1f77c274be3c958b8a3c6c4b76b06995315acfbff23715/applicability-evidence.json",
+        "sha256": "acc436cbca4d7c5ea76ee67c49854b8f15c10971071bc66c7dd139fede219a75",
+        "version": "R1"
+      }
+    }
+  ]
+}

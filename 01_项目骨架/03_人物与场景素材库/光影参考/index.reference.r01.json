@@ -1,0 +1,53 @@
+{
+  "kind": "LIGHTING",
+  "entries": [
+    {
+      "product_id": "HX57",
+      "backend": "STYLE",
+      "tags": [
+        "中性",
+        "浅灰",
+        "光影"
+      ],
+      "style_tags": [
+        "中性",
+        "浅灰"
+      ],
+      "uses": [
+        "lighting",
+        "tone"
+      ],
+      "reference": {
+        "asset_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+        "version": "R04",
+        "sha256": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981"
+      }
+    },
+    {
+      "product_id": "HX28",
+      "backend": "STYLE",
+      "tags": [
+        "窗光",
+        "自然投影",
+        "光影"
+      ],
+      "style_tags": [
+        "窗光",
+        "自然投影"
+      ],
+      "uses": [
+        "lighting",
+        "tone"
+      ],
+      "reference": {
+        "asset_id": "AST-a8b07ce7-2bc9-4665-baa6-2c5668d8357d",
+        "version": "GLOBAL_LIBRARY_R02",
+        "sha256": "e8ccbf502b39426e92edfc9a67272150151611741d717b5c54862b22329eb2be"
+      }
+    }
+  ],
+  "style_catalog": {
+    "relative_path": "../../04_风格与视觉知识库/catalog.style.r01.json",
+    "sha256": "4e3ffdbd60f6bf365a0cee80d90d2d15b42c4cd08f0dbb96f6f54ca88905c703"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "product_id": "HX28",
+  "directory_code": "HX28",
+  "brand": null,
+  "formal_product_name": null,
+  "sales_color": "蓝色",
+  "visual_color": "浅蓝灰，以HX28实拍为准",
+  "sizes": [
+    "S",
+    "M",
+    "L"
+  ],
+  "packs": [
+    {
+      "name": "单只装",
+      "quantity": 1
+    },
+    {
+      "name": "一对装",
+      "quantity": 2
+    }
+  ],
+  "measured_dimensions": null,
+  "fit_circumference": null,
+  "claims": [],
+  "confirmation_source": "02-全局资产与数据/05-全局素材库/04-产品约束/HX28/00_登记依据/本次统一调用指令_R02.json",
+  "status": "SCOPED_USER_CONFIRMED_FIELDS",
+  "formal_release": false,
+  "version": "migration-product-catalog/1-local-review",
+  "color": "蓝色",
+  "skus": [
+    {
+      "sku_id": "HX28-BLUE-M-1PC",
+      "size": "M",
+      "piece_count": 1,
+      "display_name": "M码｜单只装",
+      "color": "蓝色"
+    },
+    {
+      "sku_id": "HX28-BLUE-M-2PC",
+      "size": "M",
+      "piece_count": 2,
+      "display_name": "M码｜一对装（2只）",
+      "color": "蓝色"
+    }
+  ]
+}

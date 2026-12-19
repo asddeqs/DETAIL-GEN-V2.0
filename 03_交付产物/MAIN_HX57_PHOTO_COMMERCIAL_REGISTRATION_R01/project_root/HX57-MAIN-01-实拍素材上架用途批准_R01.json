@@ -1,0 +1,38 @@
+{
+  "assets": [
+    {
+      "resource_id": "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c",
+      "sha256": "df67974729d70764e18c59c27de35bf55ad290d2e80bc8d10fdd5366f6d0b9f1",
+      "version": "R02"
+    },
+    {
+      "resource_id": "HX57-PHOTO-019-MAIN01-SQUARE",
+      "sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14",
+      "version": "R02"
+    }
+  ],
+  "binding": {
+    "image_slot_id": "MAIN-01",
+    "product_id": "HX57",
+    "production_line": "MAIN",
+    "sku_id": "HX57-M-1PC",
+    "use": "COMMERCIAL_LISTING_MAIN_IMAGE_MATERIAL"
+  },
+  "decision": "APPROVED",
+  "generation_or_release_authorized": false,
+  "previous_asset_refs": {
+    "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c": {
+      "sha256": "df67974729d70764e18c59c27de35bf55ad290d2e80bc8d10fdd5366f6d0b9f1",
+      "version": "R01"
+    },
+    "HX57-PHOTO-019-MAIN01-SQUARE": {
+      "sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14",
+      "version": "R01"
+    }
+  },
+  "previous_registry_sha256": "abaad8318ce800100be56fe86e2dad389b2e3e9b60a703a94aa5a5535ac2e98c",
+  "recorded_at": "2026-12-16T04:02:25.835380+00:00",
+  "source": "当前会话",
+  "user_confirmation": "我批准用 HX57 M 码单只装的正面佩戴照和方形版（HX57-PHOTO-019-MAIN01-SQUARE）做 MAIN-01 正式上架主图素材，你直接登记吧。先不出图，登记完用 ELI3 告诉我还差什么。",
+  "version": "hx57-main-photo-commercial-approval/1"
+}

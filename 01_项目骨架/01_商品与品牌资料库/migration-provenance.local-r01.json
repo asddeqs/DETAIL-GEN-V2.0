@@ -1,0 +1,9 @@
+{
+  "version": "R1",
+  "source_sha256": "e8219e8dec3033e4d7fd23c9482056d9c8a79918c9d9d7d4eb4366ef796d2f65",
+  "product_id": "HX57",
+  "sku_count": 6,
+  "source_formal_release": false,
+  "mapping": "Master color copied verbatim from identical SKU color descriptions; no missing facts added",
+  "scope": "SYNTHETIC_TEST_ONLY"
+}

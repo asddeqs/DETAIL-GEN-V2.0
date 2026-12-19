@@ -1,0 +1,44 @@
+{
+  "version": "product-material-use/1-candidate",
+  "scope": "REGISTERED_MATERIAL",
+  "decision": "APPROVED",
+  "assets": [
+    {
+      "resource_id": "AST-e5fa1834-8af0-5014-abcc-6e25b75c9a53",
+      "version": "SHARED_SUBJECT_R01",
+      "sha256": "c1800a6954a9a85375dab90500ab87865cd03feb375a50ee0ee676d7d4846b88"
+    }
+  ],
+  "bindings": [
+    {
+      "binding": {
+        "product_id": "HX28",
+        "sku_id": "HX28-BLUE-M-1PC",
+        "production_line": "SKU",
+        "image_slot_id": "SKU-01",
+        "use": "PRODUCT_REFERENCE"
+      },
+      "decision": "APPROVED",
+      "revoked": false
+    },
+    {
+      "binding": {
+        "product_id": "HX28",
+        "sku_id": "HX28-BLUE-M-2PC",
+        "production_line": "SKU",
+        "image_slot_id": "SKU-02",
+        "use": "PRODUCT_REFERENCE"
+      },
+      "decision": "APPROVED",
+      "revoked": false
+    }
+  ],
+  "owner_request": "开始第一阶段，把 HX28 的共享商品主体登记到正式素材库，让单只装和双只装安全共用，复用现有登记和权限校验代码，做好接口测试、并发隔离和阻断测试，先别出图。",
+  "source_asset_id": "AST-1ff60668-eee9-47af-a96c-1d13be6311b1",
+  "source_scope": "SKU_REFERENCE_ONLY",
+  "observed_photo_count": 2,
+  "subject_geometry_status": "REVIEW_REQUIRED",
+  "subject_selection": "平放实拍中的一只完整护膝，具体蒙版另行审核。",
+  "commercial_release": false,
+  "output_authorized": false
+}

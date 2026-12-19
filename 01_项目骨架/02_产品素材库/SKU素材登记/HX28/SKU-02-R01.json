@@ -1,0 +1,24 @@
+{
+  "version": "product-material-use/1-candidate",
+  "scope": "REGISTERED_MATERIAL",
+  "decision": "APPROVED",
+  "binding": {
+    "product_id": "HX28",
+    "sku_id": "HX28-BLUE-M-2PC",
+    "production_line": "SKU",
+    "image_slot_id": "SKU-02",
+    "use": "PRODUCT_REFERENCE"
+  },
+  "assets": [
+    {
+      "resource_id": "AST-1ff60668-eee9-47af-a96c-1d13be6311b1",
+      "version": "OLD_LIBRARY_R01",
+      "sha256": "c1800a6954a9a85375dab90500ab87865cd03feb375a50ee0ee676d7d4846b88"
+    }
+  ],
+  "owner_request": "那就先解决单只装照片授权和双只装照片绑定的问题，看看能不能复用现有素材库的登记和校验逻辑。改完用 HX28 跑接口测试、隔离测试和阻断测试，先别出图",
+  "commercial_release": false,
+  "output_authorized": false,
+  "observed_photo_count": 2,
+  "source_scope": "SKU reference only; no measurement claim"
+}

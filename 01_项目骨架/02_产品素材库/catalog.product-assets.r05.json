@@ -1,0 +1,15 @@
+{
+  "registry_file": "registry.product-assets.r04.json",
+  "registry_ref": {
+    "root": "PROJECT_ROOT",
+    "relative_path": "01_项目骨架/02_产品素材库/registry.product-assets.r04.json"
+  },
+  "device_config": "../13_跨设备与运行环境/公司电脑/device.company.product-assets.r01.json",
+  "expected_config_sha256": "4c75f8859b0674110d5eb1dcf1c7e61dc8a1d856a5ba00681907f06c0871327c",
+  "expected_device_id": "company-product-assets-r01",
+  "expected_registry_sha256": "888f85cd6f806dbdde16bb73daeea5df19b5518d121bd029e9fb0e013eb82a74",
+  "specification_product_catalog": {
+    "relative_path": "../13_跨设备与运行环境/公司电脑/device.company.product.local-r05.json",
+    "sha256": "259990a80cbdef95e9b0c99d3ad890d1d4de833b66ec36c99f5a7064105906ec"
+  }
+}

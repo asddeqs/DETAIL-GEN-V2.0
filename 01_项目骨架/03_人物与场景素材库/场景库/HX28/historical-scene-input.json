@@ -1,0 +1,41 @@
+{
+  "task_id": "HX28_GLOBAL_LIBRARY_MAIN_SAMPLE_R02",
+  "product_id": "HX28",
+  "page_id": "MAIN-01",
+  "base_prompt": "Use case: photorealistic-natural. Generate ONE new square 1:1 ecommerce hero sample for HX28 blue knitted knee sleeve, from ORIGINAL REFERENCES ONLY. No prior generated image is an input.\nReference roles in exact input order: image 1 is HX28 complete front flat product fact; image 2 is HX28 front-side wearing product fact. Image 3 contains THREE HX28 original photo panels left to right: front wearing; left side wearing; turned upper cuff/interior. These FIVE original product photographs exclusively define the product silhouette, length, thin fabric, cuffs, actual pale muted blue-grey color and exact integrated knit regions. Image 4 contains TWO global-library ORIGINAL style references: LEFT warm neutral window-side seated interior, RIGHT wabi-sabi room. They provide environment color and light ONLY. Image 5 is global-library ORIGINAL action reference: extract only seated torso and two legs reaching gently diagonally forward, knees naturally bent and legs visibly separate, hands resting at the sides. Do not copy its face, apparent age, black dress, hosiery, shoes, concrete bench or outdoor background. All product facts override style/action sources.\nScene: an ADULT woman in cream-white long-sleeve top and loose warm-grey shorts, sitting naturally on a cream sofa at home. Crop below shoulders to both bare feet; believable anatomy, balance and grounded feet. Torso relaxed upright, legs extending gently diagonally toward the lower-left, knees naturally bent, no crossing. Wear exactly ONE actual HX28 sleeve on the nearer knee at center-right, other knee bare. Both sleeve ends and entire front knee knit region visible. Focus on readable sleeve, roughly 35 percent of image height. One closed book rests on sofa beside her; hands rest on sofa away from product. Only sofa and book as furniture/props. Leave natural floor at lower-left for later copy. No inset or collage in the output.\nProduct constraint: faithfully reproduce ONLY HX28 photos: the pale blue-grey finely knitted tubular sleeve, original length-to-width proportions, natural taper from lower thigh to upper calf, integrated light oval knee region and original curved/sloping side knit transitions. Region is continuous knitted fabric, never a cutout, detached patch, padded cup or hard shield. Preserve subtle stitch scale and actual panel locations; do not invent a vertical seam or giant cable stitches. Narrow soft knitted upper/lower cuffs match original wearing photos, no thick padded/ribbed rolls. Normal upper cuff worn unrolled, wave detail remains INSIDE and is not drawn on the outside or lower cuff. No logo, straps, springs, fake lining or invented structure. Keep actual blue-grey hue; sales name blue does not authorize saturated blue or cyan.\nStyle: warm neutral low-saturation cream #F3EEE5, warm greige #D5C8B8 and pale natural wood #B29A7E environment. Soft left-window light and gentle fill, coherent soft contact shadows, photographic fine knit detail, real skin texture, natural perspective. Warmth applies to the environment, not a yellow cast on the blue product. Main focus must remain product fidelity over atmosphere.\nNo advertising text, labels, watermarks, logos, effects, medical claims, packaging, shoes, mannequin parts, additional product, flowers, plants, extra furniture, duplicated limbs or floating feet. This is one new hero candidate for review, not an edit of a previous generated result.",
+  "scene_binding": {
+    "policy_path": "11-全局前置约束/11_全局场景约束.json",
+    "policy_version": "1.0.0",
+    "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+    "applicable": true,
+    "scene_kind": "LIFESTYLE",
+    "non_applicable_reason": "",
+    "scene_id": "HX28_HOME_SEATED_R02",
+    "audience_id": "ADULT_HOME",
+    "audience_description": "成年女性居家穿戴",
+    "place": "暖中性色简洁客厅",
+    "activity": "坐在沙发休息；双腿自然分开、向前斜伸，手在两侧，单膝佩戴HX28",
+    "objects": [
+      {
+        "object_id": "sofa",
+        "name": "米白沙发",
+        "quantity": 1,
+        "category": "FURNITURE",
+        "purpose": "居家休息标志物及坐姿支撑",
+        "placement": "人物身后及身下"
+      },
+      {
+        "object_id": "book",
+        "name": "合上的书",
+        "quantity": 1,
+        "category": "PROP",
+        "purpose": "居家阅读休息活动标志",
+        "placement": "沙发侧面，远离膝部"
+      }
+    ],
+    "marker_ids": [
+      "sofa"
+    ],
+    "identity_explanation": "沙发休息与旁侧书籍共同体现本图既定居家穿戴场景"
+  }
+}

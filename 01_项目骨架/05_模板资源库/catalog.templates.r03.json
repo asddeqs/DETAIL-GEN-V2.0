@@ -1,0 +1,1101 @@
+{
+  "version": "template-catalog/1-candidate",
+  "device_config": "../13_跨设备与运行环境/公司电脑/device.company.templates.r01.json",
+  "device_sha256": "1ce727c6b83c52caa538917d024b0494ceaa9227980ba47dd943016210efda88",
+  "device_id": "company-template-catalog-r01",
+  "registry_file": "../02_产品素材库/registry.product-assets.r02.json",
+  "registry_ref": {
+    "root": "PROJECT_ROOT",
+    "relative_path": "01_项目骨架/02_产品素材库/registry.product-assets.r02.json"
+  },
+  "registry_sha256": "19cd885419938a92bf0b94f1863fc3043682fa165c0f3cc38953443e715617bc",
+  "templates": [
+    {
+      "template_id": "HX57-MAIN01-R02.2",
+      "version": "R02.2.1",
+      "production_line": "MAIN",
+      "module_scope": [
+        "MAIN-01"
+      ],
+      "canvas_ratio": {
+        "height": 800,
+        "view_box": [
+          0,
+          0,
+          800,
+          800
+        ],
+        "width": 800
+      },
+      "source_ref": {
+        "relative_path": "主图模板/R02.2.1/MAIN-01-R02.2.1.svg",
+        "root": "TEMPLATE_ROOT",
+        "sha256": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8"
+      },
+      "status": "APPROVED",
+      "descriptor": {
+        "approval_refs": [
+          {
+            "relative_path": "HX57-R02.2.1-模板正式登记.json",
+            "sha256": "b1e9b6f1c97a9a93f8995e5d303da5b57be3f23991386be67888f4093efc6fba"
+          },
+          {
+            "relative_path": "HX57-R02.2.1-商用批准_R02.json",
+            "sha256": "71096293487bbd28fed0d93515955c7908b1c0e946461c39665a8188417a1ba8"
+          }
+        ],
+        "artifact_role": "MASTER",
+        "canvas_ratio": {
+          "height": 800,
+          "view_box": [
+            0,
+            0,
+            800,
+            800
+          ],
+          "width": 800
+        },
+        "compatibility": {
+          "module_scope": [
+            "MAIN-01"
+          ],
+          "native_engine_version": "MAIN-GEN-C03",
+          "native_sku": false,
+          "production_lines": [
+            "MAIN"
+          ]
+        },
+        "dependency_refs": [],
+        "descriptor_version": "v2.template-descriptor/0.1.0",
+        "fill_rules": {
+          "allow_product_crop": false,
+          "object_whitelist": [
+            "mg-main-01-photo",
+            "mg-main-01-category",
+            "mg-main-01-headline",
+            "mg-main-01-subline"
+          ],
+          "preserve_native_logo": true,
+          "preserve_product_facts": true
+        },
+        "font_dependencies": [
+          {
+            "dependency_id": "HarmonyOS_Sans_SC_Regular",
+            "family": "HarmonyOS Sans SC",
+            "file_ref": {
+              "relative_path": "字体资源/297b088424be-HarmonyOS_Sans_SC_Regular.ttf",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1"
+            },
+            "license_ref": {
+              "relative_path": "字体资源/b2ffec0e6269-LICENSE.txt",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+            },
+            "license_status": "APPROVED"
+          },
+          {
+            "dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "family": "HarmonyOS Sans SC",
+            "file_ref": {
+              "relative_path": "字体资源/43a424b85e47-HarmonyOS_Sans_SC_Bold.ttf",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+            },
+            "license_ref": {
+              "relative_path": "字体资源/b2ffec0e6269-LICENSE.txt",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+            },
+            "license_status": "APPROVED"
+          }
+        ],
+        "image_slots": [
+          {
+            "fill_mode": "FIT_NO_CROP",
+            "height": 510,
+            "object_id": "mg-main-01-photo",
+            "role": "PRODUCT",
+            "slot_id": "mg-main-01-photo",
+            "transform_chain": [],
+            "width": 510,
+            "x": 145,
+            "y": 0
+          }
+        ],
+        "module_scope": [
+          "MAIN-01"
+        ],
+        "permissions": {
+          "commercial_use": "APPROVED",
+          "embedded_content": "APPROVED",
+          "template_use": "APPROVED"
+        },
+        "production_line": "MAIN",
+        "sha256": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8",
+        "source_ref": {
+          "relative_path": "主图模板/R02.2.1/MAIN-01-R02.2.1.svg",
+          "root": "TEMPLATE_ROOT",
+          "sha256": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8"
+        },
+        "status": "APPROVED",
+        "template_id": "HX57-MAIN01-R02.2",
+        "text_slots": [
+          {
+            "font_binding_mode": "MAIN_C03_RUNTIME",
+            "font_dependency_id": "HarmonyOS_Sans_SC_Regular",
+            "object_id": "mg-main-01-category",
+            "role": "COPY",
+            "slot_id": "mg-main-01-category",
+            "transform_chain": [],
+            "x": 400,
+            "y": 548
+          },
+          {
+            "font_binding_mode": "MAIN_C03_RUNTIME",
+            "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "object_id": "mg-main-01-headline",
+            "role": "COPY",
+            "slot_id": "mg-main-01-headline",
+            "transform_chain": [],
+            "x": 400,
+            "y": 650
+          },
+          {
+            "font_binding_mode": "MAIN_C03_RUNTIME",
+            "font_dependency_id": "HarmonyOS_Sans_SC_Regular",
+            "object_id": "mg-main-01-subline",
+            "role": "COPY",
+            "slot_id": "mg-main-01-subline",
+            "transform_chain": [],
+            "x": 400,
+            "y": 740
+          }
+        ],
+        "version": "R02.2.1"
+      },
+      "product_slot_count": 1,
+      "provenance": {
+        "source": "03_交付产物/MAIN_HX57_R0221_PLAN_REGISTRATION_R01/project_root/HX57-R02.2.1-template-descriptor.json",
+        "sha256": "391fc9b4f0325ba0c32fed15d9cd9977d58f503202eef3fd6b1334d116a017f4"
+      },
+      "approval_ref": {
+        "relative_path": "03_交付产物/MAIN_HX57_R0221_PLAN_REGISTRATION_R01/project_root/HX57-R02.2.1-商用批准_R02.json",
+        "sha256": "71096293487bbd28fed0d93515955c7908b1c0e946461c39665a8188417a1ba8"
+      }
+    },
+    {
+      "template_id": "HX57-REVIEW-SKU-01",
+      "version": "R01",
+      "production_line": "SKU",
+      "module_scope": [
+        "SKU-01"
+      ],
+      "canvas_ratio": {
+        "width": 800,
+        "height": 800,
+        "view_box": [
+          0,
+          0,
+          800,
+          800
+        ]
+      },
+      "source_ref": {
+        "root": "TEMPLATE_ROOT",
+        "relative_path": "SKU模板/R01/SKU-01.svg",
+        "sha256": "ce283de400184984907b1de2df1afcc3a6026117d200675b884cee5f55925469"
+      },
+      "status": "CANDIDATE",
+      "descriptor": {
+        "descriptor_version": "v2.template-descriptor/0.1.0",
+        "template_id": "HX57-REVIEW-SKU-01",
+        "version": "R01",
+        "sha256": "ce283de400184984907b1de2df1afcc3a6026117d200675b884cee5f55925469",
+        "production_line": "SKU",
+        "module_scope": [
+          "SKU-01"
+        ],
+        "canvas_ratio": {
+          "width": 800,
+          "height": 800,
+          "view_box": [
+            0,
+            0,
+            800,
+            800
+          ]
+        },
+        "image_slots": [
+          {
+            "slot_id": "product-1",
+            "object_id": "product-1",
+            "role": "PRODUCT",
+            "x": 250,
+            "y": 168,
+            "width": 300,
+            "height": 520,
+            "transform_chain": [],
+            "fill_mode": "FIT_NO_CROP"
+          }
+        ],
+        "text_slots": [
+          {
+            "slot_id": "spec",
+            "object_id": "spec",
+            "role": "SPEC",
+            "x": 400,
+            "y": 97,
+            "transform_chain": [],
+            "font_dependency_id": "font"
+          },
+          {
+            "slot_id": "quantity",
+            "object_id": "quantity",
+            "role": "SPEC",
+            "x": 400,
+            "y": 752,
+            "transform_chain": [],
+            "font_dependency_id": "font"
+          }
+        ],
+        "source_ref": {
+          "root": "TEMPLATE_ROOT",
+          "relative_path": "SKU模板/R01/SKU-01.svg",
+          "sha256": "ce283de400184984907b1de2df1afcc3a6026117d200675b884cee5f55925469"
+        },
+        "status": "CANDIDATE",
+        "artifact_role": "MASTER",
+        "font_dependencies": [
+          {
+            "dependency_id": "font",
+            "family": "HarmonyOS Sans SC",
+            "file_ref": {
+              "root": "TEMPLATE_ROOT",
+              "relative_path": "字体资源/43a424b85e47-HarmonyOS_Sans_SC_Bold.ttf",
+              "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+            },
+            "license_ref": {
+              "root": "TEMPLATE_ROOT",
+              "relative_path": "字体资源/b2ffec0e6269-LICENSE.txt",
+              "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+            },
+            "license_status": "REVIEW_REQUIRED"
+          }
+        ],
+        "fill_rules": {
+          "preserve_product_facts": true,
+          "preserve_native_logo": true,
+          "allow_product_crop": false,
+          "object_whitelist": [
+            "product-1",
+            "spec",
+            "quantity"
+          ]
+        },
+        "compatibility": {
+          "production_lines": [
+            "SKU"
+          ],
+          "module_scope": [
+            "SKU-01"
+          ],
+          "native_engine_version": "RESVG-LOCAL",
+          "native_sku": true
+        },
+        "permissions": {
+          "template_use": "LOCAL_REVIEW",
+          "commercial_use": "REVIEW_REQUIRED",
+          "embedded_content": "LOCAL_REVIEW"
+        },
+        "dependency_refs": []
+      },
+      "product_slot_count": 1,
+      "provenance": {
+        "source": "03_交付产物/HX57_SKU_WORK_ORDER_REVIEW_R02/template-descriptors.json",
+        "sha256": "963438e1e1f9e2bcf0efb94ac16e883782abb05aa9cb6449c846b6ca600553c6"
+      },
+      "approval_ref": {
+        "relative_path": "01_项目骨架/05_模板资源库/SKU素材授权/HX28/SKU-01-template-R01.json",
+        "sha256": "ce4a0ed627f592814cf0c93de3789e7443b42052716e50ee6e8b255aa1b3bb36"
+      }
+    },
+    {
+      "template_id": "HX57-REVIEW-SKU-02",
+      "version": "R01",
+      "production_line": "SKU",
+      "module_scope": [
+        "SKU-02"
+      ],
+      "canvas_ratio": {
+        "width": 800,
+        "height": 800,
+        "view_box": [
+          0,
+          0,
+          800,
+          800
+        ]
+      },
+      "source_ref": {
+        "root": "TEMPLATE_ROOT",
+        "relative_path": "SKU模板/R01/SKU-02.svg",
+        "sha256": "9ea077319393ae3d397e06c9de1b3370f2d52ac18ab9368dd5d874705104a513"
+      },
+      "status": "CANDIDATE",
+      "descriptor": {
+        "descriptor_version": "v2.template-descriptor/0.1.0",
+        "template_id": "HX57-REVIEW-SKU-02",
+        "version": "R01",
+        "sha256": "9ea077319393ae3d397e06c9de1b3370f2d52ac18ab9368dd5d874705104a513",
+        "production_line": "SKU",
+        "module_scope": [
+          "SKU-02"
+        ],
+        "canvas_ratio": {
+          "width": 800,
+          "height": 800,
+          "view_box": [
+            0,
+            0,
+            800,
+            800
+          ]
+        },
+        "image_slots": [
+          {
+            "slot_id": "product-1",
+            "object_id": "product-1",
+            "role": "PRODUCT",
+            "x": 133,
+            "y": 176,
+            "width": 252,
+            "height": 512,
+            "transform_chain": [],
+            "fill_mode": "FIT_NO_CROP"
+          },
+          {
+            "slot_id": "product-2",
+            "object_id": "product-2",
+            "role": "PRODUCT",
+            "x": 415,
+            "y": 176,
+            "width": 252,
+            "height": 512,
+            "transform_chain": [],
+            "fill_mode": "FIT_NO_CROP"
+          }
+        ],
+        "text_slots": [
+          {
+            "slot_id": "spec",
+            "object_id": "spec",
+            "role": "SPEC",
+            "x": 400,
+            "y": 97,
+            "transform_chain": [],
+            "font_dependency_id": "font"
+          },
+          {
+            "slot_id": "quantity",
+            "object_id": "quantity",
+            "role": "SPEC",
+            "x": 400,
+            "y": 752,
+            "transform_chain": [],
+            "font_dependency_id": "font"
+          }
+        ],
+        "source_ref": {
+          "root": "TEMPLATE_ROOT",
+          "relative_path": "SKU模板/R01/SKU-02.svg",
+          "sha256": "9ea077319393ae3d397e06c9de1b3370f2d52ac18ab9368dd5d874705104a513"
+        },
+        "status": "CANDIDATE",
+        "artifact_role": "MASTER",
+        "font_dependencies": [
+          {
+            "dependency_id": "font",
+            "family": "HarmonyOS Sans SC",
+            "file_ref": {
+              "root": "TEMPLATE_ROOT",
+              "relative_path": "字体资源/43a424b85e47-HarmonyOS_Sans_SC_Bold.ttf",
+              "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+            },
+            "license_ref": {
+              "root": "TEMPLATE_ROOT",
+              "relative_path": "字体资源/b2ffec0e6269-LICENSE.txt",
+              "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+            },
+            "license_status": "REVIEW_REQUIRED"
+          }
+        ],
+        "fill_rules": {
+          "preserve_product_facts": true,
+          "preserve_native_logo": true,
+          "allow_product_crop": false,
+          "object_whitelist": [
+            "product-1",
+            "product-2",
+            "spec",
+            "quantity"
+          ]
+        },
+        "compatibility": {
+          "production_lines": [
+            "SKU"
+          ],
+          "module_scope": [
+            "SKU-02"
+          ],
+          "native_engine_version": "RESVG-LOCAL",
+          "native_sku": true
+        },
+        "permissions": {
+          "template_use": "LOCAL_REVIEW",
+          "commercial_use": "REVIEW_REQUIRED",
+          "embedded_content": "LOCAL_REVIEW"
+        },
+        "dependency_refs": []
+      },
+      "product_slot_count": 2,
+      "provenance": {
+        "source": "03_交付产物/HX57_SKU_WORK_ORDER_REVIEW_R02/template-descriptors.json",
+        "sha256": "963438e1e1f9e2bcf0efb94ac16e883782abb05aa9cb6449c846b6ca600553c6"
+      },
+      "approval_ref": {
+        "relative_path": "01_项目骨架/05_模板资源库/SKU素材授权/HX28/SKU-02-template-R01.json",
+        "sha256": "a9d8bbcb1d665efad16b87765b73dc8c2d30b3a985a649d57cadc0865af684ab"
+      }
+    },
+    {
+      "template_id": "MAIN-GEN-CAR-01",
+      "version": "G1-03-R01",
+      "production_line": "CAROUSEL",
+      "module_scope": [
+        "CAR-01"
+      ],
+      "canvas_ratio": {
+        "width": 800.0,
+        "height": 800.0,
+        "view_box": [
+          0.0,
+          0.0,
+          800.0,
+          800.0
+        ]
+      },
+      "source_ref": {
+        "root": "TEMPLATE_ROOT",
+        "relative_path": "轮播图模板/G1-03-R01/CAR-01.svg",
+        "sha256": "1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2"
+      },
+      "status": "CANDIDATE",
+      "descriptor": {
+        "template_id": "MAIN-GEN-CAR-01",
+        "version": "G1-03-R01",
+        "production_line": "CAROUSEL",
+        "module_scope": [
+          "CAR-01"
+        ],
+        "canvas_ratio": {
+          "width": 800.0,
+          "height": 800.0,
+          "view_box": [
+            0.0,
+            0.0,
+            800.0,
+            800.0
+          ]
+        },
+        "source_ref": {
+          "root": "TEMPLATE_ROOT",
+          "relative_path": "轮播图模板/G1-03-R01/CAR-01.svg",
+          "sha256": "1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2"
+        },
+        "status": "CANDIDATE",
+        "descriptor_version": "v2.template-descriptor/0.1.0",
+        "sha256": "1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2",
+        "artifact_role": "MASTER",
+        "image_slots": [
+          {
+            "slot_id": "mg-car-01-photo",
+            "object_id": "mg-car-01-photo",
+            "role": "PRODUCT",
+            "transform_chain": [],
+            "document_order": 9,
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 800.0,
+            "fill_mode": "FIT_NO_CROP"
+          }
+        ],
+        "text_slots": [
+          {
+            "slot_id": "mg-car-01-headline",
+            "object_id": "mg-car-01-headline",
+            "role": "COPY",
+            "transform_chain": [],
+            "document_order": 13,
+            "x": 400.0,
+            "y": 714.0,
+            "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "font_binding_mode": "CAROUSEL_LOCAL_REVIEW_RUNTIME"
+          },
+          {
+            "slot_id": "mg-car-01-subline",
+            "object_id": "mg-car-01-subline",
+            "role": "COPY",
+            "transform_chain": [],
+            "document_order": 14,
+            "x": 400.0,
+            "y": 755.0,
+            "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "font_binding_mode": "CAROUSEL_LOCAL_REVIEW_RUNTIME"
+          }
+        ],
+        "font_dependencies": [
+          {
+            "dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "family": "HarmonyOS Sans SC",
+            "file_ref": {
+              "relative_path": "字体资源/43a424b85e47-HarmonyOS_Sans_SC_Bold.ttf",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+            },
+            "license_ref": {
+              "relative_path": "字体资源/b2ffec0e6269-LICENSE.txt",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+            },
+            "license_status": "REVIEW_REQUIRED"
+          }
+        ],
+        "dependency_refs": [],
+        "compatibility": {
+          "production_lines": [
+            "CAROUSEL"
+          ],
+          "module_scope": [
+            "CAR-01"
+          ],
+          "native_engine_version": "HX57_CAROUSEL_LOCAL_RENDER_R01",
+          "native_sku": false
+        },
+        "permissions": {
+          "template_use": "REVIEW_REQUIRED",
+          "commercial_use": "REVIEW_REQUIRED",
+          "embedded_content": "REVIEW_REQUIRED"
+        },
+        "fill_rules": {
+          "preserve_product_facts": true,
+          "preserve_native_logo": true,
+          "allow_product_crop": false,
+          "object_whitelist": [
+            "mg-car-01-photo",
+            "mg-car-01-headline",
+            "mg-car-01-subline"
+          ]
+        },
+        "provenance": {
+          "source_selection": "03_交付产物/HX57_CAROUSEL_INPUT_SELECTION_R01/HX57-selection.json",
+          "source_selection_sha256": "1276a9736d4681620382549e2463cd3ff127d1ab346618eae552166adef144bc",
+          "historical_render_request": "03_交付产物/HX57_CAROUSEL_LOCAL_RENDER_R01/CAR-01/render-request.json",
+          "historical_render_request_sha256": "0a52301e2d2fadecc58f9dc2af65129de95b4364ac2e634d948461f15c435d5c",
+          "historical_render_source": "03_交付产物/HX57_CAROUSEL_LOCAL_RENDER_R01/render_review.py",
+          "historical_render_source_sha256": "3a84b4fd1dc1f6f657937d4847be855203c0f95a7702de3b5647cbbe75d3737b",
+          "scope": "LOCAL_REVIEW_ONLY"
+        }
+      },
+      "product_slot_count": 1,
+      "svg_root_id": "mg-car-01-root",
+      "provenance": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-01.svg",
+        "source": "03_交付产物/HX57_CAROUSEL_INPUT_SELECTION_R01/HX57-selection.json",
+        "source_sha256": "1276a9736d4681620382549e2463cd3ff127d1ab346618eae552166adef144bc"
+      }
+    },
+    {
+      "template_id": "MAIN-GEN-CAR-02",
+      "version": "G1-03-R01",
+      "production_line": "CAROUSEL",
+      "module_scope": [
+        "CAR-02"
+      ],
+      "canvas_ratio": {
+        "width": 800.0,
+        "height": 800.0,
+        "view_box": [
+          0.0,
+          0.0,
+          800.0,
+          800.0
+        ]
+      },
+      "source_ref": {
+        "root": "TEMPLATE_ROOT",
+        "relative_path": "轮播图模板/G1-03-R01/CAR-02.svg",
+        "sha256": "2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b"
+      },
+      "status": "CANDIDATE",
+      "descriptor": {
+        "template_id": "MAIN-GEN-CAR-02",
+        "version": "G1-03-R01",
+        "production_line": "CAROUSEL",
+        "module_scope": [
+          "CAR-02"
+        ],
+        "canvas_ratio": {
+          "width": 800.0,
+          "height": 800.0,
+          "view_box": [
+            0.0,
+            0.0,
+            800.0,
+            800.0
+          ]
+        },
+        "source_ref": {
+          "root": "TEMPLATE_ROOT",
+          "relative_path": "轮播图模板/G1-03-R01/CAR-02.svg",
+          "sha256": "2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b"
+        },
+        "status": "CANDIDATE",
+        "descriptor_version": "v2.template-descriptor/0.1.0",
+        "sha256": "2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b",
+        "artifact_role": "MASTER",
+        "image_slots": [
+          {
+            "slot_id": "mg-car-02-photo",
+            "object_id": "mg-car-02-photo",
+            "role": "PRODUCT",
+            "transform_chain": [],
+            "document_order": 9,
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 800.0,
+            "fill_mode": "FIT_NO_CROP"
+          }
+        ],
+        "text_slots": [
+          {
+            "slot_id": "mg-car-02-headline",
+            "object_id": "mg-car-02-headline",
+            "role": "COPY",
+            "transform_chain": [],
+            "document_order": 13,
+            "x": 400.0,
+            "y": 714.0,
+            "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "font_binding_mode": "CAROUSEL_LOCAL_REVIEW_RUNTIME"
+          },
+          {
+            "slot_id": "mg-car-02-subline",
+            "object_id": "mg-car-02-subline",
+            "role": "COPY",
+            "transform_chain": [],
+            "document_order": 14,
+            "x": 400.0,
+            "y": 755.0,
+            "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "font_binding_mode": "CAROUSEL_LOCAL_REVIEW_RUNTIME"
+          }
+        ],
+        "font_dependencies": [
+          {
+            "dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "family": "HarmonyOS Sans SC",
+            "file_ref": {
+              "relative_path": "字体资源/43a424b85e47-HarmonyOS_Sans_SC_Bold.ttf",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+            },
+            "license_ref": {
+              "relative_path": "字体资源/b2ffec0e6269-LICENSE.txt",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+            },
+            "license_status": "REVIEW_REQUIRED"
+          }
+        ],
+        "dependency_refs": [],
+        "compatibility": {
+          "production_lines": [
+            "CAROUSEL"
+          ],
+          "module_scope": [
+            "CAR-02"
+          ],
+          "native_engine_version": "HX57_CAROUSEL_LOCAL_RENDER_R01",
+          "native_sku": false
+        },
+        "permissions": {
+          "template_use": "REVIEW_REQUIRED",
+          "commercial_use": "REVIEW_REQUIRED",
+          "embedded_content": "REVIEW_REQUIRED"
+        },
+        "fill_rules": {
+          "preserve_product_facts": true,
+          "preserve_native_logo": true,
+          "allow_product_crop": false,
+          "object_whitelist": [
+            "mg-car-02-photo",
+            "mg-car-02-headline",
+            "mg-car-02-subline"
+          ]
+        },
+        "provenance": {
+          "source_selection": "03_交付产物/HX57_CAROUSEL_INPUT_SELECTION_R01/HX57-selection.json",
+          "source_selection_sha256": "1276a9736d4681620382549e2463cd3ff127d1ab346618eae552166adef144bc",
+          "historical_render_request": "03_交付产物/HX57_CAROUSEL_LOCAL_RENDER_R01/CAR-02/render-request.json",
+          "historical_render_request_sha256": "c4b20e5dc215d2adadcde8396fafbe35c7df0acc5f3d966838850bd0da153176",
+          "historical_render_source": "03_交付产物/HX57_CAROUSEL_LOCAL_RENDER_R01/render_review.py",
+          "historical_render_source_sha256": "3a84b4fd1dc1f6f657937d4847be855203c0f95a7702de3b5647cbbe75d3737b",
+          "scope": "LOCAL_REVIEW_ONLY"
+        }
+      },
+      "product_slot_count": 1,
+      "svg_root_id": "mg-car-02-root",
+      "provenance": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-02.svg",
+        "source": "03_交付产物/HX57_CAROUSEL_INPUT_SELECTION_R01/HX57-selection.json",
+        "source_sha256": "1276a9736d4681620382549e2463cd3ff127d1ab346618eae552166adef144bc"
+      }
+    },
+    {
+      "template_id": "MAIN-GEN-CAR-03",
+      "version": "G1-03-R01",
+      "production_line": "CAROUSEL",
+      "module_scope": [
+        "CAR-03"
+      ],
+      "canvas_ratio": {
+        "width": 800.0,
+        "height": 800.0,
+        "view_box": [
+          0.0,
+          0.0,
+          800.0,
+          800.0
+        ]
+      },
+      "source_ref": {
+        "root": "TEMPLATE_ROOT",
+        "relative_path": "轮播图模板/G1-03-R01/CAR-03.svg",
+        "sha256": "a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf"
+      },
+      "status": "CANDIDATE",
+      "descriptor": {
+        "template_id": "MAIN-GEN-CAR-03",
+        "version": "G1-03-R01",
+        "production_line": "CAROUSEL",
+        "module_scope": [
+          "CAR-03"
+        ],
+        "canvas_ratio": {
+          "width": 800.0,
+          "height": 800.0,
+          "view_box": [
+            0.0,
+            0.0,
+            800.0,
+            800.0
+          ]
+        },
+        "source_ref": {
+          "root": "TEMPLATE_ROOT",
+          "relative_path": "轮播图模板/G1-03-R01/CAR-03.svg",
+          "sha256": "a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf"
+        },
+        "status": "CANDIDATE",
+        "descriptor_version": "v2.template-descriptor/0.1.0",
+        "sha256": "a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf",
+        "artifact_role": "MASTER",
+        "image_slots": [
+          {
+            "slot_id": "mg-car-03-photo",
+            "object_id": "mg-car-03-photo",
+            "role": "PRODUCT",
+            "transform_chain": [],
+            "document_order": 9,
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 800.0,
+            "fill_mode": "FIT_NO_CROP"
+          }
+        ],
+        "text_slots": [
+          {
+            "slot_id": "mg-car-03-headline",
+            "object_id": "mg-car-03-headline",
+            "role": "COPY",
+            "transform_chain": [],
+            "document_order": 13,
+            "x": 400.0,
+            "y": 714.0,
+            "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "font_binding_mode": "CAROUSEL_LOCAL_REVIEW_RUNTIME"
+          },
+          {
+            "slot_id": "mg-car-03-subline",
+            "object_id": "mg-car-03-subline",
+            "role": "COPY",
+            "transform_chain": [],
+            "document_order": 14,
+            "x": 400.0,
+            "y": 755.0,
+            "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "font_binding_mode": "CAROUSEL_LOCAL_REVIEW_RUNTIME"
+          }
+        ],
+        "font_dependencies": [
+          {
+            "dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "family": "HarmonyOS Sans SC",
+            "file_ref": {
+              "relative_path": "字体资源/43a424b85e47-HarmonyOS_Sans_SC_Bold.ttf",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+            },
+            "license_ref": {
+              "relative_path": "字体资源/b2ffec0e6269-LICENSE.txt",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+            },
+            "license_status": "REVIEW_REQUIRED"
+          }
+        ],
+        "dependency_refs": [],
+        "compatibility": {
+          "production_lines": [
+            "CAROUSEL"
+          ],
+          "module_scope": [
+            "CAR-03"
+          ],
+          "native_engine_version": "HX57_CAROUSEL_LOCAL_RENDER_R01",
+          "native_sku": false
+        },
+        "permissions": {
+          "template_use": "REVIEW_REQUIRED",
+          "commercial_use": "REVIEW_REQUIRED",
+          "embedded_content": "REVIEW_REQUIRED"
+        },
+        "fill_rules": {
+          "preserve_product_facts": true,
+          "preserve_native_logo": true,
+          "allow_product_crop": false,
+          "object_whitelist": [
+            "mg-car-03-photo",
+            "mg-car-03-headline",
+            "mg-car-03-subline"
+          ]
+        },
+        "provenance": {
+          "source_selection": "03_交付产物/HX57_CAROUSEL_INPUT_SELECTION_R01/HX57-selection.json",
+          "source_selection_sha256": "1276a9736d4681620382549e2463cd3ff127d1ab346618eae552166adef144bc",
+          "historical_render_request": "03_交付产物/HX57_CAROUSEL_LOCAL_RENDER_R01/CAR-03/render-request.json",
+          "historical_render_request_sha256": "7dd5f29a4a6dc0e4aaeaad2d9bb08ef69c852aefcf1fbd36a186cce807ef05b9",
+          "historical_render_source": "03_交付产物/HX57_CAROUSEL_LOCAL_RENDER_R01/render_review.py",
+          "historical_render_source_sha256": "3a84b4fd1dc1f6f657937d4847be855203c0f95a7702de3b5647cbbe75d3737b",
+          "scope": "LOCAL_REVIEW_ONLY"
+        }
+      },
+      "product_slot_count": 1,
+      "svg_root_id": "mg-car-03-root",
+      "provenance": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-03.svg",
+        "source": "03_交付产物/HX57_CAROUSEL_INPUT_SELECTION_R01/HX57-selection.json",
+        "source_sha256": "1276a9736d4681620382549e2463cd3ff127d1ab346618eae552166adef144bc"
+      }
+    },
+    {
+      "template_id": "MAIN-GEN-CAR-04",
+      "version": "G1-03-R01",
+      "production_line": "CAROUSEL",
+      "module_scope": [
+        "CAR-04"
+      ],
+      "canvas_ratio": {
+        "width": 800.0,
+        "height": 800.0,
+        "view_box": [
+          0.0,
+          0.0,
+          800.0,
+          800.0
+        ]
+      },
+      "source_ref": {
+        "root": "TEMPLATE_ROOT",
+        "relative_path": "轮播图模板/G1-03-R01/CAR-04.svg",
+        "sha256": "bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203"
+      },
+      "status": "CANDIDATE",
+      "descriptor": {
+        "template_id": "MAIN-GEN-CAR-04",
+        "version": "G1-03-R01",
+        "production_line": "CAROUSEL",
+        "module_scope": [
+          "CAR-04"
+        ],
+        "canvas_ratio": {
+          "width": 800.0,
+          "height": 800.0,
+          "view_box": [
+            0.0,
+            0.0,
+            800.0,
+            800.0
+          ]
+        },
+        "source_ref": {
+          "root": "TEMPLATE_ROOT",
+          "relative_path": "轮播图模板/G1-03-R01/CAR-04.svg",
+          "sha256": "bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203"
+        },
+        "status": "CANDIDATE",
+        "descriptor_version": "v2.template-descriptor/0.1.0",
+        "sha256": "bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203",
+        "artifact_role": "MASTER",
+        "image_slots": [
+          {
+            "slot_id": "mg-car-04-photo",
+            "object_id": "mg-car-04-photo",
+            "role": "PRODUCT",
+            "transform_chain": [],
+            "document_order": 9,
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 800.0,
+            "fill_mode": "FIT_NO_CROP"
+          }
+        ],
+        "text_slots": [
+          {
+            "slot_id": "mg-car-04-headline",
+            "object_id": "mg-car-04-headline",
+            "role": "COPY",
+            "transform_chain": [],
+            "document_order": 13,
+            "x": 400.0,
+            "y": 714.0,
+            "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "font_binding_mode": "CAROUSEL_LOCAL_REVIEW_RUNTIME"
+          },
+          {
+            "slot_id": "mg-car-04-subline",
+            "object_id": "mg-car-04-subline",
+            "role": "COPY",
+            "transform_chain": [],
+            "document_order": 14,
+            "x": 400.0,
+            "y": 755.0,
+            "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "font_binding_mode": "CAROUSEL_LOCAL_REVIEW_RUNTIME"
+          }
+        ],
+        "font_dependencies": [
+          {
+            "dependency_id": "HarmonyOS_Sans_SC_Bold",
+            "family": "HarmonyOS Sans SC",
+            "file_ref": {
+              "relative_path": "字体资源/43a424b85e47-HarmonyOS_Sans_SC_Bold.ttf",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+            },
+            "license_ref": {
+              "relative_path": "字体资源/b2ffec0e6269-LICENSE.txt",
+              "root": "TEMPLATE_ROOT",
+              "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+            },
+            "license_status": "REVIEW_REQUIRED"
+          }
+        ],
+        "dependency_refs": [],
+        "compatibility": {
+          "production_lines": [
+            "CAROUSEL"
+          ],
+          "module_scope": [
+            "CAR-04"
+          ],
+          "native_engine_version": "HX57_CAROUSEL_LOCAL_RENDER_R01",
+          "native_sku": false
+        },
+        "permissions": {
+          "template_use": "REVIEW_REQUIRED",
+          "commercial_use": "REVIEW_REQUIRED",
+          "embedded_content": "REVIEW_REQUIRED"
+        },
+        "fill_rules": {
+          "preserve_product_facts": true,
+          "preserve_native_logo": true,
+          "allow_product_crop": false,
+          "object_whitelist": [
+            "mg-car-04-photo",
+            "mg-car-04-headline",
+            "mg-car-04-subline"
+          ]
+        },
+        "provenance": {
+          "source_selection": "03_交付产物/HX57_CAROUSEL_INPUT_SELECTION_R01/HX57-selection.json",
+          "source_selection_sha256": "1276a9736d4681620382549e2463cd3ff127d1ab346618eae552166adef144bc",
+          "historical_render_request": "03_交付产物/HX57_CAROUSEL_LOCAL_RENDER_R01/CAR-04/render-request.json",
+          "historical_render_request_sha256": "71111ab81573253cc55481f797000b0ccf8bf8b626ef2c1e7313e4ef98b92249",
+          "historical_render_source": "03_交付产物/HX57_CAROUSEL_LOCAL_RENDER_R01/render_review.py",
+          "historical_render_source_sha256": "3a84b4fd1dc1f6f657937d4847be855203c0f95a7702de3b5647cbbe75d3737b",
+          "scope": "LOCAL_REVIEW_ONLY"
+        }
+      },
+      "product_slot_count": 1,
+      "svg_root_id": "mg-car-04-root",
+      "provenance": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-04.svg",
+        "source": "03_交付产物/HX57_CAROUSEL_INPUT_SELECTION_R01/HX57-selection.json",
+        "source_sha256": "1276a9736d4681620382549e2463cd3ff127d1ab346618eae552166adef144bc"
+      }
+    },
+    {
+      "template_id": "DETAIL-M04-T01-SOURCE",
+      "version": "R01",
+      "production_line": "DETAIL",
+      "module_scope": [
+        "M04"
+      ],
+      "canvas_ratio": {
+        "width": 1124.0,
+        "height": 1960.0,
+        "view_box": [
+          0.0,
+          0.0,
+          1124.0,
+          1960.0
+        ]
+      },
+      "source_ref": {
+        "root": "TEMPLATE_ROOT",
+        "relative_path": "详情页模板/M04/M04_T01-历史构图候选.svg",
+        "sha256": "2843c7b638a0b66f846a2cce3c5957feb2fae3f47c7db8b9be22d537f2c3a101"
+      },
+      "status": "CANDIDATE",
+      "descriptor": null,
+      "product_slot_count": null,
+      "svg_root_id": null,
+      "provenance": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/DETAIL_V1/03-商品生产任务/02-模块内容策划/M04_DETAIL_COMPOSITION_R01/M04_T01/M04_T01_场景主图加产品细节_通用模板_构图候选.svg",
+        "source": "03_交付产物/V2_TEMPLATE_LIBRARY_INTEGRATION_BATCH02_IMPLEMENT_R02/158_COMPATIBILITY_RESULTS.json",
+        "source_sha256": "69fa1e793b9c0628ead77c12397e8d9b6ffad3e62bc19490cee78d3823871163"
+      }
+    }
+  ]
+}

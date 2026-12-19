@@ -1,0 +1,30 @@
+{
+  "version": "user-approved-main-reference-use/1",
+  "decision": "APPROVED",
+  "recorded_date": "2026-12-16",
+  "source": "当前会话",
+  "user_confirmation": "我批准了 你去做",
+  "scope": "OFFLINE_MAIN_REFERENCE_CHECK_THROUGH_M07",
+  "binding": {
+    "task": {
+      "product_id": "HX57",
+      "sku_id": "HX57-M-1PC",
+      "production_line": "MAIN",
+      "image_slot_id": "MAIN-01",
+      "task_id": "HX57-FOUR-LIBRARY-FLOW-TEST",
+      "run_id": "HX57-FOUR-LIBRARY-FLOW-TEST-RUN"
+    },
+    "product_photo": {
+      "asset_id": "HX57-PHOTO-019-MAIN01-SQUARE",
+      "version": "R01",
+      "sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14"
+    },
+    "style": {
+      "resource_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+      "version": "R04",
+      "sha256": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981"
+    },
+    "photo_use": "PRODUCT_REFERENCE",
+    "style_uses": ["lighting", "tone"]
+  }
+}

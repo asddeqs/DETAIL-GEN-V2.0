@@ -1,0 +1,141 @@
+{
+  "approval_refs": [
+    {
+      "relative_path": "HX57-R02.2.1-模板正式登记.json",
+      "sha256": "b1e9b6f1c97a9a93f8995e5d303da5b57be3f23991386be67888f4093efc6fba"
+    },
+    {
+      "relative_path": "HX57-R02.2.1-商用批准_R02.json",
+      "sha256": "71096293487bbd28fed0d93515955c7908b1c0e946461c39665a8188417a1ba8"
+    }
+  ],
+  "artifact_role": "MASTER",
+  "canvas_ratio": {
+    "height": 800,
+    "view_box": [
+      0,
+      0,
+      800,
+      800
+    ],
+    "width": 800
+  },
+  "compatibility": {
+    "module_scope": [
+      "MAIN-01"
+    ],
+    "native_engine_version": "MAIN-GEN-C03",
+    "native_sku": false,
+    "production_lines": [
+      "MAIN"
+    ]
+  },
+  "dependency_refs": [],
+  "descriptor_version": "v2.template-descriptor/0.1.0",
+  "fill_rules": {
+    "allow_product_crop": false,
+    "object_whitelist": [
+      "mg-main-01-photo",
+      "mg-main-01-category",
+      "mg-main-01-headline",
+      "mg-main-01-subline"
+    ],
+    "preserve_native_logo": true,
+    "preserve_product_facts": true
+  },
+  "font_dependencies": [
+    {
+      "dependency_id": "HarmonyOS_Sans_SC_Regular",
+      "family": "HarmonyOS Sans SC",
+      "file_ref": {
+        "relative_path": "HarmonyOS_Sans_SC_Regular.ttf",
+        "root": "TEMPLATE_ROOT",
+        "sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1"
+      },
+      "license_ref": {
+        "relative_path": "LICENSE.txt",
+        "root": "TEMPLATE_ROOT",
+        "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+      },
+      "license_status": "APPROVED"
+    },
+    {
+      "dependency_id": "HarmonyOS_Sans_SC_Bold",
+      "family": "HarmonyOS Sans SC",
+      "file_ref": {
+        "relative_path": "HarmonyOS_Sans_SC_Bold.ttf",
+        "root": "TEMPLATE_ROOT",
+        "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+      },
+      "license_ref": {
+        "relative_path": "LICENSE.txt",
+        "root": "TEMPLATE_ROOT",
+        "sha256": "b2ffec0e6269ee41c3b5fc0345ab37600b46d66ebea6c9c58ff37f517bdfa164"
+      },
+      "license_status": "APPROVED"
+    }
+  ],
+  "image_slots": [
+    {
+      "fill_mode": "FIT_NO_CROP",
+      "height": 510,
+      "object_id": "mg-main-01-photo",
+      "role": "PRODUCT",
+      "slot_id": "mg-main-01-photo",
+      "transform_chain": [],
+      "width": 510,
+      "x": 145,
+      "y": 0
+    }
+  ],
+  "module_scope": [
+    "MAIN-01"
+  ],
+  "permissions": {
+    "commercial_use": "APPROVED",
+    "embedded_content": "APPROVED",
+    "template_use": "APPROVED"
+  },
+  "production_line": "MAIN",
+  "sha256": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8",
+  "source_ref": {
+    "relative_path": "MAIN-01-R02.2.1.svg",
+    "root": "TEMPLATE_ROOT",
+    "sha256": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8"
+  },
+  "status": "APPROVED",
+  "template_id": "HX57-MAIN01-R02.2",
+  "text_slots": [
+    {
+      "font_binding_mode": "MAIN_C03_RUNTIME",
+      "font_dependency_id": "HarmonyOS_Sans_SC_Regular",
+      "object_id": "mg-main-01-category",
+      "role": "COPY",
+      "slot_id": "mg-main-01-category",
+      "transform_chain": [],
+      "x": 400,
+      "y": 548
+    },
+    {
+      "font_binding_mode": "MAIN_C03_RUNTIME",
+      "font_dependency_id": "HarmonyOS_Sans_SC_Bold",
+      "object_id": "mg-main-01-headline",
+      "role": "COPY",
+      "slot_id": "mg-main-01-headline",
+      "transform_chain": [],
+      "x": 400,
+      "y": 650
+    },
+    {
+      "font_binding_mode": "MAIN_C03_RUNTIME",
+      "font_dependency_id": "HarmonyOS_Sans_SC_Regular",
+      "object_id": "mg-main-01-subline",
+      "role": "COPY",
+      "slot_id": "mg-main-01-subline",
+      "transform_chain": [],
+      "x": 400,
+      "y": 740
+    }
+  ],
+  "version": "R02.2.1"
+}

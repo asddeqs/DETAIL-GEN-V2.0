@@ -19,6 +19,7 @@ env/
 # Local device configuration
 **/device.home.json
 **/device.company.json
+*.home.local.json
 
 # Browser runtime
 **/runtime_v1/render_check/profile/

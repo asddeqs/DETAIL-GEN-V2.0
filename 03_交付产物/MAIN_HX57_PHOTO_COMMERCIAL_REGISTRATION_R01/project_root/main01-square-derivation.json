@@ -1,0 +1,37 @@
+{
+  "source_asset_id": "AST-6e30fbe1-a4e0-43d8-ae06-c9d65ad5932c",
+  "source_sha256": "df67974729d70764e18c59c27de35bf55ad290d2e80bc8d10fdd5366f6d0b9f1",
+  "product_id": "HX57",
+  "sku_id": "HX57-M-1PC",
+  "source_size": [
+    4032,
+    3024
+  ],
+  "source_exif_orientation": 6,
+  "displayed_source_size": [
+    3024,
+    4032
+  ],
+  "canvas_size": [
+    4032,
+    4032
+  ],
+  "left_top": [
+    504,
+    0
+  ],
+  "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+  "frame_object_id": "mg-main-01-photo",
+  "frame_size": [
+    "800",
+    "800"
+  ],
+  "padding_rgb": [
+    248,
+    248,
+    248
+  ],
+  "operation": "EXIF transpose and opaque light-gray padding",
+  "photo_pixels_unchanged": true,
+  "output_sha256": "55416b0a00cca3ccdde1ce40ad64ef162770637bf999fd8f30b9e86e0a713e14"
+}

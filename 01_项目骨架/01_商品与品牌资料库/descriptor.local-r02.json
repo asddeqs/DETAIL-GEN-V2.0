@@ -1,0 +1,31 @@
+{
+  "version": "product-source-descriptor/1.0.0",
+  "index_profile": "product-index-csv/1.0.0",
+  "master_profile": "product-master-product-id/1.0.0",
+  "index": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "index.local-r02.csv",
+    "sha256": "0bd5931edcf91535ac56e001cb6d42a99dc556b034bd0dc1349bcb5d99b74ca4",
+    "version": "migration-product-catalog/1-local-review"
+  },
+  "masters": [
+    {
+      "index_relative_path": "商品主档/HX57.local-r01.json",
+      "source": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "商品主档/HX57.local-r01.json",
+        "sha256": "6dcfd4f87d022ed8c6e9b0b9cb98da638ce931e11627d6e5fa8ff5dfe79a382a",
+        "version": "migration-product-catalog/1-local-review"
+      }
+    },
+    {
+      "index_relative_path": "商品主档/HX28.local-r02.json",
+      "source": {
+        "root": "PRODUCT_ROOT",
+        "relative_path": "商品主档/HX28.local-r02.json",
+        "sha256": "c2078b1969a74712327a4ac3bba21b621f48cc66f92a34a46d82a91bd9de478c",
+        "version": "migration-product-catalog/1-local-review"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "R1",
+  "record_type": "SKU_SOURCE",
+  "scope": "SYNTHETIC_TEST_ONLY",
+  "source_ref": {
+    "root": "PRODUCT_ROOT",
+    "relative_path": "SKU资料/local-r01/skus.json",
+    "sha256": "9315f2c9afbdc61467ba5eb51a88a31133e2318b9a1dcdbbdc00fd954b2955c6",
+    "version": "sku-authority-read/0.1.0"
+  }
+}

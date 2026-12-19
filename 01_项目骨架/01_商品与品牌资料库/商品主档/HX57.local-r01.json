@@ -1,0 +1,76 @@
+{
+  "product_id": "HX57",
+  "working_name": "HX57 针织护膝",
+  "formal_name": null,
+  "brand": null,
+  "platform": "淘宝",
+  "color_count": 1,
+  "color_label_status": "视觉描述，非新增销售颜色",
+  "skus": [
+    {
+      "sku_id": "HX57-S-1PC",
+      "size": "S",
+      "piece_count": 1,
+      "display_name": "S码｜单只装",
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "leg_circumference_cm": null
+    },
+    {
+      "sku_id": "HX57-M-1PC",
+      "size": "M",
+      "piece_count": 1,
+      "display_name": "M码｜单只装",
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "leg_circumference_cm": null
+    },
+    {
+      "sku_id": "HX57-L-1PC",
+      "size": "L",
+      "piece_count": 1,
+      "display_name": "L码｜单只装",
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "leg_circumference_cm": null
+    },
+    {
+      "sku_id": "HX57-S-2PC",
+      "size": "S",
+      "piece_count": 2,
+      "display_name": "S码｜一对装（2只）",
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "leg_circumference_cm": null
+    },
+    {
+      "sku_id": "HX57-M-2PC",
+      "size": "M",
+      "piece_count": 2,
+      "display_name": "M码｜一对装（2只）",
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "leg_circumference_cm": null
+    },
+    {
+      "sku_id": "HX57-L-2PC",
+      "size": "L",
+      "piece_count": 2,
+      "display_name": "L码｜一对装（2只）",
+      "color": "实拍深色主体＋浅粉双条纹；正式色名待定",
+      "leg_circumference_cm": null
+    }
+  ],
+  "selling_points": {
+    "保暖": "USER_CONFIRMED",
+    "防滑": "USER_CONFIRMED",
+    "高弹不勒": "USER_CONFIRMED"
+  },
+  "confirmation_source": "00_来源与登记/本次用户要求.json",
+  "unknown_fields": [
+    "品牌与正式商品名",
+    "成分",
+    "实测尺寸与腿围范围",
+    "量化性能与检测报告"
+  ],
+  "registered_at": "2026-12-03T10:59:39+08:00",
+  "generation_status": "NOT_STARTED",
+  "formal_release": false,
+  "version": "migration-product-catalog/1-local-review",
+  "color": "实拍深色主体＋浅粉双条纹；正式色名待定"
+}

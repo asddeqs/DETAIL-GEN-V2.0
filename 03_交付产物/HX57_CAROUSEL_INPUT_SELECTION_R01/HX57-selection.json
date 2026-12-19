@@ -1,0 +1,159 @@
+{
+  "batch_id": "HX57-CAR-R02",
+  "scope": "READ_ONLY_CANDIDATE_SELECTION",
+  "main_color_style": {
+    "main_m07_sha256": "5da44d8acc547de9ad414feee50096988e93dcf4a2e791b27b5a31f8a594530d",
+    "main_run_id": "HX57-MAIN01-R04-STYLE-F1BBBFC4426A",
+    "palette": {
+      "color_system": "中性",
+      "primary_colors": [
+        "浅灰"
+      ],
+      "secondary_colors": [
+        "白色"
+      ]
+    },
+    "product_id": "HX57",
+    "style_reference": {
+      "asset_id": "AST-84f10925-a307-4476-8a4d-e9fb7e33efc7",
+      "sha256": "422683e5b5f0b76c3ea6600b56a394a5ab4c33f55cb5e956f1c74ab587e52981",
+      "version": "R04"
+    }
+  },
+  "main_template_sha256_excluded": "ccd130e4c22e49a4a436dbfc49f008dd47abad3322ad552146ade0b67088bde8",
+  "slots": [
+    {
+      "identity": {
+        "module": "CAROUSEL",
+        "product_id": "HX57",
+        "run_id": "HX57-CAR-R02-CAR-01-RUN-01",
+        "sku_id": null,
+        "slot": "CAR-01",
+        "task_id": "HX57-CAR-R02-CAR-01"
+      },
+      "work_order_sha256": "868d57fa2cdd2c0a26950b9b07dbb106e53b01e0fb2c217a14997202e5cc2d5e",
+      "photo": {
+        "path_from_delivery_root": "MAIN_IMAGE_CHAIN_HANDOFF_R01/HX57原始依据复核/原始正面佩戴图.jpg",
+        "sha256": "df67974729d70764e18c59c27de35bf55ad290d2e80bc8d10fdd5366f6d0b9f1",
+        "use": "正面佩戴和膝部覆盖参考；冷天场景另行构图",
+        "product_color": "黑粉"
+      },
+      "template": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-01.svg",
+        "version": "G1-03-R01",
+        "sha256": "1fb9384b5216a11de54e90159eaf00ee2268ab649030176ef47de0db88ab84c2",
+        "canvas": [
+          800,
+          800
+        ],
+        "text_objects": [
+          "mg-car-01-headline",
+          "mg-car-01-subline"
+        ],
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "selection_status": "CAROUSEL_TEMPLATE_CANDIDATE"
+      }
+    },
+    {
+      "identity": {
+        "module": "CAROUSEL",
+        "product_id": "HX57",
+        "run_id": "HX57-CAR-R02-CAR-02-RUN-01",
+        "sku_id": null,
+        "slot": "CAR-02",
+        "task_id": "HX57-CAR-R02-CAR-02"
+      },
+      "work_order_sha256": "c7c01f8e491efdaac3e3670f4518808f094a18ee3bd16b500493a8024684c746",
+      "photo": {
+        "path_from_delivery_root": "MAIN_IMAGE_CHAIN_HANDOFF_R01/HX57原始依据复核/原始内里细节.jpg",
+        "sha256": "e8949c914447791a31d4da0eb4b38e830a24d96d17b184a6d35508b31fe36f6d",
+        "use": "内里防滑点位的商品实拍依据",
+        "product_color": "黑粉"
+      },
+      "template": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-02.svg",
+        "version": "G1-03-R01",
+        "sha256": "2cf052af4db79327c88211d07272d16dd16839e72b4702830929320de897002b",
+        "canvas": [
+          800,
+          800
+        ],
+        "text_objects": [
+          "mg-car-02-headline",
+          "mg-car-02-subline"
+        ],
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "selection_status": "CAROUSEL_TEMPLATE_CANDIDATE"
+      }
+    },
+    {
+      "identity": {
+        "module": "CAROUSEL",
+        "product_id": "HX57",
+        "run_id": "HX57-CAR-R02-CAR-03-RUN-01",
+        "sku_id": null,
+        "slot": "CAR-03",
+        "task_id": "HX57-CAR-R02-CAR-03"
+      },
+      "work_order_sha256": "1c8e8a4baee7266ccf2eb8d4fc12ef378ded383b8dd3e4a8a40a1b263b897274",
+      "photo": {
+        "path_from_delivery_root": "MAIN_IMAGE_CHAIN_HANDOFF_R01/HX57原始依据复核/原始右斜侧面佩戴图.jpg",
+        "sha256": "684bb7b42e6dd4a1dab90c87fc62cffad4acbbf4c23b11d547cc13ac2a8068a4",
+        "use": "斜侧佩戴和膝部贴合角度参考",
+        "product_color": "黑粉"
+      },
+      "template": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-03.svg",
+        "version": "G1-03-R01",
+        "sha256": "a09eeea534a39dc6ec3ce61f1ebdc248e369eb48e6692a21eb0049c62165a1bf",
+        "canvas": [
+          800,
+          800
+        ],
+        "text_objects": [
+          "mg-car-03-headline",
+          "mg-car-03-subline"
+        ],
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "selection_status": "CAROUSEL_TEMPLATE_CANDIDATE"
+      }
+    },
+    {
+      "identity": {
+        "module": "CAROUSEL",
+        "product_id": "HX57",
+        "run_id": "HX57-CAR-R02-CAR-04-RUN-01",
+        "sku_id": null,
+        "slot": "CAR-04",
+        "task_id": "HX57-CAR-R02-CAR-04"
+      },
+      "work_order_sha256": "57dfea18867ffdfa7e230255154fcfd1acde85da27cbc34947cac9878594f51e",
+      "photo": {
+        "path_from_delivery_root": "MAIN_IMAGE_CHAIN_HANDOFF_R01/HX57原始依据复核/原始正面1.jpg",
+        "sha256": "45576f731ab2cc265618b3bb2ef991e1f6bf4d0563edf4365fd2508d26a8bb2b",
+        "use": "取正面织纹、浅粉双条和深色包边作为细节参考",
+        "product_color": "黑粉"
+      },
+      "template": {
+        "archive": "08_迁移包_R01.zip",
+        "member": "assets/MAIN_V1/MAIN-GEN/templates/carousel/CAR-04.svg",
+        "version": "G1-03-R01",
+        "sha256": "bfbdc5aadbec445955888c9c5241cac9f55dbae490bbf01a2efca20c834eb203",
+        "canvas": [
+          800,
+          800
+        ],
+        "text_objects": [
+          "mg-car-04-headline",
+          "mg-car-04-subline"
+        ],
+        "content_status": "UNFILLED_NOT_FOR_PRODUCTION",
+        "selection_status": "CAROUSEL_TEMPLATE_CANDIDATE"
+      }
+    }
+  ],
+  "render_dispatched": false
+}

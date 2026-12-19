@@ -1,0 +1,14 @@
+{
+  "device_id": "company-style-r01",
+  "roots": {
+    "PROJECT_ROOT": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0",
+    "RESOURCE_ROOT": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\04_风格与视觉知识库",
+    "PRODUCT_ROOT": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\01_商品与品牌资料库",
+    "TEMPLATE_ROOT": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\05_模板资源库",
+    "RULE_ROOT": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\07_视觉生产知识与规则中心",
+    "WORKSPACE_ROOT": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\11_任务与交付体系\\任务记录",
+    "OUTPUT_ROOT": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\11_任务与交付体系\\生产产物",
+    "LOG_ROOT": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\12_运行监控与日志管理",
+    "CACHE_ROOT": "C:\\Users\\admin\\Desktop\\DETAIL-GEN-V2.0\\01_项目骨架\\11_任务与交付体系\\任务记录"
+  }
+}

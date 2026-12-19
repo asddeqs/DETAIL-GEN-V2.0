@@ -1,0 +1,292 @@
+{
+  "camera.lens_type": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.focal_length": {
+    "parameter_value": [],
+    "parameter_unit": "mm",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.camera_angle": {
+    "parameter_value": [],
+    "parameter_unit": "deg",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.camera_distance": {
+    "parameter_value": [],
+    "parameter_unit": "m",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.camera_height": {
+    "parameter_value": [],
+    "parameter_unit": "m",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.aperture": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.shutter_speed": {
+    "parameter_value": [],
+    "parameter_unit": "s",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.exposure_compensation": {
+    "parameter_value": [],
+    "parameter_unit": "EV",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.depth_of_field": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.focus_target": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "camera.perspective": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.light_source_type": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.key_light_direction": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.key_light_intensity": {
+    "parameter_value": [],
+    "parameter_unit": "%",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.fill_light_direction": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.fill_light_intensity": {
+    "parameter_value": [],
+    "parameter_unit": "%",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.rim_light_enabled": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.rim_light_direction": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.light_quality": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.shadow_direction": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.shadow_softness": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.highlight_intensity": {
+    "parameter_value": [],
+    "parameter_unit": "%",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.color_temperature": {
+    "parameter_value": [],
+    "parameter_unit": "K",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "lighting.ambient_light": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.aspect_ratio": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.subject_position": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.subject_occupancy": {
+    "parameter_value": [],
+    "parameter_unit": "%",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.visual_center": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.shot_scale": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.camera_perspective": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.foreground": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.midground": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.background": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.negative_space": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.crop_boundary": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.product_occupancy": {
+    "parameter_value": [],
+    "parameter_unit": "%",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.text_safe_area": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "composition.visual_hierarchy": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.primary_color": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.secondary_color": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.background_color": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.accent_color": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.color_temperature": {
+    "parameter_value": [],
+    "parameter_unit": "K",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.saturation_level": {
+    "parameter_value": [],
+    "parameter_unit": "%",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.contrast_level": {
+    "parameter_value": [],
+    "parameter_unit": "%",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.brightness_level": {
+    "parameter_value": [],
+    "parameter_unit": "%",
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.highlight_tone": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.shadow_tone": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.white_balance": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "color.color_protection": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "material_presentation.material_type": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "material_presentation.surface_reflection": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "material_presentation.texture_visibility": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "material_presentation.highlight_behavior": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "material_presentation.shadow_behavior": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "material_presentation.transparency": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "material_presentation.translucency": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  },
+  "material_presentation.detail_visibility": {
+    "parameter_value": [],
+    "parameter_unit": null,
+    "result": "ACCEPTED_FIXTURE_ONLY"
+  }
+}

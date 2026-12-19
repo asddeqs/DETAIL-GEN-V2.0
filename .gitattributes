@@ -1,3 +1,7 @@
+# A catalog or source evidence hash is a byte identity across checkouts.
+01_项目骨架/** -text
+02_代码骨架/** -text
+03_交付产物/** -text
 # Preserve the byte identity used by the existing DETAIL authority pin.
 02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py text eol=lf
 # Preserve the B01.2 reviewed read-helper bytes across Windows checkouts.

@@ -1,0 +1,25 @@
+{
+  "registry_file": "registry.character.r01.json",
+  "registry_ref": {
+    "root": "PROJECT_ROOT",
+    "relative_path": "01_项目骨架/03_人物与场景素材库/人物库/registry.character.r01.json"
+  },
+  "device_config": "../../13_跨设备与运行环境/公司电脑/device.company.character.r01.json",
+  "expected_config_sha256": "6f439dc60fa2947067e65e3dccd6bd0bf5cb5cd2f91ea78c7b9179fde126665c",
+  "expected_device_id": "company-character-r01",
+  "expected_registry_sha256": "3a2fe646beb30e97b4b46a9a05f05c0e76ac29e3533db91fe3a67989f97218c1",
+  "character_tags": {
+    "HX28-CAST-01": {
+      "reference": {
+        "asset_id": "HX28-CAST-01",
+        "version": "R01",
+        "sha256": "271a0e079192200f8e157a4610dc01b0fd86e9c87e6bffd1dfcdba2285ce946f"
+      },
+      "tags": [
+        "虚构成年人物",
+        "三视图",
+        "人物身份参考"
+      ]
+    }
+  }
+}
