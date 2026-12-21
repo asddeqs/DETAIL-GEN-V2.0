@@ -131,12 +131,16 @@ def check_daily_main_pc01(*, request, host_path, host_sha256, photo_catalog_path
     return checked
 
 
-def _read_pc01(host):
+def _read_pc01(host, *, _fact_core=None):
     approved_order = host["order"]
     identity = TaskIdentity(**approved_order["identity"])
     approved_sku = approved_order["sales_sku_id"]
 
-    from ecommerce_visual.product_facts.core import FactField, ProductFactReader
+    # Current hosts use the reviewed repository/reader pairing. The private
+    # worker may supply its isolated historical reader; host JSON cannot.
+    if _fact_core is None:
+        from ecommerce_visual.product_facts import core_r09_5 as _fact_core
+    FactField, ProductFactReader = _fact_core.FactField, _fact_core.ProductFactReader
     from ecommerce_visual.repositories.product.reader import SourceRef
     from ecommerce_visual.repositories.product.repository import ProductRepository
     from ecommerce_visual.repositories.product.sku_source import JsonSKUAuthoritySource

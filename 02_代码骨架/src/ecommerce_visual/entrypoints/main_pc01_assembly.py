@@ -35,7 +35,7 @@ from ecommerce_visual.production.candidates.mcs_identity import TaskError
 if Path(core.__file__).resolve() != Path(sys.argv[1], 'ecommerce_visual/product_facts/core.py').resolve():
     raise RuntimeError('Isolated PC01 reader was not loaded')
 try:
-    reply = {'result': _read_pc01(json.load(sys.stdin))}
+    reply = {'result': _read_pc01(json.load(sys.stdin), _fact_core=core)}
 except TaskError as error:
     reply = {'code': error.code, 'message': str(error)}
 print(json.dumps(reply, ensure_ascii=True))
