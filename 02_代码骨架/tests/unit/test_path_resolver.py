@@ -299,29 +299,53 @@ class PathResolverTests(unittest.TestCase):
         self.assertTrue(link.is_relative_to(self.base))
         self.assertTrue(target.is_relative_to(self.base))
         proc = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)], capture_output=True)
+        print("JUNCTION_JSON " + json.dumps({"event": "create", "link": str(link),
+              "target": str(target), "returncode": proc.returncode,
+              "stdout": repr(proc.stdout), "stderr": repr(proc.stderr)}), flush=True)
         if proc.returncode and loop_construction:
             self.skipTest("J5 Windows rejected loop construction: " + repr(proc.stderr))
         self.assertEqual(proc.returncode, 0, repr(proc.stderr))
         self.assertEqual(link.lstat().st_reparse_tag, 0xA0000003)
+        print("JUNCTION_JSON " + json.dumps({"event": "verified", "link": str(link),
+              "tag": link.lstat().st_reparse_tag, "readlink": os.readlink(link)}), flush=True)
         def cleanup():
             # Remove only this verified junction entry, never recurse/follow it.
             self.assertTrue(link.is_relative_to(self.base))
             if os.path.lexists(link):
                 self.assertEqual(link.lstat().st_reparse_tag, 0xA0000003)
                 os.rmdir(link)
+            print("JUNCTION_JSON " + json.dumps({"event": "cleanup", "link": str(link),
+                  "absent": not os.path.lexists(link)}), flush=True)
         self.addCleanup(cleanup)
 
     def test_p2_real_local_junction_regression(self):
         # Direct mkdir inherits usable ACLs; TemporaryDirectory does not here.
         import shutil
         import uuid
-        project = Path(__file__).resolve().parents[3]
-        parent = project / "03_交付产物/20261209_01B-4_PathResolver_夹具修复_R04"
+        temp_root = Path(tempfile.gettempdir()).resolve(strict=True)
+        parent = temp_root / ("path_resolver_fixture_" + uuid.uuid4().hex)
+        parent.mkdir()
+        def cleanup_parent():
+            parent.rmdir()
+            print("FIXTURE_JSON " + json.dumps({"event": "parent_cleanup",
+                  "path": str(parent), "absent": not parent.exists()}), flush=True)
+        self.addCleanup(cleanup_parent)
         workspace = parent / ("junction_r04_" + uuid.uuid4().hex)
         workspace.mkdir()
         self.assertTrue(workspace.resolve().is_relative_to(parent.resolve()))
         # unittest cleanups are LIFO: junction callbacks run before this one.
-        self.addCleanup(shutil.rmtree, workspace)
+        def cleanup_workspace():
+            resolved_parent = parent.resolve(strict=True)
+            resolved_workspace = workspace.resolve(strict=True)
+            if (resolved_parent.parent != temp_root or resolved_workspace.parent != resolved_parent
+                    or workspace.is_symlink() or workspace.is_junction()):
+                raise RuntimeError("Refuse recursive cleanup outside owned temporary fixture")
+            shutil.rmtree(resolved_workspace)
+            print("FIXTURE_JSON " + json.dumps({"event": "workspace_cleanup",
+                  "path": str(workspace), "absent": not workspace.exists()}), flush=True)
+        self.addCleanup(cleanup_workspace)
+        print("FIXTURE_JSON " + json.dumps({"event": "prepared", "temp_root": str(temp_root),
+              "parent": str(parent), "workspace": str(workspace)}), flush=True)
         self.base = workspace.resolve()
         self.root = self.base / "root"; self.root.mkdir()
         self.roots = {key: str(self.root) for key in self.allowed}
