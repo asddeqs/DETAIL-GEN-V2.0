@@ -1,0 +1,46 @@
+{
+  "scope": "Actual runtime archive integrity tests, distinct from final development ZIP packaging checks",
+  "normal_and_optimized_verified": true,
+  "covers": [
+    "CRC success and corrupt compressed bytes",
+    "member SHA mismatch",
+    "manifest and identity mapping",
+    "staged mutation",
+    "unregistered archive member",
+    "corrupt final archive",
+    "unsafe and duplicate names",
+    "receipt tied to approved plan"
+  ],
+  "evidence": [
+    {
+      "mode": "normal",
+      "log": "TEST_NORMAL.log",
+      "log_sha256": "d83fe29a58e0d4128780939d8712361d033016191e233c31a36e0fe469ced6a2",
+      "verified_test_lines": [
+        "test_13_zip_crc_detects_corruption (__main__.AutoDeliveryTests.test_13_zip_crc_detects_corruption) ... ok",
+        "test_14_zip_member_sha_verified (__main__.AutoDeliveryTests.test_14_zip_member_sha_verified) ... ok",
+        "test_15_manifest_complete (__main__.AutoDeliveryTests.test_15_manifest_complete) ... ok",
+        "test_23_staged_file_tamper_blocks_promotion (__main__.AutoDeliveryTests.test_23_staged_file_tamper_blocks_promotion) ... ok",
+        "test_24_unregistered_zip_member_is_rejected (__main__.AutoDeliveryTests.test_24_unregistered_zip_member_is_rejected) ... ok",
+        "test_29_corrupt_final_zip_blocks_reconciliation (__main__.AutoDeliveryTests.test_29_corrupt_final_zip_blocks_reconciliation) ... ok",
+        "test_31_unsafe_and_duplicate_zip_names_rejected (__main__.AutoDeliveryTests.test_31_unsafe_and_duplicate_zip_names_rejected) ... ok",
+        "test_40_recomputed_receipt_checksum_cannot_change_product_or_inventory (__main__.AutoDeliveryTests.test_40_recomputed_receipt_checksum_cannot_change_product_or_inventory) ... ok"
+      ]
+    },
+    {
+      "mode": "optimized",
+      "log": "TEST_OPTIMIZED.log",
+      "log_sha256": "a266f3f8d6d3f4c2a16fe52cb8330715f67a8c4b61341a65af3b6e4195cdedfd",
+      "verified_test_lines": [
+        "test_13_zip_crc_detects_corruption (__main__.AutoDeliveryTests.test_13_zip_crc_detects_corruption) ... ok",
+        "test_14_zip_member_sha_verified (__main__.AutoDeliveryTests.test_14_zip_member_sha_verified) ... ok",
+        "test_15_manifest_complete (__main__.AutoDeliveryTests.test_15_manifest_complete) ... ok",
+        "test_23_staged_file_tamper_blocks_promotion (__main__.AutoDeliveryTests.test_23_staged_file_tamper_blocks_promotion) ... ok",
+        "test_24_unregistered_zip_member_is_rejected (__main__.AutoDeliveryTests.test_24_unregistered_zip_member_is_rejected) ... ok",
+        "test_29_corrupt_final_zip_blocks_reconciliation (__main__.AutoDeliveryTests.test_29_corrupt_final_zip_blocks_reconciliation) ... ok",
+        "test_31_unsafe_and_duplicate_zip_names_rejected (__main__.AutoDeliveryTests.test_31_unsafe_and_duplicate_zip_names_rejected) ... ok",
+        "test_40_recomputed_receipt_checksum_cannot_change_product_or_inventory (__main__.AutoDeliveryTests.test_40_recomputed_receipt_checksum_cannot_change_product_or_inventory) ... ok"
+      ]
+    }
+  ]
+}
