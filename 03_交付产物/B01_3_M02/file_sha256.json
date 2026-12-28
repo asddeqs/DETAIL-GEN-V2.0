@@ -1,0 +1,121 @@
+{
+  "self_excluded": true,
+  "review_excluded": true,
+  "files": [
+    {
+      "file": "contract_verification.json",
+      "bytes": 1426,
+      "sha256": "c4b7cddcb92323e746d444e33c18a92ca91f17210ef27c661a7d415a4a35fa6b"
+    },
+    {
+      "file": "dependency_probe_results.json",
+      "bytes": 1811,
+      "sha256": "75e0c92a55428549b937c297360dd253815350e05c4836c18c29e4240b979a85"
+    },
+    {
+      "file": "DETAIL-GEN_V2.0_M02新版TEST_ONLYFixtures与集成报告_B01.3.md",
+      "bytes": 12993,
+      "sha256": "3112df0beffe345b1835dfb464114d6c45eca6e0444b13c80d80f941f08507b5"
+    },
+    {
+      "file": "environment.json",
+      "bytes": 309,
+      "sha256": "7a7e288a51a7fea92266dc9fddba36cd049d63c1df16fa9218dc49fd221ab1ce"
+    },
+    {
+      "file": "fixture_design.R01.json",
+      "bytes": 10113,
+      "sha256": "a3647ecdd826c988f4bea319ca67e1a2eeae0440cf63b2c9b1165ff41dd08b2b"
+    },
+    {
+      "file": "generated_test_only/R01/assets/test_product.png",
+      "bytes": 185,
+      "sha256": "429a4a72692f37201bc9a0be4056a7f4e8bef757b6ea506a6fb170f49ac3d863"
+    },
+    {
+      "file": "generated_test_only/R01/dataset_manifest.json",
+      "bytes": 4450,
+      "sha256": "442cdd9ae5488b589ec4497c1e2c2b0a838761a7d1d93ca02bde34e1fa252ae8"
+    },
+    {
+      "file": "generated_test_only/R01/registry_probes/invalid_permission_enum.json",
+      "bytes": 1134,
+      "sha256": "cd2222755d83a6536d2696a4afc738863b07edebc0038ab7930e876078487d71"
+    },
+    {
+      "file": "generated_test_only/R01/registry_probes/invalid_real_calendar.json",
+      "bytes": 1102,
+      "sha256": "ae8a55c686a9b7f5e2b193dde047c97909e63d762f4b47a5b33d0646cb5c5d72"
+    },
+    {
+      "file": "generated_test_only/R01/registry_probes/unknown_root_field.json",
+      "bytes": 1154,
+      "sha256": "08043ef330ac1d8f1bb9b29f55a29554e6c55fc746fde9cfa44fa930b098c369"
+    },
+    {
+      "file": "generated_test_only/R01/registry_probes/valid_denied_registry.json",
+      "bytes": 1117,
+      "sha256": "519c3bd93985c02935c3dc37200286745c03ee9e8b5b7dfc4925e6bd46cdc125"
+    },
+    {
+      "file": "generated_test_only/R01/scene_probes/scene_input.json",
+      "bytes": 1155,
+      "sha256": "bd4c0361d4d5d2d71e4df0a6e876912a0ea5f52fc6608dfa441810bb1781bc12"
+    },
+    {
+      "file": "generated_test_only/R01/scene_probes/scene_inventory_overflow.json",
+      "bytes": 1155,
+      "sha256": "55257956608c4a5e45ec07ab41b3ea050c20bb6e6574ec974979973665e11150"
+    },
+    {
+      "file": "generated_test_only/R01/scene_probes/scene_marker_missing.json",
+      "bytes": 1161,
+      "sha256": "fd2decbe80d23cfc29e5809585abd2215359b7296d552c3cc1341db0f51c0e74"
+    },
+    {
+      "file": "generated_test_only/R01/scene_probes/scene_policy_sha_mismatch.json",
+      "bytes": 1155,
+      "sha256": "347d44a0b13d3bcf81e72d43230c6ba4b99243cb97ddbd90f688b6718af24b3f"
+    },
+    {
+      "file": "generated_test_only/R01/scene_probes/scene_snapshot.json",
+      "bytes": 4339,
+      "sha256": "a2fbd46879b161879408c43f02efecc46b1f69e0aced874304575aa135a151fd"
+    },
+    {
+      "file": "history_protection.json",
+      "bytes": 755,
+      "sha256": "b2b2b514f0e65628b727ff8367c6bbcc9b2dbcb84f9fbabb48dddfa1b8b90b17"
+    },
+    {
+      "file": "integration_gate.json",
+      "bytes": 428,
+      "sha256": "5de50fe744b1d3036694b60c7b2f3e1673568746051a4fe083f641fc42073d70"
+    },
+    {
+      "file": "native_backend.json",
+      "bytes": 399,
+      "sha256": "805f294c304f735030e0e67dae2f3ddba9d3635fccb2e3d1844e5d09950bcbbe"
+    },
+    {
+      "file": "unit.normal.json",
+      "bytes": 69,
+      "sha256": "b4cf02240662166dd1abfd5c3b314fcdf305681732b42b63b856d67ae80f615e"
+    },
+    {
+      "file": "unit.normal.txt",
+      "bytes": 1505,
+      "sha256": "fbec0512fdb9f896b95a2d0ced77bb003db629075f14e4bd5cac2bf43e1f0f4f"
+    },
+    {
+      "file": "unit.optimized.json",
+      "bytes": 69,
+      "sha256": "b4cf02240662166dd1abfd5c3b314fcdf305681732b42b63b856d67ae80f615e"
+    },
+    {
+      "file": "unit.optimized.txt",
+      "bytes": 1505,
+      "sha256": "fbec0512fdb9f896b95a2d0ced77bb003db629075f14e4bd5cac2bf43e1f0f4f"
+    }
+  ]
+}

@@ -1,0 +1,1223 @@
+{
+  "status": "SPEC_ONLY_NOT_EXECUTED",
+  "network": "FORBIDDEN",
+  "fixture": "04_四图合成夹具.json",
+  "cross_binding_cases": [
+    {
+      "id": "X-12-prompt_ref",
+      "receiver": "CAR-01",
+      "donor": "CAR-02",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-12-asset_refs",
+      "receiver": "CAR-01",
+      "donor": "CAR-02",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-12-template_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-02",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-12-template_sha256",
+      "receiver": "CAR-01",
+      "donor": "CAR-02",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-12-scene_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-02",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-12-composition_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-02",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-12-output_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-02",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-12-QA",
+      "receiver": "CAR-01",
+      "donor": "CAR-02",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-13-prompt_ref",
+      "receiver": "CAR-01",
+      "donor": "CAR-03",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-13-asset_refs",
+      "receiver": "CAR-01",
+      "donor": "CAR-03",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-13-template_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-03",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-13-template_sha256",
+      "receiver": "CAR-01",
+      "donor": "CAR-03",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-13-scene_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-03",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-13-composition_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-03",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-13-output_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-03",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-13-QA",
+      "receiver": "CAR-01",
+      "donor": "CAR-03",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-14-prompt_ref",
+      "receiver": "CAR-01",
+      "donor": "CAR-04",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-14-asset_refs",
+      "receiver": "CAR-01",
+      "donor": "CAR-04",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-14-template_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-04",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-14-template_sha256",
+      "receiver": "CAR-01",
+      "donor": "CAR-04",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-14-scene_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-04",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-14-composition_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-04",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-14-output_identity",
+      "receiver": "CAR-01",
+      "donor": "CAR-04",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-14-QA",
+      "receiver": "CAR-01",
+      "donor": "CAR-04",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-21-prompt_ref",
+      "receiver": "CAR-02",
+      "donor": "CAR-01",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-21-asset_refs",
+      "receiver": "CAR-02",
+      "donor": "CAR-01",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-21-template_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-01",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-21-template_sha256",
+      "receiver": "CAR-02",
+      "donor": "CAR-01",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-21-scene_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-01",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-21-composition_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-01",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-21-output_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-01",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-21-QA",
+      "receiver": "CAR-02",
+      "donor": "CAR-01",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-23-prompt_ref",
+      "receiver": "CAR-02",
+      "donor": "CAR-03",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-23-asset_refs",
+      "receiver": "CAR-02",
+      "donor": "CAR-03",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-23-template_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-03",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-23-template_sha256",
+      "receiver": "CAR-02",
+      "donor": "CAR-03",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-23-scene_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-03",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-23-composition_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-03",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-23-output_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-03",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-23-QA",
+      "receiver": "CAR-02",
+      "donor": "CAR-03",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-24-prompt_ref",
+      "receiver": "CAR-02",
+      "donor": "CAR-04",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-24-asset_refs",
+      "receiver": "CAR-02",
+      "donor": "CAR-04",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-24-template_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-04",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-24-template_sha256",
+      "receiver": "CAR-02",
+      "donor": "CAR-04",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-24-scene_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-04",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-24-composition_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-04",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-24-output_identity",
+      "receiver": "CAR-02",
+      "donor": "CAR-04",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-24-QA",
+      "receiver": "CAR-02",
+      "donor": "CAR-04",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-31-prompt_ref",
+      "receiver": "CAR-03",
+      "donor": "CAR-01",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-31-asset_refs",
+      "receiver": "CAR-03",
+      "donor": "CAR-01",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-31-template_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-01",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-31-template_sha256",
+      "receiver": "CAR-03",
+      "donor": "CAR-01",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-31-scene_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-01",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-31-composition_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-01",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-31-output_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-01",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-31-QA",
+      "receiver": "CAR-03",
+      "donor": "CAR-01",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-32-prompt_ref",
+      "receiver": "CAR-03",
+      "donor": "CAR-02",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-32-asset_refs",
+      "receiver": "CAR-03",
+      "donor": "CAR-02",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-32-template_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-02",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-32-template_sha256",
+      "receiver": "CAR-03",
+      "donor": "CAR-02",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-32-scene_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-02",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-32-composition_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-02",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-32-output_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-02",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-32-QA",
+      "receiver": "CAR-03",
+      "donor": "CAR-02",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-34-prompt_ref",
+      "receiver": "CAR-03",
+      "donor": "CAR-04",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-34-asset_refs",
+      "receiver": "CAR-03",
+      "donor": "CAR-04",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-34-template_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-04",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-34-template_sha256",
+      "receiver": "CAR-03",
+      "donor": "CAR-04",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-34-scene_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-04",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-34-composition_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-04",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-34-output_identity",
+      "receiver": "CAR-03",
+      "donor": "CAR-04",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-34-QA",
+      "receiver": "CAR-03",
+      "donor": "CAR-04",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 3,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-41-prompt_ref",
+      "receiver": "CAR-04",
+      "donor": "CAR-01",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-41-asset_refs",
+      "receiver": "CAR-04",
+      "donor": "CAR-01",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-41-template_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-01",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-41-template_sha256",
+      "receiver": "CAR-04",
+      "donor": "CAR-01",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-41-scene_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-01",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-41-composition_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-01",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-41-output_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-01",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-41-QA",
+      "receiver": "CAR-04",
+      "donor": "CAR-01",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 0,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-42-prompt_ref",
+      "receiver": "CAR-04",
+      "donor": "CAR-02",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-42-asset_refs",
+      "receiver": "CAR-04",
+      "donor": "CAR-02",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-42-template_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-02",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-42-template_sha256",
+      "receiver": "CAR-04",
+      "donor": "CAR-02",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-42-scene_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-02",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-42-composition_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-02",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-42-output_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-02",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-42-QA",
+      "receiver": "CAR-04",
+      "donor": "CAR-02",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 1,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-43-prompt_ref",
+      "receiver": "CAR-04",
+      "donor": "CAR-03",
+      "replace_field": "inputs.prompt_ref",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-43-asset_refs",
+      "receiver": "CAR-04",
+      "donor": "CAR-03",
+      "replace_field": "inputs.asset_refs",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-43-template_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-03",
+      "replace_field": "inputs.template_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-43-template_sha256",
+      "receiver": "CAR-04",
+      "donor": "CAR-03",
+      "replace_field": "inputs.template_sha256",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-43-scene_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-03",
+      "replace_field": "inputs.scene_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-43-composition_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-03",
+      "replace_field": "inputs.composition_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-43-output_identity",
+      "receiver": "CAR-04",
+      "donor": "CAR-03",
+      "replace_field": "inputs.output_identity",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    },
+    {
+      "id": "X-43-QA",
+      "receiver": "CAR-04",
+      "donor": "CAR-03",
+      "replace_field": "inputs.QA",
+      "replacement_from_task_index": 2,
+      "expected": "BLOCK_RECEIVER_BINDING",
+      "receiver_send_count": 0,
+      "others": "unchanged",
+      "oracle": "compare with independently pinned expected plan, not self-declared hash only"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "T01",
+      "given_when": "duplicate task_id",
+      "expected": "IDENTITY_DUPLICATE; batch sends=0",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T02",
+      "given_when": "duplicate run_id",
+      "expected": "IDENTITY_DUPLICATE; batch sends=0",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T03",
+      "given_when": "02 product wrong; separately all 4 product wrong vs batch authority",
+      "expected": "business same-product gate blocks; sends=0",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T04",
+      "given_when": "02 wrong asset product; separately bad SHA, no permission, MAIN output lineage",
+      "expected": "02 no send; valid 01/03/04 unaffected",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T05",
+      "given_when": "02 definite execution failure; others finish",
+      "expected": "02 FAILED, others SUCCEEDED, no full delivery",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T06",
+      "given_when": "restore T05 and retry 02 only",
+      "expected": "same task 02, new run SYNTH-CAR-RUN-02-A02 and new snapshot; other counts unchanged",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T07",
+      "given_when": "02 accepted remotely, client timeout before durable receipt",
+      "expected": "02 UNKNOWN_EXECUTION, resend=0; others proceed",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T08",
+      "given_when": "query T07 proves remote still running",
+      "expected": "same run RUNNING; new sends=0",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T09",
+      "given_when": "query T07 finds authenticated result",
+      "expected": "verify identity/freeze/output/QA before success; new sends=0",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T10",
+      "given_when": "query T07 proves terminal failed or never accepted",
+      "expected": "old run FAILED with evidence; retry gated under new run",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T11",
+      "given_when": "no query support, transient not-found or conflicting receipts",
+      "expected": "remain UNKNOWN_EXECUTION; manual reconcile; sends=0",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T12",
+      "given_when": "finish order 04,01,03,02; separately submit manifest in that order",
+      "expected": "assembler outputs 01,02,03,04; verifier rejects unordered external manifest",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T13",
+      "given_when": "01 and 02 different IDs but identical final bytes SHA",
+      "expected": "duplicate product blocked",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T14",
+      "given_when": "same photograph, changed text makes final PNG SHA differ",
+      "expected": "photo reuse review blocks release pending decision",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T15",
+      "given_when": "re-encode same image with different SHA",
+      "expected": "similarity flag and human QA; no uncalibrated automatic pass",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T16",
+      "given_when": "replay delivery twice; separately same output_id with conflicting SHA",
+      "expected": "same replay no-op count=1; conflicting receipt quarantined",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T17",
+      "given_when": "crash before send intent, after intent, after send, after receipt, after PNG publication",
+      "expected": "PENDING, UNKNOWN unless proven unsent, UNKNOWN, reconcile same run, readback without regeneration",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T18",
+      "given_when": "truncated/checksum-wrong/unknown-version/cross-product checkpoint or changed input",
+      "expected": "affected restore blocked; evidence retained, no silent PENDING reset",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T19",
+      "given_when": "two restore workers race; expired lease with send intent",
+      "expected": "single claim sends; expired lease requires reconciliation",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T20",
+      "given_when": "cancel pending; cancel running without remote confirmation; batch cancel",
+      "expected": "CANCELLED; UNKNOWN; batch stops new sends and keeps evidence",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T21",
+      "given_when": "missing slot, duplicate slot, MAIN identity, historical shared task/null run separately",
+      "expected": "batch sends=0",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T22",
+      "given_when": "wrong returned identity; separately correct identity wrong frozen SHA",
+      "expected": "RETURN_IDENTITY_MISMATCH / RETURN_FREEZE_MISMATCH",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T23",
+      "given_when": "QA missing/failed/wrong run or output hash; file missing or changed",
+      "expected": "affected restore/delivery blocked, other runs unchanged",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T24",
+      "given_when": "postprocess fails after photo, downstream retry",
+      "expected": "photo sends unchanged; new run explicit reused-photo provenance, new output/QA binding",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T25",
+      "given_when": "swap ref plus its matching SHA before freeze, recompute snapshot",
+      "expected": "trusted plan comparison blocks despite valid checksum",
+      "execution_status": "NOT_EXECUTED"
+    },
+    {
+      "id": "T26",
+      "given_when": "mutate frozen bytes; separately valid identity from unauthenticated host",
+      "expected": "FREEZE_CHANGED; correlation alone cannot release",
+      "execution_status": "NOT_EXECUTED"
+    }
+  ],
+  "oracle": "06_失败隔离与恢复验收规格.md",
+  "labels_note": "Business gate names are candidate verdicts, not fabricated existing TaskError codes."
+}

@@ -1,0 +1,265 @@
+[
+  {
+    "file": "engine/m01_photography.py",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "95212a12b1d1c063c1a622b4d237b34b6abed66907d3d5f22828383aac5b5a03",
+    "restored_sha256": "95212a12b1d1c063c1a622b4d237b34b6abed66907d3d5f22828383aac5b5a03",
+    "status": "EXACT_RESTORED",
+    "matches": [
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\R09_extract_173218791314\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\R09_extract_173218791314\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\r05_archive_verification_234257269665\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r07_zip_readback\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r07_zip_readback\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r07_zip_readback\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R11\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r07_zip_readback\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R10\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r07_zip_readback\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R10\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r07_zip_readback\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r07_zip_readback\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r07_zip_readback\\original_outputs\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-11-26\\detail-gen-v2-0-detail-gen\\outputs\\DETAIL-GEN_V2.0_TECHNICAL_HANDOFF.zip",
+        "member": "DETAIL-GEN_V2.0_TECHNICAL_HANDOFF/03_SOURCE_CODE/05-Codex生成执行文档/04-数据交接/m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R07_ENTRY_RECOVERY\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-11-26\\detail-gen-v2-0-detail-gen\\outputs\\DETAIL-GEN_V2.0_TECHNICAL_HANDOFF\\03_SOURCE_CODE\\05-Codex生成执行文档\\04-数据交接\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R07_ENTRY_RECOVERY\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R07_ENTRY_RECOVERY\\original_outputs\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R07_ENTRY_RECOVERY\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R11\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r05_source_recovery_readback\\关联证据\\C\\Users\\admin\\Documents\\ChatGPT\\自动化生图\\DETAIL-GEN_V2.0\\05-Codex生成执行文档\\04-数据交接\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R07_ENTRY_RECOVERY\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R10\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R07_ENTRY_RECOVERY\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R10\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R07_ENTRY_RECOVERY\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R07_ENTRY_RECOVERY\\original_outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R05_M03_SOURCE_RECOVERY\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\TECHNICAL_TEST_ONLY_optimized.zip",
+        "member": "run/native/m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\TECHNICAL_TEST_ONLY_normal.zip",
+        "member": "run/native/m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r05_source_recovery_readback\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R11\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R10\\runs\\optimized\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R10\\runs\\normal\\native\\m01_photography.py"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R05_M03_SOURCE_RECOVERY\\关联证据\\C\\Users\\admin\\Documents\\ChatGPT\\自动化生图\\DETAIL-GEN_V2.0\\05-Codex生成执行文档\\04-数据交接\\m01_photography.py"
+      }
+    ]
+  },
+  {
+    "file": "engine/素材职责与摄影审核来源.json",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "32db4b1572d1e41f8a039e61dcc9410f6093b543aaf72c95fbf0e2a4468718ab",
+    "restored_sha256": "32db4b1572d1e41f8a039e61dcc9410f6093b543aaf72c95fbf0e2a4468718ab",
+    "status": "EXACT_RESTORED",
+    "matches": [
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\R09_extract_173218791314\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\optimized\\native\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\R09_extract_173218791314\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\normal\\native\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\r05_archive_verification_234257269665\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r07_zip_readback\\original_outputs\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\optimized\\native\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R09\\runs\\normal\\native\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R07_ENTRY_RECOVERY\\original_outputs\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r05_source_recovery_readback\\关联证据\\C\\Users\\admin\\Documents\\ChatGPT\\自动化生图\\DETAIL-GEN_V2.0\\05-Codex生成执行文档\\04-数据交接\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R05_M03_SOURCE_RECOVERY\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\TECHNICAL_TEST_ONLY_optimized.zip",
+        "member": "run/native/素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\TECHNICAL_TEST_ONLY_normal.zip",
+        "member": "run/native/素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\runs\\optimized\\native\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R12\\runs\\normal\\native\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\work\\home_r05_source_recovery_readback\\CROSS_DEVICE_FOUNDATION_R05\\native_executor\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R11\\runs\\normal\\native\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R10\\runs\\optimized\\native\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\HOME_DEVICE_R05_M03_SOURCE_RECOVERY\\关联证据\\C\\Users\\admin\\Documents\\ChatGPT\\自动化生图\\DETAIL-GEN_V2.0\\05-Codex生成执行文档\\04-数据交接\\素材职责与摄影审核来源.json"
+      },
+      {
+        "file": "<USER_HOME>\\Documents\\Codex\\2026-12-05\\files-pasted-by-the-user-detail\\outputs\\GLOBAL_PRODUCTION_ORCHESTRATOR_R10\\runs\\normal\\native\\素材职责与摄影审核来源.json"
+      }
+    ]
+  },
+  {
+    "file": "schema/registry.v2.schema.json",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "d0f64ec17e4e910eebcd4207b2ce2343f559ddba3d0037b04f357c7c2d240bc7",
+    "restored_sha256": "d0f64ec17e4e910eebcd4207b2ce2343f559ddba3d0037b04f357c7c2d240bc7",
+    "status": "EXACT_RESTORED",
+    "matches": [
+      {
+        "file": "<WORKSPACE>\\02_代码骨架\\src\\ecommerce_visual\\schemas\\asset\\registry.v2.schema.json"
+      }
+    ]
+  },
+  {
+    "file": "fixtures/binding.json",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "971daabf7774994f9b02b147f2ff984fd9deb84571e99e68441dcae9fa706e1d",
+    "restored_sha256": null,
+    "status": "MISSING_EXACT_REVIEW_ISOLATED",
+    "matches": []
+  },
+  {
+    "file": "fixtures/input.json",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "4153b7a992af5986a88b3320ba0ecbecd425933a9eaa313abbdd613918f06777",
+    "restored_sha256": null,
+    "status": "MISSING_EXACT_REVIEW_ISOLATED",
+    "matches": []
+  },
+  {
+    "file": "fixtures/manifest.json",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "ff326d17bb196799fa6115e636aa9cdd1769cc992827b42437a2f1e072cd3d05",
+    "restored_sha256": null,
+    "status": "MISSING_EXACT_REVIEW_ISOLATED",
+    "matches": []
+  },
+  {
+    "file": "fixtures/requests/projection.json",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "ff1083cba68f197dbf6fd90aae0367834b7cd04cab7a626d67e680abc2230b77",
+    "restored_sha256": null,
+    "status": "MISSING_EXACT_REVIEW_ISOLATED",
+    "matches": []
+  },
+  {
+    "file": "fixtures/reviews/semantic_review.json",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "39ca147c0139cd893bed9e2ec9dca2c8f3d3c067649c4d732dc97d0f582d73d6",
+    "restored_sha256": null,
+    "status": "MISSING_EXACT_REVIEW_ISOLATED",
+    "matches": []
+  },
+  {
+    "file": "fixtures/task_data.json",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "14cc5ca5e6526daa5c2b41275e80dc1ba3f0c166936543541dcfa17f8efe028e",
+    "restored_sha256": null,
+    "status": "MISSING_EXACT_REVIEW_ISOLATED",
+    "matches": []
+  },
+  {
+    "file": "fixtures/text_mapping.json",
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "purpose": "M02 TEST_ONLY dependency; no production authorization",
+    "expected_sha256": "6f717b365ba66a19e1f6a21be58f7d52520b5d825dc689a7b1cc72e11200b4a1",
+    "restored_sha256": null,
+    "status": "MISSING_EXACT_REVIEW_ISOLATED",
+    "matches": []
+  }
+]

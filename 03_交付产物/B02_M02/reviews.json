@@ -1,0 +1,896 @@
+{
+  "scene-photo-1": {
+    "facts": {
+      "check": "facts",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_1",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-1"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/1.json",
+          "sha256": "2b410b947254cb7707ba51d366765b22568f274e174473f000a1fa3eeef282d9"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/1/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/1/scene_input.json",
+          "sha256": "73f8bd03512ef8bb3893927aa47e139e013015fe9cd0cb8b4ef8f746931b7b71"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/1/scene_snapshot.json",
+          "sha256": "1233b0c6c4587bfe9eabcf4251a1fc1967a001cb3f84c5f912f5f1d0bb1e9b8c"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/1/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/1/projection.json",
+          "sha256": "ce9227bceedf4ec7c885675fd1606f01c634119308c5a02dcbee36ef89d8b10a"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    },
+    "reference_roles": {
+      "check": "reference_roles",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_1",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-1"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/1.json",
+          "sha256": "2b410b947254cb7707ba51d366765b22568f274e174473f000a1fa3eeef282d9"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/1/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/1/scene_input.json",
+          "sha256": "73f8bd03512ef8bb3893927aa47e139e013015fe9cd0cb8b4ef8f746931b7b71"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/1/scene_snapshot.json",
+          "sha256": "1233b0c6c4587bfe9eabcf4251a1fc1967a001cb3f84c5f912f5f1d0bb1e9b8c"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/1/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/1/projection.json",
+          "sha256": "ce9227bceedf4ec7c885675fd1606f01c634119308c5a02dcbee36ef89d8b10a"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    },
+    "copy_separation": {
+      "check": "copy_separation",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_1",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-1"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/1.json",
+          "sha256": "2b410b947254cb7707ba51d366765b22568f274e174473f000a1fa3eeef282d9"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/1/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/1/scene_input.json",
+          "sha256": "73f8bd03512ef8bb3893927aa47e139e013015fe9cd0cb8b4ef8f746931b7b71"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/1/scene_snapshot.json",
+          "sha256": "1233b0c6c4587bfe9eabcf4251a1fc1967a001cb3f84c5f912f5f1d0bb1e9b8c"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/1/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/1/projection.json",
+          "sha256": "ce9227bceedf4ec7c885675fd1606f01c634119308c5a02dcbee36ef89d8b10a"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    },
+    "image_geometry": {
+      "check": "image_geometry",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_1",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-1"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/1.json",
+          "sha256": "2b410b947254cb7707ba51d366765b22568f274e174473f000a1fa3eeef282d9"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/1/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/1/scene_input.json",
+          "sha256": "73f8bd03512ef8bb3893927aa47e139e013015fe9cd0cb8b4ef8f746931b7b71"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/1/scene_snapshot.json",
+          "sha256": "1233b0c6c4587bfe9eabcf4251a1fc1967a001cb3f84c5f912f5f1d0bb1e9b8c"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/1/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/1/projection.json",
+          "sha256": "ce9227bceedf4ec7c885675fd1606f01c634119308c5a02dcbee36ef89d8b10a"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    }
+  },
+  "scene-photo-2": {
+    "facts": {
+      "check": "facts",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_2",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-2"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/2.json",
+          "sha256": "c80137ac019d08e2d5fa621178b3804c0dbedfd7e3695a04c917e10bfe19f5ff"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/2/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/2/scene_input.json",
+          "sha256": "28285ae9c90bd9f8915958fdb6e996f480e3e1d8e9dad22d814e8509fd0c9597"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/2/scene_snapshot.json",
+          "sha256": "a5d68c9e46100d494edc15aa82a152a6bd5223162eb356c8fa7613ec5f4de707"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/2/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/2/projection.json",
+          "sha256": "80862ef77d9f24322acffd6672867bd36976d387a86f4e0c5fa5ed8bfcc79d1e"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    },
+    "reference_roles": {
+      "check": "reference_roles",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_2",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-2"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/2.json",
+          "sha256": "c80137ac019d08e2d5fa621178b3804c0dbedfd7e3695a04c917e10bfe19f5ff"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/2/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/2/scene_input.json",
+          "sha256": "28285ae9c90bd9f8915958fdb6e996f480e3e1d8e9dad22d814e8509fd0c9597"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/2/scene_snapshot.json",
+          "sha256": "a5d68c9e46100d494edc15aa82a152a6bd5223162eb356c8fa7613ec5f4de707"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/2/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/2/projection.json",
+          "sha256": "80862ef77d9f24322acffd6672867bd36976d387a86f4e0c5fa5ed8bfcc79d1e"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    },
+    "copy_separation": {
+      "check": "copy_separation",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_2",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-2"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/2.json",
+          "sha256": "c80137ac019d08e2d5fa621178b3804c0dbedfd7e3695a04c917e10bfe19f5ff"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/2/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/2/scene_input.json",
+          "sha256": "28285ae9c90bd9f8915958fdb6e996f480e3e1d8e9dad22d814e8509fd0c9597"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/2/scene_snapshot.json",
+          "sha256": "a5d68c9e46100d494edc15aa82a152a6bd5223162eb356c8fa7613ec5f4de707"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/2/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/2/projection.json",
+          "sha256": "80862ef77d9f24322acffd6672867bd36976d387a86f4e0c5fa5ed8bfcc79d1e"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    },
+    "image_geometry": {
+      "check": "image_geometry",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_2",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-2"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/2.json",
+          "sha256": "c80137ac019d08e2d5fa621178b3804c0dbedfd7e3695a04c917e10bfe19f5ff"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/2/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/2/scene_input.json",
+          "sha256": "28285ae9c90bd9f8915958fdb6e996f480e3e1d8e9dad22d814e8509fd0c9597"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/2/scene_snapshot.json",
+          "sha256": "a5d68c9e46100d494edc15aa82a152a6bd5223162eb356c8fa7613ec5f4de707"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/2/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/2/projection.json",
+          "sha256": "80862ef77d9f24322acffd6672867bd36976d387a86f4e0c5fa5ed8bfcc79d1e"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    }
+  },
+  "scene-photo-3": {
+    "facts": {
+      "check": "facts",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_3",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-3"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/3.json",
+          "sha256": "6a778be33a4716cde0e798677f7b13611f48546f50e4af6b438a192e01a83f5c"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/3/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/3/scene_input.json",
+          "sha256": "c576b32eb333aa155c8498ad14f448484dc76d619715c301cf24a562f17b7fa3"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/3/scene_snapshot.json",
+          "sha256": "d3fd02cb0bc4e792f9549e28b2f2dbe3031d0d869d2b92c4a0770f7eb0ba5373"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/3/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/3/projection.json",
+          "sha256": "23029b096b254b6049135e733f2dd7fc2dccb0f0e1c9e93f32c161cd8f5e0e68"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    },
+    "reference_roles": {
+      "check": "reference_roles",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_3",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-3"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/3.json",
+          "sha256": "6a778be33a4716cde0e798677f7b13611f48546f50e4af6b438a192e01a83f5c"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/3/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/3/scene_input.json",
+          "sha256": "c576b32eb333aa155c8498ad14f448484dc76d619715c301cf24a562f17b7fa3"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/3/scene_snapshot.json",
+          "sha256": "d3fd02cb0bc4e792f9549e28b2f2dbe3031d0d869d2b92c4a0770f7eb0ba5373"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/3/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/3/projection.json",
+          "sha256": "23029b096b254b6049135e733f2dd7fc2dccb0f0e1c9e93f32c161cd8f5e0e68"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    },
+    "copy_separation": {
+      "check": "copy_separation",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_3",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-3"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/3.json",
+          "sha256": "6a778be33a4716cde0e798677f7b13611f48546f50e4af6b438a192e01a83f5c"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/3/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/3/scene_input.json",
+          "sha256": "c576b32eb333aa155c8498ad14f448484dc76d619715c301cf24a562f17b7fa3"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/3/scene_snapshot.json",
+          "sha256": "d3fd02cb0bc4e792f9549e28b2f2dbe3031d0d869d2b92c4a0770f7eb0ba5373"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/3/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/3/projection.json",
+          "sha256": "23029b096b254b6049135e733f2dd7fc2dccb0f0e1c9e93f32c161cd8f5e0e68"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    },
+    "image_geometry": {
+      "check": "image_geometry",
+      "task_identity": {
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_3",
+        "run_id": "B02_R01",
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-3"
+      },
+      "machine_test": true,
+      "scope": "GENERATED_TEST_ONLY_NO_REFERENCES_NONVISIBLE_PRODUCT",
+      "production_authorized": false,
+      "criterion_version": "B02_MACHINE_SYNTHETIC_R01",
+      "inputs": [
+        {
+          "role": "task",
+          "path": "fixtures/b02/tasks/3.json",
+          "sha256": "6a778be33a4716cde0e798677f7b13611f48546f50e4af6b438a192e01a83f5c"
+        },
+        {
+          "role": "product",
+          "path": "fixtures/b02/product.json",
+          "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+        },
+        {
+          "role": "selector",
+          "path": "fixtures/b02/selector.json",
+          "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+        },
+        {
+          "role": "slots",
+          "path": "fixtures/b02/slots/3/slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        {
+          "role": "scene_input",
+          "path": "fixtures/b02/slots/3/scene_input.json",
+          "sha256": "c576b32eb333aa155c8498ad14f448484dc76d619715c301cf24a562f17b7fa3"
+        },
+        {
+          "role": "snapshot",
+          "path": "fixtures/b02/slots/3/scene_snapshot.json",
+          "sha256": "d3fd02cb0bc4e792f9549e28b2f2dbe3031d0d869d2b92c4a0770f7eb0ba5373"
+        },
+        {
+          "role": "request",
+          "path": "fixtures/b02/slots/3/request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        {
+          "role": "projection",
+          "path": "fixtures/b02/slots/3/projection.json",
+          "sha256": "23029b096b254b6049135e733f2dd7fc2dccb0f0e1c9e93f32c161cd8f5e0e68"
+        },
+        {
+          "role": "task_data",
+          "path": "fixtures/b02/task_data.json",
+          "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2"
+        },
+        {
+          "role": "text_mapping",
+          "path": "fixtures/b02/text_mapping.json",
+          "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da"
+        },
+        {
+          "role": "template",
+          "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+          "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+        }
+      ],
+      "result": "PASS"
+    }
+  }
+}

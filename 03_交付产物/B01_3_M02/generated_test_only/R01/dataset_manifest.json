@@ -1,0 +1,137 @@
+{
+  "data_origin": "GENERATED_TEST_ONLY",
+  "dataset_version": "B01.3_R01",
+  "purpose": "DEPENDENCY_PROBES_ONLY",
+  "native_seven_fixtures_created": false,
+  "historical_originals_recovered": 0,
+  "native_task_contract": "BLOCKED_UNVERIFIED",
+  "production_authorized": false,
+  "approval_inherited": false,
+  "model_calls": 0,
+  "PRE": "NOT_EXECUTED",
+  "POST": "NOT_EXECUTED",
+  "sources": {
+    "schema": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+    "native_validator": "9394bd9b0c67259e782ea8ff71fa4f831517fd63dc81d181ef79e7ef4026cc61",
+    "scene_gate": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4",
+    "scene_schema": "f1b161ae4dc3d0f0c66d4aac44a6e2261c0fef8035c7236eded0ccc025810f6b",
+    "scene_policy": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+    "module_index": "402b2342f5633274d890001623fe399dd5ea86004d52f97ec3c051fbaf707f6f"
+  },
+  "cases": [
+    {
+      "case": "valid_denied_registry",
+      "expected_valid": true,
+      "observed_valid": true,
+      "strict_flags": true,
+      "passed": true
+    },
+    {
+      "case": "invalid_permission_enum",
+      "expected_valid": false,
+      "observed_valid": false,
+      "strict_flags": true,
+      "passed": true
+    },
+    {
+      "case": "invalid_real_calendar",
+      "expected_valid": false,
+      "observed_valid": false,
+      "strict_flags": true,
+      "passed": true
+    },
+    {
+      "case": "unknown_root_field",
+      "expected_valid": false,
+      "observed_valid": false,
+      "strict_flags": true,
+      "passed": true
+    },
+    {
+      "case": "native_scene_expand_verify",
+      "passed": true
+    },
+    {
+      "case": "scene_policy_sha_mismatch",
+      "passed": true,
+      "native_rejection": "任务场景规则版本或SHA过期"
+    },
+    {
+      "case": "scene_inventory_overflow",
+      "passed": true,
+      "native_rejection": "场景物品超过4件"
+    },
+    {
+      "case": "scene_marker_missing",
+      "passed": true,
+      "native_rejection": "标志物必须存在于4件物品清单内"
+    },
+    {
+      "case": "scene_snapshot_tamper",
+      "passed": true,
+      "native_rejection": "输入快照变化、漏传或规则版本变化；重新核对"
+    },
+    {
+      "case": "scene_binding_schema",
+      "passed": true
+    },
+    {
+      "case": "authority_sources_unchanged",
+      "passed": true
+    }
+  ],
+  "export_scope": "PORTABLE_GENERATED_PROBE_INPUTS_AND_CASE_SUMMARY_ONLY",
+  "raw_probe_manifest_sha256": "c7abaa918114c2f9a3fbb4c090e9246f963c2ceb43fdcdc606c3e1610640fc08",
+  "files": [
+    {
+      "path": "assets/test_product.png",
+      "bytes": 185,
+      "sha256": "429a4a72692f37201bc9a0be4056a7f4e8bef757b6ea506a6fb170f49ac3d863"
+    },
+    {
+      "path": "registry_probes/invalid_permission_enum.json",
+      "bytes": 1134,
+      "sha256": "cd2222755d83a6536d2696a4afc738863b07edebc0038ab7930e876078487d71"
+    },
+    {
+      "path": "registry_probes/invalid_real_calendar.json",
+      "bytes": 1102,
+      "sha256": "ae8a55c686a9b7f5e2b193dde047c97909e63d762f4b47a5b33d0646cb5c5d72"
+    },
+    {
+      "path": "registry_probes/unknown_root_field.json",
+      "bytes": 1154,
+      "sha256": "08043ef330ac1d8f1bb9b29f55a29554e6c55fc746fde9cfa44fa930b098c369"
+    },
+    {
+      "path": "registry_probes/valid_denied_registry.json",
+      "bytes": 1117,
+      "sha256": "519c3bd93985c02935c3dc37200286745c03ee9e8b5b7dfc4925e6bd46cdc125"
+    },
+    {
+      "path": "scene_probes/scene_input.json",
+      "bytes": 1155,
+      "sha256": "bd4c0361d4d5d2d71e4df0a6e876912a0ea5f52fc6608dfa441810bb1781bc12"
+    },
+    {
+      "path": "scene_probes/scene_inventory_overflow.json",
+      "bytes": 1155,
+      "sha256": "55257956608c4a5e45ec07ab41b3ea050c20bb6e6574ec974979973665e11150"
+    },
+    {
+      "path": "scene_probes/scene_marker_missing.json",
+      "bytes": 1161,
+      "sha256": "fd2decbe80d23cfc29e5809585abd2215359b7296d552c3cc1341db0f51c0e74"
+    },
+    {
+      "path": "scene_probes/scene_policy_sha_mismatch.json",
+      "bytes": 1155,
+      "sha256": "347d44a0b13d3bcf81e72d43230c6ba4b99243cb97ddbd90f688b6718af24b3f"
+    },
+    {
+      "path": "scene_probes/scene_snapshot.json",
+      "bytes": 4339,
+      "sha256": "a2fbd46879b161879408c43f02efecc46b1f69e0aced874304575aa135a151fd"
+    }
+  ]
+}

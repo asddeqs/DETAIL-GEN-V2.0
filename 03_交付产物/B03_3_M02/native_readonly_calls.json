@@ -1,0 +1,95 @@
+[
+  {
+    "function": "m02_m04_prepare.prompt_slots",
+    "photo_id": "scene-photo-1",
+    "input": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/输入.json",
+      "sha256": "5432ea67c3f806039fefce524b26a689425a37056b6b5143eb416c8ad4b94087"
+    },
+    "result": "EIGHT_SLOTS_PARSED",
+    "output": {
+      "root": "B033_DATA",
+      "path": "slots_scene-photo-1.json",
+      "sha256": "f3eb243b90a3f527433e067e83758ac56cb9fed98e3549effa96f978c38fa332"
+    }
+  },
+  {
+    "function": "scene_gate.expand",
+    "photo_id": "scene-photo-1",
+    "input": {
+      "root": "B033_DATA",
+      "path": "scene_input_scene-photo-1.json",
+      "sha256": "186cb7db7d3b21acd131f0b03469cbd40e9084d0fd6fc6b32ab7d9423f6beae2"
+    },
+    "result": "PASS",
+    "output": {
+      "root": "B033_DATA",
+      "path": "scene_snapshot_scene-photo-1.json",
+      "sha256": "a059f12cc70214b28f2c31d4f0cb81d60b043be6f843bc56cd87e72ff0e376fe"
+    },
+    "generation_authorized": false
+  },
+  {
+    "function": "m02_m04_prepare.prompt_slots",
+    "photo_id": "scene-photo-2",
+    "input": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/B/输入.json",
+      "sha256": "7014459e4806b15ddeda76a69350520078805a70ba9f84ecfca85fce8265d81f"
+    },
+    "result": "EIGHT_SLOTS_PARSED",
+    "output": {
+      "root": "B033_DATA",
+      "path": "slots_scene-photo-2.json",
+      "sha256": "3bc2c7766aff4ab1994012b38c4e37a9bb7bb3ebbbb8fdc10db037808b1c29d1"
+    }
+  },
+  {
+    "function": "scene_gate.expand",
+    "photo_id": "scene-photo-2",
+    "input": {
+      "root": "B033_DATA",
+      "path": "scene_input_scene-photo-2.json",
+      "sha256": "d8255af662dc4b17fdcce997328d81489005da1d41e42026bcafd7930d9fddd3"
+    },
+    "result": "PASS",
+    "output": {
+      "root": "B033_DATA",
+      "path": "scene_snapshot_scene-photo-2.json",
+      "sha256": "a3770ad356aef3d045e69abe3817b94351fe513ff89de98b26e10f835614c820"
+    },
+    "generation_authorized": false
+  },
+  {
+    "function": "m02_m04_prepare.prompt_slots",
+    "photo_id": "scene-photo-3",
+    "input": {
+      "root": "B031_ORIGINAL",
+      "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/C/输入.json",
+      "sha256": "15e568a80ab2d2734e9082658721836852ccb85829bcce78df3efa676b04293b"
+    },
+    "result": "EIGHT_SLOTS_PARSED",
+    "output": {
+      "root": "B033_DATA",
+      "path": "slots_scene-photo-3.json",
+      "sha256": "132b2060554bdea6a8c90528577e2eedd5cbd5c71545cfdf39d7b003685331f5"
+    }
+  },
+  {
+    "function": "scene_gate.expand",
+    "photo_id": "scene-photo-3",
+    "input": {
+      "root": "B033_DATA",
+      "path": "scene_input_scene-photo-3.json",
+      "sha256": "be98a5ce0367cdf66739fe013e206baace3f6375e38acc08b71dd535d04e2bba"
+    },
+    "result": "PASS",
+    "output": {
+      "root": "B033_DATA",
+      "path": "scene_snapshot_scene-photo-3.json",
+      "sha256": "f5935501db8145f12dc1d922e6f5bc6e80bd7f40163fae6f3d600fe6c533aba1"
+    },
+    "generation_authorized": false
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "python": "3.14.7",
+  "pillow": "12.3.0",
+  "bytecode_disabled": true,
+  "isolated": true,
+  "image_import": true,
+  "python_archive_sha256": "d297e5ff019966817ad8502465176139f2d3d840fa4ed84b13bed399a6ab1f15",
+  "pillow_wheel_sha256": "fdafc9cce40277e0f7a0feabce0ee50dd2fa1800f3b38015e51296b5e814048d",
+  "python_executable_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "scope": "M02_TEST_ONLY",
+  "production_authorized": false
+}

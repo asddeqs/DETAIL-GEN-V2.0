@@ -1,0 +1,93 @@
+[
+  {
+    "file": "fixtures/binding.json",
+    "expected_sha256": "971daabf7774994f9b02b147f2ff984fd9deb84571e99e68441dcae9fa706e1d",
+    "original_size_from_manifest": 5076,
+    "original_size_observed": null,
+    "source_path": null,
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "manifest_logical_source": "V2/03_交付产物/20261209_DETAIL_02D-3B前置环境准备_R01/runtime_v1/fixtures/binding.json",
+    "restored_sha256": null,
+    "json_structure": "NOT_CHECKED_EXACT_ORIGINAL_UNAVAILABLE",
+    "references": "NOT_VERIFIED_EXACT_ORIGINAL_UNAVAILABLE",
+    "status": "NOT_FOUND_IN_B012_SEARCHED_SCOPE"
+  },
+  {
+    "file": "fixtures/input.json",
+    "expected_sha256": "4153b7a992af5986a88b3320ba0ecbecd425933a9eaa313abbdd613918f06777",
+    "original_size_from_manifest": 815,
+    "original_size_observed": null,
+    "source_path": null,
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "manifest_logical_source": "V2/03_交付产物/20261209_DETAIL_02D-3B前置环境准备_R01/runtime_v1/fixtures/input.json",
+    "restored_sha256": null,
+    "json_structure": "NOT_CHECKED_EXACT_ORIGINAL_UNAVAILABLE",
+    "references": "NOT_VERIFIED_EXACT_ORIGINAL_UNAVAILABLE",
+    "status": "NOT_FOUND_IN_B012_SEARCHED_SCOPE"
+  },
+  {
+    "file": "fixtures/manifest.json",
+    "expected_sha256": "ff326d17bb196799fa6115e636aa9cdd1769cc992827b42437a2f1e072cd3d05",
+    "original_size_from_manifest": 1371,
+    "original_size_observed": null,
+    "source_path": null,
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "manifest_logical_source": "V2/03_交付产物/20261209_DETAIL_02D-3B前置环境准备_R01/runtime_v1/fixtures/manifest.json",
+    "restored_sha256": null,
+    "json_structure": "NOT_CHECKED_EXACT_ORIGINAL_UNAVAILABLE",
+    "references": "NOT_VERIFIED_EXACT_ORIGINAL_UNAVAILABLE",
+    "status": "NOT_FOUND_IN_B012_SEARCHED_SCOPE"
+  },
+  {
+    "file": "fixtures/requests/projection.json",
+    "expected_sha256": "ff1083cba68f197dbf6fd90aae0367834b7cd04cab7a626d67e680abc2230b77",
+    "original_size_from_manifest": 1476,
+    "original_size_observed": null,
+    "source_path": null,
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "manifest_logical_source": "V2/03_交付产物/20261209_DETAIL_02D-3B前置环境准备_R01/runtime_v1/fixtures/requests/projection.json",
+    "restored_sha256": null,
+    "json_structure": "NOT_CHECKED_EXACT_ORIGINAL_UNAVAILABLE",
+    "references": "NOT_VERIFIED_EXACT_ORIGINAL_UNAVAILABLE",
+    "status": "NOT_FOUND_IN_B012_SEARCHED_SCOPE"
+  },
+  {
+    "file": "fixtures/reviews/semantic_review.json",
+    "expected_sha256": "39ca147c0139cd893bed9e2ec9dca2c8f3d3c067649c4d732dc97d0f582d73d6",
+    "original_size_from_manifest": 1207,
+    "original_size_observed": null,
+    "source_path": null,
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "manifest_logical_source": "V2/03_交付产物/20261209_DETAIL_02D-3B前置环境准备_R01/runtime_v1/fixtures/reviews/semantic_review.json",
+    "restored_sha256": null,
+    "json_structure": "NOT_CHECKED_EXACT_ORIGINAL_UNAVAILABLE",
+    "references": "NOT_VERIFIED_EXACT_ORIGINAL_UNAVAILABLE",
+    "status": "NOT_FOUND_IN_B012_SEARCHED_SCOPE"
+  },
+  {
+    "file": "fixtures/task_data.json",
+    "expected_sha256": "14cc5ca5e6526daa5c2b41275e80dc1ba3f0c166936543541dcfa17f8efe028e",
+    "original_size_from_manifest": 764,
+    "original_size_observed": null,
+    "source_path": null,
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "manifest_logical_source": "V2/03_交付产物/20261209_DETAIL_02D-3B前置环境准备_R01/runtime_v1/fixtures/task_data.json",
+    "restored_sha256": null,
+    "json_structure": "NOT_CHECKED_EXACT_ORIGINAL_UNAVAILABLE",
+    "references": "NOT_VERIFIED_EXACT_ORIGINAL_UNAVAILABLE",
+    "status": "NOT_FOUND_IN_B012_SEARCHED_SCOPE"
+  },
+  {
+    "file": "fixtures/text_mapping.json",
+    "expected_sha256": "6f717b365ba66a19e1f6a21be58f7d52520b5d825dc689a7b1cc72e11200b4a1",
+    "original_size_from_manifest": 993,
+    "original_size_observed": null,
+    "source_path": null,
+    "version_origin": "20261209_DETAIL_02D-3B前置环境准备_R01",
+    "manifest_logical_source": "V2/03_交付产物/20261209_DETAIL_02D-3B前置环境准备_R01/runtime_v1/fixtures/text_mapping.json",
+    "restored_sha256": null,
+    "json_structure": "NOT_CHECKED_EXACT_ORIGINAL_UNAVAILABLE",
+    "references": "NOT_VERIFIED_EXACT_ORIGINAL_UNAVAILABLE",
+    "status": "NOT_FOUND_IN_B012_SEARCHED_SCOPE"
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "version": "R01_CANDIDATE",
+  "base_status": "BLOCKED",
+  "status": "BLOCKED",
+  "execution_ready": false,
+  "production_authorized": false,
+  "approval_status": "NOT_AUTHORIZED",
+  "profile_acceptance": {
+    "prdprefill": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "prdprefill",
+      "native_result": "BLOCKED",
+      "production_authorized": false
+    },
+    "scene": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "scene",
+      "native_result": "PASS",
+      "production_authorized": false
+    },
+    "registry": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "registry",
+      "native_result": "PASS",
+      "production_authorized": false
+    },
+    "output": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "output",
+      "native_result": "PASS",
+      "production_authorized": false
+    },
+    "task_contract": {
+      "receipt_valid": true,
+      "profile_accepted": true,
+      "kind": "task_contract",
+      "native_result": "BLOCKED",
+      "production_authorized": false
+    }
+  },
+  "original_blockers": [
+    "PRDPREFILL_UNVERIFIED",
+    "SCENE_GATE_UNVERIFIED",
+    "V1_REGISTRY_CONTRACT_UNVERIFIED",
+    "OUTPUT_WRITABILITY_UNVERIFIED",
+    "TASKPLAN_NATIVE_CONTRACT_UNVERIFIED"
+  ],
+  "unresolved": [
+    "PRDPREFILL_UNVERIFIED",
+    "TASKPLAN_NATIVE_CONTRACT_UNVERIFIED"
+  ],
+  "steps": 3,
+  "PRE_calls": 0,
+  "POST_calls": 0,
+  "SVG": null,
+  "PNG": null
+}

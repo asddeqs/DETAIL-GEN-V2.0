@@ -1,0 +1,294 @@
+{
+  "scope": "All staged B01.5 files excluding this self-referential ledger; raw working/Git index identities distinguished",
+  "generated_R02_index_sha_matches_manifest": true,
+  "files": [
+    {
+      "file": ".gitattributes",
+      "index_sha256": "f1a2114011167938a17eca3098f264317189329bc5be85afc1573ede04b0b2fe",
+      "index_bytes": 842,
+      "working_sha256": "f1a2114011167938a17eca3098f264317189329bc5be85afc1573ede04b0b2fe"
+    },
+    {
+      "file": ".gitignore",
+      "index_sha256": "1648c4a4afde01cf870e6725a709972ec5a4d1b5414ef0ca88c24a2855eb79be",
+      "index_bytes": 706,
+      "working_sha256": "5d57c39e92e760fa44dadffbbfd072fd45fcd4b2a9dc65f2bf92f6fc05d3dbb5"
+    },
+    {
+      "file": "02_代码骨架/tools/b015_m02_r02_prepare.py",
+      "index_sha256": "f1d2f99b2f248a98dd1bb2591e8fb3812342d8075e55f4e441bd6b15f44f2e88",
+      "index_bytes": 34079,
+      "working_sha256": "f1d2f99b2f248a98dd1bb2591e8fb3812342d8075e55f4e441bd6b15f44f2e88"
+    },
+    {
+      "file": "02_代码骨架/tools/b015_schema_cases.ps1",
+      "index_sha256": "61b5f4c941edbc182e8b85699343d1ca6547fddf1763b9905e7a2e2855cc3915",
+      "index_bytes": 954,
+      "working_sha256": "61b5f4c941edbc182e8b85699343d1ca6547fddf1763b9905e7a2e2855cc3915"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/DETAIL-GEN_V2.0_M02正式合同落地与R02集成准备报告_B01.5.md",
+      "index_sha256": "88e87f40fd36383312eda76f03f478ac506ff5b1e8764c793fa0374d26e973c3",
+      "index_bytes": 14859,
+      "working_sha256": "88e87f40fd36383312eda76f03f478ac506ff5b1e8764c793fa0374d26e973c3"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/attempt_history.json",
+      "index_sha256": "950c125e6a05d50377ded91a3534baa2958d5a6ff0fb227ad03836d6434c33f4",
+      "index_bytes": 1017,
+      "working_sha256": "950c125e6a05d50377ded91a3534baa2958d5a6ff0fb227ad03836d6434c33f4"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/contract/M02_TEST_ONLY_SUBSET_DRAFT_R01.schema.json",
+      "index_sha256": "0da661636c150014fc5bb9bdff2bf762b42a08b40451d1c0abbb0bf2711a7dd0",
+      "index_bytes": 39243,
+      "working_sha256": "0da661636c150014fc5bb9bdff2bf762b42a08b40451d1c0abbb0bf2711a7dd0"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/contract_validation.json",
+      "index_sha256": "c3f689ccc6607861fd1902de4b59392e918511a8990c1e9b446d58dd809c1fe6",
+      "index_bytes": 5853,
+      "working_sha256": "c3f689ccc6607861fd1902de4b59392e918511a8990c1e9b446d58dd809c1fe6"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/environment.json",
+      "index_sha256": "d9cf4408426210abfd97c7bd94ba9307323c12397f21f49110d530bf7a923e51",
+      "index_bytes": 303,
+      "working_sha256": "d9cf4408426210abfd97c7bd94ba9307323c12397f21f49110d530bf7a923e51"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/field_rules.json",
+      "index_sha256": "ed926a005cd92bd1d9c91203878c286a6f579e901c754f87c8bb728a8fd8b8a2",
+      "index_bytes": 131423,
+      "working_sha256": "ed926a005cd92bd1d9c91203878c286a6f579e901c754f87c8bb728a8fd8b8a2"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/dataset_manifest.json",
+      "index_sha256": "6e28ac9ce8df4f58f0c3309bab036d4a2ca57faf04e9291c2cfcaae5e0981277",
+      "index_bytes": 10471,
+      "working_sha256": "6e28ac9ce8df4f58f0c3309bab036d4a2ca57faf04e9291c2cfcaae5e0981277"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/binding.json",
+      "index_sha256": "3d048c3d6255ecc5970407acaf4f89aa96199fc9ce2700d57c7f117a192fedae",
+      "index_bytes": 2591,
+      "working_sha256": "3d048c3d6255ecc5970407acaf4f89aa96199fc9ce2700d57c7f117a192fedae"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/input.json",
+      "index_sha256": "e370575afab607e15052b89f63b9067e3ec1877ab3126dc724d3da7f58e4d3be",
+      "index_bytes": 2475,
+      "working_sha256": "e370575afab607e15052b89f63b9067e3ec1877ab3126dc724d3da7f58e4d3be"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/manifest.json",
+      "index_sha256": "8bb0f6c883042aa95c77de4c3adb8c42bc8a0072fbfb74af17a5fda3a2226c0b",
+      "index_bytes": 640,
+      "working_sha256": "8bb0f6c883042aa95c77de4c3adb8c42bc8a0072fbfb74af17a5fda3a2226c0b"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/product_master.json",
+      "index_sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8",
+      "index_bytes": 157,
+      "working_sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/request.json",
+      "index_sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+      "index_bytes": 1980,
+      "working_sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/requests/projection.json",
+      "index_sha256": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5",
+      "index_bytes": 1291,
+      "working_sha256": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/requests/scene_input.json",
+      "index_sha256": "22cf6a99a1bd8acaee61890b76ffba941a223a1a9faf0980fbe20ce0f0530965",
+      "index_bytes": 1675,
+      "working_sha256": "22cf6a99a1bd8acaee61890b76ffba941a223a1a9faf0980fbe20ce0f0530965"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/requests/scene_snapshot.json",
+      "index_sha256": "901a38ba9d450fb7eddd273b709cf9a48eff3849f71a049903f1a98bf419795e",
+      "index_bytes": 5377,
+      "working_sha256": "901a38ba9d450fb7eddd273b709cf9a48eff3849f71a049903f1a98bf419795e"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/requests/slots.json",
+      "index_sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+      "index_bytes": 618,
+      "working_sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/evidence/copy_separation.json",
+      "index_sha256": "fa8d157dd2c76cd0d1d7229e6b0d2c2e29039ab54e3e3e0868625f254a8f5e60",
+      "index_bytes": 203,
+      "working_sha256": "fa8d157dd2c76cd0d1d7229e6b0d2c2e29039ab54e3e3e0868625f254a8f5e60"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/evidence/facts.json",
+      "index_sha256": "6cbafc89117dde89d97aeca68607c27b7952ffbe5f4a01907cda0171d16e7989",
+      "index_bytes": 214,
+      "working_sha256": "6cbafc89117dde89d97aeca68607c27b7952ffbe5f4a01907cda0171d16e7989"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/evidence/image_geometry.json",
+      "index_sha256": "9b8604652240fb4e9c76eca8f8b4e03a91e71ea487b8b6cd17f0e5b8a5d47634",
+      "index_bytes": 219,
+      "working_sha256": "9b8604652240fb4e9c76eca8f8b4e03a91e71ea487b8b6cd17f0e5b8a5d47634"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/evidence/reference_roles.json",
+      "index_sha256": "213c03ed0ab513a33c013364afad0d91d9d131ede4bf0059d5561f5520e5ca7a",
+      "index_bytes": 222,
+      "working_sha256": "213c03ed0ab513a33c013364afad0d91d9d131ede4bf0059d5561f5520e5ca7a"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/reviews/semantic_review.json",
+      "index_sha256": "839a618531f60ebf8d6b0c1f6059fcab28e4a5a782bcbc4a4b07aed86a431fc7",
+      "index_bytes": 1473,
+      "working_sha256": "839a618531f60ebf8d6b0c1f6059fcab28e4a5a782bcbc4a4b07aed86a431fc7"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/selector.json",
+      "index_sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6",
+      "index_bytes": 73,
+      "working_sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/task.json",
+      "index_sha256": "8e7b56770dffc688f5d31563184d1c94158c0d4448a5a0957235d92ce6ed90c6",
+      "index_bytes": 345,
+      "working_sha256": "8e7b56770dffc688f5d31563184d1c94158c0d4448a5a0957235d92ce6ed90c6"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/task_data.json",
+      "index_sha256": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095",
+      "index_bytes": 665,
+      "working_sha256": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/fixtures/text_mapping.json",
+      "index_sha256": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde",
+      "index_bytes": 650,
+      "working_sha256": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/registry/asset_hash_index.B015.json",
+      "index_sha256": "1901bf3cd5ff7f2d97fc8ce13c7729b3769cba05074859bb06c26c84ef0e5898",
+      "index_bytes": 98,
+      "working_sha256": "1901bf3cd5ff7f2d97fc8ce13c7729b3769cba05074859bb06c26c84ef0e5898"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/registry/test_registry.v1.json",
+      "index_sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d",
+      "index_bytes": 238,
+      "working_sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/registry/test_registry.v2.json",
+      "index_sha256": "f76a8070177202df25d1405f45206bc63a220023dd5a0f6a0f238caceefdda53",
+      "index_bytes": 163,
+      "working_sha256": "f76a8070177202df25d1405f45206bc63a220023dd5a0f6a0f238caceefdda53"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/generated_test_only/R02/sources/test_source_refs.B015.json",
+      "index_sha256": "5453a8fe787c70b1846a7396e0f22cbfb7b2d8110f41e9401705f3df35ca414c",
+      "index_bytes": 103,
+      "working_sha256": "5453a8fe787c70b1846a7396e0f22cbfb7b2d8110f41e9401705f3df35ca414c"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/history_protection.json",
+      "index_sha256": "973fbac112aff4aa9e986555484b649a352be58204e993a0f3cdb39c060fdab7",
+      "index_bytes": 1584,
+      "working_sha256": "973fbac112aff4aa9e986555484b649a352be58204e993a0f3cdb39c060fdab7"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/integration_gate.json",
+      "index_sha256": "430fe3cf2d2031198577b52f4a3c262f39d464026b101c9608f38ebc6a1933bd",
+      "index_bytes": 602,
+      "working_sha256": "430fe3cf2d2031198577b52f4a3c262f39d464026b101c9608f38ebc6a1933bd"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/native_checks.json",
+      "index_sha256": "1a14075387f21bcd10a21c05b67b5b3756565e39fe238fde10dc0d9bf88d38f7",
+      "index_bytes": 1845,
+      "working_sha256": "1a14075387f21bcd10a21c05b67b5b3756565e39fe238fde10dc0d9bf88d38f7"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/negative_results.json",
+      "index_sha256": "cf23e99e7dd7af17b01591033d36dac8cf72ba3941cd273661f223473d9cb372",
+      "index_bytes": 907,
+      "working_sha256": "cf23e99e7dd7af17b01591033d36dac8cf72ba3941cd273661f223473d9cb372"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/overlay_mapping.json",
+      "index_sha256": "ba51b9da6e8b3935d5fbc67d4540f6d11d77f3531e9699394014a1cb1d6bc839",
+      "index_bytes": 5675,
+      "working_sha256": "ba51b9da6e8b3935d5fbc67d4540f6d11d77f3531e9699394014a1cb1d6bc839"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/overwrite_guard.json",
+      "index_sha256": "701f65a87d89a68bbe63b986aaa9344f69c66ee0cbb377638abb113b9d412e52",
+      "index_bytes": 152,
+      "working_sha256": "701f65a87d89a68bbe63b986aaa9344f69c66ee0cbb377638abb113b9d412e52"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/owner_decisions.B015.R01.json",
+      "index_sha256": "929b7d721090514622459a29d1ec1149ff6cb497209175425b4bfe1cc65f6e62",
+      "index_bytes": 2866,
+      "working_sha256": "929b7d721090514622459a29d1ec1149ff6cb497209175425b4bfe1cc65f6e62"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/powershell_parse.json",
+      "index_sha256": "17e92664ba2dcbb656bfc1bc65d34ebbad7f1de8ab1fff69e6c37508b6502e12",
+      "index_bytes": 78,
+      "working_sha256": "7991e27b3e2ec2d5b06de48f931044f9359e433b0b7c9b10a02f20acf2cfdd57"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/reference_graph.json",
+      "index_sha256": "7a4721fc32194ac78c9a216177bd228f3f05105d59f77c8a5ecb0288e53bd082",
+      "index_bytes": 5652,
+      "working_sha256": "7a4721fc32194ac78c9a216177bd228f3f05105d59f77c8a5ecb0288e53bd082"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/review.json",
+      "index_sha256": "9118100559e198e0cdd386ea28e009f97b2c14c16d7e0e06b5599a78e9361f41",
+      "index_bytes": 1572,
+      "working_sha256": "9118100559e198e0cdd386ea28e009f97b2c14c16d7e0e06b5599a78e9361f41"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/rule_native_mapping.json",
+      "index_sha256": "7f31fe6478b7984e9e1f2318dd31bf613287cfac075faac831b38e7a6ce47f11",
+      "index_bytes": 13647,
+      "working_sha256": "7f31fe6478b7984e9e1f2318dd31bf613287cfac075faac831b38e7a6ce47f11"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/scene_schema_validation.json",
+      "index_sha256": "953fc1e7e4bd588ad2d735544acc5c19b1ce54ff4843b927157cc0c3f48675de",
+      "index_bytes": 160,
+      "working_sha256": "953fc1e7e4bd588ad2d735544acc5c19b1ce54ff4843b927157cc0c3f48675de"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/taskplan_result.json",
+      "index_sha256": "eca39a6c4b6cdaba1a20458c16c2de4f933ecffb2aafd9c80f036dcd199c9e21",
+      "index_bytes": 1621,
+      "working_sha256": "eca39a6c4b6cdaba1a20458c16c2de4f933ecffb2aafd9c80f036dcd199c9e21"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/test_execution_inventory.json",
+      "index_sha256": "04efcbe6781c4425b8fee927be684ed8f073c3d57b2e1f13236b14f6d03c57a3",
+      "index_bytes": 24502,
+      "working_sha256": "04efcbe6781c4425b8fee927be684ed8f073c3d57b2e1f13236b14f6d03c57a3"
+    },
+    {
+      "file": "03_交付产物/B01_5_M02/v1_registry_validation.json",
+      "index_sha256": "a0471764757c2399bd958ef815215888aabfa83a129c63c6f87cdd4c96d1d3f4",
+      "index_bytes": 360,
+      "working_sha256": "a0471764757c2399bd958ef815215888aabfa83a129c63c6f87cdd4c96d1d3f4"
+    }
+  ]
+}

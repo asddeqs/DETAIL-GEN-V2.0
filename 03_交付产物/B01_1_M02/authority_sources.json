@@ -1,0 +1,32 @@
+[
+  {
+    "source_member": "assets/V1_DATA/05-Prompt引擎/执行检查/scene_gate.py",
+    "original_sha256": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4",
+    "package_sha256": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4",
+    "copy_status": "EXACT_COPY",
+    "authority_basis": "原整理副本V1；Registry/商品current指针优先，历史及候选不升级",
+    "runtime_required": "CONDITIONAL"
+  },
+  {
+    "source_member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/scripts/PrdPrefill.Common.ps1",
+    "original_sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+    "package_sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+    "copy_status": "EXACT_COPY",
+    "authority_basis": "原整理副本V1；Registry/商品current指针优先，历史及候选不升级",
+    "runtime_required": "NO_HISTORICAL_OR_CANDIDATE"
+  },
+  {
+    "source_member": "portable_review/V1_DATA/02-全局资产与数据/02-统一资产索引/asset_registry_schema.json",
+    "original_sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+    "package_sha256": "4034fbcf37b0ed34c88360185e04d6b00f390721640ab7c545eee3081afdfeee",
+    "copy_status": "SANITIZED_DERIVATIVE",
+    "authority_basis": "原整理副本V1；Registry/商品current指针优先，历史及候选不升级",
+    "runtime_required": "CONDITIONAL"
+  },
+  {
+    "V1_schema_exact_sha256": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+    "exact_source": "<USER_HOME>/Documents/Codex/2026-12-05/files-pasted-by-the-user-detail/work/r06_r07_recovered/整理副本-V1.0/02-全局资产与数据/02-统一资产索引/asset_registry_schema.json",
+    "contract_reference": "portable_review/DETAIL_V1/05-Codex生成执行文档/04-数据交接/当前显式任务执行入口_GLOBAL_R01.json#/asset_source/schema_ref",
+    "current_task_contract_validation": "NOT_EXECUTED"
+  }
+]

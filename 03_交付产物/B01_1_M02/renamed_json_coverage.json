@@ -1,0 +1,17 @@
+{
+  "total_json_candidates": 5115,
+  "matching_size_files_hashed": 19,
+  "expected_sizes": [
+    764,
+    815,
+    993,
+    1207,
+    1371,
+    1476,
+    5076,
+    9730,
+    15723,
+    28307
+  ],
+  "rg_exit": 0
+}

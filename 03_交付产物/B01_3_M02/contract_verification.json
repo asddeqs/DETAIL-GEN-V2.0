@@ -1,0 +1,37 @@
+{
+  "contracts": [
+    {
+      "check": "V1 Registry native Validator",
+      "result": "PASS_4_NATIVE_SCHEMA_PROBES",
+      "limit": "Standalone generated DENY Registry; full current M02 Registry/task wrapper not verified"
+    },
+    {
+      "check": "PrdPrefill authoritative dependency",
+      "result": "BLOCKED_AUTHORITY_UNVERIFIED",
+      "limit": "Only candidate/historical source evidence; no current M02 authoritative contract"
+    },
+    {
+      "check": "scene_gate current-task adaptation",
+      "result": "PASS_STANDALONE_GENERATED_SCENE_PROBES_BUT_FULL_M02_BINDING_BLOCKED",
+      "limit": "Original Schema/gate/policy verified; native seven-file binding absent"
+    },
+    {
+      "check": "M02 Task/Binding/Manifest reference contract",
+      "result": "BLOCKED_FULL_NATIVE_CONTRACT_UNAVAILABLE",
+      "limit": "Seven code-consumer field inventories are not a complete authoritative Schema"
+    },
+    {
+      "check": "New TEST_ONLY path and SHA integrity",
+      "result": "PASS_GENERATED_PROBE_FILES_ONLY",
+      "limit": "Not a complete seven-file runtime graph"
+    }
+  ],
+  "complete_overlay": "NOT_CREATED_CONTRACT_GATE_BLOCKED",
+  "TaskPlan": "NOT_EXECUTED_CONTRACT_GATE_BLOCKED",
+  "PRE": "NOT_EXECUTED",
+  "POST": "NOT_EXECUTED",
+  "SVG_output": null,
+  "PNG_output": null,
+  "history_recovery": "NOT_PERFORMED_SEARCH_STOPPED",
+  "production_authorized": false
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "root": "NATIVE",
+    "path": "engine/m02_m04_prepare.py",
+    "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0"
+  },
+  {
+    "root": "NATIVE",
+    "path": "engine/m01_data_R02.py",
+    "sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296"
+  },
+  {
+    "root": "NATIVE",
+    "path": "engine/scene_gate.py",
+    "sha256": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4"
+  },
+  {
+    "root": "NATIVE",
+    "path": "engine/registry_schema_check.ps1",
+    "sha256": "9394bd9b0c67259e782ea8ff71fa4f831517fd63dc81d181ef79e7ef4026cc61"
+  },
+  {
+    "root": "NATIVE",
+    "path": "11-全局前置约束/11_全局场景约束.json",
+    "sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a"
+  },
+  {
+    "root": "NATIVE",
+    "path": "11-全局前置约束/模块索引.json",
+    "sha256": "402b2342f5633274d890001623fe399dd5ea86004d52f97ec3c051fbaf707f6f"
+  }
+]

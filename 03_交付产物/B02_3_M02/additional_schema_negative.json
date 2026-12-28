@@ -1,0 +1,44 @@
+{
+  "entry": "PowerShell Test-Json -SchemaFile",
+  "powershell": "7.7.0",
+  "cases": [
+    {
+      "case": "nested_unknown",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: All values fail against the false schema at '/POST/0/photos/scene-photo-1/unapproved'"
+      ]
+    },
+    {
+      "case": "null_image_sha",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Value is \"null\" but should be \"string\" at '/POST/0/photos/scene-photo-1/sha256'"
+      ]
+    },
+    {
+      "case": "wrong_quality_type",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Value is \"boolean\" but should be \"string\" at '/documents/fixtures~1b02~1post~11~1quality.json/photography_quality'"
+      ]
+    },
+    {
+      "case": "missing_nested_receipt",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "errors": [
+        "The JSON is not valid with the schema: Required properties [\"execution_records\"] are not present at '/POST/0/photos/scene-photo-2'"
+      ]
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

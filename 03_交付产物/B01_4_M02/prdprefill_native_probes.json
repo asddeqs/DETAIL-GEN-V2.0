@@ -1,0 +1,41 @@
+{
+  "scope": "STANDALONE_NATIVE_HELPER_PROBES_ONLY",
+  "data_origin": "GENERATED_TEST_ONLY",
+  "source_sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+  "powershell": "7.7.0",
+  "cases": [
+    {
+      "passed": true,
+      "case": "native_hash_matches_utf8_sha256"
+    },
+    {
+      "passed": true,
+      "case": "missing_approval_rejected"
+    },
+    {
+      "passed": true,
+      "case": "wrong_hash_approval_rejected"
+    },
+    {
+      "passed": true,
+      "case": "missing_material_rejected"
+    },
+    {
+      "passed": true,
+      "case": "invalid_template_structure_rejected"
+    },
+    {
+      "passed": true,
+      "case": "native_source_unchanged"
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "M02_applicability": "UNVERIFIED",
+  "approval_created": false,
+  "ApprovalStore_apply_called": false,
+  "TaskPlan_executed": false,
+  "PRE_executed": false,
+  "POST_executed": false,
+  "model_calls": 0
+}

@@ -1,0 +1,8 @@
+{
+  "purpose": "Nested archive metadata gap only; no repeat loose-file hash scan",
+  "archive_count": 113,
+  "nested_count": 1,
+  "nested_project_data_archives": 0,
+  "only_nested_member": "B01.1 official embedded Python standard library: python314.zip; no project data",
+  "errors": []
+}

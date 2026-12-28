@@ -1,0 +1,207 @@
+{
+  "scope": "static structure/hash/reference/coverage checks only; no existing tests, runtime functions, mock runner or image services executed",
+  "checks": [
+    {
+      "check": "four slots exact order",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "distinct tasks and runs",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "same expected product",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 identity exact fields",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 business fields exact",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 slot and order",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 ref SHA synthetic:template:CAR-01:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 ref SHA synthetic:prompt:CAR-01:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 ref SHA synthetic:asset:CAR-01:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 ref SHA synthetic:scene:CAR-01:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 ref SHA synthetic:composition:CAR-01:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 ref SHA synthetic:qa-criteria:CAR-01:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 template SHA",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "1 QA/output identity",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 identity exact fields",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 business fields exact",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 slot and order",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 ref SHA synthetic:template:CAR-02:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 ref SHA synthetic:prompt:CAR-02:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 ref SHA synthetic:asset:CAR-02:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 ref SHA synthetic:scene:CAR-02:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 ref SHA synthetic:composition:CAR-02:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 ref SHA synthetic:qa-criteria:CAR-02:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 template SHA",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "2 QA/output identity",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 identity exact fields",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 business fields exact",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 slot and order",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 ref SHA synthetic:template:CAR-03:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 ref SHA synthetic:prompt:CAR-03:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 ref SHA synthetic:asset:CAR-03:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 ref SHA synthetic:scene:CAR-03:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 ref SHA synthetic:composition:CAR-03:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 ref SHA synthetic:qa-criteria:CAR-03:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 template SHA",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "3 QA/output identity",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 identity exact fields",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 business fields exact",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 slot and order",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 ref SHA synthetic:template:CAR-04:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 ref SHA synthetic:prompt:CAR-04:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 ref SHA synthetic:asset:CAR-04:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 ref SHA synthetic:scene:CAR-04:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 ref SHA synthetic:composition:CAR-04:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 ref SHA synthetic:qa-criteria:CAR-04:v1",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 template SHA",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "4 QA/output identity",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "96 unique directed crossing cases",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "26 specification scenarios not execution",
+      "result": "STATIC_OK"
+    },
+    {
+      "check": "no source code or services invoked",
+      "result": "STATIC_OK"
+    }
+  ],
+  "status": "STATIC_CHECK_COMPLETE",
+  "scenario_execution": "NOT_EXECUTED"
+}

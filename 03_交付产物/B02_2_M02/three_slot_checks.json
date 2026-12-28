@@ -1,0 +1,32 @@
+[
+  {
+    "photo_object_id": "scene-photo-1",
+    "input_sha256": "d0ad553a68a9415d3c5d895f6be593cc9623a6a95661e92e2978d70c1995d0ab",
+    "task_context": "RETURNED",
+    "native_prerequisites": "RETURNED",
+    "native_request_relation": "RETURNED",
+    "request_sent": false,
+    "template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+    "POST_photo_scope_count": 0
+  },
+  {
+    "photo_object_id": "scene-photo-2",
+    "input_sha256": "021674bcc6e16b68aa6c29608bca37c63614a8ecc6764a4bd7a80ed885c37e13",
+    "task_context": "RETURNED",
+    "native_prerequisites": "RETURNED",
+    "native_request_relation": "RETURNED",
+    "request_sent": false,
+    "template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+    "POST_photo_scope_count": 0
+  },
+  {
+    "photo_object_id": "scene-photo-3",
+    "input_sha256": "a5342e0d66f6484fa9cdd89ae66ff0705c9b17fddc7041daf5e0879c6b2a2ff3",
+    "task_context": "RETURNED",
+    "native_prerequisites": "RETURNED",
+    "native_request_relation": "RETURNED",
+    "request_sent": false,
+    "template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+    "POST_photo_scope_count": 0
+  }
+]

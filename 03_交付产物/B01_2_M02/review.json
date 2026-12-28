@@ -1,0 +1,76 @@
+{
+  "batch": "B01.2-M02",
+  "branch": "codex/b01-2-m02-fixtures",
+  "base_commit": "89c8119c47966f171915e0855088775253e48528",
+  "review": "Self-reviewed read-only tooling; no formal fixture recovery acceptance",
+  "helper_tests_pass": 9,
+  "recovered_original_fixtures": 0,
+  "sensitive_pattern_findings": [],
+  "files": [
+    {
+      "file": ".gitattributes",
+      "index_sha256": "655b253037eeb0037e784013fdb3a9cec9b896e9fe8fd499400f90206eff2d2a",
+      "bytes": 301
+    },
+    {
+      "file": ".gitignore",
+      "index_sha256": "50464456c2220291f65b4ca22bed684b653d6ce22a96d111196e8f455eeda02d",
+      "bytes": 607
+    },
+    {
+      "file": "02_代码骨架/tests/service/test_b012_read_fixtures.ps1",
+      "index_sha256": "34f84cc24ad598322340b4d062f20a200ae49c5d73b0e0c089db5380a92e9df2",
+      "bytes": 7061
+    },
+    {
+      "file": "02_代码骨架/tools/b012_read_fixtures.ps1",
+      "index_sha256": "246e9f5d7f44b8c590db0229f6bcce5a7205db5aa02f4157dd1bf116513e52ea",
+      "bytes": 6377
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/DETAIL-GEN_V2.0_M02七项Fixtures恢复报告_B01.2.md",
+      "index_sha256": "ebaa1976c7fdf154f008889127fdcda1e7427d5b0d654d23141e12268b0cc771",
+      "bytes": 10127
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/administrator_read.json",
+      "index_sha256": "227934d52096c465e09e6f2bb8bf20cc6d5c8de3a36105860a709ebc4833a7db",
+      "bytes": 1015
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/downstream_checks.json",
+      "index_sha256": "1d4b49de400d86b66f2dea2bc5356adfa914c5305394f3c4b613a06364cc97c5",
+      "bytes": 1195
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/environment.json",
+      "index_sha256": "d66c56cb483c43113dee16ef6fdf954d27f4274888b8f054a078b0122abf81fa",
+      "bytes": 356
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/file_sha256.json",
+      "index_sha256": "b879b0a9aeac73d7fab7834e78c9765ea2d79e1427a2a7a791339bbb8a417a22",
+      "bytes": 1349
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/fixture_ledger.json",
+      "index_sha256": "42984a9dae18749475ce88fee1c1f0ac9eb2edca69949efc66d9941d4d636469",
+      "bytes": 4568
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/helper_tests.json",
+      "index_sha256": "8bca33b8e7bcd04e6cc8355917681d904f7920587f3f080d0417ae17d602ad20",
+      "bytes": 957
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/nested_archive_check.json",
+      "index_sha256": "99a49c748eda4e990848170af22e13c6bd3223be5c8382f37490faf012d86a6a",
+      "bytes": 288
+    },
+    {
+      "file": "03_交付产物/B01_2_M02/remaining_materials.json",
+      "index_sha256": "c326e982a31764a1e7e59a0272a92d8473e60ae1cb04269be954de804c74de0d",
+      "bytes": 962
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "contract": "Task",
+    "existing_evidence": "Native identity/permission/dependency checks + explicitly partial TaskPlan interface; M01 data contract is scope-limited",
+    "complete_authoritative_contract": "NOT_ESTABLISHED_IN_TARGETED_SOURCES",
+    "status": "BLOCKED_PENDING_OWNER_CONFIRMATION",
+    "decisions": [
+      "T01",
+      "T02"
+    ]
+  },
+  {
+    "contract": "Binding",
+    "existing_evidence": "Native task_context and request/source/reference checks, signed approval workflow; not full Binding Schema",
+    "complete_authoritative_contract": "NOT_ESTABLISHED_IN_TARGETED_SOURCES",
+    "status": "BLOCKED_PENDING_OWNER_CONFIRMATION",
+    "decisions": [
+      "B01",
+      "B02"
+    ]
+  },
+  {
+    "contract": "Manifest",
+    "existing_evidence": "Native template/version/SHA and task-data binding checks; no complete unknown/optional field policy",
+    "complete_authoritative_contract": "NOT_ESTABLISHED_IN_TARGETED_SOURCES",
+    "status": "BLOCKED_PENDING_OWNER_CONFIRMATION",
+    "decisions": [
+      "M01",
+      "M02"
+    ]
+  },
+  {
+    "contract": "Projection",
+    "existing_evidence": "Native check_request slot/geometry/source/role equality checks; no complete authoritative object definition",
+    "complete_authoritative_contract": "NOT_ESTABLISHED_IN_TARGETED_SOURCES",
+    "status": "BLOCKED_PENDING_OWNER_CONFIRMATION",
+    "decisions": [
+      "P01",
+      "P02"
+    ]
+  },
+  {
+    "contract": "Semantic Review",
+    "existing_evidence": "Native source pins and truthy reviewer/evidence + four PASS checks; workflow assigns semantic review to Codex but lacks complete current actor/evidence contract",
+    "complete_authoritative_contract": "NOT_ESTABLISHED_IN_TARGETED_SOURCES",
+    "status": "BLOCKED_PENDING_OWNER_CONFIRMATION",
+    "decisions": [
+      "S01",
+      "S02"
+    ]
+  },
+  {
+    "contract": "PrdPrefill",
+    "existing_evidence": "Exact Common identity corroborated by original_common route pin; actual field reader and PRD field consumer found; M02 applicability still unconfirmed",
+    "complete_authoritative_contract": "NOT_ESTABLISHED_IN_TARGETED_SOURCES",
+    "status": "BLOCKED_PENDING_OWNER_CONFIRMATION",
+    "decisions": [
+      "PR01",
+      "PR02"
+    ]
+  }
+]

@@ -1,0 +1,226 @@
+{
+  "cases": [
+    {
+      "test": "accept_live_prdprefill",
+      "passed": true,
+      "observation": {
+        "receipt_valid": true,
+        "profile_accepted": true,
+        "kind": "prdprefill",
+        "native_result": "BLOCKED",
+        "production_authorized": false
+      }
+    },
+    {
+      "test": "accept_live_scene",
+      "passed": true,
+      "observation": {
+        "receipt_valid": true,
+        "profile_accepted": true,
+        "kind": "scene",
+        "native_result": "PASS",
+        "production_authorized": false
+      }
+    },
+    {
+      "test": "accept_live_registry",
+      "passed": true,
+      "observation": {
+        "receipt_valid": true,
+        "profile_accepted": true,
+        "kind": "registry",
+        "native_result": "PASS",
+        "production_authorized": false
+      }
+    },
+    {
+      "test": "accept_live_output",
+      "passed": true,
+      "observation": {
+        "receipt_valid": true,
+        "profile_accepted": true,
+        "kind": "output",
+        "native_result": "PASS",
+        "production_authorized": false
+      }
+    },
+    {
+      "test": "accept_live_task_contract",
+      "passed": true,
+      "observation": {
+        "receipt_valid": true,
+        "profile_accepted": true,
+        "kind": "task_contract",
+        "native_result": "BLOCKED",
+        "production_authorized": false
+      }
+    },
+    {
+      "test": "native_results_not_fabricated",
+      "passed": true,
+      "observation": null
+    },
+    {
+      "test": "manual_JSON_PASS_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "AUDIT_JSON_NOT_TRUSTED_REEXECUTE_REQUIRED"
+      }
+    },
+    {
+      "test": "wrong_source_SHA_recomputed_document_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "UNREGISTERED_OR_MODIFIED_RECEIPT"
+      }
+    },
+    {
+      "test": "wrong_receipt_digest_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "UNREGISTERED_OR_MODIFIED_RECEIPT"
+      }
+    },
+    {
+      "test": "cross_task_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "CONTEXT_MISMATCH"
+      }
+    },
+    {
+      "test": "cross_module_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "M02_TEST_TASK_REQUIRED"
+      }
+    },
+    {
+      "test": "cross_template_version_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "CONTEXT_MISMATCH"
+      }
+    },
+    {
+      "test": "cross_profile_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "PROFILE_PLAN_MISMATCH"
+      }
+    },
+    {
+      "test": "binding_SHA_context_changed_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "CONTEXT_MISMATCH"
+      }
+    },
+    {
+      "test": "removed_base_blockers_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "CONTEXT_MISMATCH"
+      }
+    },
+    {
+      "test": "duplicate_receipt_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "DUPLICATE_RECEIPT_KIND"
+      }
+    },
+    {
+      "test": "missing_contract_stays_blocked",
+      "passed": true,
+      "observation": null
+    },
+    {
+      "test": "missing_receipts_cannot_authorize",
+      "passed": true,
+      "observation": null
+    },
+    {
+      "test": "execution_gate_rejects_missing_contract",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "TEST_ONLY_EXECUTION_BLOCKED"
+      }
+    },
+    {
+      "test": "production_stays_unauthorized",
+      "passed": true,
+      "observation": null
+    },
+    {
+      "test": "cannot_set_production_flag",
+      "passed": true,
+      "observation": {
+        "exception_type": "TypeError",
+        "reason": "field production_authorized is declared with init=False, it cannot be specified with replace()"
+      }
+    },
+    {
+      "test": "expired_live_evidence_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "RECEIPT_EXPIRED"
+      }
+    },
+    {
+      "test": "execution_gate_rechecks_expiry",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "RECEIPT_EXPIRED"
+      }
+    },
+    {
+      "test": "cross_session_receipt_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "UNREGISTERED_OR_MODIFIED_RECEIPT"
+      }
+    },
+    {
+      "test": "actual_input_byte_change_invalidates",
+      "passed": true,
+      "observation": {
+        "exception_type": "RuntimeProfileError",
+        "reason": "SHA_MISMATCH: <WORKSPACE>\\03_交付产物\\B02_1_M02\\local\\trial_R04\\local\\input_changed\\runtime_v1\\fixtures\\b02\\inputs\\1.json: Pinned file changed"
+      }
+    },
+    {
+      "test": "actual_validator_source_SHA_change_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "RuntimeProfileError",
+        "reason": "SHA_MISMATCH: <WORKSPACE>\\03_交付产物\\B02_1_M02\\local\\trial_R04\\local\\source_changed\\runtime_v1\\engine\\scene_gate.py: Pinned file changed"
+      }
+    },
+    {
+      "test": "probe_bytes_tamper_rejected",
+      "passed": true,
+      "observation": {
+        "exception_type": "ReceiptRejected",
+        "reason": "OUTPUT_PROBE_CHANGED"
+      }
+    }
+  ],
+  "passed": 27,
+  "total": 27,
+  "native_results_mocked": false
+}

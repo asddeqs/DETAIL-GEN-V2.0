@@ -1,0 +1,41 @@
+{
+  "task_id": "GENERATED_TEST_ONLY_M02_B013_R01",
+  "product_id": "GENERATED_TEST_ONLY_M02_R01",
+  "page_id": "M02_T01",
+  "scene_policy_path": "11-全局前置约束/11_全局场景约束.json",
+  "scene_policy_version": "1.0.0",
+  "scene_policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+  "scene_binding": {
+    "policy_path": "11-全局前置约束/11_全局场景约束.json",
+    "policy_version": "1.0.0",
+    "policy_sha256": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+    "applicable": true,
+    "scene_kind": "LIFESTYLE",
+    "scene_id": "GENERATED_TEST_ONLY_SCENE",
+    "audience_id": "GENERATED_TEST_ONLY_AUDIENCE",
+    "audience_description": "Synthetic test audience, not a commercial targeting decision",
+    "place": "Synthetic room",
+    "activity": "Synthetic sitting scenario",
+    "identity_explanation": "Test chair supports the declared sitting scenario; no inferred occupation",
+    "objects": [
+      {
+        "object_id": "TEST_CHAIR",
+        "name": "Synthetic chair",
+        "purpose": "Support sitting",
+        "placement": "Under the synthetic seated position",
+        "category": "FURNITURE",
+        "quantity": 1
+      }
+    ],
+    "marker_ids": [
+      "TEST_CHAIR"
+    ]
+  },
+  "base_prompt": "GENERATED_TEST_ONLY: unsent scene-gate dependency probe only.",
+  "scene_prompt_block": "[全局场景约束 1.0.0]\n除目标产品、人物、所穿服装及墙面地面门窗等建筑基础外，家具、道具、装饰物合计最多4件；无需凑满4件。目标产品明确不占这4件名额。\n至少1件场景标志物，能够结合活动说明本图目标用户的身份；标志物计入4件清单，不另加名额。\n地点、活动、物品、人物动作及产品使用方式必须与描述的场景一致。\n每件物品必须有说明身份、支持活动或必要构图的用途；不用无意义装饰填空。\n标志物可辨识但不抢主体；物品不得遮挡商品关键结构、穿戴位置及人物关键动作。\n尺寸、摆放、透视、接触关系符合生活常识，不悬浮、穿插、异常复制或不合理使用。\n标志物依据已确定人群与活动选择，不凭道具擅自添加职业、孕产身份或产品功效。\n本图人群：Synthetic test audience, not a commercial targeting decision；地点：Synthetic room；活动：Synthetic sitting scenario。\n允许的场景物品仅有（合计1件）：Synthetic chair×1（Support sitting，Under the synthetic seated position）。\n场景标志物：Synthetic chair；身份关联：Test chair supports the declared sitting scenario; no inferred occupation。不得自行增加清单外家具、道具或装饰物。",
+  "prompt": "GENERATED_TEST_ONLY: unsent scene-gate dependency probe only.\n\n[全局场景约束 1.0.0]\n除目标产品、人物、所穿服装及墙面地面门窗等建筑基础外，家具、道具、装饰物合计最多4件；无需凑满4件。目标产品明确不占这4件名额。\n至少1件场景标志物，能够结合活动说明本图目标用户的身份；标志物计入4件清单，不另加名额。\n地点、活动、物品、人物动作及产品使用方式必须与描述的场景一致。\n每件物品必须有说明身份、支持活动或必要构图的用途；不用无意义装饰填空。\n标志物可辨识但不抢主体；物品不得遮挡商品关键结构、穿戴位置及人物关键动作。\n尺寸、摆放、透视、接触关系符合生活常识，不悬浮、穿插、异常复制或不合理使用。\n标志物依据已确定人群与活动选择，不凭道具擅自添加职业、孕产身份或产品功效。\n本图人群：Synthetic test audience, not a commercial targeting decision；地点：Synthetic room；活动：Synthetic sitting scenario。\n允许的场景物品仅有（合计1件）：Synthetic chair×1（Support sitting，Under the synthetic seated position）。\n场景标志物：Synthetic chair；身份关联：Test chair supports the declared sitting scenario; no inferred occupation。不得自行增加清单外家具、道具或装饰物。",
+  "prompt_sha256": "72b77be55b4b218ac732d949c89c64d5d9db4e0d965a1cb1c493ba8f25d927ff",
+  "scene_preflight": "PASS",
+  "generation_authorized": false,
+  "visual_review": "NOT_RUN"
+}

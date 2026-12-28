@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED_AS_REQUIRED",
+  "exception": "B013_ALL_NECESSARY_CONTRACTS_REQUIRED",
+  "checks": {
+    "v1_registry": "PASS",
+    "prdprefill": "BLOCKED_AUTHORITY_UNVERIFIED",
+    "scene_task_adaptation": "BLOCKED_FULL_NATIVE_TASK_BINDING",
+    "native_task_contract": "BLOCKED_UNVERIFIED",
+    "fixture_integrity": "PASS_PROBE_FILES_ONLY"
+  },
+  "native_execution": false,
+  "production_authorized": false
+}

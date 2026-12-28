@@ -1,0 +1,9 @@
+test_duplicate_zip_members_are_rejected (test_m02_recovery.RecoveryTests.test_duplicate_zip_members_are_rejected) ... ok
+test_existing_directory_is_never_overwritten (test_m02_recovery.RecoveryTests.test_existing_directory_is_never_overwritten) ... ok
+test_hash_mismatch_writes_nothing (test_m02_recovery.RecoveryTests.test_hash_mismatch_writes_nothing) ... ok
+test_unsafe_archive_names_are_rejected (test_m02_recovery.RecoveryTests.test_unsafe_archive_names_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.032s
+
+OK

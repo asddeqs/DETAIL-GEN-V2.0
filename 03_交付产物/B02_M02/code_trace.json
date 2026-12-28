@@ -1,0 +1,44 @@
+{
+  "source": "02_代码骨架/tools/b02_m02_stage1.py",
+  "sha256": "327626982ad61d6a290677ef5181bdf562873da9c289a2a5942ff4d6d48246e1",
+  "functions": {
+    "sha": [
+      21,
+      21
+    ],
+    "read": [
+      22,
+      22
+    ],
+    "raw": [
+      23,
+      23
+    ],
+    "need": [
+      24,
+      25
+    ],
+    "save": [
+      26,
+      28
+    ],
+    "module": [
+      29,
+      30
+    ],
+    "review": [
+      33,
+      61
+    ],
+    "revalidate": [
+      64,
+      72
+    ],
+    "run": [
+      75,
+      222
+    ]
+  },
+  "python": "3.14.7",
+  "python_exe_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9"
+}

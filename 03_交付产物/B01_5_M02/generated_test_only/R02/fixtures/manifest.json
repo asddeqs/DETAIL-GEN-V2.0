@@ -1,0 +1,21 @@
+{
+  "binding_ref": {
+    "path": "fixtures/binding.json",
+    "sha256": "3d048c3d6255ecc5970407acaf4f89aa96199fc9ce2700d57c7f117a192fedae"
+  },
+  "templates": {
+    "M02_T01": {
+      "path": "templates/M02_T01_TEST_TEMPLATE.svg",
+      "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+      "version": "R04"
+    }
+  },
+  "task_data": {
+    "path": "fixtures/task_data.json",
+    "sha256": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095"
+  },
+  "text_mapping": {
+    "path": "fixtures/text_mapping.json",
+    "sha256": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde"
+  }
+}

@@ -1,0 +1,4151 @@
+{
+  "status": "TEST_ONLY_DRAFT",
+  "all_declared_fields_required": true,
+  "nullable_fields": [
+    "sku_id",
+    "depends_on_photo_index"
+  ],
+  "unlisted_fields": "REJECT_RECURSIVELY_WITHIN_DEFINED_PACKET",
+  "scope_exclusions": "Original native Registry/scene inputs use their own pinned contracts; profile/runtime metadata retain existing interfaces",
+  "fields": [
+    {
+      "path": "#/$defs/task",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/task/group_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/task_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/run_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/product_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/sku_id",
+      "required": true,
+      "constraint": {
+        "type": "null"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/module_id",
+      "required": true,
+      "constraint": {
+        "const": "M02_T01"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/photo_object_id",
+      "required": true,
+      "constraint": {
+        "const": "scene-photo-1"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/is_mock",
+      "required": true,
+      "constraint": {
+        "const": true
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/depends_on_photo_index",
+      "required": true,
+      "constraint": {
+        "type": "null"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/actual_references",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task/product_visible",
+      "required": true,
+      "constraint": {
+        "const": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/slots",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/slots/STYLE",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/slots/VISUAL",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/slots/PRODUCT",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/slots/CHARACTER",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/slots/COPY",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/slots/IMAGE",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/slots/TEXT",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/slots/FINAL",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/request",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/request/prompt",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/request/referenced_image_paths",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/mode",
+      "required": true,
+      "constraint": {
+        "const": "MOCK_TEST"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/product_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/sku_id",
+      "required": true,
+      "constraint": {
+        "type": "null"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/project_root",
+      "required": true,
+      "constraint": {
+        "const": "."
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/scene_root",
+      "required": true,
+      "constraint": {
+        "const": "."
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/test_only",
+      "required": true,
+      "constraint": {
+        "const": true
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/product_master",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/product_master",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/product_master/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/product_master/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/selector",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/selector",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/selector/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/selector/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/source_refs",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/source_refs/*",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/source_refs/*/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/source_refs/*/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/registry",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/registry",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/registry/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/registry/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/registry_metadata",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "registry_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "created_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "root_relative_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hash_manifest_path": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "schema_version",
+          "registry_id",
+          "created_at",
+          "root_relative_path",
+          "hash_manifest_path"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/registry_metadata",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/registry_metadata/schema_version",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/registry_metadata/registry_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/registry_metadata/created_at",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/registry_metadata/root_relative_path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/registry_metadata/hash_manifest_path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/asset_records",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/asset_uses",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/photo_uses",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "M02_T01": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "M02_T01"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/photo_uses",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/photo_uses/M02_T01",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/photo_uses/M02_T01",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/task_refs",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "M02_T01": {
+            "type": "object",
+            "properties": {
+              "scene-photo-1": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "scene-photo-1"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "M02_T01"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/task_refs",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/task_refs/M02_T01",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "scene-photo-1": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "scene-photo-1"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/task_refs/M02_T01",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/task_refs/M02_T01/scene-photo-1",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/task_refs/M02_T01/scene-photo-1",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/task_refs/M02_T01/scene-photo-1/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/task_refs/M02_T01/scene-photo-1/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "M02_T01": {
+            "type": "object",
+            "properties": {
+              "scene-photo-1": {
+                "type": "object",
+                "properties": {
+                  "slots": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "projection": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scene_input": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scene_snapshot": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "request": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "semantic_review": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "slots",
+                  "projection",
+                  "scene_input",
+                  "scene_snapshot",
+                  "request",
+                  "semantic_review"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "scene-photo-1"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "M02_T01"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "scene-photo-1": {
+            "type": "object",
+            "properties": {
+              "slots": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "projection": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "scene_input": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "scene_snapshot": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "request": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "semantic_review": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "slots",
+              "projection",
+              "scene_input",
+              "scene_snapshot",
+              "request",
+              "semantic_review"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "scene-photo-1"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "slots": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "projection": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "scene_input": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "scene_snapshot": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "semantic_review": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "slots",
+          "projection",
+          "scene_input",
+          "scene_snapshot",
+          "request",
+          "semantic_review"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/slots",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/slots",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/slots/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/slots/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/projection",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/projection",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/projection/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/projection/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/scene_input",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/scene_input",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/scene_input/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/scene_input/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/scene_snapshot",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/scene_snapshot",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/scene_snapshot/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/scene_snapshot/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/request",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/request",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/request/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/request/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/semantic_review",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/semantic_review",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/semantic_review/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/request_refs/M02_T01/scene-photo-1/semantic_review/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/scene_gate",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/scene_gate",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/binding/scene_gate/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/binding/scene_gate/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/machine_evidence/facts",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "const": "facts"
+          },
+          "machine_test": {
+            "const": true
+          },
+          "decision": {
+            "const": "BLOCKED_PENDING_S02"
+          },
+          "structural_observation": {
+            "type": "boolean"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "check",
+          "machine_test",
+          "decision",
+          "structural_observation",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/facts",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/machine_evidence/facts/check",
+      "required": true,
+      "constraint": {
+        "const": "facts"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/facts/machine_test",
+      "required": true,
+      "constraint": {
+        "const": true
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/facts/decision",
+      "required": true,
+      "constraint": {
+        "const": "BLOCKED_PENDING_S02"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/facts/structural_observation",
+      "required": true,
+      "constraint": {
+        "type": "boolean"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/facts/observations",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/reference_roles",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "const": "reference_roles"
+          },
+          "machine_test": {
+            "const": true
+          },
+          "decision": {
+            "const": "BLOCKED_PENDING_S02"
+          },
+          "structural_observation": {
+            "type": "boolean"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "check",
+          "machine_test",
+          "decision",
+          "structural_observation",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/reference_roles",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/machine_evidence/reference_roles/check",
+      "required": true,
+      "constraint": {
+        "const": "reference_roles"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/reference_roles/machine_test",
+      "required": true,
+      "constraint": {
+        "const": true
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/reference_roles/decision",
+      "required": true,
+      "constraint": {
+        "const": "BLOCKED_PENDING_S02"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/reference_roles/structural_observation",
+      "required": true,
+      "constraint": {
+        "type": "boolean"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/reference_roles/observations",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/copy_separation",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "const": "copy_separation"
+          },
+          "machine_test": {
+            "const": true
+          },
+          "decision": {
+            "const": "BLOCKED_PENDING_S02"
+          },
+          "structural_observation": {
+            "type": "boolean"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "check",
+          "machine_test",
+          "decision",
+          "structural_observation",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/copy_separation",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/machine_evidence/copy_separation/check",
+      "required": true,
+      "constraint": {
+        "const": "copy_separation"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/copy_separation/machine_test",
+      "required": true,
+      "constraint": {
+        "const": true
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/copy_separation/decision",
+      "required": true,
+      "constraint": {
+        "const": "BLOCKED_PENDING_S02"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/copy_separation/structural_observation",
+      "required": true,
+      "constraint": {
+        "type": "boolean"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/copy_separation/observations",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/image_geometry",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "const": "image_geometry"
+          },
+          "machine_test": {
+            "const": true
+          },
+          "decision": {
+            "const": "BLOCKED_PENDING_S02"
+          },
+          "structural_observation": {
+            "type": "boolean"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "check",
+          "machine_test",
+          "decision",
+          "structural_observation",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/image_geometry",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/machine_evidence/image_geometry/check",
+      "required": true,
+      "constraint": {
+        "const": "image_geometry"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/image_geometry/machine_test",
+      "required": true,
+      "constraint": {
+        "const": true
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/image_geometry/decision",
+      "required": true,
+      "constraint": {
+        "const": "BLOCKED_PENDING_S02"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/image_geometry/structural_observation",
+      "required": true,
+      "constraint": {
+        "type": "boolean"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/machine_evidence/image_geometry/observations",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/source_note",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/source_note/data_origin",
+      "required": true,
+      "constraint": {
+        "const": "GENERATED_TEST_ONLY"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/source_note/version",
+      "required": true,
+      "constraint": {
+        "const": "B01.5_R02"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/source_note/production_authorized",
+      "required": true,
+      "constraint": {
+        "const": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/asset_hash_index",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/asset_hash_index/data_origin",
+      "required": true,
+      "constraint": {
+        "const": "GENERATED_TEST_ONLY"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/asset_hash_index/scope",
+      "required": true,
+      "constraint": {
+        "const": "EMPTY_TEST_ONLY_ASSET_SET"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/asset_hash_index/files",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/input/task",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "product_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sku_id": {
+            "type": "null"
+          },
+          "module_id": {
+            "const": "M02_T01"
+          },
+          "photo_object_id": {
+            "const": "scene-photo-1"
+          },
+          "is_mock": {
+            "const": true
+          },
+          "depends_on_photo_index": {
+            "type": "null"
+          },
+          "actual_references": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "product_visible": {
+            "const": false
+          }
+        },
+        "required": [
+          "group_id",
+          "task_id",
+          "run_id",
+          "product_id",
+          "sku_id",
+          "module_id",
+          "photo_object_id",
+          "is_mock",
+          "depends_on_photo_index",
+          "actual_references",
+          "product_visible"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/input/task/group_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/task_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/run_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/product_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/sku_id",
+      "required": true,
+      "constraint": {
+        "type": "null"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/module_id",
+      "required": true,
+      "constraint": {
+        "const": "M02_T01"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/photo_object_id",
+      "required": true,
+      "constraint": {
+        "const": "scene-photo-1"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/is_mock",
+      "required": true,
+      "constraint": {
+        "const": true
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/depends_on_photo_index",
+      "required": true,
+      "constraint": {
+        "type": "null"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/actual_references",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/task/product_visible",
+      "required": true,
+      "constraint": {
+        "const": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/manifest_path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/request",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "referenced_image_paths": {
+            "type": "array",
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "prompt",
+          "referenced_image_paths"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/request",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/input/request/prompt",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/request/referenced_image_paths",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/photos",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/input/photos",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/input/approval_instructions",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/manifest/binding_ref",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/binding_ref",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/manifest/binding_ref/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/binding_ref/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/templates",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "M02_T01": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "version": {
+                "const": "R04"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "M02_T01"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/templates",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/manifest/templates/M02_T01",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "version": {
+            "const": "R04"
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/templates/M02_T01",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/manifest/templates/M02_T01/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/templates/M02_T01/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/templates/M02_T01/version",
+      "required": true,
+      "constraint": {
+        "const": "R04"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/task_data",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/task_data",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/manifest/task_data/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/task_data/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/text_mapping",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/text_mapping",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/manifest/text_mapping/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/manifest/text_mapping/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "STYLE": {
+            "type": "string",
+            "minLength": 1
+          },
+          "VISUAL": {
+            "type": "string",
+            "minLength": 1
+          },
+          "PRODUCT": {
+            "type": "string",
+            "minLength": 1
+          },
+          "CHARACTER": {
+            "type": "string",
+            "minLength": 1
+          },
+          "COPY": {
+            "type": "string",
+            "minLength": 1
+          },
+          "IMAGE": {
+            "type": "string",
+            "minLength": 1
+          },
+          "TEXT": {
+            "type": "string",
+            "minLength": 1
+          },
+          "FINAL": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "STYLE",
+          "VISUAL",
+          "PRODUCT",
+          "CHARACTER",
+          "COPY",
+          "IMAGE",
+          "TEXT",
+          "FINAL"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots/STYLE",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots/VISUAL",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots/PRODUCT",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots/CHARACTER",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots/COPY",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots/IMAGE",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots/TEXT",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/photography_slots/FINAL",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/full_slots_ref",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/full_slots_ref",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/projection/full_slots_ref/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/full_slots_ref/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/task_data_ref",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/task_data_ref",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/projection/task_data_ref/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/task_data_ref/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/text_mapping_ref",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/text_mapping_ref",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/projection/text_mapping_ref/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/text_mapping_ref/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/product_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/photo_object_id",
+      "required": true,
+      "constraint": {
+        "const": "scene-photo-1"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/image_box",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/projection/reference_roles",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/semantic_review/product_source",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/product_source",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/semantic_review/product_source/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/product_source/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/selector_source",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/selector_source",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/semantic_review/selector_source/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/selector_source/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/reviewer",
+      "required": true,
+      "constraint": {
+        "const": "DETERMINISTIC_MACHINE_TEST_B015"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/evidence",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "check": {
+              "enum": [
+                "facts",
+                "reference_roles",
+                "copy_separation",
+                "image_geometry"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "check",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 4,
+        "maxItems": 4,
+        "allOf": [
+          {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "check": {
+                  "const": "facts"
+                }
+              },
+              "required": [
+                "check"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          },
+          {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "check": {
+                  "const": "reference_roles"
+                }
+              },
+              "required": [
+                "check"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          },
+          {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "check": {
+                  "const": "copy_separation"
+                }
+              },
+              "required": [
+                "check"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          },
+          {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "check": {
+                  "const": "image_geometry"
+                }
+              },
+              "required": [
+                "check"
+              ]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          }
+        ]
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/evidence/*",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/semantic_review/evidence/*/check",
+      "required": true,
+      "constraint": {
+        "enum": [
+          "facts",
+          "reference_roles",
+          "copy_separation",
+          "image_geometry"
+        ]
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/evidence/*/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/evidence/*/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/projection_ref",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/projection_ref",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/semantic_review/projection_ref/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/projection_ref/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/checks",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "facts": {
+            "const": "BLOCKED_PENDING_S02"
+          },
+          "reference_roles": {
+            "const": "BLOCKED_PENDING_S02"
+          },
+          "copy_separation": {
+            "const": "BLOCKED_PENDING_S02"
+          },
+          "image_geometry": {
+            "const": "BLOCKED_PENDING_S02"
+          }
+        },
+        "required": [
+          "facts",
+          "reference_roles",
+          "copy_separation",
+          "image_geometry"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/checks",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/semantic_review/checks/facts",
+      "required": true,
+      "constraint": {
+        "const": "BLOCKED_PENDING_S02"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/checks/reference_roles",
+      "required": true,
+      "constraint": {
+        "const": "BLOCKED_PENDING_S02"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/checks/copy_separation",
+      "required": true,
+      "constraint": {
+        "const": "BLOCKED_PENDING_S02"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/semantic_review/checks/image_geometry",
+      "required": true,
+      "constraint": {
+        "const": "BLOCKED_PENDING_S02"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "product_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sku_id": {
+              "type": "null"
+            },
+            "product_visible": {
+              "const": false
+            },
+            "depends_on_photo_index": {
+              "type": "null"
+            },
+            "binding": {
+              "type": "object",
+              "properties": {
+                "template_id": {
+                  "const": "M02_T01"
+                },
+                "template_version": {
+                  "const": "R04"
+                },
+                "template_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "template_ref": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false
+                },
+                "photo_object_id": {
+                  "const": "scene-photo-1"
+                }
+              },
+              "required": [
+                "template_id",
+                "template_version",
+                "template_sha256",
+                "template_ref",
+                "photo_object_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "product_id",
+            "sku_id",
+            "product_visible",
+            "depends_on_photo_index",
+            "binding"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/product_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/sku_id",
+      "required": true,
+      "constraint": {
+        "type": "null"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/product_visible",
+      "required": true,
+      "constraint": {
+        "const": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/depends_on_photo_index",
+      "required": true,
+      "constraint": {
+        "type": "null"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "const": "M02_T01"
+          },
+          "template_version": {
+            "const": "R04"
+          },
+          "template_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "template_ref": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "photo_object_id": {
+            "const": "scene-photo-1"
+          }
+        },
+        "required": [
+          "template_id",
+          "template_version",
+          "template_sha256",
+          "template_ref",
+          "photo_object_id"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding/template_id",
+      "required": true,
+      "constraint": {
+        "const": "M02_T01"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding/template_version",
+      "required": true,
+      "constraint": {
+        "const": "R04"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding/template_sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding/template_ref",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding/template_ref",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding/template_ref/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding/template_ref/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/photo_tasks/*/binding/photo_object_id",
+      "required": true,
+      "constraint": {
+        "const": "scene-photo-1"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/task_data/test_copy",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects",
+      "required": true,
+      "constraint": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "template_ref": {
+              "type": "object",
+              "properties": {
+                "template_id": {
+                  "const": "M02_T01"
+                },
+                "version": {
+                  "const": "R04"
+                },
+                "file": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template_id",
+                "version",
+                "file"
+              ],
+              "additionalProperties": false
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "json_pointer": {
+                  "const": "/test_copy"
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "json_pointer"
+              ],
+              "additionalProperties": false
+            },
+            "target_node_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "template_ref",
+            "source",
+            "target_node_id",
+            "value",
+            "content_required"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/template_ref",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "const": "M02_T01"
+          },
+          "version": {
+            "const": "R04"
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "template_id",
+          "version",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/template_ref",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/template_ref/template_id",
+      "required": true,
+      "constraint": {
+        "const": "M02_T01"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/template_ref/version",
+      "required": true,
+      "constraint": {
+        "const": "R04"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/template_ref/file",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/template_ref/file",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/template_ref/file/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/template_ref/file/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/source",
+      "required": true,
+      "constraint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "json_pointer": {
+            "const": "/test_copy"
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "json_pointer"
+        ],
+        "additionalProperties": false
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/source",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/source/path",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^(?![A-Za-z]:|/|\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\:]+$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/source/sha256",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/source/json_pointer",
+      "required": true,
+      "constraint": {
+        "const": "/test_copy"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/target_node_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/value",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/text_mapping/business_objects/*/content_required",
+      "required": true,
+      "constraint": {
+        "const": true
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/product",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/product/product_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/product/sku_id",
+      "required": true,
+      "constraint": {
+        "type": "null"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/product/product_name",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/product/is_mock",
+      "required": true,
+      "constraint": {
+        "const": true
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/selector",
+      "object_unknown_fields": "REJECT",
+      "input": "JSON object",
+      "output": "Schema acceptance or errors"
+    },
+    {
+      "path": "#/$defs/selector/product_id",
+      "required": true,
+      "constraint": {
+        "type": "string",
+        "minLength": 1
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    },
+    {
+      "path": "#/$defs/selector/sku_id",
+      "required": true,
+      "constraint": {
+        "type": "null"
+      },
+      "input": "JSON field",
+      "output": "PowerShell Test-Json validation",
+      "native_mapping": "rule_native_mapping.json; new test evidence fields have no native production authority"
+    }
+  ]
+}

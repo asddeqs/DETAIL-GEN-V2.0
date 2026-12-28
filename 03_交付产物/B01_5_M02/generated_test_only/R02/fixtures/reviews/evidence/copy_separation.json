@@ -1,0 +1,9 @@
+{
+  "check": "copy_separation",
+  "machine_test": true,
+  "decision": "BLOCKED_PENDING_S02",
+  "structural_observation": true,
+  "observations": [
+    "COPY/TEXT/FINAL marked unsent test metadata"
+  ]
+}

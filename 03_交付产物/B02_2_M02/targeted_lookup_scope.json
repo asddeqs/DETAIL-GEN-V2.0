@@ -1,0 +1,40 @@
+{
+  "archive": "08_迁移包_R01.zip",
+  "lookups": "Exact configured PrdPrefill members and exact current template filename only",
+  "priority_archive": "08_DETAIL_TMT优先准备集_R01.zip",
+  "exact_local_paths": [
+    {
+      "path": "<USER_HOME>/Desktop/整理副本-V1.0 (2)_修复工作副本/整理副本-V1.0/05-Prompt引擎/阶段A候选/PRD_FRAMEWORK_V1.0_current.md",
+      "result": "FILE_NOT_FOUND_AT_TARGETED_PATH"
+    },
+    {
+      "path": "<USER_HOME>/Desktop/整理副本-V1.0 (2)_修复工作副本/整理副本-V1.0/09-历史归档/兼容工程/PRD_FRAMEWORK_V1.0_current.md",
+      "result": "FILE_NOT_FOUND_AT_TARGETED_PATH"
+    },
+    {
+      "path": "<USER_HOME>/Desktop/整理副本-V1.0/05-Prompt引擎/阶段A候选/PRD_FRAMEWORK_V1.0_current.md",
+      "result": "FILE_NOT_FOUND_AT_TARGETED_PATH"
+    },
+    {
+      "path": "<USER_HOME>/Desktop/整理副本-V1.0/09-历史归档/兼容工程/PRD_FRAMEWORK_V1.0_current.md",
+      "result": "FILE_NOT_FOUND_AT_TARGETED_PATH"
+    },
+    {
+      "path": "<USER_HOME>/Documents/ChatGPT/自动化生图/整理副本-V1.0/05-Prompt引擎/阶段A候选/PRD_FRAMEWORK_V1.0_current.md",
+      "result": "FILE_NOT_FOUND_AT_TARGETED_PATH"
+    },
+    {
+      "path": "<USER_HOME>/Documents/ChatGPT/自动化生图/整理副本-V1.0/09-历史归档/兼容工程/PRD_FRAMEWORK_V1.0_current.md",
+      "result": "FILE_NOT_FOUND_AT_TARGETED_PATH"
+    }
+  ],
+  "full_disk_scan": false,
+  "missing_historical_fixtures_search": false,
+  "known_contract_docs": [
+    "B01.4 S01 native compilation workflow",
+    "B01.4 S11 TaskPlan local interface disclaimer",
+    "B01.4 S12 scoped owner approval",
+    "B01.5/B02 explicit owner decisions"
+  ],
+  "limit": "No assertion that contracts or original mother do not exist elsewhere; known inspected authority set is insufficient"
+}

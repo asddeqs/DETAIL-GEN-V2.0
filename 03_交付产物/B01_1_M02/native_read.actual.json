@@ -1,0 +1,17 @@
+{
+  "native_read": {
+    "status": "NATIVE_READ_EXECUTED",
+    "logical_root": "B011_RUNTIME",
+    "relative_path": "fixtures/product_master.json",
+    "value": {
+      "product_id": "TEST_PRODUCT_001",
+      "sku_id": null,
+      "product_name": "TEST ONLY synthetic product",
+      "is_mock": true
+    },
+    "value_type": "dict",
+    "native_execution": true
+  },
+  "authority_status": "BLOCKED_AUTHORITY_UNVERIFIED",
+  "production_authorized": false
+}

@@ -1,0 +1,17 @@
+{
+  "base": "b423fadacfe80837c7ab7cca82f0ec9a71493217",
+  "protected_paths": [
+    "02_代码骨架/src",
+    "01_项目骨架",
+    "03_交付产物/B01_M02",
+    "03_交付产物/B01_1_M02",
+    "03_交付产物/B01_2_M02",
+    "03_交付产物/B01_3_M02",
+    "03_交付产物/B01_4_M02",
+    "03_交付产物/B01_5_M02"
+  ],
+  "protected_diff_empty": true,
+  "old_R02_and_26_dependencies_sha_checked_before_after": true,
+  "M09_modified": false,
+  "main_modified": false
+}

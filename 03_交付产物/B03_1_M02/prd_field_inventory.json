@@ -1,0 +1,60 @@
+{
+  "product_id": "TMT_WARM_KNEE",
+  "scope": "ASSESSMENT_ONLY",
+  "fields": [
+    {
+      "field": "primary_color",
+      "value": "黑色",
+      "source_id": "S001",
+      "source_type": "JSON_PRODUCT_MASTER",
+      "prd_field": null
+    },
+    {
+      "field": "structure_rules",
+      "source_id": "S003",
+      "source_type": "JSON_EFFECTIVE_STRUCTURE",
+      "prd_field": null
+    },
+    {
+      "field": "silicone_location",
+      "source_id": "S004",
+      "source_type": "OWNER_MANDATORY_JSON",
+      "prd_field": null
+    },
+    {
+      "field": "sku_id",
+      "value": null,
+      "status": "UNCONFIRMED_NOT_FABRICATED"
+    },
+    {
+      "field": "size/dimensions/material_composition/weight/model_number",
+      "status": "MISSING_UNCONFIRMED",
+      "source_id": "S005"
+    },
+    {
+      "field": "warmth/anti_slip/elasticity/comfort",
+      "status": "DIRECTION_ONLY_NOT_PERFORMANCE_PROOF",
+      "source_id": "S006"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "STRUCTURE_PREPARATION",
+      "applicability": "UNVERIFIED_FOR_NEW_REAL_TASK",
+      "reason": "New complete real Task/Binding/Manifest and source-field lineage not frozen; no real PRD source or grant selected"
+    },
+    {
+      "stage": "PRE",
+      "applicability": "UNVERIFIED_FOR_NEW_REAL_TASK",
+      "reason": "New complete real Task/Binding/Manifest and source-field lineage not frozen; no real PRD source or grant selected"
+    },
+    {
+      "stage": "POST",
+      "applicability": "UNVERIFIED_FOR_NEW_REAL_TASK",
+      "reason": "New complete real Task/Binding/Manifest and source-field lineage not frozen; no real PRD source or grant selected"
+    }
+  ],
+  "not_applicable_verified_issued": false,
+  "generic_check_removed": false,
+  "m09_scope_expanded": false
+}

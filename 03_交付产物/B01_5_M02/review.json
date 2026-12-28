@@ -1,0 +1,34 @@
+{
+  "batch": "B01.5-M02",
+  "branch": "codex/b01-5-m02-r02-prepare",
+  "base_commit": "f5202df4afda8d4db1b516031994f6e1bfb67856",
+  "review_type": "LOCAL_SELF_REVIEW_NOT_OWNER_PRODUCTION_ACCEPTANCE",
+  "reviewed": [
+    "10 explicit preliminary choices recorded without upgrading production authority",
+    "P02/S02 remain BLOCKED; strict native geometry preserved; four independent machine evidence files never grant PASS",
+    "Existing native functions and actual build_task_plan reused; compile_task/prepare PRE/POST not called",
+    "Schema cases run before native seven-file materialization; no historical SHA replacement",
+    "Portable inputs and bounded local absolute-path overlay kept separate; sources verified before/after",
+    "No business src/M09/main changes; no unrelated work staged",
+    "Raw early failure and later targeted iterations retained",
+    "New R02 files pinned LF; local original sources and device paths excluded from upload"
+  ],
+  "test_results": {
+    "schema_expected_results": "17/17",
+    "negative_cases": "6/6",
+    "reference_edges": 29,
+    "generated_inputs": 22,
+    "TaskPlan": "CONSTRUCTED_BLOCKED",
+    "production": "NOT_EXECUTED"
+  },
+  "sensitive_scan_files": 47,
+  "sensitive_pattern_findings": [],
+  "findings": [],
+  "remaining_blockers": [
+    "P02 geometry tolerance decision",
+    "S02 four-review evidence decision",
+    "Full three-slot/native PRE/POST acceptance",
+    "Existing Profile/Plan verification-receipt integration remains unmodified"
+  ],
+  "accepted_scope": "TEST_ONLY_PREPARATION_ARTIFACTS_ONLY"
+}

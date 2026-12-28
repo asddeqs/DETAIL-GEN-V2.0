@@ -1,0 +1,13 @@
+{
+  "group_id": "B015_R02",
+  "task_id": "GENERATED_TEST_ONLY_M02_SLOT1",
+  "run_id": "B015_R02_RUN",
+  "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+  "sku_id": null,
+  "module_id": "M02_T01",
+  "photo_object_id": "scene-photo-1",
+  "is_mock": true,
+  "depends_on_photo_index": null,
+  "actual_references": [],
+  "product_visible": false
+}
