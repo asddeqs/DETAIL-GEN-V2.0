@@ -1,0 +1,11 @@
+{
+  "reason": "Shared checkout switched to another task branch before first commit; isolate correct base without rewriting history",
+  "original_local_commit": "33858772b85f026f53a53f59e6b954d3d884114c",
+  "original_parent": "90b4a0e416e84927349ce05306939392e629942b",
+  "correct_base": "385d08a949726d9754ae62258f1a3eab9eca69a4",
+  "first_target_push": "Only base branch existed, not claimed as completed delivery",
+  "recovery": "Export exact owned Git blobs only into isolated worktree on target branch; no other task history merged",
+  "files_exported": 33,
+  "other_branch_history_preserved": true,
+  "force_push": false
+}

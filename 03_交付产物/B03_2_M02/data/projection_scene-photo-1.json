@@ -1,0 +1,64 @@
+{
+  "identity": {
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "task_id": "TMT_M02_B032_CANDIDATE_R01",
+    "run_id": "B032_READ_ONLY_RUN_R01",
+    "group_id": "TMT_M02_B032_READ_ONLY_GROUP_R01",
+    "module_id": "M02_T01"
+  },
+  "photo_id": "scene-photo-1",
+  "task_ref": {
+    "root": "B032_DATA",
+    "path": "task.json",
+    "sha256": "3ff44cb0c21bb52966fb1addb9bb9fb631e2193cd844649bc86b29b0c85f9ed7"
+  },
+  "template_ref": {
+    "root": "TEMPLATES",
+    "path": "R06.svg",
+    "sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623"
+  },
+  "geometry": {
+    "image_box": [
+      0.0,
+      536.0,
+      556.0,
+      808.0
+    ],
+    "clip_id": "scene-photo-1-clip",
+    "clip_box": [
+      0.0,
+      536.0,
+      556.0,
+      808.0
+    ],
+    "preserve_aspect_ratio": "xMidYMid slice",
+    "text_exclusion": [
+      438.7,
+      1292.7,
+      90.6,
+      29.6
+    ],
+    "safe_region": [
+      0.0,
+      536.0,
+      556.0,
+      808.0
+    ],
+    "safe_region_excludes": [
+      [
+        438.7,
+        1292.7,
+        90.6,
+        29.6
+      ]
+    ],
+    "text_metrics_status": "HISTORICAL_PINNED_NOT_RERENDERED",
+    "safe_area_status": "CANDIDATE_NOT_APPROVED",
+    "text_bbox_source": {
+      "root": "TEMPLATES",
+      "path": "R06_text_bbox.json",
+      "sha256": "6a99524a6b2ab5e9d05d43231aa80c64dd6e83bbc504886f1a18ed6dc0fd2f03"
+    }
+  }
+}

@@ -20,5 +20,6 @@
   ],
   "scoped_TEST_ONLY_execution_accepted": true,
   "production_authorized": false,
-  "real_product_fidelity_verified": false
+  "real_product_fidelity_verified": false,
+  "delivery_recovery": "git_delivery_recovery.json: own blobs exported onto exact B02.2 base; original misplaced commit retained, no unrelated task history merged"
 }

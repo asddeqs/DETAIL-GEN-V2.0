@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "task_id": "TMT_M02_B032_CANDIDATE_R01",
+    "run_id": "B032_READ_ONLY_RUN_R01",
+    "group_id": "TMT_M02_B032_READ_ONLY_GROUP_R01",
+    "module_id": "M02_T01"
+  },
+  "binding_ref": {
+    "root": "B032_DATA",
+    "path": "binding.json",
+    "sha256": "28e8ddd8a3d596157603b1ae3533913a0a75af66db90168223e2526071b7fd52"
+  },
+  "template_ref": {
+    "root": "TEMPLATES",
+    "path": "R06.svg",
+    "sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623"
+  },
+  "contract_ref": {
+    "root": "B032_CONTRACT",
+    "path": "M02_REAL_TASK_READ_ONLY_CONTRACT_R01_CANDIDATE.schema.json",
+    "sha256": "f8d45e48aa6b0621f4b2960166b7ddc5387a01555384cc2197a34c94beb24e98"
+  },
+  "template_status": "HISTORICAL_R06_CANDIDATE_NOT_CONFIRMED_FOR_EXECUTION",
+  "production_authorized": false,
+  "execution_allowed": false
+}

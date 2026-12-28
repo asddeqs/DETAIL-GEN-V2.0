@@ -10,7 +10,7 @@
     {
       "file": ".gitignore",
       "index_sha256": "1886b36ed050e6ada1657059508c84bacd176d01ba384c6b259569d6f136f7d5",
-      "working_sha256": "8e78f10e0cda2aec83189dd280b15eb5a460e6c8bbb54190be5ccdbc8a78918e",
+      "working_sha256": "1886b36ed050e6ada1657059508c84bacd176d01ba384c6b259569d6f136f7d5",
       "index_bytes": 836
     },
     {
@@ -64,7 +64,7 @@
     {
       "file": "03_交付产物/B02_3_M02/additional_schema_negative.json",
       "index_sha256": "4dd91127d6b5b567a3a81a6b604490ffb5f0a301d2911871212e0e470e5d9b75",
-      "working_sha256": "dbaa2b8fa952503b0179e71ea22c3e6f3a667c1a32a0b6221be18bf43d007868",
+      "working_sha256": "4dd91127d6b5b567a3a81a6b604490ffb5f0a301d2911871212e0e470e5d9b75",
       "index_bytes": 1276
     },
     {
@@ -96,6 +96,12 @@
       "index_sha256": "423a63e1c25f6196e6437bbd2820a079299e3e789369cd22fe3654fa64bc765b",
       "working_sha256": "423a63e1c25f6196e6437bbd2820a079299e3e789369cd22fe3654fa64bc765b",
       "index_bytes": 1531
+    },
+    {
+      "file": "03_交付产物/B02_3_M02/git_delivery_recovery.json",
+      "index_sha256": "2d8c477af3fb433fecc9dc544b7d93314c0bf440a9a950dd391f07e794f2b7a5",
+      "working_sha256": "2d8c477af3fb433fecc9dc544b7d93314c0bf440a9a950dd391f07e794f2b7a5",
+      "index_bytes": 628
     },
     {
       "file": "03_交付产物/B02_3_M02/history_protection.json",
@@ -177,9 +183,9 @@
     },
     {
       "file": "03_交付产物/B02_3_M02/review.json",
-      "index_sha256": "d59af2a8a24f21d788dcc769b675a2f8dae02a86545974c1d5c87708ef0a68fb",
-      "working_sha256": "d59af2a8a24f21d788dcc769b675a2f8dae02a86545974c1d5c87708ef0a68fb",
-      "index_bytes": 1515
+      "index_sha256": "c6a1237850152db38bc196db129194f952bfaee0e90442f9e888c16f2e55617b",
+      "working_sha256": "c6a1237850152db38bc196db129194f952bfaee0e90442f9e888c16f2e55617b",
+      "index_bytes": 1680
     },
     {
       "file": "03_交付产物/B02_3_M02/source_locks.json",

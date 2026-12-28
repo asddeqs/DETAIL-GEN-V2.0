@@ -1,0 +1,24 @@
+{
+  "batch": "B03.1",
+  "version": "M02_REAL_TMT_INTAKE_ASSESSMENT_R01",
+  "timestamp_utc": "2026-12-11T03:26:07.802822+00:00",
+  "environment": {
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "product_materials": "FOUR_FIXED_TEST_REFERENCES_EXACT_AND_DECODABLE",
+  "new_real_task_contract": "BLOCKED",
+  "new_real_taskplan": "NOT_BUILT_UNSUPPORTED_BY_TEST_ONLY_PROFILE",
+  "native_PRE": "NOT_EXECUTED",
+  "native_POST": "NOT_EXECUTED",
+  "new_real_SVG": "NOT_CREATED",
+  "new_real_PNG": "NOT_CREATED",
+  "production_authorized": false,
+  "approval_status": "NOT_AUTHORIZED",
+  "production_inputs": [],
+  "model_requests_sent": 0,
+  "real_product_approvals_executed": 0,
+  "source_mutation": false,
+  "original_registry": "DERIVATIVE_ONLY_IN_ASSESSED_PACKAGE",
+  "original_release": "DERIVATIVE_ONLY_IN_ASSESSED_PACKAGE"
+}

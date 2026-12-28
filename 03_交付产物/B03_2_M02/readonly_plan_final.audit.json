@@ -1,0 +1,222 @@
+{
+  "status": "READ_ONLY_VALIDATED_EXECUTION_BLOCKED",
+  "task_identity": {
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "task_id": "TMT_M02_B032_CANDIDATE_R01",
+    "run_id": "B032_READ_ONLY_RUN_R01",
+    "group_id": "TMT_M02_B032_READ_ONLY_GROUP_R01",
+    "module_id": "M02_T01"
+  },
+  "photo_order": [
+    "scene-photo-1",
+    "scene-photo-2",
+    "scene-photo-3"
+  ],
+  "validated": {
+    "schema": "CANDIDATE_VALID",
+    "product": "IDENTITY_MATCH",
+    "sku": "NULL_PRESERVED",
+    "prd": "JSON_FIELD_LINEAGE_DECLARED_EXECUTION_UNVERIFIED",
+    "fixed_references": "4_SHA_AND_ROLE_MATCH",
+    "historical_references": "15_ORDER_AND_ROLE_MATCH",
+    "geometry": "3_EXACT_IMAGE_AND_CLIP_MATCH",
+    "reviews": "18_PENDING_0_APPROVED",
+    "template_execution_approval": "NOT_CONFIRMED"
+  },
+  "snapshots": [
+    {
+      "source": "B032_DATA/packet.json",
+      "sha256": "a37f53dcf5142b7786609cc3908293171204742789817e60a0eb2cec1a02865a"
+    },
+    {
+      "source": "B032_DATA/task.json",
+      "sha256": "3ff44cb0c21bb52966fb1addb9bb9fb631e2193cd844649bc86b29b0c85f9ed7"
+    },
+    {
+      "source": "B032_DATA/binding.json",
+      "sha256": "28e8ddd8a3d596157603b1ae3533913a0a75af66db90168223e2526071b7fd52"
+    },
+    {
+      "source": "B032_DATA/manifest.json",
+      "sha256": "3641530c0eabb0809506cc7fbf6684fdbf5f6380218f6108169f560030b6f4aa"
+    },
+    {
+      "source": "B032_DATA/projection_scene-photo-1.json",
+      "sha256": "56cc32d64c3da67653aa61fa5f3a10c36987cc52482956bebc00c186e9f41f02"
+    },
+    {
+      "source": "B032_DATA/projection_scene-photo-2.json",
+      "sha256": "11e52f3bc99c47804f097381b33a5e82fb78d001905c7eee188a42c5a15d0c37"
+    },
+    {
+      "source": "B032_DATA/projection_scene-photo-3.json",
+      "sha256": "47f4773ef43e0e36a6f587ec28de4bbc684a9dbaee6da4c4613f729a010263d1"
+    },
+    {
+      "source": "B032_DATA/prd_lineage.json",
+      "sha256": "950654484a5cd83844b68b74bf9a9619df9cb37e1c9dff78b4a24ab6bbed424a"
+    },
+    {
+      "source": "B032_DATA/review_todos.json",
+      "sha256": "251650a4e03a6a03ae2f96d2fe2f7e51e1d19da2be8085e3733aef124023d991"
+    },
+    {
+      "source": "B032_CONTRACT/M02_REAL_TASK_READ_ONLY_CONTRACT_R01_CANDIDATE.schema.json",
+      "sha256": "f8d45e48aa6b0621f4b2960166b7ddc5387a01555384cc2197a34c94beb24e98"
+    },
+    {
+      "source": "ENVIRONMENT/pwsh.exe",
+      "sha256": "f2833e07a5a7d59153ffc63db83bd6b62f6c63ffd8b5b5099a2feadf6b605336"
+    },
+    {
+      "source": "B031_ORIGINAL/PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/01_商品主档/product.json",
+      "sha256": "ab317d187b5346a0f662f7126914676149a068cc9ffc58836553ca13adcf12c3"
+    },
+    {
+      "source": "B031_ORIGINAL/PRIORITY/assets/V1_DATA/11-全局前置约束/12_固定测试产品.json",
+      "sha256": "9627540e7acfd3204b125eefcfa8399cf60ca61a1cf2120004d0709f828e8a67"
+    },
+    {
+      "source": "B031_ORIGINAL/PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/06_产品视觉约束/current/TMT_DETAIL_STRUCTURE_R01.json",
+      "sha256": "8c7c787f4027a060b1e4f9b8c4ecae05476088ed9825ff04337e2c706399f8c6"
+    },
+    {
+      "source": "B031_ORIGINAL/PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/06_产品视觉约束/overrides/SILICONE_UPPER_CUFF_R01.json",
+      "sha256": "59736faeb3e272e17447ce20aed098d6643be3b4e99d909f0d66366201f971d5"
+    },
+    {
+      "source": "B031_PUBLIC/sources.json",
+      "sha256": "4377a93f0ed3594c68936394e0960bcd0d72fc0c348261c4ee17b43d7cad4da1"
+    },
+    {
+      "source": "B031_PUBLIC/three_slot_binding_candidates.json",
+      "sha256": "523afe93864bc0706f05cae3ada5867e3f1a44c36080af20174b9a47bf7944e4"
+    },
+    {
+      "source": "B031_ORIGINAL/PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/01_穿戴视觉参考/8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33.png",
+      "sha256": "8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33"
+    },
+    {
+      "source": "B031_ORIGINAL/PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/04_离腿整体与手提结构参考/肤色_正面.png",
+      "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e"
+    },
+    {
+      "source": "B031_ORIGINAL/PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/05_弯曲腿模侧面参考/02_肤色_膝尖朝左_侧前近景.png",
+      "sha256": "13302c8026447b796ca85fbe356565afd7e417a4fc355026c489ffa153e06c1d"
+    },
+    {
+      "source": "B031_ORIGINAL/PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+      "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+    },
+    {
+      "source": "TEMPLATES/R06.svg",
+      "sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/输入.json",
+      "sha256": "5432ea67c3f806039fefce524b26a689425a37056b6b5143eb416c8ad4b94087"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/最终初审.json",
+      "sha256": "8189423eb1fbc47a148feefae4c6e55cfa1f22b373b64ea20049fe084713a835"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/04_离腿整体与手提结构参考/肤色_正面.png",
+      "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+      "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/A_摄影取景参考.png",
+      "sha256": "20c93a8ab1b980d340302e21fff39b119ec4ff07ecb552e4f764cf2d60461484"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M04-T01_保暖双图测试_R01/TEST03_全局摄影镜头语言实测/TEST03_居家办公场景摄影.png",
+      "sha256": "7e623747c6868af09a82d06ffa809a33728991bc1a62f792cc35042cd26940f9"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/行走动作.jpg",
+      "sha256": "9896d658b8a924288b31b8eeab003c5ac271ddb9119aed5358c579717715e49d"
+    },
+    {
+      "source": "TEMPLATES/R06_text_bbox.json",
+      "sha256": "6a99524a6b2ab5e9d05d43231aa80c64dd6e83bbc504886f1a18ed6dc0fd2f03"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/B/输入.json",
+      "sha256": "7014459e4806b15ddeda76a69350520078805a70ba9f84ecfca85fce8265d81f"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/B/最终初审.json",
+      "sha256": "b137ec5d2c998dea65217926808cf03732c8cb0913b301303ff4035ca889de65"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/B_摄影取景参考.png",
+      "sha256": "08d5a3c90b1a10c17cc868c3427e6e76f029af640ef65d6597709ccb1228daba"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/摄影A.png",
+      "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/居家动作.webp",
+      "sha256": "27a3b1cf66ce92a2e5bb33cdd5269c131c851d2354dc9f9720273c6d2ba09338"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/C/输入.json",
+      "sha256": "15e568a80ab2d2734e9082658721836852ccb85829bcce78df3efa676b04293b"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/C/最终初审.json",
+      "sha256": "8328fb4dbfbadda8f1d498b76cb9fdc143c09a86c125499845fe8d8f00e43fc1"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/05_弯曲腿模侧面参考/03_肤色_膝尖朝右_侧前全腿.png",
+      "sha256": "13e8ae6b948a446275f8d53f0d41e8ff48a533b02d4a5d5bc484f04c6ab182bd"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/C_摄影取景参考.png",
+      "sha256": "e19b1b06516b1583d85d63caf666308b12effd798fda7ebc2d94a534009c4984"
+    },
+    {
+      "source": "B031_ORIGINAL/HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/弯腰动作.webp",
+      "sha256": "13a544c43feb32effb23ff8868d1ed042ff6a34dbdcea656dde5f84a3012d1f0"
+    },
+    {
+      "source": "VALIDATOR_CODE/m02_real_candidate_r01.py",
+      "sha256": "1a4d81a5688d7a9806b51c398fe35e97b21f34059bc8bb365f42fc12bc15fe6a"
+    },
+    {
+      "source": "VALIDATOR_CODE/receipt_integration_r01.py",
+      "sha256": "f69e8bf87b711feca5b0c2a7fbfa2392283fe88e78d9f959dc3fa2595c31ee94"
+    },
+    {
+      "source": "VALIDATOR_CODE/runtime_profile.py",
+      "sha256": "d6bb191667f9b942c909e3efd858469e5da0e127c10e4c895ec7b37285446fe3"
+    }
+  ],
+  "execution_blockers": [
+    "PRDPREFILL_REAL_APPLICABILITY_UNVERIFIED",
+    "REAL_NATIVE_EXECUTION_CONTRACT_UNVERIFIED",
+    "REAL_REGISTRY_ROUTING_UNVERIFIED",
+    "TEMPLATE_EXECUTION_NOT_CONFIRMED",
+    "REAL_REVIEWS_PENDING_18",
+    "PRODUCTION_NOT_AUTHORIZED"
+  ],
+  "execution_allowed": false,
+  "production_authorized": false,
+  "audit_not_execution_permit": true,
+  "timestamp_utc": "2026-12-11T04:14:29.330451+00:00",
+  "packet_sha256": "a37f53dcf5142b7786609cc3908293171204742789817e60a0eb2cec1a02865a",
+  "environment": {
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "powershell_version": "7.7.0"
+  },
+  "live_validity": "Session object only, <=300 seconds, SHA rechecked at use; JSON audit cannot be imported",
+  "local_config_sha256": "e23b36a3baa7df2c55f0c24dc6ab5be64633286f2f24d5c40cb2e5978698cbc0"
+}

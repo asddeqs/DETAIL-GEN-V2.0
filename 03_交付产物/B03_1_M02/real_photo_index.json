@@ -1,0 +1,70 @@
+[
+  {
+    "source_id": "S009",
+    "asset_id": "AST-929bee13-183c-478a-b168-d6e372138382",
+    "relative_path": "03-商品资料/TMT保暖护膝/03_辅助细节样式参考/01_穿戴视觉参考/8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33.png",
+    "sha256": "8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33",
+    "bytes": 424506,
+    "dimensions": [
+      540,
+      720
+    ],
+    "mode": "RGB",
+    "role": "可见穿戴全长比例、上下收口及正前织区结构",
+    "permission_source_id": "S002",
+    "permission_scope": "EXISTING_FIXED_PRODUCT_TEST_ONLY",
+    "production_authorized": false,
+    "image_integrity": "DECODED_NOT_PRODUCT_APPROVAL"
+  },
+  {
+    "source_id": "S010",
+    "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+    "relative_path": "03-商品资料/TMT保暖护膝/03_辅助细节样式参考/04_离腿整体与手提结构参考/肤色_正面.png",
+    "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e",
+    "bytes": 705031,
+    "dimensions": [
+      540,
+      720
+    ],
+    "mode": "RGB",
+    "role": "可见正面细密织纹及椭圆织区结构",
+    "permission_source_id": "S002",
+    "permission_scope": "EXISTING_FIXED_PRODUCT_TEST_ONLY",
+    "production_authorized": false,
+    "image_integrity": "DECODED_NOT_PRODUCT_APPROVAL"
+  },
+  {
+    "source_id": "S011",
+    "asset_id": "AST-e9395902-a2cd-5b4c-bd42-a16ca3a7309c",
+    "relative_path": "03-商品资料/TMT保暖护膝/03_辅助细节样式参考/05_弯曲腿模侧面参考/02_肤色_膝尖朝左_侧前近景.png",
+    "sha256": "13302c8026447b796ca85fbe356565afd7e417a4fc355026c489ffa153e06c1d",
+    "bytes": 371467,
+    "dimensions": [
+      540,
+      720
+    ],
+    "mode": "RGB",
+    "role": "可见侧前弯膝透视及对应结构",
+    "permission_source_id": "S002",
+    "permission_scope": "EXISTING_FIXED_PRODUCT_TEST_ONLY",
+    "production_authorized": false,
+    "image_integrity": "DECODED_NOT_PRODUCT_APPROVAL"
+  },
+  {
+    "source_id": "S012",
+    "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+    "relative_path": "03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+    "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+    "bytes": 2653927,
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "mode": "RGB",
+    "role": "仅黑色颜色和明暗，不提取结构",
+    "permission_source_id": "S002",
+    "permission_scope": "EXISTING_FIXED_PRODUCT_TEST_ONLY",
+    "production_authorized": false,
+    "image_integrity": "DECODED_NOT_PRODUCT_APPROVAL"
+  }
+]
