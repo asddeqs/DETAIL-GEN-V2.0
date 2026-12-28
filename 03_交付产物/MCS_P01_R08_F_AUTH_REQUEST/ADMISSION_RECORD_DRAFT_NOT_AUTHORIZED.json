@@ -1,0 +1,15 @@
+{
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "decision": "NOT_AUTHORIZED",
+  "manifest_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+  "candidate_commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+  "source_role": "DRAFT_OWNER_ADMISSION_REQUEST_NOT_INDEPENDENT_REVIEW_SIGNATURE",
+  "e4_evidence": {
+    "commit": "b07e437bcb88ece8ff596c2db3f11da28625cb0c",
+    "result_ref": "MCS_P01_R08_E4_REVIEW/independent_report/REVIEW_RESULT.json",
+    "sha256": "8a32315ddb1fba2dcb95d5ee2ed4ed1a2c4c413bbe6522b699c232287e94b701",
+    "original_decision": "REVIEW_PASS"
+  },
+  "owner_approval_ref": null,
+  "required_future_decision_only_after_explicit_authorization": "APPROVED_FOR_TECHNICAL_INTEGRATION"
+}

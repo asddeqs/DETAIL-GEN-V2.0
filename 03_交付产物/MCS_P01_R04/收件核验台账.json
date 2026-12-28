@@ -1,0 +1,10 @@
+{
+  "status": "AWAITING_PROVIDER",
+  "new_receipts": [],
+  "new_receipt_count": 0,
+  "verification_runs": [],
+  "reason": "No newly provided files or designated original runtime location in this request. Existing R03 evidence was sealed only.",
+  "handoff_complete": false,
+  "P01_FINAL": "BLOCKED",
+  "P02": "NOT_STARTED"
+}

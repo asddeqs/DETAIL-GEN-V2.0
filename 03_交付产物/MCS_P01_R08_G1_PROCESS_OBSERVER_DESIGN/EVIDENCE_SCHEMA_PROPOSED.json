@@ -1,0 +1,53 @@
+{
+  "status": "SCHEMA_EXAMPLE_ONLY_NOT_EXECUTION_EVIDENCE",
+  "binding": {
+    "task_identity": "REQUIRED_EXISTING_TaskIdentity",
+    "run_id": "REQUIRED_NEW_RUN",
+    "attempt": "REQUIRED_EXISTING_STORE_ATTEMPT",
+    "request_sha256": "REQUIRED",
+    "manifest_sha256": "REQUIRED_C02_APPROVED_PIN",
+    "job_id": "REQUIRED_NATIVE_JOB",
+    "observer_id": "REQUIRED",
+    "channel_epoch": "LOCAL_ONLY",
+    "sequence": "MONOTONIC_INTEGER",
+    "started_at": "ACTUAL_TIME_ONLY",
+    "finished_at": "ACTUAL_TIME_ONLY"
+  },
+  "snapshot_row": {
+    "pid": "INTEGER",
+    "parent": "CIM_PARENT_PID_NOT_OWNERSHIP",
+    "created": "INTEGER_NATIVE_FILETIME_NO_FLOAT",
+    "command": "COMPLETE_LOCAL_ONLY",
+    "command_sha256": "PUBLIC_DIGEST",
+    "command_length": "INTEGER",
+    "image_path": "NATIVE_QUERY_FULL_PROCESS_IMAGE_NAME",
+    "in_job": "NATIVE_RECHECK_REQUIRED",
+    "alive": "NATIVE_WAIT_STATE",
+    "role": "WORKER|BROKER|BROWSER_MAIN|RENDERER|DRIVER|DESCENDANT",
+    "cim_creation_date": "SECONDARY_ONLY",
+    "native_before": "REQUIRED",
+    "native_after": "REQUIRED"
+  },
+  "cleanup_required_fields": [
+    "job_id",
+    "worker_pid",
+    "worker_create_time",
+    "descendant_processes",
+    "job_members",
+    "exit_status",
+    "cleanup_started_at",
+    "cleanup_finished_at",
+    "cleanup_result",
+    "cleanup_errors",
+    "manual_reconciliation_required"
+  ],
+  "additional_cleanup_evidence": [
+    "observer_role_ledger",
+    "observer_exit_status",
+    "snapshot_sequences",
+    "metadata_errors",
+    "job_empty_native_check",
+    "temporary_profile_disposition"
+  ],
+  "runtime_values": null
+}

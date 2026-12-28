@@ -1,0 +1,10 @@
+{
+  "source": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/c2bf670e-30a9-46a9-b0e2-9ec403428385/MicrosoftEdgeEnterpriseX64.msi",
+  "version": "158.0.4370.45",
+  "artifact_sha256": "8bfccaf626627e37b72e3e57108530b1479fac5710f939e528866cc1095ca172",
+  "official_sha256": "8bfccaf626627e37b72e3e57108530b1479fac5710f939e528866cc1095ca172",
+  "bytes": 294813696,
+  "matched": true,
+  "installed": false,
+  "launched": false
+}

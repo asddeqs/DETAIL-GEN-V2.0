@@ -1,0 +1,152 @@
+{
+  "final_run": {
+    "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+    "task_id": "MCS-P01-R08-F-MAIN01-TECH-R01",
+    "request_sha": "c72339b050a83dc8ba57d4d8d440fe1feedb6d113eb35e3e97dcfd4df218ddc8",
+    "state": "UNKNOWN_EXECUTION",
+    "attempt": "69d0cf0444df4975af825c17399c3eb7",
+    "updated_at": "2026-12-11T07:10:09.675878+00:00",
+    "identity": {
+      "module": "MAIN",
+      "product_id": "HX57",
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "sku_id": null,
+      "slot": "MAIN-01",
+      "task_id": "MCS-P01-R08-F-MAIN01-TECH-R01"
+    },
+    "manual_reconciliation_required": true
+  },
+  "events": [
+    {
+      "seq": 1,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:09:57.637772+00:00",
+      "kind": "RUNNING",
+      "body_sha256": "7b84bc747548a68b4884166ec3b08e65f6b5a0b4462368dd8ba81bd2aaee241d",
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sha": "8e02639d5dc57d921664d5b837ce98c0aceed0c9140c86e329b4b63ccac5b548"
+    },
+    {
+      "seq": 2,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:09:57.666824+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "9145c449ea16a1c6e4bd8d45a04c8be4485586d3177d32e2f1bd0fe72297ee01",
+      "previous": "8e02639d5dc57d921664d5b837ce98c0aceed0c9140c86e329b4b63ccac5b548",
+      "sha": "3ce650293fdb47231bab976a77c747accca054344a5f93aa1562b195b85043a3"
+    },
+    {
+      "seq": 3,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:09:57.677299+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "eeb56e7c5eeb67687ab6d1a37ab9aabaa256c9e4589fee708c30f5c1dc8f555e",
+      "previous": "3ce650293fdb47231bab976a77c747accca054344a5f93aa1562b195b85043a3",
+      "sha": "82aac47b9fd7b7f71025e63821e5419ec46179dc8121cd5d42e8764cfa9ca70a"
+    },
+    {
+      "seq": 4,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:09:57.699532+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "a69dfe828fe417bbd6b554e6108f0a64abd9c248d3a929ba5ab23e9c67cc5d10",
+      "previous": "82aac47b9fd7b7f71025e63821e5419ec46179dc8121cd5d42e8764cfa9ca70a",
+      "sha": "435a4627c59fe9b5cbbea2ff2a2ea65f67cb38a47e8e0df768e492f845f5707d"
+    },
+    {
+      "seq": 5,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:09:57.708693+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "38152a34a7a730445df9f6e208d576c29bfdcd2b702cce555235c757d93c35de",
+      "previous": "435a4627c59fe9b5cbbea2ff2a2ea65f67cb38a47e8e0df768e492f845f5707d",
+      "sha": "83c59dc4901eac0eebb5ee5285d33dcf64f1da6a973c15a24742add3762be850"
+    },
+    {
+      "seq": 6,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:09:57.732956+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "fe879f1f8a849dfbb95ce43b46a2f9471c3c68c8109621060a59e6c4df36e284",
+      "previous": "83c59dc4901eac0eebb5ee5285d33dcf64f1da6a973c15a24742add3762be850",
+      "sha": "695a3e24367cb2a4485107782512ebf6bedadced7c1c723240891547296c700b"
+    },
+    {
+      "seq": 7,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:09:57.779992+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "054a66cbbf98c610bf4cae3a9a06ff126842a02a180ca58891aba8a1c2821920",
+      "previous": "695a3e24367cb2a4485107782512ebf6bedadced7c1c723240891547296c700b",
+      "sha": "56243232b4b2818ea33a5b210edd216adf44e1dce6461a4663e763bf6474a772"
+    },
+    {
+      "seq": 8,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:10:04.292949+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "4f81cedea8bafccb3db6975e737354d2b82763e388780ff3416c1f424307e0a1",
+      "previous": "56243232b4b2818ea33a5b210edd216adf44e1dce6461a4663e763bf6474a772",
+      "sha": "4219168f4e3ff688a6390ecf170dff6ad10e04186e2d7c269aac5ff23e08d9e7"
+    },
+    {
+      "seq": 9,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:10:05.990994+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "c935000c96e29471572eefebd9ce3f90d0f960f844c549d72d20ab75445942ce",
+      "previous": "4219168f4e3ff688a6390ecf170dff6ad10e04186e2d7c269aac5ff23e08d9e7",
+      "sha": "63e1548b3a5691955b723ea5e9413a577badaa12713313853c97b9fc2b7f8543"
+    },
+    {
+      "seq": 10,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:10:06.041888+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "1c138bc079c7ae36ee24466ad94640d7349934c79dcc2be76a30d3e878e59c29",
+      "previous": "63e1548b3a5691955b723ea5e9413a577badaa12713313853c97b9fc2b7f8543",
+      "sha": "ece341b5fe2a837cf043aeb4e837324fffe617397fb8e6fbc3a70352841dcd96"
+    },
+    {
+      "seq": 11,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:10:08.071203+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "121550e0ced2409925811d24d02e7b0e00a69bdf98e5dcd0275ddc1db2f337d5",
+      "previous": "ece341b5fe2a837cf043aeb4e837324fffe617397fb8e6fbc3a70352841dcd96",
+      "sha": "99f3e118489307ff039e25d8031cc3ba4c26c9a925bc62218e2aeb9d331f849d"
+    },
+    {
+      "seq": 12,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:10:09.657009+00:00",
+      "kind": "JOB_AUDIT",
+      "body_sha256": "5cf5981ab5678fb560afd2a96fae3845dd4ddb5eefe1f23b0b83142dfd8fea64",
+      "previous": "99f3e118489307ff039e25d8031cc3ba4c26c9a925bc62218e2aeb9d331f849d",
+      "sha": "8f13442f5a0f72f7ab03a616c997db70e6df48a6ee2a2399443cf8a966c17478"
+    },
+    {
+      "seq": 13,
+      "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+      "at": "2026-12-11T07:10:09.676847+00:00",
+      "kind": "UNKNOWN_EXECUTION",
+      "body_sha256": "7551fb6e7cf92eb7db7e43933c47ea8bdb0f59181cd78e656a9783da1533f33c",
+      "previous": "8f13442f5a0f72f7ab03a616c997db70e6df48a6ee2a2399443cf8a966c17478",
+      "sha": "11231e09e36a413aac5b509f1cf78693af47bcce5f8eb1bb145c8738814deb6e"
+    }
+  ],
+  "gate_check": {
+    "operation": "CHECK_AVAILABILITY_ONLY_NO_SUBMIT_NO_WORKER",
+    "additional_engine_calls": 0,
+    "extra_job_count": 0,
+    "blocked": true,
+    "code": "RUN_RECONCILIATION_REQUIRED",
+    "reason": "RUN_RECONCILIATION_REQUIRED: UNKNOWN_EXECUTION",
+    "event_count_after_read": 13
+  },
+  "record_count": {
+    "runs": 1,
+    "events": 13
+  },
+  "state_deleted_or_reset": false
+}

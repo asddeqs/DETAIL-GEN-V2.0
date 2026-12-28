@@ -1,0 +1,28 @@
+{
+  "python": "3.14.7",
+  "pillow": "12.3.0",
+  "freetype": "2.14.3",
+  "raqm": false,
+  "playwright_installed": false,
+  "interpreter_relative_to_company": "03_交付产物/B01_1_M02/local/python314_R01/python.exe",
+  "interpreter_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "source_environment_scope": "M02_TEST_ONLY, not production authorization",
+  "engine_version_requirements_match": true,
+  "browser": {
+    "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "file_version_metadata": "158.0.4370.61",
+    "sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+    "runtime_launch_tested": false
+  },
+  "render_profile": null,
+  "binding_status": "BLOCKED",
+  "installed_dependency_probe": {
+    "playwright": null,
+    "pyee": null,
+    "greenlet": null
+  },
+  "M02_environment_modified": false,
+  "font_files_bound": false,
+  "source_compatibility": "NOT_TESTED",
+  "browser_runtime_version": "NOT_MEASURED; only existing file version metadata available"
+}

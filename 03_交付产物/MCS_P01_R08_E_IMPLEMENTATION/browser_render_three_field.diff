@@ -1,0 +1,10 @@
+--- frozen-original/modules/browser_render.py
++++ MAIN-GEN-EDGE61-C01/modules/browser_render.py
+@@ -35 +35 @@
+-    profile_id="G2-06-A-R02", driver_name="playwright-python", driver_version="1.65.3",
++    profile_id="G2-06-A-EDGE61-C01", driver_name="playwright-python", driver_version="1.65.3",
+@@ -37,2 +37,2 @@
+-    browser_version="158.0.4370.45",
+-    browser_sha256="7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f",
++    browser_version="158.0.4370.61",
++    browser_sha256="a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",

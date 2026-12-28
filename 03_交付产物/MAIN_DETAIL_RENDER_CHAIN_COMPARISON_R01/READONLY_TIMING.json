@@ -1,0 +1,151 @@
+{
+  "baseline": {
+    "recorded_at": "2026-12-11T15:35:58.190588+08:00",
+    "scope": "READ_ONLY_NO_BROWSER_NO_PIPELINE_NO_JOB_NO_TASK_SUBMISSION",
+    "original_main_timeout_unchanged_seconds": 2,
+    "diagnostic_parent_guard_seconds": 15,
+    "private_process_command_lines_collected_in_report": false,
+    "powershell_executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "powershell_exe_sha256": "95ce2acbc6cd9d7f4a22759d39a8d40fc2a53ceeecf068ef856849f0d2076961",
+    "psmodulepath_sha256": "3412c6d62517d1c56e906de7ee80c8290caef0036b1db53df8b3bd93c28c4066",
+    "rows": [
+      {
+        "name": "noop_1",
+        "started_at": "2026-12-11T15:35:50.885483+08:00",
+        "wall_seconds": 0.7914339999988442,
+        "exit_code": 0,
+        "result": {
+          "probe": "NOOP"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_excerpt": ""
+      },
+      {
+        "name": "cim_1",
+        "started_at": "2026-12-11T15:35:51.677250+08:00",
+        "wall_seconds": 1.5439994000007573,
+        "exit_code": 0,
+        "result": {
+          "probe": "CIM_AGGREGATE_ONLY",
+          "cim_ms": 541.2585,
+          "process_count": 16,
+          "json_ms": 47.077400000000004,
+          "script_ms": 676.9492,
+          "serialized_length": 10539,
+          "map_ms": 88.543
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_excerpt": ""
+      },
+      {
+        "name": "noop_2",
+        "started_at": "2026-12-11T15:35:53.221059+08:00",
+        "wall_seconds": 0.8286861999986286,
+        "exit_code": 0,
+        "result": {
+          "probe": "NOOP"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_excerpt": ""
+      },
+      {
+        "name": "cim_2",
+        "started_at": "2026-12-11T15:35:54.050368+08:00",
+        "wall_seconds": 1.4267650000001595,
+        "exit_code": 0,
+        "result": {
+          "probe": "CIM_AGGREGATE_ONLY",
+          "cim_ms": 482.0516,
+          "process_count": 16,
+          "json_ms": 44.1443,
+          "script_ms": 593.2562,
+          "serialized_length": 10539,
+          "map_ms": 66.9969
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_excerpt": ""
+      },
+      {
+        "name": "noop_3",
+        "started_at": "2026-12-11T15:35:55.477350+08:00",
+        "wall_seconds": 1.055395999999746,
+        "exit_code": 0,
+        "result": {
+          "probe": "NOOP"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_excerpt": ""
+      },
+      {
+        "name": "cim_3",
+        "started_at": "2026-12-11T15:35:56.532085+08:00",
+        "wall_seconds": 1.6584961999978987,
+        "exit_code": 0,
+        "result": {
+          "probe": "CIM_AGGREGATE_ONLY",
+          "cim_ms": 587.2441,
+          "process_count": 16,
+          "json_ms": 52.722500000000004,
+          "script_ms": 739.1532000000001,
+          "serialized_length": 10539,
+          "map_ms": 99.0766
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_excerpt": ""
+      }
+    ],
+    "limitations": "Current host timing only, not retrospective measurement of failed worker or Edge compatibility."
+  },
+  "native_psmodulepath_child_only": {
+    "recorded_at": "2026-12-11T15:46:32.035260+08:00",
+    "scope": "READ_ONLY_CHILD_ENV_ONLY_NO_BROWSER_NO_MAIN_CALL",
+    "native_psmodulepath": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\Modules",
+    "machine_or_parent_environment_modified": false,
+    "original_2s_unchanged": true,
+    "rows": [
+      {
+        "name": "native_path_noop",
+        "wall_seconds": 0.7650533999985782,
+        "exit_code": 0,
+        "result": {
+          "probe": "NOOP"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "native_path_cim_1",
+        "wall_seconds": 1.8618276000015612,
+        "exit_code": 0,
+        "result": {
+          "probe": "CIM_AGGREGATE_ONLY",
+          "cim_ms": 799.6269000000001,
+          "process_count": 16,
+          "json_ms": 65.0296,
+          "script_ms": 952.5926000000001,
+          "serialized_length": 10539,
+          "map_ms": 87.854
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "native_path_cim_2",
+        "wall_seconds": 1.6249457000012626,
+        "exit_code": 0,
+        "result": {
+          "probe": "CIM_AGGREGATE_ONLY",
+          "cim_ms": 433.5996,
+          "process_count": 16,
+          "json_ms": 39.3888,
+          "script_ms": 488.6582,
+          "serialized_length": 10539,
+          "map_ms": 15.443900000000001
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "retrospective_cause_proven": false
+  },
+  "not_a_main_or_browser_retry": true,
+  "original_main_2_second_timeout_changed": false,
+  "conclusion": "Tight end-to-end process-observation budget has substantial shell overhead; samples do not prove the exact failed-run phase or a machine fault. Native module-path isolation did not demonstrate a reliable cure."
+}

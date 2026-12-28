@@ -1,0 +1,99 @@
+{
+  "local_ref_root": "F_APPROVED_AUDIT_ROOT/R08_F_EXECUTION_R01",
+  "files": [
+    {
+      "name": "execute_once.py",
+      "sha256": "e6f534f32b2e263807a565cad27bbab6bfb4c1dc18a01d4fe42ad2c47b3c961f",
+      "size": 14245
+    },
+    {
+      "name": "execution.local.log",
+      "sha256": "ec1e2d398507019fac5d52049be113e6d2aa98e194ff2cffb0ec86935084ef4f",
+      "size": 1391
+    },
+    {
+      "name": "EXECUTION_SUMMARY.local.json",
+      "sha256": "cbbbb44184760332a985675abaf3ff1b08f4e5727b5fe4b6c91f31a63f614614",
+      "size": 1159
+    },
+    {
+      "name": "FINAL_STATE.local.json",
+      "sha256": "7af5c7951bdc18b130989b7a6095ab199bd4f1be355c479ebab7e97ef7440a70",
+      "size": 139751
+    },
+    {
+      "name": "JOB_AUDIT.local.json",
+      "sha256": "a936ad4ba30f7766b88a7c1f611fe618007814973b4244ff562da7f63217088c",
+      "size": 102301
+    },
+    {
+      "name": "OWNER_CONFIRMATION.local.json",
+      "sha256": "5b43e353c3cfb391208fc54471e1552d72587dd9802d40457b1489dc74f4f934",
+      "size": 1702
+    },
+    {
+      "name": "OWNER_RUNTIME_GRANT.local.json",
+      "sha256": "61709414c3cba088f058c1178303d12f5cfbebd1503e83e34c2aca020af88d47",
+      "size": 2170
+    },
+    {
+      "name": "PNG_CHECK.local.json",
+      "sha256": "92363ad319c0c58ae471091042a645f77d6b23501530fbbf37a44761f585febf",
+      "size": 227
+    },
+    {
+      "name": "POSTCALL_DRIFT.local.json",
+      "sha256": "2246d5af132efcff83f89cb00611ba5d125d9a8b99d9e7c47eb090e12d1affa9",
+      "size": 507
+    },
+    {
+      "name": "PRECALL_VERIFICATION.local.json",
+      "sha256": "5ef3791548cd66085b6deef3df86e533c71435553181a51e97ded2a88a3c5d9f",
+      "size": 1391
+    },
+    {
+      "name": "REAL_FAILURE.local.json",
+      "sha256": "3e1362ac1f9e37b5fd063060bb5c2425a41223d79741ca509f3a45d151471399",
+      "size": 277849
+    },
+    {
+      "name": "seal_report.py",
+      "sha256": "34dccccc984cd50ee2264696bbfeb3e59c0edb0567bf13634139b8bef3ad1b6c",
+      "size": 17016
+    },
+    {
+      "name": "SINGLE_CALL_LEDGER.local.json",
+      "sha256": "39d7509598cb68543db3df78ebba19926c40b6f10207a5a797a041d902882fc0",
+      "size": 414
+    },
+    {
+      "name": "STATE_EVENTS.local.json",
+      "sha256": "eb94043e8123353d1faeb2d0a36eb590f2e925862f8aa4b2446a8259925c7293",
+      "size": 6093
+    },
+    {
+      "name": "system_preflight.local.json",
+      "sha256": "08ad170934b89b6fba8234b728daceeca766c14cf28c40b9c88e50498d0a0add",
+      "size": 1859
+    },
+    {
+      "name": "system_scope_evaluation.local.json",
+      "sha256": "75d10e96a2df357cf96a8c4d81219fdff3438e553afd3ed1612729d4d641a14a",
+      "size": 406
+    },
+    {
+      "name": "TECHNICAL_ADMISSION.local.json",
+      "sha256": "1154c82964ff4902be7ebcaf3054d72e84631e4fbf2a36ff3331c316044b96b9",
+      "size": 1121
+    },
+    {
+      "name": "UNKNOWN_RETRY_BLOCK.local.json",
+      "sha256": "2eae60931021bea74992ca3b89ad5ae1432ac47e12e0b036a1fb4750c630a148",
+      "size": 282
+    }
+  ],
+  "private_records_not_uploaded": true,
+  "state_db_sha256_post_run_snapshot": "1fe9e1f9f8c4977451581adf78f01d4e7c2014ff7ae59400596e0bbe42229752",
+  "state_db_hash_not_an_immutable_runtime_pin": true,
+  "anchor_sha256": "65eed6e4e4efd61a2643fef8de1cfcb26dacec1795afe572d1df3f40eae0ad32"
+}

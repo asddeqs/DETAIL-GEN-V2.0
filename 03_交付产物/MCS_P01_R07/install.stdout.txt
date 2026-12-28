@@ -1,0 +1,6 @@
+Looking in links: c:\Users\admin\.codex\visualizations\2026\12\10\01a25ee5-f4a9-7b70-905e-a52482096e53\P01_R06\READ_ONLY_CANDIDATE\02_环境与依赖\原始WHEELS_R02
+Processing c:\users\admin\.codex\visualizations\2026\12\10\01a25ee5-f4a9-7b70-905e-a52482096e53\p01_r06\read_only_candidate\02_环境与依赖\原始wheels_r02\pillow-12.3.0-cp314-cp314-win_amd64.whl (from -r <R07_LOCAL>\environment_build\candidate_requirements.lock (line 2))
+Processing c:\users\admin\.codex\visualizations\2026\12\10\01a25ee5-f4a9-7b70-905e-a52482096e53\p01_r06\read_only_candidate\02_环境与依赖\原始wheels_r02\greenlet-3.5.6-cp314-cp314-win_amd64.whl (from -r <R07_LOCAL>\environment_build\candidate_requirements.lock (line 3))
+Processing c:\users\admin\.codex\visualizations\2026\12\10\01a25ee5-f4a9-7b70-905e-a52482096e53\p01_r06\read_only_candidate\02_环境与依赖\原始wheels_r02\playwright-1.65.3-py3-none-win_amd64.whl (from -r <R07_LOCAL>\environment_build\candidate_requirements.lock (line 4))
+Installing collected packages: playwright, pillow, greenlet
+Successfully installed greenlet-3.5.6 pillow-12.3.0 playwright-1.65.3

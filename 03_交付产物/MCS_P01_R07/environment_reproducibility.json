@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "Two fresh environments reproduce wheel runtime payload, not bit-identical pip installation metadata/bytecode",
+  "runtime_wheel_entries_checked_each_env": 447,
+  "runtime_payload_failures": [],
+  "installed_RECORD_entries_verified": 1378,
+  "installed_RECORD_failures": [],
+  "blank_hash_rows_checked_for_presence_and_size": 468,
+  "rewritten_RECORD_files": [
+    "greenlet-3.5.6.dist-info/RECORD",
+    "pillow-12.3.0.dist-info/RECORD",
+    "playwright-1.65.3.dist-info/RECORD"
+  ],
+  "initial_check_explanation": "First comparator incorrectly required installer-updated RECORD to equal archive RECORD. Initial result retained; all installed RECORD declared hashes now independently checked. No package or blocker was deleted.",
+  "original_lock_recovered": false
+}

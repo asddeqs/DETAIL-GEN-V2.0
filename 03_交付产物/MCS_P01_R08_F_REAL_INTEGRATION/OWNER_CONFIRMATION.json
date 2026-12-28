@@ -1,0 +1,39 @@
+{
+  "record_id": "MCS-P01-R08-F-SIMPLIFIED-OWNER-R01",
+  "recorded_at": "2026-12-11T15:09:56.008187+08:00",
+  "source": "Current explicit owner user message: MCS-P01-R08-F 简化版一次性真实技术联调授权",
+  "confirmation_captured_at": "2026-12-11T15:05:59.669911+08:00",
+  "clock_basis": "FIRST_LOCAL_PREFLIGHT_CAPTURE_OF_CURRENT_OWNER_CONFIRMATION",
+  "owner_accepts_fixed_e4_review": true,
+  "owner_approves_candidate_technical_admission": true,
+  "owner_approves_fixed_identity_and_state_store": true,
+  "manual_reconciliation_responsibility": "REQUESTING_OWNER_PERSONALLY_AS_DECLARED_IN_CURRENT_MESSAGE",
+  "owner_accepts_protected_state_directory_and_anchor": true,
+  "candidate_commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+  "review_commit": "b07e437bcb88ece8ff596c2db3f11da28625cb0c",
+  "manifest_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+  "identity": {
+    "product_id": "HX57",
+    "task_id": "MCS-P01-R08-F-MAIN01-TECH-R01",
+    "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+    "module": "MAIN",
+    "slot": "MAIN-01",
+    "sku_id": null
+  },
+  "state_store_id": "MAIN-C01-R08F-TECH-R01",
+  "state_anchor_sha256": "65eed6e4e4efd61a2643fef8de1cfcb26dacec1795afe572d1df3f40eae0ad32",
+  "not_before": "2026-12-11T15:05:59.669911+08:00",
+  "expires_at": "2026-12-11T15:35:59.669911+08:00",
+  "engine_attempts": 1,
+  "worker_timeout_seconds": 90,
+  "cleanup_timeout_seconds": 5,
+  "png_count": 1,
+  "png_size": [
+    800,
+    800
+  ],
+  "automatic_retry": false,
+  "additional_negative_jobs_authorized": false,
+  "allow_production": false,
+  "signature_type": "EXPLICIT_OWNER_CHAT_DECISION_RECORD_NOT_FABRICATED_CRYPTOGRAPHIC_SIGNATURE"
+}

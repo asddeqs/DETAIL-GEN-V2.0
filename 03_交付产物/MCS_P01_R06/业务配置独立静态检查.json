@@ -1,0 +1,48 @@
+{
+  "method": "independent AST and JSON inspection only; no received code imported/executed",
+  "pipeline_call_sites": [
+    {
+      "relative_path": "tests/test_png_pipeline.py",
+      "line": 53,
+      "fixture": true
+    },
+    {
+      "relative_path": "tests/test_png_pipeline.py",
+      "line": 176,
+      "fixture": true
+    },
+    {
+      "relative_path": "tests/test_png_pipeline.py",
+      "line": 193,
+      "fixture": true
+    },
+    {
+      "relative_path": "tests/test_png_pipeline.py",
+      "line": 50,
+      "fixture": true
+    },
+    {
+      "relative_path": "tests/test_png_pipeline.py",
+      "line": 74,
+      "fixture": true
+    }
+  ],
+  "json_binding_candidates": [
+    {
+      "relative_path": "business/HX57_R02_TEST_PLAN.json",
+      "binding_keys": [
+        {
+          "pointer": "/root_bindings",
+          "kind": "dict",
+          "value_state": "PRESENT_UNAPPROVED"
+        }
+      ]
+    },
+    {
+      "relative_path": "prompts/HX57_R02_PROMPTS.json",
+      "binding_keys": []
+    }
+  ],
+  "formal_execution_configuration_accepted": false,
+  "note": "Presence in technical tests/plans is not evidence of authority. No technical literal promoted."
+}

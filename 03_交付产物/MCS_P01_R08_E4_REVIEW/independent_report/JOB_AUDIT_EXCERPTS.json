@@ -1,0 +1,1795 @@
+{
+  "scope": "SELECTED_OWNED_JOB_FIELDS_NO_PRIVATE_STACKS_OR_PATHS",
+  "excerpts": [
+    {
+      "mode": "normal",
+      "index": 0,
+      "source_ref": "LOCAL_EVIDENCE/normal_raw_job_audits.local.json",
+      "source_sha256": "a8f387709f21211a9f0367aacd3bab810a84153e75581add0025dd8b509bec5d",
+      "audit": {
+        "job_id": "83eb49c2-c516-4380-b513-7b2581796b49",
+        "worker_pid": 7968,
+        "worker_create_time": 134414436264112654,
+        "descendant_processes": [
+          {
+            "create_time": 134414436265598327,
+            "pid": 8468
+          }
+        ],
+        "observed_job_members": [
+          {
+            "create_time": 134414436264112654,
+            "pid": 7968
+          },
+          {
+            "create_time": 134414436265598327,
+            "pid": 8468
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "NORMAL",
+          "worker_returncode": 0
+        },
+        "cleanup_started_at": "2026-12-11T06:20:26.759496+00:00",
+        "cleanup_finished_at": "2026-12-11T06:20:26.787216+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "TerminateJobObject",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          }
+        ],
+        "primary_error": null
+      }
+    },
+    {
+      "mode": "normal",
+      "index": 1,
+      "source_ref": "LOCAL_EVIDENCE/normal_raw_job_audits.local.json",
+      "source_sha256": "a8f387709f21211a9f0367aacd3bab810a84153e75581add0025dd8b509bec5d",
+      "audit": {
+        "job_id": "e0d91f17-7552-4e05-b6f9-2cad2494d48e",
+        "worker_pid": 10308,
+        "worker_create_time": 134414436275151861,
+        "descendant_processes": [
+          {
+            "pid": 11304,
+            "create_time": 134414436275228704
+          }
+        ],
+        "observed_job_members": [
+          {
+            "pid": 10308,
+            "create_time": 134414436275151861
+          },
+          {
+            "pid": 11304,
+            "create_time": 134414436275228704
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "UnicodeDecodeError",
+          "worker_returncode": 0
+        },
+        "cleanup_started_at": "2026-12-11T06:20:27.591420+00:00",
+        "cleanup_finished_at": "2026-12-11T06:20:27.616059+00:00",
+        "cleanup_result": "FAILED_OR_UNVERIFIED",
+        "cleanup_errors": [
+          {
+            "step": "TerminateJobObject",
+            "error": "[WinError 5] 拒绝访问。"
+          }
+        ],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": false,
+            "error": "[WinError 5] 拒绝访问。"
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": {
+          "type": "UnicodeDecodeError",
+          "code": null,
+          "message": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+        }
+      }
+    },
+    {
+      "mode": "normal",
+      "index": 2,
+      "source_ref": "LOCAL_EVIDENCE/normal_raw_job_audits.local.json",
+      "source_sha256": "a8f387709f21211a9f0367aacd3bab810a84153e75581add0025dd8b509bec5d",
+      "audit": {
+        "job_id": "7885762e-4d0d-48da-961e-8549d4d32db5",
+        "worker_pid": 16808,
+        "worker_create_time": 134414436277399864,
+        "descendant_processes": [],
+        "observed_job_members": [
+          {
+            "pid": 16808,
+            "create_time": 134414436277399864
+          }
+        ],
+        "job_members": null,
+        "exit_status": {
+          "state": "JOB_OPERATION_FAILED",
+          "worker_returncode": 127
+        },
+        "cleanup_started_at": "2026-12-11T06:20:27.752769+00:00",
+        "cleanup_finished_at": "2026-12-11T06:20:27.753526+00:00",
+        "cleanup_result": "FAILED_OR_UNVERIFIED",
+        "cleanup_errors": [
+          {
+            "step": "verify_job_empty_before_close",
+            "error": "JOB_OPERATION_FAILED: QueryInformationJobObject: [WinError 5] 拒绝访问。"
+          }
+        ],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": {
+          "type": "Edge61Error",
+          "code": "JOB_OPERATION_FAILED",
+          "message": "JOB_OPERATION_FAILED: QueryInformationJobObject: [WinError 5] 拒绝访问。"
+        }
+      }
+    },
+    {
+      "mode": "normal",
+      "index": 3,
+      "source_ref": "LOCAL_EVIDENCE/normal_raw_job_audits.local.json",
+      "source_sha256": "a8f387709f21211a9f0367aacd3bab810a84153e75581add0025dd8b509bec5d",
+      "audit": {
+        "job_id": "ebdb739d-588b-4d88-bb71-c52fa610bd16",
+        "worker_pid": 8052,
+        "worker_create_time": 134414436279216409,
+        "descendant_processes": [
+          {
+            "pid": 18236,
+            "create_time": 134414436279714650
+          },
+          {
+            "pid": 20124,
+            "create_time": 134414436281360269
+          }
+        ],
+        "observed_job_members": [
+          {
+            "pid": 8052,
+            "create_time": 134414436279216409
+          },
+          {
+            "pid": 18236,
+            "create_time": 134414436279714650
+          },
+          {
+            "pid": 20124,
+            "create_time": 134414436281360269
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "TIMEOUT",
+          "worker_returncode": 124
+        },
+        "cleanup_started_at": "2026-12-11T06:20:28.410140+00:00",
+        "cleanup_finished_at": "2026-12-11T06:20:28.416402+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": null
+      }
+    },
+    {
+      "mode": "normal",
+      "index": 4,
+      "source_ref": "LOCAL_EVIDENCE/normal_raw_job_audits.local.json",
+      "source_sha256": "a8f387709f21211a9f0367aacd3bab810a84153e75581add0025dd8b509bec5d",
+      "audit": {
+        "job_id": "5068ae5f-21d3-4427-b518-6f3d9e96467d",
+        "worker_pid": 10176,
+        "worker_create_time": 134414436311145292,
+        "descendant_processes": [
+          {
+            "pid": 8204,
+            "create_time": 134414436311227252
+          }
+        ],
+        "observed_job_members": [
+          {
+            "pid": 8204,
+            "create_time": 134414436311227252
+          },
+          {
+            "pid": 10176,
+            "create_time": 134414436311145292
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "NORMAL",
+          "worker_returncode": 0
+        },
+        "cleanup_started_at": "2026-12-11T06:20:31.190640+00:00",
+        "cleanup_finished_at": "2026-12-11T06:20:31.212580+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": false,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": null
+      }
+    },
+    {
+      "mode": "normal",
+      "index": 5,
+      "source_ref": "LOCAL_EVIDENCE/normal_raw_job_audits.local.json",
+      "source_sha256": "a8f387709f21211a9f0367aacd3bab810a84153e75581add0025dd8b509bec5d",
+      "audit": {
+        "job_id": "a8984b8a-7d5c-429a-b701-89e8c6aa27f1",
+        "worker_pid": 5280,
+        "worker_create_time": 134414436312140170,
+        "descendant_processes": [
+          {
+            "pid": 6384,
+            "create_time": 134414436312228235
+          }
+        ],
+        "observed_job_members": [
+          {
+            "pid": 5280,
+            "create_time": 134414436312140170
+          },
+          {
+            "pid": 6384,
+            "create_time": 134414436312228235
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "NORMAL",
+          "worker_returncode": 19
+        },
+        "cleanup_started_at": "2026-12-11T06:20:31.299449+00:00",
+        "cleanup_finished_at": "2026-12-11T06:20:31.321179+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": null
+      }
+    },
+    {
+      "mode": "normal",
+      "index": 6,
+      "source_ref": "LOCAL_EVIDENCE/normal_raw_job_audits.local.json",
+      "source_sha256": "a8f387709f21211a9f0367aacd3bab810a84153e75581add0025dd8b509bec5d",
+      "audit": {
+        "job_id": "167af06b-6ba8-4480-9ea4-f7d9f007c33c",
+        "worker_pid": 8052,
+        "worker_create_time": 134414436313227893,
+        "descendant_processes": [],
+        "observed_job_members": [],
+        "job_members": [],
+        "exit_status": {
+          "state": "JOB_OPERATION_FAILED",
+          "worker_returncode": 126
+        },
+        "cleanup_started_at": "2026-12-11T06:20:31.327981+00:00",
+        "cleanup_finished_at": "2026-12-11T06:20:31.329834+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": false,
+        "worker_resumed": false,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "TerminateProcess",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": {
+          "type": "Edge61Error",
+          "code": "JOB_OPERATION_FAILED",
+          "message": "JOB_OPERATION_FAILED: Assign before resume: [WinError 5] 拒绝访问。"
+        }
+      }
+    },
+    {
+      "mode": "optimized",
+      "index": 0,
+      "source_ref": "LOCAL_EVIDENCE/optimized_raw_job_audits.local.json",
+      "source_sha256": "b640d0e56175a902ae0ee5a3a501b2da638092f4ad7c0edfd5783c458bd81c7d",
+      "audit": {
+        "job_id": "eed7beed-6ba6-4659-a9a0-6f5a458a6090",
+        "worker_pid": 9652,
+        "worker_create_time": 134414436722166885,
+        "descendant_processes": [
+          {
+            "create_time": 134414436722931715,
+            "pid": 20132
+          }
+        ],
+        "observed_job_members": [
+          {
+            "create_time": 134414436722166885,
+            "pid": 9652
+          },
+          {
+            "create_time": 134414436722931715,
+            "pid": 20132
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "NORMAL",
+          "worker_returncode": 0
+        },
+        "cleanup_started_at": "2026-12-11T06:21:12.402026+00:00",
+        "cleanup_finished_at": "2026-12-11T06:21:12.403108+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "TerminateJobObject",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          },
+          {
+            "error": null,
+            "operation": "CloseHandle",
+            "success": true
+          }
+        ],
+        "primary_error": null
+      }
+    },
+    {
+      "mode": "optimized",
+      "index": 1,
+      "source_ref": "LOCAL_EVIDENCE/optimized_raw_job_audits.local.json",
+      "source_sha256": "b640d0e56175a902ae0ee5a3a501b2da638092f4ad7c0edfd5783c458bd81c7d",
+      "audit": {
+        "job_id": "431c92d6-ff8a-4f5d-99b4-97ed2b1e01db",
+        "worker_pid": 3892,
+        "worker_create_time": 134414436732344837,
+        "descendant_processes": [
+          {
+            "pid": 2968,
+            "create_time": 134414436732414881
+          }
+        ],
+        "observed_job_members": [
+          {
+            "pid": 2968,
+            "create_time": 134414436732414881
+          },
+          {
+            "pid": 3892,
+            "create_time": 134414436732344837
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "UnicodeDecodeError",
+          "worker_returncode": 0
+        },
+        "cleanup_started_at": "2026-12-11T06:21:13.286260+00:00",
+        "cleanup_finished_at": "2026-12-11T06:21:13.307703+00:00",
+        "cleanup_result": "FAILED_OR_UNVERIFIED",
+        "cleanup_errors": [
+          {
+            "step": "TerminateJobObject",
+            "error": "[WinError 5] 拒绝访问。"
+          }
+        ],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": false,
+            "error": "[WinError 5] 拒绝访问。"
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": {
+          "type": "UnicodeDecodeError",
+          "code": null,
+          "message": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+        }
+      }
+    },
+    {
+      "mode": "optimized",
+      "index": 2,
+      "source_ref": "LOCAL_EVIDENCE/optimized_raw_job_audits.local.json",
+      "source_sha256": "b640d0e56175a902ae0ee5a3a501b2da638092f4ad7c0edfd5783c458bd81c7d",
+      "audit": {
+        "job_id": "0fb1e8eb-9e51-44af-88d2-dd9c0434f509",
+        "worker_pid": 15560,
+        "worker_create_time": 134414436733887262,
+        "descendant_processes": [],
+        "observed_job_members": [
+          {
+            "pid": 15560,
+            "create_time": 134414436733887262
+          }
+        ],
+        "job_members": null,
+        "exit_status": {
+          "state": "JOB_OPERATION_FAILED",
+          "worker_returncode": 127
+        },
+        "cleanup_started_at": "2026-12-11T06:21:13.398241+00:00",
+        "cleanup_finished_at": "2026-12-11T06:21:13.399499+00:00",
+        "cleanup_result": "FAILED_OR_UNVERIFIED",
+        "cleanup_errors": [
+          {
+            "step": "verify_job_empty_before_close",
+            "error": "JOB_OPERATION_FAILED: QueryInformationJobObject: [WinError 5] 拒绝访问。"
+          }
+        ],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": {
+          "type": "Edge61Error",
+          "code": "JOB_OPERATION_FAILED",
+          "message": "JOB_OPERATION_FAILED: QueryInformationJobObject: [WinError 5] 拒绝访问。"
+        }
+      }
+    },
+    {
+      "mode": "optimized",
+      "index": 3,
+      "source_ref": "LOCAL_EVIDENCE/optimized_raw_job_audits.local.json",
+      "source_sha256": "b640d0e56175a902ae0ee5a3a501b2da638092f4ad7c0edfd5783c458bd81c7d",
+      "audit": {
+        "job_id": "f9ac903d-d059-43b0-8f1f-9584e55367b1",
+        "worker_pid": 8332,
+        "worker_create_time": 134414436734925030,
+        "descendant_processes": [
+          {
+            "pid": 7136,
+            "create_time": 134414436736023335
+          },
+          {
+            "pid": 9672,
+            "create_time": 134414436735055634
+          }
+        ],
+        "observed_job_members": [
+          {
+            "pid": 7136,
+            "create_time": 134414436736023335
+          },
+          {
+            "pid": 8332,
+            "create_time": 134414436734925030
+          },
+          {
+            "pid": 9672,
+            "create_time": 134414436735055634
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "TIMEOUT",
+          "worker_returncode": 124
+        },
+        "cleanup_started_at": "2026-12-11T06:21:13.971716+00:00",
+        "cleanup_finished_at": "2026-12-11T06:21:13.981397+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": null
+      }
+    },
+    {
+      "mode": "optimized",
+      "index": 4,
+      "source_ref": "LOCAL_EVIDENCE/optimized_raw_job_audits.local.json",
+      "source_sha256": "b640d0e56175a902ae0ee5a3a501b2da638092f4ad7c0edfd5783c458bd81c7d",
+      "audit": {
+        "job_id": "c79e680f-7226-497f-8320-ed057d5321cc",
+        "worker_pid": 9180,
+        "worker_create_time": 134414436766389238,
+        "descendant_processes": [
+          {
+            "pid": 2988,
+            "create_time": 134414436766514805
+          }
+        ],
+        "observed_job_members": [
+          {
+            "pid": 2988,
+            "create_time": 134414436766514805
+          },
+          {
+            "pid": 9180,
+            "create_time": 134414436766389238
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "NORMAL",
+          "worker_returncode": 0
+        },
+        "cleanup_started_at": "2026-12-11T06:21:16.704692+00:00",
+        "cleanup_finished_at": "2026-12-11T06:21:16.725724+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": false,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": null
+      }
+    },
+    {
+      "mode": "optimized",
+      "index": 5,
+      "source_ref": "LOCAL_EVIDENCE/optimized_raw_job_audits.local.json",
+      "source_sha256": "b640d0e56175a902ae0ee5a3a501b2da638092f4ad7c0edfd5783c458bd81c7d",
+      "audit": {
+        "job_id": "c58df2a6-d0c0-4a3e-ac82-56d9d9b6cd00",
+        "worker_pid": 8476,
+        "worker_create_time": 134414436767266951,
+        "descendant_processes": [
+          {
+            "pid": 7404,
+            "create_time": 134414436767346870
+          }
+        ],
+        "observed_job_members": [
+          {
+            "pid": 7404,
+            "create_time": 134414436767346870
+          },
+          {
+            "pid": 8476,
+            "create_time": 134414436767266951
+          }
+        ],
+        "job_members": [],
+        "exit_status": {
+          "state": "NORMAL",
+          "worker_returncode": 19
+        },
+        "cleanup_started_at": "2026-12-11T06:21:16.785211+00:00",
+        "cleanup_finished_at": "2026-12-11T06:21:16.806254+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": true,
+        "worker_resumed": true,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": null
+      }
+    },
+    {
+      "mode": "optimized",
+      "index": 6,
+      "source_ref": "LOCAL_EVIDENCE/optimized_raw_job_audits.local.json",
+      "source_sha256": "b640d0e56175a902ae0ee5a3a501b2da638092f4ad7c0edfd5783c458bd81c7d",
+      "audit": {
+        "job_id": "64010c85-e6a8-4485-80a2-06ef5a3cd981",
+        "worker_pid": 6952,
+        "worker_create_time": 134414436768072373,
+        "descendant_processes": [],
+        "observed_job_members": [],
+        "job_members": [],
+        "exit_status": {
+          "state": "JOB_OPERATION_FAILED",
+          "worker_returncode": 126
+        },
+        "cleanup_started_at": "2026-12-11T06:21:16.811501+00:00",
+        "cleanup_finished_at": "2026-12-11T06:21:16.812843+00:00",
+        "cleanup_result": "VERIFIED_EMPTY",
+        "cleanup_errors": [],
+        "manual_reconciliation_required": true,
+        "job_created": true,
+        "job_assigned": false,
+        "worker_resumed": false,
+        "worker_exit_verified": true,
+        "cleanup_calls": [
+          {
+            "operation": "TerminateProcess",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "TerminateJobObject",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "DeleteProcThreadAttributeList",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          },
+          {
+            "operation": "CloseHandle",
+            "success": true,
+            "error": null
+          }
+        ],
+        "primary_error": {
+          "type": "Edge61Error",
+          "code": "JOB_OPERATION_FAILED",
+          "message": "JOB_OPERATION_FAILED: Assign before resume: [WinError 5] 拒绝访问。"
+        }
+      }
+    }
+  ]
+}

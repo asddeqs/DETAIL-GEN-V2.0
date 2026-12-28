@@ -1,0 +1,109 @@
+{
+  "photo_identity": {
+    "proposed_value": {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-photo"
+    },
+    "approval_ref": {
+      "path": "<R07_LOCAL>\\OWNER_REVIEW\\负责人技术联调批准记录_R07.json",
+      "sha256": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4",
+      "version": "MCS-P01-R07-OWNER-GRANT-R01",
+      "source": "explicit current user reply"
+    },
+    "value": {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-photo"
+    }
+  },
+  "texts": {
+    "proposed_values": [
+      {
+        "identity": {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-category"
+        },
+        "text": "技术验证"
+      },
+      {
+        "identity": {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-headline"
+        },
+        "text": "主图渲染验证"
+      },
+      {
+        "identity": {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-subline"
+        },
+        "text": "仅用于后处理联调"
+      }
+    ],
+    "approval_ref": {
+      "path": "<R07_LOCAL>\\OWNER_REVIEW\\负责人技术联调批准记录_R07.json",
+      "sha256": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4",
+      "version": "MCS-P01-R07-OWNER-GRANT-R01",
+      "source": "explicit current user reply"
+    },
+    "values": [
+      {
+        "identity": {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-category"
+        },
+        "text": "技术验证"
+      },
+      {
+        "identity": {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-headline"
+        },
+        "text": "主图渲染验证"
+      },
+      {
+        "identity": {
+          "logical_root": "MAIN_PROJECT_ROOT",
+          "relative_path": "templates/main/MAIN-01.svg",
+          "template_version": "G1-03-R01",
+          "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+          "object_id": "mg-main-01-subline"
+        },
+        "text": "仅用于后处理联调"
+      }
+    ]
+  },
+  "photography_input": {
+    "local_path": "<R07_LOCAL>\\OWNER_REVIEW\\INPUTS\\HX57_existing_photo_review_only.png",
+    "source_ref": "08_迁移包_R01.zip!/assets/MAIN_V1/product_tasks/HX57/output/MAIN-01/HX57_MAIN-01_photo_test_R01.png",
+    "sha256": "e226abf2635e963cd15bba0605d83baa61e207c9395c88c9e87e5f673b157a6f",
+    "source_type": "historical AI-generated photography test image, not claimed real photograph or new generation reference",
+    "proposed_use": "postprocess input only after owner approval",
+    "permission_ref": {
+      "path": "<R07_LOCAL>\\OWNER_REVIEW\\负责人技术联调批准记录_R07.json",
+      "sha256": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4",
+      "version": "MCS-P01-R07-OWNER-GRANT-R01",
+      "source": "explicit current user reply"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "SOURCE_RECEIPT_PASS": {
+    "status": "PASS",
+    "scope": "Company independent archive/CRC/internal sums/control/provenance, 8 source and 3 font/license hashes, extracted bytes"
+  },
+  "CORE_SOURCE_IDENTITY_CHECK": {
+    "status": "PASS",
+    "scope": "8 historical pins match; recorded common original root; home filesystem not independently observed"
+  },
+  "SOURCE_BINDING_PASS": {
+    "status": "BLOCKED",
+    "reason": "Static source identity verified, but runtime_binding.verify not invoked and approved executable configuration is not bound"
+  },
+  "ENVIRONMENT_PASS": {
+    "status": "BLOCKED",
+    "reason": "Company candidate probe lacks playwright/greenlet/pyee; Edge file differs from original pinned profile; no runtime browser version measured"
+  },
+  "CONFIGURATION_PASS": {
+    "status": "BLOCKED",
+    "reason": "Formal FontBinding trusted_source and original business invocation configuration missing"
+  },
+  "P01_INTEGRATION_PASS": {
+    "status": "NOT_EXECUTED",
+    "blocked": true,
+    "reason": "Prohibited in this receipt-only round; upstream environment/config not ready"
+  },
+  "P01_FINAL": "BLOCKED",
+  "P02": "NOT_STARTED"
+}

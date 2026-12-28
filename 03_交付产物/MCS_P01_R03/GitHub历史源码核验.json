@@ -1,0 +1,42 @@
+{
+  "repository": "asddeqs/DETAIL-GEN-V2.0",
+  "baseline": "a3e094b361968e07a6ed2d15c042dfdbe849b98e",
+  "remote_branch": "codex/mcs-p01-r01",
+  "baseline_remote_match": true,
+  "queries": [
+    {
+      "method": "connected GitHub code search",
+      "query": "browser_render",
+      "scope": "default branch of designated repository",
+      "results": 0
+    },
+    {
+      "method": "commit history",
+      "path": "MAIN-GEN/modules/browser_render.py",
+      "results": 0
+    },
+    {
+      "method": "commit history",
+      "path": "modules/png_output.py",
+      "results": 0
+    },
+    {
+      "method": "git log --all path filtered",
+      "paths": [
+        "**/browser_render.py",
+        "**/png_output.py",
+        "MAIN-GEN/api.py",
+        "MAIN-GEN/functions.py"
+      ],
+      "results": 0
+    },
+    {
+      "method": "GitHub recursive tree of additionally discovered remote dependency branch",
+      "commit": "89c8119c47966f171915e0855088775253e48528",
+      "entries": 716,
+      "truncated": false,
+      "MAIN_GEN_or_original_renderer_or_profile_matches": 0
+    }
+  ],
+  "scope_limit": "Only designated repository, observed branches and specified paths; no claim about other repositories or inaccessible archives."
+}

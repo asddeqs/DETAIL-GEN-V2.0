@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-11T16:22:08.364539+08:00",
+  "scope": "Only directly relevant frozen source/profile/state files; no whole-project scan",
+  "protected_file_count": 27,
+  "targeted_source_bytes_unchanged": true,
+  "original_eight_bytes_unchanged": true,
+  "profile_bytes_unchanged": true,
+  "old_run_database_bytes_unchanged": true,
+  "old_run_database_sha256": "1fe9e1f9f8c4977451581adf78f01d4e7c2014ff7ae59400596e0bbe42229752",
+  "old_run_database_wal_or_shm_present": false,
+  "database_opened_or_written": false,
+  "engine_called": false,
+  "browser_started": false,
+  "job_started": false,
+  "tests_run": false,
+  "cim_timing_repeated": false,
+  "private_path_map": "LOCAL_ONLY_NOT_FOR_GITHUB"
+}

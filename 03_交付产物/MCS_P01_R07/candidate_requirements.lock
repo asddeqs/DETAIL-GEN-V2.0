@@ -1,0 +1,4 @@
+# CANDIDATE, not original lock. pyee is not a dependency of this pinned set.
+pillow==12.3.0 --hash=sha256:fdafc9cce40277e0f7a0feabce0ee50dd2fa1800f3b38015e51296b5e814048d
+greenlet==3.5.6 --hash=sha256:f8f0bd690e1a41294ac87905e8121c81a3761ec2583c768f13467428606c8c7a
+playwright==1.65.3 --hash=sha256:679ef01e2b5af0d46338945614abb1d9243bba6c89a541ea1683140f25582cb4

@@ -1,0 +1,15 @@
+{
+  "python": "3.14.7",
+  "pillow": "12.3.0",
+  "freetype": "2.14.3",
+  "raqm": false,
+  "packages": {
+    "playwright": null,
+    "greenlet": null,
+    "pyee": null
+  },
+  "interpreter_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "scope": "existing M02_TEST_ONLY environment observed without mutation, not rebound to MAIN",
+  "received_binaries_executed": false,
+  "browser_launched": false
+}

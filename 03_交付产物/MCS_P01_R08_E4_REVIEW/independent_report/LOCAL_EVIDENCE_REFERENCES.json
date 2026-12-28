@@ -1,0 +1,77 @@
+[
+  {
+    "resource_ref": "LOCAL_EVIDENCE/build_publish.py",
+    "sha256": "0065f7642606f2556ac12315145f4822784c300b54d01a1bcae46d4ef90fcb43",
+    "bytes": 6993
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/COMMANDS.local.json",
+    "sha256": "4572c719e06de869659eb441c9312916b7a42a40f67918d43ef8002eb4e44156",
+    "bytes": 2406
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/github_independent.json",
+    "sha256": "08e3e7fab07f4ee5fb33038db2c4315937e762640d7eb2ef4eabb7a82a517959",
+    "bytes": 998
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/independent_probes.py",
+    "sha256": "bd82a99e0d72f445864ab7c3e475973fbef4114f9f0e3593db534f73f80742d0",
+    "bytes": 12315
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/INDEPENDENT_REVIEW.md",
+    "sha256": "7eb7dceb4957849f1d20372b87978aac349cb014bc2664ea3e4428eddc754405",
+    "bytes": 8912
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/normal.local.log",
+    "sha256": "bb7dd9d3c79bfb695106868b908ff3916f0baf18f61d0172c50b616ae8c659e2",
+    "bytes": 1845
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/normal_raw_job_audits.local.json",
+    "sha256": "a8f387709f21211a9f0367aacd3bab810a84153e75581add0025dd8b509bec5d",
+    "bytes": 24681
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/normal_summary.json",
+    "sha256": "99ba15ae2310398c94de0dfdae2a7343ed0d5276fe970368d0d9da9683a4f16e",
+    "bytes": 282
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/optimized.local.log",
+    "sha256": "ee357cc8743b04e5830153b9d7519f27fe3ce0148624276fae4a98abd9149781",
+    "bytes": 1848
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/optimized_raw_job_audits.local.json",
+    "sha256": "b640d0e56175a902ae0ee5a3a501b2da638092f4ad7c0edfd5783c458bd81c7d",
+    "bytes": 24673
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/optimized_summary.json",
+    "sha256": "a3ab320a8429cc1a91b1d2b21418959c5b6b8cb85eb0bd873ea64b5071df3802",
+    "bytes": 285
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/REVIEW_RESULT.json",
+    "sha256": "8a32315ddb1fba2dcb95d5ee2ed4ed1a2c4c413bbe6522b699c232287e94b701",
+    "bytes": 3667
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/source_and_test_verification.json",
+    "sha256": "98ad9da1982f6dcc9b90b9d0cce2617b2d5ac1273f1045b5977504a3d8f59b43",
+    "bytes": 22933
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/source_verification.local.log",
+    "sha256": "c42dca1c4f9f5c06c8e341a875287e91ea34aff21239ce3bd55142e9757faa84",
+    "bytes": 537
+  },
+  {
+    "resource_ref": "LOCAL_EVIDENCE/verify_sources.py",
+    "sha256": "2aa15940af75a33ef1951c1144f6d63eeeabaca8d0dd7f7c00c85ad331d0c69c",
+    "bytes": 4537
+  }
+]

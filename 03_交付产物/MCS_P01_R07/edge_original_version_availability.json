@@ -1,0 +1,166 @@
+{
+  "source": "https://edgeupdates.microsoft.com/api/products?view=enterprise",
+  "target": "158.0.4370.45",
+  "target_releases": [
+    {
+      "product": "Stable",
+      "ReleaseId": 136247,
+      "Platform": "Linux",
+      "Architecture": "x64",
+      "CVEs": [
+        "CVE-2026-134401"
+      ],
+      "SeverityLevel": "Critical",
+      "ProductVersion": "158.0.4370.45",
+      "Artifacts": [
+        {
+          "ArtifactName": "rpm",
+          "Location": "https://packages.microsoft.com/yumrepos/edge/microsoft-edge-stable-158.0.4370.45-1.x86_64.rpm",
+          "Hash": "31ACE1338BD23C7286954461260164717CD43D347271826FDDA56B825EDDE096",
+          "HashAlgorithm": "SHA256",
+          "SizeInBytes": 209066413
+        },
+        {
+          "ArtifactName": "deb",
+          "Location": "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_158.0.4370.45-1_amd64.deb",
+          "Hash": "CFF51A8F3F86515AC406AA0FDD59CF74BD35B4E5A497FD40FDD8DF92FA34F91C",
+          "HashAlgorithm": "SHA256",
+          "SizeInBytes": 206331006
+        }
+      ],
+      "PublishedTime": "2026-11-25T21:06:00",
+      "ExpectedExpiryDate": "2027-11-25T21:06:00"
+    },
+    {
+      "product": "Stable",
+      "ReleaseId": 136253,
+      "Platform": "MacOS",
+      "Architecture": "universal",
+      "CVEs": [
+        "CVE-2026-134401"
+      ],
+      "SeverityLevel": "Critical",
+      "ProductVersion": "158.0.4370.45",
+      "Artifacts": [
+        {
+          "ArtifactName": "pkg",
+          "Location": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/29fb8188-da01-426d-ae95-74e0cd91b45e/MicrosoftEdge-158.0.4370.45.pkg",
+          "Hash": "B042770EF89CC6B6BD85C967D64100B331DEB7CDD6EF0D7C3F8C6EEF10306231",
+          "HashAlgorithm": "SHA256",
+          "SizeInBytes": 449177894
+        },
+        {
+          "ArtifactName": "plist",
+          "Location": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/c45616c7-aaba-4790-809a-b244a2e4c271/MicrosoftEdge-158.0.4370.45.plist",
+          "Hash": "B1E53CD721E02359CA536CFFBD2A91B04893577B5D3E1D149B3314F1EC50A474",
+          "HashAlgorithm": "SHA256",
+          "SizeInBytes": 1263
+        },
+        {
+          "ArtifactName": "p7s",
+          "Location": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/f71ce85d-ff32-4dab-87d9-6b4b8c54b9cd/signature.p7s",
+          "Hash": "39BD237D640E6B88E6D19152F2AAD9DECA6A58B949B0091FCBCD674190051A7B",
+          "HashAlgorithm": "SHA256",
+          "SizeInBytes": 6484
+        }
+      ],
+      "PublishedTime": "2026-11-25T21:13:00",
+      "ExpectedExpiryDate": "2027-11-25T21:13:00"
+    },
+    {
+      "product": "Stable",
+      "ReleaseId": 136259,
+      "Platform": "Windows",
+      "Architecture": "arm64",
+      "CVEs": [
+        "CVE-2026-134401"
+      ],
+      "SeverityLevel": "Critical",
+      "ProductVersion": "158.0.4370.45",
+      "Artifacts": [
+        {
+          "ArtifactName": "msi",
+          "Location": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/a8858da3-7131-4372-a365-e12e15d7dbe0/MicrosoftEdgeEnterpriseARM64.msi",
+          "Hash": "DC51B89AD14AC6E6549435CD0810877FD2AE3209693E60E1F00CB637AC1DFD25",
+          "HashAlgorithm": "SHA256",
+          "SizeInBytes": 283529216
+        }
+      ],
+      "PublishedTime": "2026-11-25T21:19:00",
+      "ExpectedExpiryDate": "2027-11-25T21:19:00"
+    },
+    {
+      "product": "Stable",
+      "ReleaseId": 136264,
+      "Platform": "Windows",
+      "Architecture": "x86",
+      "CVEs": [
+        "CVE-2026-134401"
+      ],
+      "SeverityLevel": "Critical",
+      "ProductVersion": "158.0.4370.45",
+      "Artifacts": [
+        {
+          "ArtifactName": "msi",
+          "Location": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/98dd0066-a07e-4015-8e7f-ce5d00601ebf/MicrosoftEdgeEnterpriseX86.msi",
+          "Hash": "1A1D0E78E26F07818AD2E51E8CF49EA3A79EA652BE9EC7A1257E8DA196F333D2",
+          "HashAlgorithm": "SHA256",
+          "SizeInBytes": 249614336
+        }
+      ],
+      "PublishedTime": "2026-11-25T21:23:00",
+      "ExpectedExpiryDate": "2027-11-25T21:23:00"
+    },
+    {
+      "product": "Stable",
+      "ReleaseId": 136268,
+      "Platform": "Windows",
+      "Architecture": "x64",
+      "CVEs": [
+        "CVE-2026-134401"
+      ],
+      "SeverityLevel": "Critical",
+      "ProductVersion": "158.0.4370.45",
+      "Artifacts": [
+        {
+          "ArtifactName": "msi",
+          "Location": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/c2bf670e-30a9-46a9-b0e2-9ec403428385/MicrosoftEdgeEnterpriseX64.msi",
+          "Hash": "8BFCCAF626627E37B72E3E57108530B1479FAC5710F939E528866CC1095CA172",
+          "HashAlgorithm": "SHA256",
+          "SizeInBytes": 294813696
+        }
+      ],
+      "PublishedTime": "2026-11-25T21:25:00",
+      "ExpectedExpiryDate": "2027-11-25T21:25:00"
+    },
+    {
+      "product": "Policy",
+      "ReleaseId": 136261,
+      "Platform": "Any",
+      "Architecture": "any",
+      "CVEs": [],
+      "SeverityLevel": "None",
+      "ProductVersion": "158.0.4370.45",
+      "Artifacts": [
+        {
+          "ArtifactName": "cab",
+          "Location": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/275e3597-f823-4676-8721-eac72d9e0fa1/MicrosoftEdgePolicyTemplates.cab",
+          "Hash": "2F3BAA9B3CB0784954249F8754BC7CB19A2A36E78087AC9C024643E8306C20BE",
+          "HashAlgorithm": "SHA256",
+          "SizeInBytes": 19238396
+        }
+      ],
+      "PublishedTime": "2026-11-25T21:21:00",
+      "ExpectedExpiryDate": "2027-02-25T21:21:00"
+    }
+  ],
+  "products_seen": [
+    "Dev",
+    "Beta",
+    "Stable",
+    "EdgeUpdate",
+    "Policy"
+  ],
+  "download_or_install_executed": false,
+  "limitation": "Absence from this feed does not establish worldwide unavailability."
+}

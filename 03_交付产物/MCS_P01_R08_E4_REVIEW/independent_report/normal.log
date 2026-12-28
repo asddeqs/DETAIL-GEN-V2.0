@@ -1,0 +1,17 @@
+test_01_cross_process_commit_and_renamed_unknown_block (__main__.Review.test_01_cross_process_commit_and_renamed_unknown_block) ... ok
+test_02_cross_process_atomic_reservation (__main__.Review.test_02_cross_process_atomic_reservation) ... ok
+test_03_in_place_truncation_blocks_without_reinitialization (__main__.Review.test_03_in_place_truncation_blocks_without_reinitialization) ... ok
+test_04_event_corruption_is_detected (__main__.Review.test_04_event_corruption_is_detected) ... ok
+test_05_actual_dat_written_but_reply_lost_stays_unknown (__main__.Review.test_05_actual_dat_written_but_reply_lost_stays_unknown) ... ok
+test_06_reconciliation_pins_attempt_and_retry_payload (__main__.Review.test_06_reconciliation_pins_attempt_and_retry_payload) ... ok
+test_07_invalid_utf8_plus_final_cleanup_failure_preserve_both (__main__.Review.test_07_invalid_utf8_plus_final_cleanup_failure_preserve_both) ... ok
+test_08_permanent_member_query_failure_never_certifies_cleanup (__main__.Review.test_08_permanent_member_query_failure_never_certifies_cleanup) ... ok
+test_09_native_descendants_cleanup_and_owned_sentinel_untouched (__main__.Review.test_09_native_descendants_cleanup_and_owned_sentinel_untouched) ... ok
+test_10_normal_nonzero_and_assignment_failure_have_audit (__main__.Review.test_10_normal_nonzero_and_assignment_failure_have_audit) ... ok
+test_11_fixed_contract_and_default_runtime_denial (__main__.Review.test_11_fixed_contract_and_default_runtime_denial) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 7.940s
+
+OK
+{"mode": "normal", "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]", "test_count": 11, "failures": 0, "errors": 0, "skipped": 0, "success": true, "scope": "INDEPENDENT_HARMLESS_ONLY_NO_BROWSER_NO_ENGINE_NO_PNG"}

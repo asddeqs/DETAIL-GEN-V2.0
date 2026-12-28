@@ -1,0 +1,56 @@
+{
+  "reviewed_commit": "3be27dfdc057b73b15e40bd438677919409daf8e",
+  "findings": [
+    {
+      "id": "E2-F01",
+      "priority": "P1",
+      "decision": "BLOCKING",
+      "title": "UNKNOWN_EXECUTION缺少可验证的跨调用隔离门禁",
+      "locations": [
+        {
+          "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+          "line": 252
+        },
+        {
+          "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+          "line": 51
+        },
+        {
+          "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py",
+          "line": 254
+        }
+      ],
+      "facts": "process_edge61对监督异常/超时抛出UNKNOWN_EXECUTION，没有持久化Task/Run结果、隔离记录或已接入的外部检查点；validate_request只拒绝目标路径已经存在，同Task/Run重新预检及换filename仍通过。",
+      "impact": "若未知执行未产生最终文件，或调用者换filename，同一未对账Run可再次进入运行入口。函数本身没有自动重试，但提示Do not retry不是可验证的系统级阻止。",
+      "evidence_scope": "静态完整调用路径及纯validate_request定向探查。没有诱发真实引擎UNKNOWN_EXECUTION，更没有执行真实重复生产。",
+      "required_resolution": "在后续获准修复批次提供或接入可信的Task/Run检查点/隔离门禁：未知状态先持久化，后续同Run包括换文件名/目录均拒绝，只有明确对账授权可解除。若已有外部宿主实现，应交付其真实入口/固定版本/测试证明本桥接必经该门禁，不自行重建R03。",
+      "regression_needed": "无害worker模拟未知回执后，证明同Task/Run重复及改名被挡在启动前；并覆盖并发抢占、进程重启后恢复及显式对账解除。"
+    },
+    {
+      "id": "E2-F02",
+      "priority": "P2",
+      "decision": "BLOCKING",
+      "title": "Job异常退出丢失结构化清理证据，末尾清理返回值未验证",
+      "locations": [
+        {
+          "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+          "line": 274
+        },
+        {
+          "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+          "line": 279
+        },
+        {
+          "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+          "line": 252
+        }
+      ],
+      "facts": "WorkerResult仅在正常返回路径生成；stdout严格UTF-8解码等异常会跳过它。finally里的TerminateProcess/Wait/TerminateJobObject/CloseHandle结果没有形成异常清理回执；bridge catch只保留异常类型/码/原因和target状态，没有本次Job成员及清理结论。",
+      "impact": "上层得到UNKNOWN_EXECUTION时可能无法独立核对本次worker/后代是否已清理；该缺口不等于已经发现进程泄漏或错误终止其他用户进程。",
+      "evidence_scope": "只运行无害Python输出单个0xff字节；实际得到UnicodeDecodeError，code=null、无supervision evidence，未调用浏览器/原始引擎。现有73用例未覆盖此路径的清理回执。",
+      "required_resolution": "后续获准批次应在成功和所有异常路径保存同一Job审计：PID+创建时间、成员/活性查询、终止/等待/关闭结果及未能验证项；保留原始异常和原始字节/受控转义，不把未知清理状态标PASS，也不扩展终止范围。",
+      "regression_needed": "补充非UTF-8/IO失败/成员查询或清理失败边界，断言每条异常仍有本Job证据；不能以仅有正常/超时WorkerResult替代。"
+    }
+  ],
+  "candidate_code_modified": false
+}

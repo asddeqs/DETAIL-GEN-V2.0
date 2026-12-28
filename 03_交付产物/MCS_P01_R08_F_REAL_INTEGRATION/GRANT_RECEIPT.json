@@ -1,0 +1,28 @@
+{
+  "kind": "RECEIPT_NOT_EXECUTABLE_GRANT",
+  "source": "Explicit current owner one-shot approval",
+  "original_grant_sha256": "61709414c3cba088f058c1178303d12f5cfbebd1503e83e34c2aca020af88d47",
+  "original_admission_sha256": "1154c82964ff4902be7ebcaf3054d72e84631e4fbf2a36ff3331c316044b96b9",
+  "original_owner_record_sha256": "5b43e353c3cfb391208fc54471e1552d72587dd9802d40457b1489dc74f4f934",
+  "not_before": "2026-12-11T15:05:59.669911+08:00",
+  "expires_at": "2026-12-11T15:35:59.669911+08:00",
+  "e4_original_decision_unchanged": "REVIEW_PASS",
+  "admission_issuer": "OWNER_ACCEPTANCE_OF_FIXED_E4_REVIEW",
+  "identity": {
+    "product_id": "HX57",
+    "task_id": "MCS-P01-R08-F-MAIN01-TECH-R01",
+    "run_id": "MCS-P01-R08-F-MAIN01-TECH-RUN-R01",
+    "module": "MAIN",
+    "slot": "MAIN-01",
+    "sku_id": null
+  },
+  "state_store_id": "MAIN-C01-R08F-TECH-R01",
+  "state_anchor_sha256": "65eed6e4e4efd61a2643fef8de1cfcb26dacec1795afe572d1df3f40eae0ad32",
+  "request_payload_sha256": "c72339b050a83dc8ba57d4d8d440fe1feedb6d113eb35e3e97dcfd4df218ddc8",
+  "maximum_engine_attempts": 1,
+  "actual_bridge_calls": 1,
+  "automatic_retries": 0,
+  "extra_negative_jobs": 0,
+  "production_authorized": false,
+  "lifecycle": "CONSUMED_RUN_UNKNOWN_RECONCILIATION_REQUIRED"
+}

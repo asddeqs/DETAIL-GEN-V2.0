@@ -1,0 +1,24 @@
+{
+  "mode": "normal_final",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "suites": {
+    "p1p2_targeted": {
+      "tests_run": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "success": true,
+      "elapsed_seconds": 7.49061840000104
+    },
+    "e1_dependency_regression": {
+      "tests_run": 53,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "success": true,
+      "elapsed_seconds": 7.4724286000000575
+    }
+  },
+  "success": true,
+  "scope": "BOUNDARY_ONLY_NO_BROWSER_NO_ENGINE_NO_PNG"
+}

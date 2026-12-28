@@ -1,0 +1,135 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "count": 17,
+  "before_sha_definition": "New snapshot rows cite source bytes, not an existing target; null means target absent. .gitattributes is from fixed E3 base.",
+  "files": [
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/api.py",
+      "operation": "NEW_SNAPSHOT",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/api.py",
+      "before_sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "allowed_change": "逐字节复制 C01；无功能修改"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/functions.py",
+      "operation": "NEW_SNAPSHOT",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/functions.py",
+      "before_sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "allowed_change": "仅显式传递 process_observer；不改合成及保存算法"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/modules/template_io.py",
+      "operation": "NEW_SNAPSHOT",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/template_io.py",
+      "before_sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "allowed_change": "逐字节复制 C01；无功能修改"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/modules/image_fill.py",
+      "operation": "NEW_SNAPSHOT",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/image_fill.py",
+      "before_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "allowed_change": "逐字节复制 C01；无功能修改"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/modules/text_fill.py",
+      "operation": "NEW_SNAPSHOT",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/text_fill.py",
+      "before_sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "allowed_change": "逐字节复制 C01；无功能修改"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/modules/composition.py",
+      "operation": "NEW_SNAPSHOT",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/composition.py",
+      "before_sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "allowed_change": "逐字节复制 C01；无功能修改"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/modules/browser_render.py",
+      "operation": "NEW_SNAPSHOT",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py",
+      "before_sha256": "a319c174bcbd72819c40d2de61c15a1ab26d762b1dc62e04294db70b1d38ca5f",
+      "allowed_change": "以受限观测客户端替换重复 PowerShell 查询，接入新鲜快照；保留沙箱、Playwright及渲染算法"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/modules/png_output.py",
+      "operation": "NEW_SNAPSHOT",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/png_output.py",
+      "before_sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "allowed_change": "逐字节复制 C01；无功能修改"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/profile.json",
+      "operation": "NEW",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/profile.json",
+      "before_sha256": "9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2",
+      "allowed_change": "36 字段原字节复制，SHA不变"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c02/compatibility_manifest.json",
+      "operation": "NEW",
+      "base_ref": "02_代码骨架/engines/main_gen_edge61_c01/compatibility_manifest.json",
+      "before_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+      "allowed_change": "C02独立身份；固定全部新源码、观测策略/后端及审批 SHA；固定原始和C01来源"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py",
+      "operation": "MODIFY_IN_NEW_BRANCH_ONLY",
+      "before_sha256": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+      "allowed_change": "仅在新实施分支加载C02固定合同，限定两项观测差异，固定新增后端SHA；不接受C01冒名"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+      "operation": "MODIFY_IN_NEW_BRANCH_ONLY",
+      "before_sha256": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+      "allowed_change": "可信观测传输封套、参数转接、回执证据；保留状态门禁和全套运行校验"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+      "operation": "MODIFY_IN_NEW_BRANCH_ONLY",
+      "before_sha256": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+      "allowed_change": "复用原生Job，增加角色标记、受限管道、服务生命周期、新鲜成员校验及清理证据"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_job_observer.py",
+      "operation": "NEW",
+      "before_sha256": null,
+      "allowed_change": "新增观测协调器及固定PowerShell服务字面量；不提供任意执行/终止接口"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_job_observer.py",
+      "operation": "NEW",
+      "before_sha256": null,
+      "allowed_change": "定向观测、Job生命周期及状态门禁边界测试；无浏览器和PNG"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_observer_integration.py",
+      "operation": "NEW",
+      "before_sha256": null,
+      "allowed_change": "定向观测、Job生命周期及状态门禁边界测试；无浏览器和PNG"
+    },
+    {
+      "path": ".gitattributes",
+      "operation": "MODIFY_SCOPED",
+      "before_sha256": "72ed765ab9d986df4e9f7f828c10c7c508ec8b2a87c63bd982296e63524b569d",
+      "allowed_change": "只增加本批C02/新增后端及测试路径字节保护；不扩大已有范围"
+    }
+  ],
+  "unchanged": [
+    "main_edge61_state.py",
+    "mcs_identity.py",
+    "runtime_binding.py",
+    "postprocess_bridge.py",
+    "source_pins.py",
+    "entire C01 engine directory",
+    "original MAIN-GEN",
+    "DETAIL",
+    "M09",
+    "Registry",
+    "Schema",
+    "ApprovalStore",
+    "production routes"
+  ],
+  "documents": "Design/development reports and SHA evidence are separate from these 17 implementation paths."
+}

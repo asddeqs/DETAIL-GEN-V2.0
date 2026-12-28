@@ -1,0 +1,184 @@
+{
+  "reviewed_commit": "3be27dfdc057b73b15e40bd438677919409daf8e",
+  "tree": "606576d61b58b369508969aee29c61cdef1571c5",
+  "parent": "98037bdf920d67a64b5f3c9c52bddae6877e80fb",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "blob_sha": "5b60261344b9f27ff0486d7589b01616a045648f",
+      "status": "modified"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/api.py",
+      "blob_sha": "e53663c31560642f3cb66968a255bae1504cb8e7",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/compatibility_manifest.json",
+      "blob_sha": "44c31b7eda9ed09e53835e391279c607ce1452d9",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/functions.py",
+      "blob_sha": "aba7f273f08eb41f3f6f3a17e4979780fcedbe05",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py",
+      "blob_sha": "f2361994f4c551966e45a6eada3c8a41649ca27b",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/composition.py",
+      "blob_sha": "5a901472de82f6e86dcaaf2ef0df469f06f89746",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/image_fill.py",
+      "blob_sha": "a09d2f9bf8da0ab185d699b85cc2cbbf5f53816a",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/png_output.py",
+      "blob_sha": "4518d54aaa41fb9c9d436a02a6a8e8db37277386",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/template_io.py",
+      "blob_sha": "f9b7bc435ada69dc52d03c5081a76c0510a9808e",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/text_fill.py",
+      "blob_sha": "062e6bd5e1fecbc017efa07694b6852d412f5e3e",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/profile.json",
+      "blob_sha": "2629eace73c1150beebb702d01bc0ff83921534e",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+      "blob_sha": "0b58d1b937b2851f61a4465763bcc4248f43d9f1",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py",
+      "blob_sha": "bd618cf295f962ce4998a1caeef793434dab86d9",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+      "blob_sha": "8c7eb333124120a363f1659419c6a391b589fb11",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_edge61_contract.py",
+      "blob_sha": "7e48c0a2233cf2a17aafd0c8d72adddcb441476e",
+      "status": "added"
+    },
+    {
+      "path": "02_代码骨架/tests/integration/test_main_edge61_pipeline.py",
+      "blob_sha": "ee140e395aeb9b4e90a53b82cceb4284c42a919c",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/FILE_PROVENANCE.json",
+      "blob_sha": "490000f0cc12f8e1bdb57ace579d9fa3cff1fc75",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/Git字节完整性保护说明.md",
+      "blob_sha": "c3fb2ca9fb46d5062573b3b0072800e196074281",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/Normal测试报告.md",
+      "blob_sha": "4a6bfd058690c8502b5e25dfd512e9e25dedb405",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/OWNER_DEVELOPMENT_AUTHORIZATION.json",
+      "blob_sha": "135a03578b3166a0e1adba1022647909b4a59aa3",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/OWNER_GIT_ATTRIBUTES_SUPPLEMENT.json",
+      "blob_sha": "cdc31ac81217bbac7e3b9f0a95ede241515e552c",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/Python_-O测试报告.md",
+      "blob_sha": "51415d41d0bac3f08ee0771b1ffd77434adb92e0",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/SHA256SUMS.txt",
+      "blob_sha": "bc654cc6ff62b75456e6514136c00c3abe10919c",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/SOURCE_SHA_COMPARISON.json",
+      "blob_sha": "dceb3a268a98f651e8a962ecd373f1f2da2c33c2",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/browser_render_three_field.diff",
+      "blob_sha": "cc9f5e468e7e93de19a3096ade8c26070082c97f",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/normal_boundary.log",
+      "blob_sha": "6fe69d9b13d0bfefba4b89adfe043d3fae7d7088",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/normal_boundary_results.json",
+      "blob_sha": "f2540b358a12ffaf245582260fbb95eb596333c8",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/optimized_boundary.log",
+      "blob_sha": "c0205efc363acd9b17c72b1e853eb9ba1acc428c",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/optimized_boundary_results.json",
+      "blob_sha": "be38fa7e27b80f42398c7fe36e1147890d99a587",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/候选验收状态.json",
+      "blob_sha": "692c869bd5927cef2c30b5b62030325d63830425",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/剩余阻断及独立审核交接.md",
+      "blob_sha": "e89ab4818388241da4245a7ac4eecdb0e286a3da",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/只读环境绑定回执.json",
+      "blob_sha": "8413687017afc6391269bdc4c9be27859b84aaee",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/开发批次记录.md",
+      "blob_sha": "2d652205a8a85f17d61219ec878cc8dfef8aa7fb",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/新增接口说明.md",
+      "blob_sha": "5b3450f0c80667ce343c5de461422173cbc901a9",
+      "status": "added"
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E_IMPLEMENTATION/源码差异报告.md",
+      "blob_sha": "bd684fadf15bd16576735edac9a041d41f1ed69c",
+      "status": "added"
+    }
+  ],
+  "file_count": 35,
+  "blob_errors": []
+}

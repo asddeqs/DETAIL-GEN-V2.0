@@ -1,0 +1,11 @@
+{
+  "mode": "normal",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "tests_run": 73,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 9.01054000000022,
+  "success": true,
+  "scope": "BOUNDARY_ONLY_HARMLESS_PYTHON_JOBS_NO_BROWSER_NO_ENGINE_NO_PNG"
+}

@@ -1,0 +1,34 @@
+{
+  "resource_ref": "github://asddeqs/DETAIL-GEN-V2.0",
+  "observed_at_utc": "2026-12-11T06:21:09.158Z",
+  "api_calls": [
+    "https://api.github.com/repos/asddeqs/DETAIL-GEN-V2.0/branches?per_page=100",
+    "https://api.github.com/repos/asddeqs/DETAIL-GEN-V2.0/git/commits/ce0596c2f0b8c3b38b48e2d145a7d412afe8825e"
+  ],
+  "branches": [
+    {
+      "name": "codex/mcs-p01-r08-e3-fix",
+      "sha": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e"
+    },
+    {
+      "name": "codex/mcs-p01-r08-e-implementation",
+      "sha": "3be27dfdc057b73b15e40bd438677919409daf8e"
+    }
+  ],
+  "commit": {
+    "sha": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+    "tree": "3bd743d51e60c7b6bc6a631424e2013cb6a776a5",
+    "parents": [
+      "429a13ac862dcb8cae73104fb417b02290ad95d7"
+    ],
+    "signature": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "independent_query": true,
+  "scope": "READ_ONLY_NO_GIT_MUTATION"
+}

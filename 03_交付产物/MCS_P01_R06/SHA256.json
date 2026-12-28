@@ -1,0 +1,74 @@
+[
+  {
+    "path": "03_交付产物/MCS_P01_R06/ARCHIVE_RECEIPT.json",
+    "before": "ABSENT",
+    "sha256": "3a454ccb2468e58e743c14bf93f530cf0cde7dd079ebf715ec3c103ce43e83a8",
+    "bytes": 224
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/RenderProfile字段核验.json",
+    "before": "ABSENT",
+    "sha256": "88acffd25de477c14508abfa9e40b0e49a0750bab807fa8b845f9c61f39afef9",
+    "bytes": 4247
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/业务配置独立静态检查.json",
+    "before": "ABSENT",
+    "sha256": "e4f1f52933640ec370a4f51bfde234376292984141badcae79ac65f67af91c23",
+    "bytes": 1228
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/八项源码SHA核验.csv",
+    "before": "ABSENT",
+    "sha256": "c3d89a72f46a9f81d680ee9db15f539fce8dc84e7c7e6502fa301f1e58bcf1e8",
+    "bytes": 2477
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/公司接收核验报告_R06.md",
+    "before": "ABSENT",
+    "sha256": "7953659081776ee10c0a2a75848e6db338641f2bbfd0713d4f2b62437f3730ba",
+    "bytes": 7926
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/公司浏览器文件独立观测.json",
+    "before": "ABSENT",
+    "sha256": "9e627bdb2a80eec8ad1f9aab0fcacb119e86e96e87130257b9482cdd8284b55e",
+    "bytes": 261
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/公司环境独立观测.json",
+    "before": "ABSENT",
+    "sha256": "bc3295c19626bfad0c2978af2f0d863d90a5edd674feb295e101842cec2ef810",
+    "bytes": 441
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/分项判定.json",
+    "before": "ABSENT",
+    "sha256": "a4881d5abd1ba26faacee644bddc799a6d1080dcdca00c1262f28a5087415f03",
+    "bytes": 1186
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/原始依赖静态核验.json",
+    "before": "ABSENT",
+    "sha256": "1fdaff4cb807f12101e9c0f1b09f599ed4bfe73b0c004536570e06ba7a0fbb71",
+    "bytes": 1109
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/字体SHA核验.csv",
+    "before": "ABSENT",
+    "sha256": "0e52bd345d979593e4da576713eb6810c782e5369be0c2cc12e6cde5bab03736",
+    "bytes": 902
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/完整性独立核验.json",
+    "before": "ABSENT",
+    "sha256": "bfecd8e29d00d6ef33752573954075210ed654043fcef151cc78181f6389f9fc",
+    "bytes": 799
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R06/环境及浏览器差异.csv",
+    "before": "ABSENT",
+    "sha256": "39157bda1e890ae8aa04caf3dfcfaa987b7a0543db45e49160e27a70c5c9f358",
+    "bytes": 811
+  }
+]

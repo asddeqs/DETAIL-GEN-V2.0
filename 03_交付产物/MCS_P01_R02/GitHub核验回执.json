@@ -1,0 +1,12 @@
+{
+  "command": "git ls-remote --exit-code origin refs/heads/codex/mcs-p01-r01",
+  "exit_code": 0,
+  "stdout": "17340fe2d9f70056f45587de31d25c3516c1c0da\trefs/heads/codex/mcs-p01-r01\n",
+  "stderr": "",
+  "expected_commit": "17340fe2d9f70056f45587de31d25c3516c1c0da",
+  "matched": true,
+  "initial_remote_exit_code": 2,
+  "safe_non_force_push": "SUCCESS",
+  "initial_local_worktree": "CLEAN",
+  "branch": "codex/mcs-p01-r01"
+}

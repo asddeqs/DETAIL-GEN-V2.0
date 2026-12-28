@@ -1,0 +1,9 @@
+{
+  "existing_company_interpreter_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "existing_interpreter_matches_R06_pin": true,
+  "main_interpreter_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "separate_directories": true,
+  "no_M02_environment_mutation_commands": true,
+  "main_path_config_sha256": "d13b2c56d703ff77dbf62117770c92b715bd67608b1e9ebced16f37b746163b7",
+  "candidate_lock_sha256": "18afcafa72c1124e457c81b567db1cb9437367722dbdf3c48c526c9254c3daf1"
+}

@@ -1,0 +1,68 @@
+{
+  "proposed_values": [
+    {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-photo"
+    },
+    {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-category"
+    },
+    {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-headline"
+    },
+    {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-subline"
+    }
+  ],
+  "approval_ref": {
+    "path": "<R07_LOCAL>\\OWNER_REVIEW\\负责人技术联调批准记录_R07.json",
+    "sha256": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4",
+    "version": "MCS-P01-R07-OWNER-GRANT-R01",
+    "source": "explicit current user reply"
+  },
+  "values": [
+    {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-photo"
+    },
+    {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-category"
+    },
+    {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-headline"
+    },
+    {
+      "logical_root": "MAIN_PROJECT_ROOT",
+      "relative_path": "templates/main/MAIN-01.svg",
+      "template_version": "G1-03-R01",
+      "template_sha256": "fba74134f4cc62cffe98116b6fbe5089c81d8c54ef0f4d1c8e7ae7b3df42b488",
+      "object_id": "mg-main-01-subline"
+    }
+  ]
+}
