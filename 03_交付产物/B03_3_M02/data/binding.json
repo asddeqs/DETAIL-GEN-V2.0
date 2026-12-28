@@ -1,0 +1,144 @@
+{
+  "identity": {
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "task_id": "TMT_M02_B033_READINESS_R02",
+    "run_id": "B033_READ_ONLY_RUN_R02",
+    "group_id": "TMT_M02_B033_GROUP_R02",
+    "module_id": "M02_T01"
+  },
+  "task_ref": {
+    "root": "B033_DATA",
+    "path": "task.json",
+    "sha256": "be211f2e234e4478ff118b29eb1a0f18c3984b60db1afd11c5d9b4c615de84be"
+  },
+  "product_master": {
+    "root": "B031_ORIGINAL",
+    "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/01_商品主档/product.json",
+    "sha256": "ab317d187b5346a0f662f7126914676149a068cc9ffc58836553ca13adcf12c3"
+  },
+  "fixed_test_permission": {
+    "root": "B031_ORIGINAL",
+    "path": "PRIORITY/assets/V1_DATA/11-全局前置约束/12_固定测试产品.json",
+    "sha256": "9627540e7acfd3204b125eefcfa8399cf60ca61a1cf2120004d0709f828e8a67"
+  },
+  "selector": {
+    "root": "B031_ORIGINAL",
+    "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/06_产品视觉约束/current/TMT_DETAIL_STRUCTURE_R01.json",
+    "sha256": "8c7c787f4027a060b1e4f9b8c4ecae05476088ed9825ff04337e2c706399f8c6"
+  },
+  "structure_121": {
+    "root": "V1_ORIGINAL",
+    "path": "03-商品资料/TMT保暖护膝/06_产品视觉约束/releases/TMT_DETAIL_12P_VISUAL/1.2.1/constraint.json",
+    "sha256": "a3e2395ca469fc54cadacbaca07bbfbe87ec5172c998db73dc7d2434ca0493e6"
+  },
+  "override": {
+    "root": "B031_ORIGINAL",
+    "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/06_产品视觉约束/overrides/SILICONE_UPPER_CUFF_R01.json",
+    "sha256": "59736faeb3e272e17447ce20aed098d6643be3b4e99d909f0d66366201f971d5"
+  },
+  "fixed_reference_catalog": [
+    {
+      "asset_id": "AST-929bee13-183c-478a-b168-d6e372138382",
+      "source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/01_穿戴视觉参考/8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33.png",
+        "sha256": "8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33"
+      },
+      "role": "可见穿戴全长比例、上下收口及正前织区结构",
+      "permission_source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/11-全局前置约束/12_固定测试产品.json",
+        "sha256": "9627540e7acfd3204b125eefcfa8399cf60ca61a1cf2120004d0709f828e8a67"
+      },
+      "allowed_use": "EXISTING_FIXED_PRODUCT_TEST_REFERENCE_ONLY"
+    },
+    {
+      "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+      "source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/04_离腿整体与手提结构参考/肤色_正面.png",
+        "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e"
+      },
+      "role": "可见正面细密织纹及椭圆织区结构",
+      "permission_source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/11-全局前置约束/12_固定测试产品.json",
+        "sha256": "9627540e7acfd3204b125eefcfa8399cf60ca61a1cf2120004d0709f828e8a67"
+      },
+      "allowed_use": "EXISTING_FIXED_PRODUCT_TEST_REFERENCE_ONLY"
+    },
+    {
+      "asset_id": "AST-e9395902-a2cd-5b4c-bd42-a16ca3a7309c",
+      "source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/05_弯曲腿模侧面参考/02_肤色_膝尖朝左_侧前近景.png",
+        "sha256": "13302c8026447b796ca85fbe356565afd7e417a4fc355026c489ffa153e06c1d"
+      },
+      "role": "可见侧前弯膝透视及对应结构",
+      "permission_source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/11-全局前置约束/12_固定测试产品.json",
+        "sha256": "9627540e7acfd3204b125eefcfa8399cf60ca61a1cf2120004d0709f828e8a67"
+      },
+      "allowed_use": "EXISTING_FIXED_PRODUCT_TEST_REFERENCE_ONLY"
+    },
+    {
+      "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+      "source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+        "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+      },
+      "role": "仅黑色颜色和明暗，不提取结构",
+      "permission_source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/11-全局前置约束/12_固定测试产品.json",
+        "sha256": "9627540e7acfd3204b125eefcfa8399cf60ca61a1cf2120004d0709f828e8a67"
+      },
+      "allowed_use": "EXISTING_FIXED_PRODUCT_TEST_REFERENCE_ONLY"
+    }
+  ],
+  "registry_ref": {
+    "root": "V1_ORIGINAL",
+    "path": "02-全局资产与数据/02-统一资产索引/asset_registry.json",
+    "sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0"
+  },
+  "route_ref": {
+    "root": "ROUTE_READBACK",
+    "path": "当前显式任务执行入口_GLOBAL_R01.json",
+    "sha256": "4c64633d56ce337cb635e815e0d459778adbdaf8818cc45d0b95683608aa72fc"
+  },
+  "rights_ref": {
+    "root": "B033_DATA",
+    "path": "reference_permissions.json",
+    "sha256": "cf4c85fdf5ee9d605ce61fd60da04f2ba2e48a1dd0b8e9270d467761c11a7286"
+  },
+  "projections": [
+    {
+      "root": "B033_DATA",
+      "path": "projection_scene-photo-1.json",
+      "sha256": "d0b5213e20d7bd2e2f146167178f2063892958a8b3b5a4a5ef830b99f6f93978"
+    },
+    {
+      "root": "B033_DATA",
+      "path": "projection_scene-photo-2.json",
+      "sha256": "953ff4713e2b6650bc5138a844bfa26b7f6f063eaed2d2cb0bbba22a0a4708bf"
+    },
+    {
+      "root": "B033_DATA",
+      "path": "projection_scene-photo-3.json",
+      "sha256": "91346ba0052a396b43bf4b509e551f27d628ce6a605b87669178e810d81aa530"
+    }
+  ],
+  "review_results": {
+    "root": "B033_DATA",
+    "path": "review_results.json",
+    "sha256": "67c3a4ee4894c85b08deeac42dee3a55da441022074d4c0fd726aa7bc0076dec"
+  },
+  "prd_stages": {
+    "root": "B033_DATA",
+    "path": "prd_stages.json",
+    "sha256": "0322136a4d5e2285b7666e15552df434c83b18bf6f143af5cb023bd0e71810fc"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "02_代码骨架/tools/b031_intake_assessment.py": {
+    "sha256": "d7c1cd2d57279de02b5f500e77282eeae2c3daff41ec0816d046365367269de6",
+    "bytes": 13155
+  },
+  "02_代码骨架/tests/service/test_b031_intake_assessment.py": {
+    "sha256": "c7ba4cfb259f10450638fd991ae1a875b8e056c0e39c0db6e80b5f5e1304967d",
+    "bytes": 3899
+  },
+  "03_交付产物/B03_1_M02/assessment_status.json": {
+    "sha256": "2ff10b17dbf4a4571d012bd24840f3fdf298134604975a23ecd098b1c9b79cff",
+    "bytes": 926
+  },
+  "03_交付产物/B03_1_M02/code_native_locks.json": {
+    "sha256": "6ac2546d59609f608908cf8af32e8a360b3c4c69bc15bcc58c2a726f7f8f952f",
+    "bytes": 3701
+  },
+  "03_交付产物/B03_1_M02/compatibility.json": {
+    "sha256": "164c5aa06084b94b8523282b6952d469641907339fa8bd1a84c67c29c4af6ba7",
+    "bytes": 2517
+  },
+  "03_交付产物/B03_1_M02/prd_field_inventory.json": {
+    "sha256": "703076a3980a754a49ac4c475ff8a81e26c1cc32aea8f5a15e3fc4a5a7bf5361",
+    "bytes": 1758
+  },
+  "03_交付产物/B03_1_M02/product_facts.json": {
+    "sha256": "e986e11e467efbc16d3dff9121a396f4997003c38056178243c1d3c398640f7d",
+    "bytes": 1772
+  },
+  "03_交付产物/B03_1_M02/real_photo_index.json": {
+    "sha256": "76961adf22ad797685dd6870ce01e47c21a07049bd3bea0e94b2d2200445c876",
+    "bytes": 2628
+  },
+  "03_交付产物/B03_1_M02/review.json": {
+    "sha256": "fbcb87229837f4dc2b7a96b4351ac7f9f655cf1743282fbe743ce3648daaa1e1",
+    "bytes": 1387
+  },
+  "03_交付产物/B03_1_M02/review_readiness.json": {
+    "sha256": "75f07368a2ff705f92e8e85dae769cebdf845ffe2fb99d02f00d5cf9566e5214",
+    "bytes": 17409
+  },
+  "03_交付产物/B03_1_M02/sources.json": {
+    "sha256": "4377a93f0ed3594c68936394e0960bcd0d72fc0c348261c4ee17b43d7cad4da1",
+    "bytes": 29971
+  },
+  "03_交付产物/B03_1_M02/source_relations.json": {
+    "sha256": "4fa52adc5aafc13da111c5c1e1f21444d214a07a3e5f8b83ccbd7569b6a7b108",
+    "bytes": 1388
+  },
+  "03_交付产物/B03_1_M02/template_compatibility.json": {
+    "sha256": "5c122e2f4b1969ba4b02bc7bad88c6656a0b10ac610bd2e4f97a08687d664516",
+    "bytes": 1652
+  },
+  "03_交付产物/B03_1_M02/test_results.json": {
+    "sha256": "f2f5a7b3e6f83cfd23ed3aafb974bebed5eaaa73fab0923c546a302c0629f6f7",
+    "bytes": 1805
+  },
+  "03_交付产物/B03_1_M02/three_slot_binding_candidates.json": {
+    "sha256": "523afe93864bc0706f05cae3ada5867e3f1a44c36080af20174b9a47bf7944e4",
+    "bytes": 16483
+  },
+  "03_交付产物/B03_1_M02/visual_observations.json": {
+    "sha256": "91386a2e02a39aa5ead886ca5336bbb1e457cfabca817593349477914a452f01",
+    "bytes": 864
+  },
+  "03_交付产物/B03_1_M02/DETAIL-GEN_V2.0_M02真实TMT商品任务接入评估报告_B03.1.md": {
+    "sha256": "7209c720cca6d81b831b43ba91bbf08ed7890740b201e4f8853d637751c97292",
+    "bytes": 17883
+  }
+}

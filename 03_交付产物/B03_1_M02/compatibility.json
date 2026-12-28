@@ -1,0 +1,44 @@
+[
+  {
+    "component": "Native Reader / DetailAdapter / NativeReadBridge",
+    "status": "REUSE_READ_ONLY",
+    "evidence": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/adapter.py; native_read_bridge.py",
+    "change": "New controlled path aliases and source pins for real master/selector/Registry. No algorithm rewrite."
+  },
+  {
+    "component": "RuntimeProfile / TaskPlan",
+    "status": "REAL_TASK_UNSUPPORTED_BY_CURRENT_TEST_PROFILE",
+    "evidence": "runtime_profile.py:234,398-399,425-426",
+    "change": "Separate reviewed real-product intake profile/contract version needed; do not change is_mock to force eligibility."
+  },
+  {
+    "component": "receipt_integration_r01",
+    "status": "CURRENT_SCOPE_TEST_ONLY",
+    "evidence": "receipt_integration_r01.py:62-87,180-189,192-216",
+    "change": "Reuse SHA/TTL/live-registration transport design; real task scope, validators and applicability policy require separate version and evidence. B023 exported audit files are not live permits."
+  },
+  {
+    "component": "Native PRE / POST",
+    "status": "REUSE_ALGORITHMS_NO_REAL_EXECUTION_THIS_BATCH",
+    "evidence": "m02_m04_prepare.py:147-193,205-228,458-535,612-669; compile_task.py:91-99",
+    "change": "REAL_TASK branches exist. Need real source binding, current authoritative Registry and routing, Projection, independent semantic reviews and task-specific output receipts. Compiler may apply approvals; not invoked."
+  },
+  {
+    "component": "PrdPrefill",
+    "status": "REAL_APPLICABILITY_UNVERIFIED",
+    "evidence": "product_field_approval.py:126-169; B02.2/prd_identity.json; B02.3 owner E01/D01",
+    "change": "Record field-by-field source and actual stage consumption. Do not inherit MOCK_TEST/no-PRD exemption; M09 grants remain M09-only."
+  },
+  {
+    "component": "V1 Registry Validator / scene_gate",
+    "status": "SOURCE_REUSABLE_NEW_TASK_RECEIPTS_REQUIRED",
+    "evidence": "B02.3/source_locks.json; m02_m04_prepare.py:169-193,205-228",
+    "change": "Real inputs, consumed asset scopes/records and actual scene must be validated again. Product asset_manifest review derivative is not authoritative Registry or a Validator PASS."
+  },
+  {
+    "component": "SVG / PNG renderer",
+    "status": "REUSE_ENGINE_NEW_REAL_OUTPUTS_NOT_CREATED",
+    "evidence": "B02.3/POST.json; render_dependencies.lock.json",
+    "change": "Preserve resvg 2.6.2. New template choice and exact geometry/clip/text exclusion need independent validation. B023 SVG/PNG remains synthetic only."
+  }
+]

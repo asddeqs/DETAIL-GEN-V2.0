@@ -1,0 +1,200 @@
+[
+  {
+    "photo_id": "scene-photo-1",
+    "check": "PRODUCT_FIDELITY",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-1_PRODUCT_FIDELITY.json",
+      "sha256": "cfb402c757844156c577b6bcbcd31971db505c85ab57beb9c59dd426f1b8791a"
+    }
+  },
+  {
+    "photo_id": "scene-photo-1",
+    "check": "PHOTOGRAPHY_QUALITY",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-1_PHOTOGRAPHY_QUALITY.json",
+      "sha256": "9a0c5f9bec44b2fa616765322200aa81eebf9456a1578a6f66ee03873124dc9a"
+    }
+  },
+  {
+    "photo_id": "scene-photo-1",
+    "check": "facts",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-1_facts.json",
+      "sha256": "77d54a47a1525dfc6d6a25d579d1fb3f7b1cf43b9929dc4b99d5b20ed871bfb5"
+    }
+  },
+  {
+    "photo_id": "scene-photo-1",
+    "check": "reference_roles",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-1_reference_roles.json",
+      "sha256": "0f2a9d5565e1aa38fe5cb7a22a0d8b58b7c6b2b212c043f6804599b1fe5f0426"
+    }
+  },
+  {
+    "photo_id": "scene-photo-1",
+    "check": "copy_separation",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-1_copy_separation.json",
+      "sha256": "396b202ca71afd0b7efbabe1712b42384d28d99a556e1cfe4a193de5124a7b6a"
+    }
+  },
+  {
+    "photo_id": "scene-photo-1",
+    "check": "image_geometry",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-1_image_geometry.json",
+      "sha256": "452948620b369c1ede06398a7378997a86e44dd7670d5b47c13ad4af55ae6227"
+    }
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "check": "PRODUCT_FIDELITY",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-2_PRODUCT_FIDELITY.json",
+      "sha256": "07783bd6d7acbb53b8b8e5cd1033f9d43e2ab35171b2fe9214b537d9c700cdab"
+    }
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "check": "PHOTOGRAPHY_QUALITY",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-2_PHOTOGRAPHY_QUALITY.json",
+      "sha256": "ec48bd106a6760b02d40b57af8e21adaeb774cab93ba8285cd391d908b2919d8"
+    }
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "check": "facts",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-2_facts.json",
+      "sha256": "c85cff123789fb521bdd92cdebe7318aac2d2b9c8210bc485d296daa121214ea"
+    }
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "check": "reference_roles",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-2_reference_roles.json",
+      "sha256": "d94bef8f91bc556d0587b42a590a7c91aa3589aab0601537697bb7f2a6be5f74"
+    }
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "check": "copy_separation",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-2_copy_separation.json",
+      "sha256": "7f7843f9ca6b3ba0701194a30e480c38946ef91da08a635225664d23d167bda5"
+    }
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "check": "image_geometry",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-2_image_geometry.json",
+      "sha256": "2684af818b211c97035f678ff1bed673399e7bedc07291d2083c3d285d2fba9d"
+    }
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "check": "PRODUCT_FIDELITY",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-3_PRODUCT_FIDELITY.json",
+      "sha256": "379db7a87464e5e1e37b8be499a106ceb4c180fbf9bb9d9140d66f060492fc11"
+    }
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "check": "PHOTOGRAPHY_QUALITY",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-3_PHOTOGRAPHY_QUALITY.json",
+      "sha256": "d278dd923a8632addcc00aeefe0e3c0797bbdae96ab23c7d434ba0398786013a"
+    }
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "check": "facts",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-3_facts.json",
+      "sha256": "ff3a01044df8d8b794b91b33c7d98e5fb4f1e774e4cf65ccbc2c10c325b60208"
+    }
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "check": "reference_roles",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-3_reference_roles.json",
+      "sha256": "b33bce20b9271a8cd253f7c0edb21eee25964518c9959138e5b5f6bdbe8df8e1"
+    }
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "check": "copy_separation",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-3_copy_separation.json",
+      "sha256": "be429387e4bf1b9f4f44aed330a18d72b21ba8de49ed2fde5cdc865d899f5a25"
+    }
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "check": "image_geometry",
+    "result": "BLOCKED",
+    "approved": false,
+    "evidence": {
+      "root": "B033_DATA",
+      "path": "evidence_scene-photo-3_image_geometry.json",
+      "sha256": "29971fa036b5acd2f2192e7d43e7e1a241e583a1b878707d54d8d9fc8b67bfa9"
+    }
+  }
+]

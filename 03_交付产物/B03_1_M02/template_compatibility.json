@@ -1,0 +1,59 @@
+[
+  {
+    "photo_id": "scene-photo-1",
+    "historical_candidate_sha256": "319a59a1a48768b2c1949203fbce5dc59a9dd227f84d82f649e8dd0aedeb7350",
+    "historical_candidate_box": {
+      "x": 0.0,
+      "y": 536.0,
+      "width": 556.0,
+      "height": 808.0
+    },
+    "b023_template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+    "b023_actual_box": {
+      "x": 0.0,
+      "y": 555.0,
+      "width": 556.0,
+      "height": 810.0
+    },
+    "exact_equal": false,
+    "status": "BLOCKED_REBIND_AND_REVIEW_REQUIRED"
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "historical_candidate_sha256": "319a59a1a48768b2c1949203fbce5dc59a9dd227f84d82f649e8dd0aedeb7350",
+    "historical_candidate_box": {
+      "x": 568.0,
+      "y": 536.0,
+      "width": 556.0,
+      "height": 808.0
+    },
+    "b023_template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+    "b023_actual_box": {
+      "x": 568.0,
+      "y": 555.0,
+      "width": 556.0,
+      "height": 810.0
+    },
+    "exact_equal": false,
+    "status": "BLOCKED_REBIND_AND_REVIEW_REQUIRED"
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "historical_candidate_sha256": "319a59a1a48768b2c1949203fbce5dc59a9dd227f84d82f649e8dd0aedeb7350",
+    "historical_candidate_box": {
+      "x": 0.0,
+      "y": 1356.0,
+      "width": 1124.0,
+      "height": 588.0
+    },
+    "b023_template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+    "b023_actual_box": {
+      "x": 0.0,
+      "y": 1377.0,
+      "width": 1124.0,
+      "height": 597.0
+    },
+    "exact_equal": false,
+    "status": "BLOCKED_REBIND_AND_REVIEW_REQUIRED"
+  }
+]

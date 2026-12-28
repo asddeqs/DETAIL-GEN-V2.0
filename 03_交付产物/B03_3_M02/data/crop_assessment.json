@@ -1,0 +1,82 @@
+{
+  "template_sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623",
+  "reference_inputs": "Original full-frame SHA references retained; no new image request sent and no reference crop preprocessing executed",
+  "historical_only": [
+    {
+      "photo_id": "scene-photo-1",
+      "scope": "HISTORICAL_R06_EMBEDDED_IMAGE_ONLY_NOT_NEW_TASK_OUTPUT",
+      "embedded_sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "svg_image_box": [
+        0.0,
+        536.0,
+        556.0,
+        808.0
+      ],
+      "preserve_aspect_ratio": "xMidYMid slice",
+      "visible_source_box_center_slice": [
+        0.0,
+        23.942446043165432,
+        1024.0,
+        1488.1151079136691
+      ],
+      "new_task_output": null,
+      "new_task_product_roi": null,
+      "decision": "BLOCKED_FOR_NEW_TASK_SEMANTIC_CROP_ACCEPTANCE"
+    },
+    {
+      "photo_id": "scene-photo-2",
+      "scope": "HISTORICAL_R06_EMBEDDED_IMAGE_ONLY_NOT_NEW_TASK_OUTPUT",
+      "embedded_sha256": "730f19119668c2c277aae9c603549909a7a84cb24229811173320f52f1a671d5",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "svg_image_box": [
+        568.0,
+        536.0,
+        556.0,
+        808.0
+      ],
+      "preserve_aspect_ratio": "xMidYMid slice",
+      "visible_source_box_center_slice": [
+        0.0,
+        23.942446043165432,
+        1024.0,
+        1488.1151079136691
+      ],
+      "new_task_output": null,
+      "new_task_product_roi": null,
+      "decision": "BLOCKED_FOR_NEW_TASK_SEMANTIC_CROP_ACCEPTANCE"
+    },
+    {
+      "photo_id": "scene-photo-3",
+      "scope": "HISTORICAL_R06_EMBEDDED_IMAGE_ONLY_NOT_NEW_TASK_OUTPUT",
+      "embedded_sha256": "2d69ed1e22c57358baab00cc09800701637ef690681acf16d0c70f6f0dee05e9",
+      "source_dimensions": [
+        1734,
+        907
+      ],
+      "svg_image_box": [
+        0.0,
+        1356.0,
+        1124.0,
+        588.0
+      ],
+      "preserve_aspect_ratio": "xMidYMid slice",
+      "visible_source_box_center_slice": [
+        0.10544217687072432,
+        0.0,
+        1733.7891156462586,
+        907.0
+      ],
+      "new_task_output": null,
+      "new_task_product_roi": null,
+      "decision": "BLOCKED_FOR_NEW_TASK_SEMANTIC_CROP_ACCEPTANCE"
+    }
+  ],
+  "new_task_semantic_safe_area": "UNVERIFIED_NO_NEW_TASK_IMAGE"
+}

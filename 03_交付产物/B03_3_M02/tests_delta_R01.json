@@ -1,0 +1,10 @@
+{
+  "scope": "B03.3 delta only",
+  "passed": 8,
+  "total": 8,
+  "log_sha256": "ab50c1ae57545600ec00d89713ffd31021a7826d7e0018e8e5d22094fce7fce4",
+  "previous_suites_rerun": false,
+  "registry_valid": false,
+  "readiness": "BLOCKED",
+  "approval": false
+}

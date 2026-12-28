@@ -1,0 +1,30 @@
+{
+  "method": "Assistant visual inspection of four original fixed references, not product approval",
+  "observations": [
+    {
+      "source_id": "S009",
+      "visible": "肤色穿戴腿模，可见上下收口及前方连续织区"
+    },
+    {
+      "source_id": "S010",
+      "visible": "肤色离腿平放，可见中央细密针织区与周围斜向纹理"
+    },
+    {
+      "source_id": "S011",
+      "visible": "肤色弯膝腿模侧前透视，可见对应面的织区与收口"
+    },
+    {
+      "source_id": "S012",
+      "visible": "黑色护膝平放；依锁定职责仅作为颜色与明暗参考"
+    }
+  ],
+  "not_inferred": [
+    "真实SKU",
+    "纤维成分",
+    "性能数值",
+    "肤色和黑色同SKU",
+    "不可见内侧或背面结构"
+  ],
+  "real_PRODUCT_FIDELITY": "NOT_APPROVED",
+  "real_PHOTOGRAPHY_QUALITY": "NOT_APPROVED"
+}

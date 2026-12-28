@@ -1,0 +1,33 @@
+[
+  {
+    "source": {
+      "root": "V1_ORIGINAL",
+      "path": "03-商品资料/TMT保暖护膝/01_商品主档/product.json",
+      "sha256": "ab317d187b5346a0f662f7126914676149a068cc9ffc58836553ca13adcf12c3"
+    },
+    "exists": true
+  },
+  {
+    "source": {
+      "root": "V1_ORIGINAL",
+      "path": "03-商品资料/TMT保暖护膝/06_产品视觉约束/current/TMT_DETAIL_STRUCTURE_R01.json",
+      "sha256": "8c7c787f4027a060b1e4f9b8c4ecae05476088ed9825ff04337e2c706399f8c6"
+    },
+    "exists": true
+  },
+  {
+    "source": {
+      "root": "V1_ORIGINAL",
+      "path": "03-商品资料/TMT保暖护膝/06_产品视觉约束/overrides/SILICONE_UPPER_CUFF_R01.json",
+      "sha256": "59736faeb3e272e17447ce20aed098d6643be3b4e99d909f0d66366201f971d5"
+    },
+    "exists": true
+  },
+  {
+    "source": {
+      "root": "V1_ORIGINAL",
+      "path": "11-全局前置约束/12_固定测试产品.json"
+    },
+    "exists": false
+  }
+]

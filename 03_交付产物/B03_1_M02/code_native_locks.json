@@ -1,0 +1,84 @@
+{
+  "code": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/adapter.py",
+      "sha256": "87a4917ab4742b436e04136cdb03d3e22deb0769963925952b9e744dafb5d075",
+      "reuse": "READ_ONLY_COMPATIBILITY_REVIEW_NO_EXECUTION"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native_read_bridge.py",
+      "sha256": "bc1a01a630dd9ef7129da566c65854b62225b8b98094fe8668f954dbee1bc7cc",
+      "reuse": "READ_ONLY_COMPATIBILITY_REVIEW_NO_EXECUTION"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/runtime_profile.py",
+      "sha256": "d6bb191667f9b942c909e3efd858469e5da0e127c10e4c895ec7b37285446fe3",
+      "reuse": "READ_ONLY_COMPATIBILITY_REVIEW_NO_EXECUTION"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/detail/receipt_integration_r01.py",
+      "sha256": "f69e8bf87b711feca5b0c2a7fbfa2392283fe88e78d9f959dc3fa2595c31ee94",
+      "reuse": "READ_ONLY_COMPATIBILITY_REVIEW_NO_EXECUTION"
+    },
+    {
+      "path": "02_代码骨架/tools/b023_execution.py",
+      "sha256": "3afb0f5b3196972c38aab6ba1f229e5e2194ea488c361784de4f3632d5caf507",
+      "reuse": "READ_ONLY_COMPATIBILITY_REVIEW_NO_EXECUTION"
+    },
+    {
+      "path": "03_交付产物/B02_3_M02/M02_THREE_SLOT_TEST_ONLY_CONTRACT_R01.schema.json",
+      "sha256": "a37c9e0516fb7a53d67f207c0e0960d772dc34b9f7af9070c9f05c9711d49338",
+      "reuse": "READ_ONLY_COMPATIBILITY_REVIEW_NO_EXECUTION"
+    }
+  ],
+  "native": [
+    {
+      "path_alias": "B023_RUN_R07_RUNTIME/engine/compile_task.py",
+      "sha256": "34da061b281e874e0007818ee108d9fcad880777e7a4f6e0055465ab19ad6897",
+      "b023_pin": "34da061b281e874e0007818ee108d9fcad880777e7a4f6e0055465ab19ad6897",
+      "match": true
+    },
+    {
+      "path_alias": "B023_RUN_R07_RUNTIME/engine/m02_m04_prepare.py",
+      "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+      "b023_pin": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+      "match": true
+    },
+    {
+      "path_alias": "B023_RUN_R07_RUNTIME/engine/m01_data_R02.py",
+      "sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+      "b023_pin": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+      "match": true
+    },
+    {
+      "path_alias": "B023_RUN_R07_RUNTIME/engine/m01_photography_R02.py",
+      "sha256": "f1ca218beaa7598133c7d0977a24d1491c1a92065ec4cf843d83d3b36a760d6e",
+      "b023_pin": "f1ca218beaa7598133c7d0977a24d1491c1a92065ec4cf843d83d3b36a760d6e",
+      "match": true
+    },
+    {
+      "path_alias": "B023_RUN_R07_RUNTIME/engine/scene_gate.py",
+      "sha256": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4",
+      "b023_pin": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4",
+      "match": true
+    },
+    {
+      "path_alias": "B023_RUN_R07_RUNTIME/engine/registry_schema_check.ps1",
+      "sha256": "9394bd9b0c67259e782ea8ff71fa4f831517fd63dc81d181ef79e7ef4026cc61",
+      "b023_pin": "9394bd9b0c67259e782ea8ff71fa4f831517fd63dc81d181ef79e7ef4026cc61",
+      "match": true
+    },
+    {
+      "path_alias": "B023_RUN_R07_RUNTIME/engine/prd_field_reader.ps1",
+      "sha256": "54dcd15e6f06bc6cc784a6fcb01575fe6cc3374ef0ee15449e5f802d3852cdf9",
+      "b023_pin": "54dcd15e6f06bc6cc784a6fcb01575fe6cc3374ef0ee15449e5f802d3852cdf9",
+      "match": true
+    },
+    {
+      "path_alias": "B023_RUN_R07_RUNTIME/engine/PrdPrefill.Common.ps1",
+      "sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+      "b023_pin": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+      "match": true
+    }
+  ]
+}

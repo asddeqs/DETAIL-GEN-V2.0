@@ -1,0 +1,464 @@
+[
+  {
+    "photo_id": "scene-photo-1",
+    "module_id": "M02_T01",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "candidate_task_id": "B031_TMT_M02_INTAKE_R01",
+    "candidate_only": true,
+    "production_authorized": false,
+    "latest_observed_source_id": "S015",
+    "latest_observed_task_id": "M02_T01_R06_A",
+    "latest_observed_scene": "HOME_MORNING_WARDROBE",
+    "historical_review_source_id": "S016",
+    "historical_result": "NOT_FULL_PASS",
+    "historical_human_review": "PENDING",
+    "historical_references_source_id": "S017",
+    "historical_references": [
+      {
+        "order": 1,
+        "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+        "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e",
+        "role": "正面可见结构",
+        "actual_passed": true,
+        "source_id": "S019",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 2,
+        "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+        "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+        "role": "仅黑色颜色",
+        "actual_passed": true,
+        "source_id": "S020",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 3,
+        "asset_id": null,
+        "sha256": "20c93a8ab1b980d340302e21fff39b119ec4ff07ecb552e4f764cf2d60461484",
+        "role": "设计景别及主体关系，不取商品",
+        "actual_passed": true,
+        "source_id": "S021",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 4,
+        "asset_id": null,
+        "sha256": "7e623747c6868af09a82d06ffa809a33728991bc1a62f792cc35042cd26940f9",
+        "role": "TMT品牌光色",
+        "actual_passed": true,
+        "source_id": "S022",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 5,
+        "asset_id": "AST-14f80cc6-b9ed-4280-acd7-a237f36eb117",
+        "sha256": "9896d658b8a924288b31b8eeab003c5ac271ddb9119aed5358c579717715e49d",
+        "role": "动作几何ONLY，不取人物身份/衣着/背景/商品事实；本轮用户授权候选测试，注册状态不升级",
+        "actual_passed": true,
+        "source_id": "S023",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      }
+    ],
+    "early_candidate_source_id": "S013",
+    "early_candidate_pending": [
+      "机位",
+      "拍摄高度",
+      "俯仰角",
+      "前中后景",
+      "主体位置",
+      "视觉重心"
+    ],
+    "early_template_sha256": "319a59a1a48768b2c1949203fbce5dc59a9dd227f84d82f649e8dd0aedeb7350",
+    "geometry_candidate": {
+      "x": 0.0,
+      "y": 536.0,
+      "width": 556.0,
+      "height": 808.0,
+      "ratio": 0.6881188118811881,
+      "ratio_fraction": "139:202",
+      "clipPath": "scene-photo-1-clip",
+      "clip_rect": {
+        "x": "0",
+        "y": "536",
+        "width": "556",
+        "height": "808"
+      },
+      "preserveAspectRatio": "xMidYMid slice"
+    },
+    "geometry_status": "HISTORICAL_CANDIDATE_NOT_NEW_TEMPLATE_APPROVAL",
+    "minimum_fixed_test_reference_set": [
+      {
+        "asset_id": "AST-929bee13-183c-478a-b168-d6e372138382",
+        "source_id": "S009",
+        "sha256": "8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33",
+        "role": "可见穿戴全长比例、上下收口及正前织区结构"
+      },
+      {
+        "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+        "source_id": "S010",
+        "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e",
+        "role": "可见正面细密织纹及椭圆织区结构"
+      },
+      {
+        "asset_id": "AST-e9395902-a2cd-5b4c-bd42-a16ca3a7309c",
+        "source_id": "S011",
+        "sha256": "13302c8026447b796ca85fbe356565afd7e417a4fc355026c489ffa153e06c1d",
+        "role": "可见侧前弯膝透视及对应结构"
+      },
+      {
+        "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+        "source_id": "S012",
+        "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+        "role": "仅黑色颜色和明暗，不提取结构"
+      }
+    ],
+    "reference_set_status": "PROPOSAL_NOT_EXECUTABLE_DOES_NOT_REPLACE_R06_SELECTION",
+    "target_template": {
+      "identity": "M02_T01_TEST_TEMPLATE.svg",
+      "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+      "use": "B023_TEST_EXECUTION_BASELINE_ONLY",
+      "new_real_task_approval": "PENDING"
+    },
+    "post_plan": {
+      "status": "NOT_EXECUTED",
+      "image": null,
+      "request_ref": null,
+      "execution_records": null,
+      "purpose": "M02_T01/1/COMPOSITE_ONLY_AFTER_NEW_TASK_BINDING_AND_REVIEWS",
+      "required_identity": [
+        "product_id",
+        "sku_id",
+        "task_id",
+        "run_id",
+        "group_id",
+        "module_id",
+        "photo_object_id",
+        "request_ref",
+        "image_sha256",
+        "template_sha256"
+      ],
+      "reuse_synthetic": false
+    },
+    "task_binding_manifest": {
+      "status": "BLOCKED_REAL_CONTRACT_NOT_CREATED",
+      "identity_conflicts_in_observed_product_ids": false,
+      "binding": null,
+      "manifest": null
+    }
+  },
+  {
+    "photo_id": "scene-photo-2",
+    "module_id": "M02_T01",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "candidate_task_id": "B031_TMT_M02_INTAKE_R01",
+    "candidate_only": true,
+    "production_authorized": false,
+    "latest_observed_source_id": "S026",
+    "latest_observed_task_id": "M02_T01_R06_B",
+    "latest_observed_scene": "HOME_OPEN_WINDOW",
+    "historical_review_source_id": "S027",
+    "historical_result": "NOT_FULL_PASS",
+    "historical_human_review": "PENDING",
+    "historical_references_source_id": "S028",
+    "historical_references": [
+      {
+        "order": 1,
+        "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+        "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e",
+        "role": "对应可见结构",
+        "actual_passed": true,
+        "source_id": "S019",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 2,
+        "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+        "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+        "role": "仅黑色颜色",
+        "actual_passed": true,
+        "source_id": "S020",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 3,
+        "asset_id": null,
+        "sha256": "08d5a3c90b1a10c17cc868c3427e6e76f029af640ef65d6597709ccb1228daba",
+        "role": "设计镜头/主体关系",
+        "actual_passed": true,
+        "source_id": "S030",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 4,
+        "asset_id": null,
+        "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6",
+        "role": "本组A仅肤色衣物光色；不含结构、姿态、尺度、机位",
+        "actual_passed": true,
+        "source_id": "S031",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 5,
+        "asset_id": "AST-275b8eb5-415f-4a0e-8065-ac06b4ccdaa6",
+        "sha256": "27a3b1cf66ce92a2e5bb33cdd5269c131c851d2354dc9f9720273c6d2ba09338",
+        "role": "动作几何ONLY，不取人物身份/衣着/背景/商品事实；本轮用户授权候选测试，注册状态不升级",
+        "actual_passed": true,
+        "source_id": "S032",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      }
+    ],
+    "early_candidate_source_id": "S024",
+    "early_candidate_pending": [
+      "机位",
+      "拍摄高度",
+      "俯仰角",
+      "前中后景",
+      "主体位置",
+      "视觉重心"
+    ],
+    "early_template_sha256": "319a59a1a48768b2c1949203fbce5dc59a9dd227f84d82f649e8dd0aedeb7350",
+    "geometry_candidate": {
+      "x": 568.0,
+      "y": 536.0,
+      "width": 556.0,
+      "height": 808.0,
+      "ratio": 0.6881188118811881,
+      "ratio_fraction": "139:202",
+      "clipPath": "scene-photo-2-clip",
+      "clip_rect": {
+        "x": "568",
+        "y": "536",
+        "width": "556",
+        "height": "808"
+      },
+      "preserveAspectRatio": "xMidYMid slice"
+    },
+    "geometry_status": "HISTORICAL_CANDIDATE_NOT_NEW_TEMPLATE_APPROVAL",
+    "minimum_fixed_test_reference_set": [
+      {
+        "asset_id": "AST-929bee13-183c-478a-b168-d6e372138382",
+        "source_id": "S009",
+        "sha256": "8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33",
+        "role": "可见穿戴全长比例、上下收口及正前织区结构"
+      },
+      {
+        "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+        "source_id": "S010",
+        "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e",
+        "role": "可见正面细密织纹及椭圆织区结构"
+      },
+      {
+        "asset_id": "AST-e9395902-a2cd-5b4c-bd42-a16ca3a7309c",
+        "source_id": "S011",
+        "sha256": "13302c8026447b796ca85fbe356565afd7e417a4fc355026c489ffa153e06c1d",
+        "role": "可见侧前弯膝透视及对应结构"
+      },
+      {
+        "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+        "source_id": "S012",
+        "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+        "role": "仅黑色颜色和明暗，不提取结构"
+      }
+    ],
+    "reference_set_status": "PROPOSAL_NOT_EXECUTABLE_DOES_NOT_REPLACE_R06_SELECTION",
+    "target_template": {
+      "identity": "M02_T01_TEST_TEMPLATE.svg",
+      "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+      "use": "B023_TEST_EXECUTION_BASELINE_ONLY",
+      "new_real_task_approval": "PENDING"
+    },
+    "post_plan": {
+      "status": "NOT_EXECUTED",
+      "image": null,
+      "request_ref": null,
+      "execution_records": null,
+      "purpose": "M02_T01/2/COMPOSITE_ONLY_AFTER_NEW_TASK_BINDING_AND_REVIEWS",
+      "required_identity": [
+        "product_id",
+        "sku_id",
+        "task_id",
+        "run_id",
+        "group_id",
+        "module_id",
+        "photo_object_id",
+        "request_ref",
+        "image_sha256",
+        "template_sha256"
+      ],
+      "reuse_synthetic": false
+    },
+    "task_binding_manifest": {
+      "status": "BLOCKED_REAL_CONTRACT_NOT_CREATED",
+      "identity_conflicts_in_observed_product_ids": false,
+      "binding": null,
+      "manifest": null
+    }
+  },
+  {
+    "photo_id": "scene-photo-3",
+    "module_id": "M02_T01",
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "candidate_task_id": "B031_TMT_M02_INTAKE_R01",
+    "candidate_only": true,
+    "production_authorized": false,
+    "latest_observed_source_id": "S035",
+    "latest_observed_task_id": "M02_T01_R06_C",
+    "latest_observed_scene": "HOME_LOW_STORAGE",
+    "historical_review_source_id": "S036",
+    "historical_result": "PASS_INITIAL_PENDING_HUMAN",
+    "historical_human_review": "PENDING",
+    "historical_references_source_id": "S037",
+    "historical_references": [
+      {
+        "order": 1,
+        "asset_id": "AST-1060702d-4fd0-5e45-8dd8-a3c220e6df87",
+        "sha256": "13e8ae6b948a446275f8d53f0d41e8ff48a533b02d4a5d5bc484f04c6ab182bd",
+        "role": "对应可见结构",
+        "actual_passed": true,
+        "source_id": "S039",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 2,
+        "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+        "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+        "role": "仅黑色颜色",
+        "actual_passed": true,
+        "source_id": "S020",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 3,
+        "asset_id": null,
+        "sha256": "e19b1b06516b1583d85d63caf666308b12effd798fda7ebc2d94a534009c4984",
+        "role": "设计镜头/主体关系",
+        "actual_passed": true,
+        "source_id": "S040",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 4,
+        "asset_id": null,
+        "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6",
+        "role": "本组A仅肤色衣物光色；不含结构、姿态、尺度、机位",
+        "actual_passed": true,
+        "source_id": "S031",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      },
+      {
+        "order": 5,
+        "asset_id": "AST-bf18eb6a-c7d2-48f6-8ad5-8f05a335b2ae",
+        "sha256": "13a544c43feb32effb23ff8868d1ed042ff6a34dbdcea656dde5f84a3012d1f0",
+        "role": "动作几何ONLY，不取人物身份/衣着/背景/商品事实；本轮用户授权候选测试，注册状态不升级",
+        "actual_passed": true,
+        "source_id": "S041",
+        "integrity": "EXACT_COPY_SHA_VERIFIED",
+        "permission_for_new_task": "NOT_TRANSFERRED"
+      }
+    ],
+    "early_candidate_source_id": "S033",
+    "early_candidate_pending": [
+      "机位",
+      "拍摄高度",
+      "俯仰角",
+      "前中后景",
+      "主体位置",
+      "视觉重心"
+    ],
+    "early_template_sha256": "319a59a1a48768b2c1949203fbce5dc59a9dd227f84d82f649e8dd0aedeb7350",
+    "geometry_candidate": {
+      "x": 0.0,
+      "y": 1356.0,
+      "width": 1124.0,
+      "height": 588.0,
+      "ratio": 1.91156462585034,
+      "ratio_fraction": "281:147",
+      "clipPath": "scene-photo-3-clip",
+      "clip_rect": {
+        "x": "0",
+        "y": "1356",
+        "width": "1124",
+        "height": "588"
+      },
+      "preserveAspectRatio": "xMidYMid slice"
+    },
+    "geometry_status": "HISTORICAL_CANDIDATE_NOT_NEW_TEMPLATE_APPROVAL",
+    "minimum_fixed_test_reference_set": [
+      {
+        "asset_id": "AST-929bee13-183c-478a-b168-d6e372138382",
+        "source_id": "S009",
+        "sha256": "8b14a537cee5048e93d5575b876cb88588cecb3be95c63e25de79c7f46eadd33",
+        "role": "可见穿戴全长比例、上下收口及正前织区结构"
+      },
+      {
+        "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+        "source_id": "S010",
+        "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e",
+        "role": "可见正面细密织纹及椭圆织区结构"
+      },
+      {
+        "asset_id": "AST-e9395902-a2cd-5b4c-bd42-a16ca3a7309c",
+        "source_id": "S011",
+        "sha256": "13302c8026447b796ca85fbe356565afd7e417a4fc355026c489ffa153e06c1d",
+        "role": "可见侧前弯膝透视及对应结构"
+      },
+      {
+        "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+        "source_id": "S012",
+        "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773",
+        "role": "仅黑色颜色和明暗，不提取结构"
+      }
+    ],
+    "reference_set_status": "PROPOSAL_NOT_EXECUTABLE_DOES_NOT_REPLACE_R06_SELECTION",
+    "target_template": {
+      "identity": "M02_T01_TEST_TEMPLATE.svg",
+      "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+      "use": "B023_TEST_EXECUTION_BASELINE_ONLY",
+      "new_real_task_approval": "PENDING"
+    },
+    "post_plan": {
+      "status": "NOT_EXECUTED",
+      "image": null,
+      "request_ref": null,
+      "execution_records": null,
+      "purpose": "M02_T01/3/COMPOSITE_ONLY_AFTER_NEW_TASK_BINDING_AND_REVIEWS",
+      "required_identity": [
+        "product_id",
+        "sku_id",
+        "task_id",
+        "run_id",
+        "group_id",
+        "module_id",
+        "photo_object_id",
+        "request_ref",
+        "image_sha256",
+        "template_sha256"
+      ],
+      "reuse_synthetic": false
+    },
+    "task_binding_manifest": {
+      "status": "BLOCKED_REAL_CONTRACT_NOT_CREATED",
+      "identity_conflicts_in_observed_product_ids": false,
+      "binding": null,
+      "manifest": null
+    }
+  }
+]

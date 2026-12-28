@@ -1,0 +1,38 @@
+[
+  {
+    "rule": "closed typed candidate documents",
+    "implementation": "02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py:64-79",
+    "engine": "PowerShell Test-Json",
+    "native_consumer": "m02_m04_prepare.task_context/check_request; candidate is not native execution payload"
+  },
+  {
+    "rule": "identity/SKU/master/lock",
+    "implementation": "02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py:80-92",
+    "native_consumer": "m02_m04_prepare.py:147-193,612-619"
+  },
+  {
+    "rule": "four fixed roles and permission",
+    "implementation": "02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py:93-96",
+    "native_consumer": "m02_m04_prepare.reference_decision/consumed/check_task_prerequisites"
+  },
+  {
+    "rule": "R06 scene/action/reference order",
+    "implementation": "02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py:98-108",
+    "native_consumer": "m02_m04_prepare.py:612-669; scene_gate remains unexecuted for a new native task"
+  },
+  {
+    "rule": "exact image and clip projection",
+    "implementation": "02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py:29-41,109-110",
+    "native_consumer": "m02_m04_prepare.py:205-228; no tolerance added"
+  },
+  {
+    "rule": "PRD field lineage and separate todo identities",
+    "implementation": "02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py:111-116",
+    "native_consumer": "product_field_approval.py:126-169; generic checks and M09 scope unchanged"
+  },
+  {
+    "rule": "read-only evidence expiry/input change",
+    "implementation": "02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py:119-127",
+    "engine": "existing receipt sha/digest and runtime freeze tools plus separate candidate live registration; old receipt R01 API unchanged"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "R06.svg",
+    "archive": "08_迁移包_R01.zip",
+    "member": "assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/M02_T01_R06候选.svg",
+    "sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623",
+    "bytes": 19259074,
+    "role": "HISTORICAL_CANDIDATE_READ_ONLY_NOT_EXECUTION_APPROVAL"
+  },
+  {
+    "file": "R04_blank.svg",
+    "archive": "08_迁移包_R01.zip",
+    "member": "assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_SVG设计还原_R04/空白模板.svg",
+    "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+    "bytes": 11020692,
+    "role": "HISTORICAL_CANDIDATE_READ_ONLY_NOT_EXECUTION_APPROVAL"
+  },
+  {
+    "file": "R06_text_bbox.json",
+    "archive": "08_迁移包_R01.zip",
+    "member": "assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/实际文字BBox.json",
+    "sha256": "6a99524a6b2ab5e9d05d43231aa80c64dd6e83bbc504886f1a18ed6dc0fd2f03",
+    "bytes": 1344,
+    "role": "HISTORICAL_CANDIDATE_READ_ONLY_NOT_EXECUTION_APPROVAL"
+  }
+]
