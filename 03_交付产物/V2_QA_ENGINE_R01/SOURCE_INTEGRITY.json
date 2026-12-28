@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-12-11T06:56:13.088835+00:00",
+  "archive_hash_scope": "Current raw-byte SHA and stable metadata while reading; no invented pre-task archive hash",
+  "archives": [
+    {
+      "name": "08_迁移包_R01.zip",
+      "bytes": 5574871695,
+      "sha256": "806dabe62811a1f66a099e7b937c26a878928227bfaef2fedfc9b04ea7ba54e2",
+      "mtime_ns_before_read": 1796871136000000000,
+      "mtime_ns_after_read": 1796871136000000000,
+      "size_mtime_stable_during_read": true,
+      "write_operations": 0
+    },
+    {
+      "name": "08_DETAIL_TMT优先准备集_R01.zip",
+      "bytes": 98918681,
+      "sha256": "18e6bae8a40bf4c20472ed262a5e283be989ae2bbfff9a408a3347ae780e0f5f",
+      "mtime_ns_before_read": 1796871153000000000,
+      "mtime_ns_after_read": 1796871153000000000,
+      "size_mtime_stable_during_read": true,
+      "write_operations": 0
+    }
+  ],
+  "reused_function_text_exactly_equal": true,
+  "current_project_reference": {
+    "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+    "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+    "disposition": "reference only; unchanged; DETAIL-specific approval logic not generalized"
+  }
+}

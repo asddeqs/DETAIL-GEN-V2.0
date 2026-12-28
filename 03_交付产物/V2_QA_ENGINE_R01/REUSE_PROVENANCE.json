@@ -1,0 +1,157 @@
+{
+  "source_archive": "08_迁移包_R01.zip",
+  "source_member": "assets/MAIN_V1/MAIN-GEN/modules/image_fill.py",
+  "source_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+  "manifest_row": {
+    "source_root": "MAIN_V1",
+    "relative_path": "MAIN-GEN/modules/image_fill.py",
+    "bytes": "6603",
+    "sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+    "authority_basis": "桌面MAIN-GEN_G1-A_REVIEW；product_tasks真实测试证据与工程候选分开",
+    "runtime_required": "CONDITIONAL",
+    "migration_allowed": "YES_COPY_ONLY",
+    "classification": "DATA_MIGRATION",
+    "company_takeover": "复制到同名逻辑根；使用权限保持原记录",
+    "package_relative_path": "assets/MAIN_V1/MAIN-GEN/modules/image_fill.py",
+    "package_bytes": "6603",
+    "package_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+    "copy_status": "EXACT_COPY",
+    "section": "01"
+  },
+  "extracted_symbol": "_image_details",
+  "source_lines": [
+    27,
+    55
+  ],
+  "function_text_sha256": "ef345d0dae52983cfb01963444d35b75720212c1f1ca14d237e4f5093f8650d2",
+  "adaptation": "verbatim pure-function body; imports isolated from MAIN-GEN api/template dependencies; no edits to original archive",
+  "original_test_member": "assets/MAIN_V1/MAIN-GEN/tests/test_image_fill.py",
+  "original_test_sha256": "d62f416b8a5ef083cf3354b205b74a28dac52426ba6879b246e62d40f20cf2eb",
+  "original_test_cases": [
+    {
+      "name": "test_png_roundtrip",
+      "line": 94
+    },
+    {
+      "name": "test_jpeg_roundtrip",
+      "line": 97
+    },
+    {
+      "name": "test_result_structure_and_immutability",
+      "line": 100
+    },
+    {
+      "name": "test_exact_keyword_interface",
+      "line": 108
+    },
+    {
+      "name": "test_calls_existing_template_loader",
+      "line": 115
+    },
+    {
+      "name": "test_sha_mismatch",
+      "line": 121
+    },
+    {
+      "name": "test_invalid_sha_syntax",
+      "line": 125
+    },
+    {
+      "name": "test_invalid_input_types",
+      "line": 130
+    },
+    {
+      "name": "test_corrupt_and_truncated_images",
+      "line": 141
+    },
+    {
+      "name": "test_svg_input_rejected",
+      "line": 148
+    },
+    {
+      "name": "test_single_frame_unsupported_formats",
+      "line": 152
+    },
+    {
+      "name": "test_animation_and_multiple_frames",
+      "line": 157
+    },
+    {
+      "name": "test_bad_exif_orientation",
+      "line": 165
+    },
+    {
+      "name": "test_single_frame_apng_is_still_rejected",
+      "line": 172
+    },
+    {
+      "name": "test_exif_orientation_one_allowed",
+      "line": 190
+    },
+    {
+      "name": "test_aspect_mismatch_including_near_match",
+      "line": 195
+    },
+    {
+      "name": "test_fractional_frame_ratio_is_exact",
+      "line": 200
+    },
+    {
+      "name": "test_invalid_frame_dimensions",
+      "line": 205
+    },
+    {
+      "name": "test_wrong_photography_role",
+      "line": 213
+    },
+    {
+      "name": "test_logo_target_rejected",
+      "line": 218
+    },
+    {
+      "name": "test_logo_with_photography_role_still_rejected",
+      "line": 223
+    },
+    {
+      "name": "test_logo_ancestor_rejected",
+      "line": 229
+    },
+    {
+      "name": "test_unregistered_identity_rejected",
+      "line": 236
+    },
+    {
+      "name": "test_template_sha_drift_rejected",
+      "line": 240
+    },
+    {
+      "name": "test_wrong_object_type_rejected",
+      "line": 245
+    },
+    {
+      "name": "test_ambiguous_missing_empty_and_unknown_href",
+      "line": 250
+    },
+    {
+      "name": "test_xlink_only_preserved_without_second_reference",
+      "line": 258
+    },
+    {
+      "name": "test_all_non_target_content_is_preserved",
+      "line": 265
+    },
+    {
+      "name": "test_unexpected_serialization_change_is_rejected",
+      "line": 281
+    },
+    {
+      "name": "test_no_file_writes",
+      "line": 291
+    },
+    {
+      "name": "test_lenient_decoder_setting_is_rejected_without_mutation",
+      "line": 296
+    }
+  ],
+  "permission_scope": "current user explicitly authorized reuse in standalone QA candidate; not production/asset-use approval"
+}

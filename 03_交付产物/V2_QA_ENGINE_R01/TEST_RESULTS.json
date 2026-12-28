@@ -1,0 +1,63 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "pillow": "13.0.0",
+  "dependencies_installed_or_updated": false,
+  "test_input": "Synthetic solid-color Pillow images and controlled bad bytes only",
+  "external_calls": 0,
+  "results": [
+    {
+      "mode": "normal",
+      "command": [
+        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "02_代码骨架/tests/service/test_qa_engine_r01.py"
+      ],
+      "exit_code": 0,
+      "tests": 39,
+      "summary_verified": true,
+      "log": "TEST_NORMAL.log",
+      "log_sha256": "d70d9d540d6673952af1f4189d33332d3f8d40adcec770ad525e59b96fa5f08a"
+    },
+    {
+      "mode": "optimized",
+      "command": [
+        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-O",
+        "02_代码骨架/tests/service/test_qa_engine_r01.py"
+      ],
+      "exit_code": 0,
+      "tests": 39,
+      "summary_verified": true,
+      "log": "TEST_OPTIMIZED.log",
+      "log_sha256": "fc2835fcbbb666afff804242268b80f0d8bed2ca55fe68a952a7e6411031a8ea"
+    }
+  ],
+  "tested_files": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/__init__.py",
+      "sha256": "7192cee3e538c81017877c568a5d8ccfb94767f0fb136c5c61d1930eeef7eba1"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/core.py",
+      "sha256": "3274c28658538d950336f662bdeeccddd0f886f069068d916a535499f34cb501"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/detectors.py",
+      "sha256": "3ce4edb4877490039c8aa959c972ae9d2667f704a237691ba2826129934a65b5"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/legacy_image_details.py",
+      "sha256": "b8ea14022ba6ad268c51af37105d4fc9dc843f2793eb2dcbecde9cebcdb3f2e9"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/profiles.py",
+      "sha256": "7431da172658f37f7760e9a147ebba12bf57d45674d593acb85aa5b692f93c3e"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_qa_engine_r01.py",
+      "sha256": "a5171f0a42a172f5503db2efaf1fd560af8b41863b9a4937012e1fd32a709e0e"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "algorithm": "SHA256",
+  "scope": "Every delivered file except this self-referencing manifest; new files had no prior bytes",
+  "files": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/.gitattributes",
+      "bytes": 8,
+      "before": "ABSENT",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/__init__.py",
+      "bytes": 282,
+      "before": "ABSENT",
+      "sha256": "7192cee3e538c81017877c568a5d8ccfb94767f0fb136c5c61d1930eeef7eba1"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/core.py",
+      "bytes": 22090,
+      "before": "ABSENT",
+      "sha256": "3274c28658538d950336f662bdeeccddd0f886f069068d916a535499f34cb501"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/detectors.py",
+      "bytes": 807,
+      "before": "ABSENT",
+      "sha256": "3ce4edb4877490039c8aa959c972ae9d2667f704a237691ba2826129934a65b5"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/legacy_image_details.py",
+      "bytes": 1882,
+      "before": "ABSENT",
+      "sha256": "b8ea14022ba6ad268c51af37105d4fc9dc843f2793eb2dcbecde9cebcdb3f2e9"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/quality/engine_r01/profiles.py",
+      "bytes": 3129,
+      "before": "ABSENT",
+      "sha256": "7431da172658f37f7760e9a147ebba12bf57d45674d593acb85aa5b692f93c3e"
+    },
+    {
+      "path": "02_代码骨架/tests/service/.gitattributes",
+      "bytes": 49,
+      "before": "ABSENT",
+      "sha256": "715e527bc0064e6e4845e24a99c20cfd67ccb724a81aee072628f481c16e4b11"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_qa_engine_r01.py",
+      "bytes": 22711,
+      "before": "ABSENT",
+      "sha256": "a5171f0a42a172f5503db2efaf1fd560af8b41863b9a4937012e1fd32a709e0e"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/.gitattributes",
+      "bytes": 8,
+      "before": "ABSENT",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/01_REUSE_AND_GAPS.md",
+      "bytes": 5238,
+      "before": "ABSENT",
+      "sha256": "1d4357dce56b6744c0627718256fbaeb70749b0b9512f8f8389df023fc05d521"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/02_ARCHITECTURE_AND_API.md",
+      "bytes": 8370,
+      "before": "ABSENT",
+      "sha256": "03df755c00308b5f7ece30401d3cb54d8b44780b642d9d124973062f0d589923"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/03_TEST_COVERAGE.md",
+      "bytes": 2938,
+      "before": "ABSENT",
+      "sha256": "f9122b26d6805e96f308063a747e36099d2a49991f9b401842cb73365ac7d098"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/API_SYMBOLS.json",
+      "bytes": 4366,
+      "before": "ABSENT",
+      "sha256": "60fef8716a7f39b7589bd9a15a8d0ceb139ce2b08175aec2077fdd609974e5fd"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/FILE_LIST.json",
+      "bytes": 6159,
+      "before": "ABSENT",
+      "sha256": "8799de1e3097381469d38c0a50d5cf3058f99133ffe278a4ac0a27c62cc489d3"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/GIT_DIFF.patch",
+      "bytes": 812692,
+      "before": "ABSENT",
+      "sha256": "27aabf7817a3d46384629da5ea8fdfe6710da8985a5ed9a76519088c0f421692"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/GIT_REVIEW.json",
+      "bytes": 1301,
+      "before": "ABSENT",
+      "sha256": "99114a173b073c30af44157e68eaa4b59890c02c21f5330a1d37dce1d91df7af"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/MIGRATION_INVENTORY.json",
+      "bytes": 285708,
+      "before": "ABSENT",
+      "sha256": "979bfa384ca2c2c84760af135bc50a44a4e0a68c2aed910746e37128a207f50b"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/ORIGINAL_WORKSPACE_BEFORE.json",
+      "bytes": 108982,
+      "before": "ABSENT",
+      "sha256": "f04a76ed5d6bd77297b3fef6a5f74ef174c52e1295682c49781e28daf5a57f0a"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/PROTECTED_BASELINE.json",
+      "bytes": 108724,
+      "before": "ABSENT",
+      "sha256": "404cce82eb4ad1303a65c94017bec0686c2c9eae485331155ba21d787b96a85a"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/PROTECTION_REPORT.json",
+      "bytes": 175079,
+      "before": "ABSENT",
+      "sha256": "65bca3914aa6de67f9c929b518a2f0ed934674156e28d68639cd9b08a577b981"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/README.md",
+      "bytes": 5211,
+      "before": "ABSENT",
+      "sha256": "04f05a0dbb5d795b4318543e21d9466b2cb057540158c452a62ec858d2b01c22"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/REUSE_PROVENANCE.json",
+      "bytes": 4148,
+      "before": "ABSENT",
+      "sha256": "bdd7472db20174bd27ecf50cd07555d244bbcd9233bec651ee6fec6763124031"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/SENSITIVE_INFORMATION_CHECK.json",
+      "bytes": 4871,
+      "before": "ABSENT",
+      "sha256": "f5f175639860fd5c6a35f62ef74b341fe5d6cbec0407c8d7886df5a6cd1a1879"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/SOURCE_INTEGRITY.json",
+      "bytes": 1271,
+      "before": "ABSENT",
+      "sha256": "ef336e7f75d6164e4cabe40200fd8bfe14d4f77580008ea3da7447f4c8fa0358"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/TEST_NORMAL.log",
+      "bytes": 4516,
+      "before": "ABSENT",
+      "sha256": "d70d9d540d6673952af1f4189d33332d3f8d40adcec770ad525e59b96fa5f08a"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/TEST_OPTIMIZED.log",
+      "bytes": 4516,
+      "before": "ABSENT",
+      "sha256": "fc2835fcbbb666afff804242268b80f0d8bed2ca55fe68a952a7e6411031a8ea"
+    },
+    {
+      "path": "03_交付产物/V2_QA_ENGINE_R01/TEST_RESULTS.json",
+      "bytes": 2418,
+      "before": "ABSENT",
+      "sha256": "5e3f37ece9ae64a213da5fdcdcc9c37fcab2d7bfef73eca3a39d96eddeb32993"
+    }
+  ]
+}
