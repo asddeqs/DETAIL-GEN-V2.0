@@ -1,0 +1,222 @@
+{
+  "02_代码骨架/tools/b033_readiness.py": {
+    "sha256": "73c1e9ea91da824edbdd4bbe58988109d24501fe980ff3f42345f5d7e00bebc2",
+    "bytes": 18342
+  },
+  "02_代码骨架/tools/b033_bbox_measure.js": {
+    "sha256": "45cbb8ac5d9d76de42164bf79b88bec5154c0634fa04a9c2c9ab88e31c4481e4",
+    "bytes": 830
+  },
+  "02_代码骨架/tests/service/test_b033_delta.py": {
+    "sha256": "8ffceec19033642def5bce10333d93fea68962ef975dadd2a37a9de37851e4e2",
+    "bytes": 4394
+  },
+  "03_交付产物/B03_3_M02/authority_sources.json": {
+    "sha256": "9e9ef472d4e84df26be5523d98a531e2e0df2d289e860a839de013e7180b3133",
+    "bytes": 1193
+  },
+  "03_交付产物/B03_3_M02/bbox_measurement.json": {
+    "sha256": "49f8e5a6c23cc34a3c2035e368261f51c61867f1990eb95b4dfb29c97c3d77ab",
+    "bytes": 852
+  },
+  "03_交付产物/B03_3_M02/native_readonly_calls.json": {
+    "sha256": "8da5b7cbef5b3e1b88fa7e14f42a5270d038188f0eac267bd472e8df44358514",
+    "bytes": 3306
+  },
+  "03_交付产物/B03_3_M02/readiness_plan_final.audit.json": {
+    "sha256": "219aa9c4086114c408cbf90c1c6af931a247228c880b662c5463f55019994570",
+    "bytes": 16860
+  },
+  "03_交付产物/B03_3_M02/registry_validation.json": {
+    "sha256": "18e3e27cc02b50d1f1f2b8ce6a509894604cc5a58d88e9061edc30c536a96be9",
+    "bytes": 1021
+  },
+  "03_交付产物/B03_3_M02/source_links_targeted.json": {
+    "sha256": "8e679b57651c73464a0182669b22b4b1476bba0a7563efb632159c9ce32d25c9",
+    "bytes": 935
+  },
+  "03_交付产物/B03_3_M02/tests_delta_final.json": {
+    "sha256": "78e6a80e12e0fde8eb7e83f4b9cd7ce6d6cfaf06bb70e9859e1a81aab7b9056a",
+    "bytes": 360
+  },
+  "03_交付产物/B03_3_M02/tests_delta_R01.json": {
+    "sha256": "1a008c44c4d39d20eaff1c2b79ee0c17bbe27b7d937335cfeb761a33e2fc3cab",
+    "bytes": 255
+  },
+  "03_交付产物/B03_3_M02/DETAIL-GEN_V2.0_M02真实TMT任务执行前置闭环报告_B03.3.md": {
+    "sha256": "960d36726161c31f4ca1ae24262a334e76ff796d3167b58be3d8a32eefeaf02a",
+    "bytes": 15598
+  },
+  "03_交付产物/B03_3_M02/M02_REAL_TASK_READINESS_R02_CANDIDATE.md": {
+    "sha256": "c9002234f4dd7d419fbc5d6841daa2502f620bcae9860b66a51a4afbfb84942b",
+    "bytes": 6014
+  },
+  "03_交付产物/B03_3_M02/data/binding.json": {
+    "sha256": "6a81a0b58b74208ea79261edfba6c3892572d8a63b77fc052ba53a23a941778a",
+    "bytes": 6154
+  },
+  "03_交付产物/B03_3_M02/data/crop_assessment.json": {
+    "sha256": "52fbc267ef54e06edad3973fbe94789de43a22949cd6daf358170b68faf196ca",
+    "bytes": 2392
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-1_copy_separation.json": {
+    "sha256": "396b202ca71afd0b7efbabe1712b42384d28d99a556e1cfe4a193de5124a7b6a",
+    "bytes": 4860
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-1_facts.json": {
+    "sha256": "77d54a47a1525dfc6d6a25d579d1fb3f7b1cf43b9929dc4b99d5b20ed871bfb5",
+    "bytes": 4851
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-1_image_geometry.json": {
+    "sha256": "452948620b369c1ede06398a7378997a86e44dd7670d5b47c13ad4af55ae6227",
+    "bytes": 4870
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-1_PHOTOGRAPHY_QUALITY.json": {
+    "sha256": "9a0c5f9bec44b2fa616765322200aa81eebf9456a1578a6f66ee03873124dc9a",
+    "bytes": 4819
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-1_PRODUCT_FIDELITY.json": {
+    "sha256": "cfb402c757844156c577b6bcbcd31971db505c85ab57beb9c59dd426f1b8791a",
+    "bytes": 4831
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-1_reference_roles.json": {
+    "sha256": "0f2a9d5565e1aa38fe5cb7a22a0d8b58b7c6b2b212c043f6804599b1fe5f0426",
+    "bytes": 4846
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-2_copy_separation.json": {
+    "sha256": "7f7843f9ca6b3ba0701194a30e480c38946ef91da08a635225664d23d167bda5",
+    "bytes": 4798
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-2_facts.json": {
+    "sha256": "c85cff123789fb521bdd92cdebe7318aac2d2b9c8210bc485d296daa121214ea",
+    "bytes": 4789
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-2_image_geometry.json": {
+    "sha256": "2684af818b211c97035f678ff1bed673399e7bedc07291d2083c3d285d2fba9d",
+    "bytes": 4808
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-2_PHOTOGRAPHY_QUALITY.json": {
+    "sha256": "ec48bd106a6760b02d40b57af8e21adaeb774cab93ba8285cd391d908b2919d8",
+    "bytes": 4757
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-2_PRODUCT_FIDELITY.json": {
+    "sha256": "07783bd6d7acbb53b8b8e5cd1033f9d43e2ab35171b2fe9214b537d9c700cdab",
+    "bytes": 4769
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-2_reference_roles.json": {
+    "sha256": "d94bef8f91bc556d0587b42a590a7c91aa3589aab0601537697bb7f2a6be5f74",
+    "bytes": 4784
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-3_copy_separation.json": {
+    "sha256": "be429387e4bf1b9f4f44aed330a18d72b21ba8de49ed2fde5cdc865d899f5a25",
+    "bytes": 4811
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-3_facts.json": {
+    "sha256": "ff3a01044df8d8b794b91b33c7d98e5fb4f1e774e4cf65ccbc2c10c325b60208",
+    "bytes": 4802
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-3_image_geometry.json": {
+    "sha256": "29971fa036b5acd2f2192e7d43e7e1a241e583a1b878707d54d8d9fc8b67bfa9",
+    "bytes": 4821
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-3_PHOTOGRAPHY_QUALITY.json": {
+    "sha256": "d278dd923a8632addcc00aeefe0e3c0797bbdae96ab23c7d434ba0398786013a",
+    "bytes": 4770
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-3_PRODUCT_FIDELITY.json": {
+    "sha256": "379db7a87464e5e1e37b8be499a106ceb4c180fbf9bb9d9140d66f060492fc11",
+    "bytes": 4782
+  },
+  "03_交付产物/B03_3_M02/data/evidence_scene-photo-3_reference_roles.json": {
+    "sha256": "b33bce20b9271a8cd253f7c0edb21eee25964518c9959138e5b5f6bdbe8df8e1",
+    "bytes": 4797
+  },
+  "03_交付产物/B03_3_M02/data/manifest.json": {
+    "sha256": "359d647ad254b35bd256752585adc0f4284a6996154b9e5b2c1fde53ddf24835",
+    "bytes": 1633
+  },
+  "03_交付产物/B03_3_M02/data/native_dependencies.json": {
+    "sha256": "c95723f20703a8921be4122ba2ee7dfd393857a2c827eb639dfa15f7bac45ca1",
+    "bytes": 957
+  },
+  "03_交付产物/B03_3_M02/data/packet.json": {
+    "sha256": "09ae9b70c7485c436b0c4e26b47374372a08eff019e9cd27441c078607ae595a",
+    "bytes": 519
+  },
+  "03_交付产物/B03_3_M02/data/prd_stages.json": {
+    "sha256": "0322136a4d5e2285b7666e15552df434c83b18bf6f143af5cb023bd0e71810fc",
+    "bytes": 3264
+  },
+  "03_交付产物/B03_3_M02/data/projection_scene-photo-1.json": {
+    "sha256": "d0b5213e20d7bd2e2f146167178f2063892958a8b3b5a4a5ef830b99f6f93978",
+    "bytes": 1509
+  },
+  "03_交付产物/B03_3_M02/data/projection_scene-photo-2.json": {
+    "sha256": "953ff4713e2b6650bc5138a844bfa26b7f6f063eaed2d2cb0bbba22a0a4708bf",
+    "bytes": 1517
+  },
+  "03_交付产物/B03_3_M02/data/projection_scene-photo-3.json": {
+    "sha256": "91346ba0052a396b43bf4b509e551f27d628ce6a605b87669178e810d81aa530",
+    "bytes": 1517
+  },
+  "03_交付产物/B03_3_M02/data/reference_permissions.json": {
+    "sha256": "cf4c85fdf5ee9d605ce61fd60da04f2ba2e48a1dd0b8e9270d467761c11a7286",
+    "bytes": 11944
+  },
+  "03_交付产物/B03_3_M02/data/registry_lineage.json": {
+    "sha256": "1179e282b9aa2a1ef9c3663d306dbad7a472aa62a4f898bc9d8bf48fd8079a5c",
+    "bytes": 1496
+  },
+  "03_交付产物/B03_3_M02/data/review_results.json": {
+    "sha256": "67c3a4ee4894c85b08deeac42dee3a55da441022074d4c0fd726aa7bc0076dec",
+    "bytes": 5673
+  },
+  "03_交付产物/B03_3_M02/data/scene_input_scene-photo-1.json": {
+    "sha256": "186cb7db7d3b21acd131f0b03469cbd40e9084d0fd6fc6b32ab7d9423f6beae2",
+    "bytes": 5001
+  },
+  "03_交付产物/B03_3_M02/data/scene_input_scene-photo-2.json": {
+    "sha256": "d8255af662dc4b17fdcce997328d81489005da1d41e42026bcafd7930d9fddd3",
+    "bytes": 4851
+  },
+  "03_交付产物/B03_3_M02/data/scene_input_scene-photo-3.json": {
+    "sha256": "be98a5ce0367cdf66739fe013e206baace3f6375e38acc08b71dd535d04e2bba",
+    "bytes": 5072
+  },
+  "03_交付产物/B03_3_M02/data/scene_snapshot_scene-photo-1.json": {
+    "sha256": "a059f12cc70214b28f2c31d4f0cb81d60b043be6f843bc56cd87e72ff0e376fe",
+    "bytes": 12345
+  },
+  "03_交付产物/B03_3_M02/data/scene_snapshot_scene-photo-2.json": {
+    "sha256": "a3770ad356aef3d045e69abe3817b94351fe513ff89de98b26e10f835614c820",
+    "bytes": 12029
+  },
+  "03_交付产物/B03_3_M02/data/scene_snapshot_scene-photo-3.json": {
+    "sha256": "f5935501db8145f12dc1d922e6f5bc6e80bd7f40163fae6f3d600fe6c533aba1",
+    "bytes": 12399
+  },
+  "03_交付产物/B03_3_M02/data/slots_scene-photo-1.json": {
+    "sha256": "f3eb243b90a3f527433e067e83758ac56cb9fed98e3549effa96f978c38fa332",
+    "bytes": 3174
+  },
+  "03_交付产物/B03_3_M02/data/slots_scene-photo-2.json": {
+    "sha256": "3bc2c7766aff4ab1994012b38c4e37a9bb7bb3ebbbb8fdc10db037808b1c29d1",
+    "bytes": 3338
+  },
+  "03_交付产物/B03_3_M02/data/slots_scene-photo-3.json": {
+    "sha256": "132b2060554bdea6a8c90528577e2eedd5cbd5c71545cfdf39d7b003685331f5",
+    "bytes": 3347
+  },
+  "03_交付产物/B03_3_M02/data/task.json": {
+    "sha256": "be211f2e234e4478ff118b29eb1a0f18c3984b60db1afd11c5d9b4c615de84be",
+    "bytes": 14910
+  },
+  "03_交付产物/B03_3_M02/data/text_bbox_R01.json": {
+    "sha256": "284edd861ba0567e65d21a138d1db34260c2488f850b30f7d63947c86d83e2ad",
+    "bytes": 1548
+  },
+  "03_交付产物/B03_3_M02/review.json": {
+    "sha256": "4c1857cc14dc9e59f02d20de4b17840ceab84b598c07b78746eb4fb9443b95e9",
+    "bytes": 1233
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "final_run": "local/run_R07",
+  "native_PRE_successes": 3,
+  "native_POST_successes": 1,
+  "POST_photos": 3,
+  "source_verifier_sha256": "3afb0f5b3196972c38aab6ba1f229e5e2194ea488c361784de4f3632d5caf507",
+  "code_locations": {
+    "sha": [
+      14,
+      14
+    ],
+    "raw": [
+      15,
+      15
+    ],
+    "read": [
+      16,
+      16
+    ],
+    "save": [
+      17,
+      19
+    ],
+    "need": [
+      20,
+      21
+    ],
+    "module": [
+      22,
+      23
+    ],
+    "closed": [
+      24,
+      29
+    ],
+    "run": [
+      31,
+      264
+    ],
+    "dual": [
+      52,
+      52
+    ],
+    "ref": [
+      65,
+      65
+    ],
+    "add": [
+      66,
+      66
+    ],
+    "materialize": [
+      95,
+      108
+    ],
+    "scope_check": [
+      125,
+      153
+    ],
+    "validate": [
+      154,
+      160
+    ],
+    "ContractSession": [
+      172,
+      185
+    ],
+    "trace": [
+      198,
+      200
+    ],
+    "native_negative": [
+      240,
+      242
+    ],
+    "native_post": [
+      244,
+      244
+    ],
+    "walk": [
+      99,
+      107
+    ],
+    "scan": [
+      133,
+      139
+    ],
+    "permissions": [
+      145,
+      152
+    ],
+    "_execute": [
+      173,
+      185
+    ]
+  },
+  "history": [
+    {
+      "run": "R01",
+      "result": "STOP_SCHEMA_INVALID",
+      "reason": "Empty prefixItems unsupported; no PRE/POST"
+    },
+    {
+      "run": "R02",
+      "result": "PRE_FAILED",
+      "reason": "Native resolve additionally requires V2_ROOT metadata; source untouched"
+    },
+    {
+      "run": "R03",
+      "result": "NATIVE_PRE_POST_PASS_PNG_BLOCKED",
+      "reason": "Renderer unavailable"
+    },
+    {
+      "run": "R04",
+      "result": "PRE_POST_SVG_PNG_PASS",
+      "reason": "Separate resvg dependency installed and integrity verified"
+    },
+    {
+      "run": "R05",
+      "result": "PASS_WITH_TRACE_AND_EXPIRED_RECEIPT_TEST"
+    },
+    {
+      "run": "R06",
+      "result": "FINAL_PASS_STABLE_SCHEMA_SERIALIZATION"
+    },
+    {
+      "run": "R07",
+      "result": "FINAL_PASS_WITH_ORIGINAL_SOURCE_CONFIG_AND_INPUT_SHA_GUARDS"
+    }
+  ],
+  "snapshots_preserved": true,
+  "model_calls": 0,
+  "production_authorized": false
+}

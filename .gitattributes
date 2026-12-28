@@ -14,6 +14,33 @@
 02_代码骨架/tools/b02_m02_stage1.py text eol=lf
 02_代码骨架/src/ecommerce_visual/production/detail/receipt_integration_r01.py text eol=lf
 02_代码骨架/tools/b021_receipt_trial.py text eol=lf
+02_代码骨架/tools/b023_execution.py text eol=lf
+02_代码骨架/tools/b023_install_renderer.py text eol=lf
+03_交付产物/B02_3_M02/*.schema.json text eol=lf
+03_交付产物/B02_3_M02/负责人正式决议_R02.md text eol=lf
+
+# B03.1 new assessment evidence SHA must survive Windows checkout.
+02_代码骨架/tools/b031_intake_assessment.py text eol=lf
+02_代码骨架/tests/service/test_b031_intake_assessment.py text eol=lf
+03_交付产物/B03_1_M02/*.json text eol=lf
+03_交付产物/B03_1_M02/*.md text eol=lf
+
+# B03.2 candidate contract and read-only plan evidence only.
+02_代码骨架/tools/b032_*.py text eol=lf
+02_代码骨架/src/ecommerce_visual/production/detail/m02_real_candidate_r01.py text eol=lf
+02_代码骨架/tests/service/test_b032_*.py text eol=lf
+03_交付产物/B03_2_M02/*.json text eol=lf
+03_交付产物/B03_2_M02/*.md text eol=lf
+03_交付产物/B03_2_M02/data/*.json text eol=lf
+
+# B03.3 new readiness artifacts only.
+02_代码骨架/tools/b033_*.py text eol=lf
+02_代码骨架/tests/service/test_b033_*.py text eol=lf
+03_交付产物/B03_3_M02/*.json text eol=lf
+03_交付产物/B03_3_M02/*.md text eol=lf
+03_交付产物/B03_3_M02/data/*.json text eol=lf
+02_代码骨架/tools/b033_*.js text eol=lf
+
 # Preserve reviewed SKU and asset dependency byte identities across checkouts.
 02_代码骨架/src/ecommerce_visual/repositories/product/reader.py -text
 02_代码骨架/src/ecommerce_visual/repositories/product/repository.py -text

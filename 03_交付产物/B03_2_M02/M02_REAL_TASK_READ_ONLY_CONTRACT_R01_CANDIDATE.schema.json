@@ -1,0 +1,1306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:detail-gen:m02:real-task-read-only:r01:candidate",
+  "type": "object",
+  "properties": {
+    "task": {
+      "type": "object",
+      "properties": {
+        "contract_id": {
+          "const": "M02_REAL_TASK_READ_ONLY_CONTRACT_R01_CANDIDATE"
+        },
+        "mode": {
+          "const": "REAL_TASK"
+        },
+        "scope": {
+          "const": "READ_ONLY_CANDIDATE"
+        },
+        "identity": {
+          "type": "object",
+          "properties": {
+            "product_id": {
+              "const": "TMT_WARM_KNEE"
+            },
+            "sku_id": {
+              "type": "null"
+            },
+            "task_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "group_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "module_id": {
+              "const": "M02_T01"
+            }
+          },
+          "required": [
+            "product_id",
+            "sku_id",
+            "task_id",
+            "run_id",
+            "group_id",
+            "module_id"
+          ],
+          "additionalProperties": false
+        },
+        "primary_color": {
+          "const": "黑色"
+        },
+        "specification_fields": {
+          "const": {}
+        },
+        "approval_instructions": {
+          "const": []
+        },
+        "production_authorized": {
+          "const": false
+        },
+        "execution_allowed": {
+          "const": false
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "photo_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "history_input": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "enum": [
+                      "B031_PUBLIC",
+                      "B031_ORIGINAL",
+                      "B032_DATA",
+                      "TEMPLATES",
+                      "B032_CONTRACT"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "root",
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "history_review": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "enum": [
+                      "B031_PUBLIC",
+                      "B031_ORIGINAL",
+                      "B032_DATA",
+                      "TEMPLATES",
+                      "B032_CONTRACT"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "root",
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "scene_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "activity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "actual_references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "asset_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "root": {
+                          "enum": [
+                            "B031_PUBLIC",
+                            "B031_ORIGINAL",
+                            "B032_DATA",
+                            "TEMPLATES",
+                            "B032_CONTRACT"
+                          ]
+                        },
+                        "path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "root",
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "allowed_use": {
+                      "const": "HISTORICAL_SCOPE_EVALUATION_ONLY"
+                    },
+                    "permission_for_new_execution": {
+                      "const": "UNVERIFIED_NOT_TRANSFERRED"
+                    }
+                  },
+                  "required": [
+                    "asset_id",
+                    "source",
+                    "role",
+                    "allowed_use",
+                    "permission_for_new_execution"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 5,
+                "maxItems": 5
+              },
+              "request_ref": {
+                "type": "null"
+              },
+              "execution_records": {
+                "type": "null"
+              },
+              "output_image": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "photo_id",
+              "sequence",
+              "history_input",
+              "history_review",
+              "scene_id",
+              "activity",
+              "actual_references",
+              "request_ref",
+              "execution_records",
+              "output_image"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "contract_id",
+        "mode",
+        "scope",
+        "identity",
+        "primary_color",
+        "specification_fields",
+        "approval_instructions",
+        "production_authorized",
+        "execution_allowed",
+        "photos"
+      ],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "type": "object",
+          "properties": {
+            "product_id": {
+              "const": "TMT_WARM_KNEE"
+            },
+            "sku_id": {
+              "type": "null"
+            },
+            "task_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "group_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "module_id": {
+              "const": "M02_T01"
+            }
+          },
+          "required": [
+            "product_id",
+            "sku_id",
+            "task_id",
+            "run_id",
+            "group_id",
+            "module_id"
+          ],
+          "additionalProperties": false
+        },
+        "task_ref": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "product_master": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "fixed_test_permission": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "selector": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "override": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "b031_source_index": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "b031_history_index": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "fixed_reference_catalog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "asset_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "enum": [
+                      "B031_PUBLIC",
+                      "B031_ORIGINAL",
+                      "B032_DATA",
+                      "TEMPLATES",
+                      "B032_CONTRACT"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "root",
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "permission_source": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "enum": [
+                      "B031_PUBLIC",
+                      "B031_ORIGINAL",
+                      "B032_DATA",
+                      "TEMPLATES",
+                      "B032_CONTRACT"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "root",
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "allowed_use": {
+                "const": "EXISTING_FIXED_PRODUCT_TEST_REFERENCE_ONLY"
+              }
+            },
+            "required": [
+              "asset_id",
+              "source",
+              "role",
+              "permission_source",
+              "allowed_use"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "projections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "root": {
+                "enum": [
+                  "B031_PUBLIC",
+                  "B031_ORIGINAL",
+                  "B032_DATA",
+                  "TEMPLATES",
+                  "B032_CONTRACT"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "root",
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "lineage": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "reviews": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "identity",
+        "task_ref",
+        "product_master",
+        "fixed_test_permission",
+        "selector",
+        "override",
+        "b031_source_index",
+        "b031_history_index",
+        "fixed_reference_catalog",
+        "projections",
+        "lineage",
+        "reviews"
+      ],
+      "additionalProperties": false
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "type": "object",
+          "properties": {
+            "product_id": {
+              "const": "TMT_WARM_KNEE"
+            },
+            "sku_id": {
+              "type": "null"
+            },
+            "task_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "group_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "module_id": {
+              "const": "M02_T01"
+            }
+          },
+          "required": [
+            "product_id",
+            "sku_id",
+            "task_id",
+            "run_id",
+            "group_id",
+            "module_id"
+          ],
+          "additionalProperties": false
+        },
+        "binding_ref": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "template_ref": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "contract_ref": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "enum": [
+                "B031_PUBLIC",
+                "B031_ORIGINAL",
+                "B032_DATA",
+                "TEMPLATES",
+                "B032_CONTRACT"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "root",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "template_status": {
+          "const": "HISTORICAL_R06_CANDIDATE_NOT_CONFIRMED_FOR_EXECUTION"
+        },
+        "production_authorized": {
+          "const": false
+        },
+        "execution_allowed": {
+          "const": false
+        }
+      },
+      "required": [
+        "identity",
+        "binding_ref",
+        "template_ref",
+        "contract_ref",
+        "template_status",
+        "production_authorized",
+        "execution_allowed"
+      ],
+      "additionalProperties": false
+    },
+    "projections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "identity": {
+            "type": "object",
+            "properties": {
+              "product_id": {
+                "const": "TMT_WARM_KNEE"
+              },
+              "sku_id": {
+                "type": "null"
+              },
+              "task_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "group_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "module_id": {
+                "const": "M02_T01"
+              }
+            },
+            "required": [
+              "product_id",
+              "sku_id",
+              "task_id",
+              "run_id",
+              "group_id",
+              "module_id"
+            ],
+            "additionalProperties": false
+          },
+          "photo_id": {
+            "enum": [
+              "scene-photo-1",
+              "scene-photo-2",
+              "scene-photo-3"
+            ]
+          },
+          "task_ref": {
+            "type": "object",
+            "properties": {
+              "root": {
+                "enum": [
+                  "B031_PUBLIC",
+                  "B031_ORIGINAL",
+                  "B032_DATA",
+                  "TEMPLATES",
+                  "B032_CONTRACT"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "root",
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "template_ref": {
+            "type": "object",
+            "properties": {
+              "root": {
+                "enum": [
+                  "B031_PUBLIC",
+                  "B031_ORIGINAL",
+                  "B032_DATA",
+                  "TEMPLATES",
+                  "B032_CONTRACT"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "root",
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "geometry": {
+            "type": "object",
+            "properties": {
+              "image_box": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "clip_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clip_box": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "preserve_aspect_ratio": {
+                "const": "xMidYMid slice"
+              },
+              "text_exclusion": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "safe_region": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "safe_region_excludes": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "text_bbox_source": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "enum": [
+                      "B031_PUBLIC",
+                      "B031_ORIGINAL",
+                      "B032_DATA",
+                      "TEMPLATES",
+                      "B032_CONTRACT"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "root",
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "text_metrics_status": {
+                "const": "HISTORICAL_PINNED_NOT_RERENDERED"
+              },
+              "safe_area_status": {
+                "const": "CANDIDATE_NOT_APPROVED"
+              }
+            },
+            "required": [
+              "image_box",
+              "clip_id",
+              "clip_box",
+              "preserve_aspect_ratio",
+              "text_exclusion",
+              "safe_region",
+              "safe_region_excludes",
+              "text_bbox_source",
+              "text_metrics_status",
+              "safe_area_status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "identity",
+          "photo_id",
+          "task_ref",
+          "template_ref",
+          "geometry"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "lineage": {
+      "type": "object",
+      "properties": {
+        "identity": {
+          "type": "object",
+          "properties": {
+            "product_id": {
+              "const": "TMT_WARM_KNEE"
+            },
+            "sku_id": {
+              "type": "null"
+            },
+            "task_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "group_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "module_id": {
+              "const": "M02_T01"
+            }
+          },
+          "required": [
+            "product_id",
+            "sku_id",
+            "task_id",
+            "run_id",
+            "group_id",
+            "module_id"
+          ],
+          "additionalProperties": false
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "enum": [
+                      "B031_PUBLIC",
+                      "B031_ORIGINAL",
+                      "B032_DATA",
+                      "TEMPLATES",
+                      "B032_CONTRACT"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "root",
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "json_pointer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_type": {
+                "enum": [
+                  "JSON_MASTER",
+                  "JSON_STRUCTURE",
+                  "OWNER_OVERRIDE"
+                ]
+              },
+              "stages": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "STRUCTURE_PREPARATION",
+                    "PRE_PLANNED",
+                    "POST_PLANNED"
+                  ]
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "target",
+              "source",
+              "json_pointer",
+              "source_type",
+              "stages"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "prd_sources": {
+          "const": []
+        },
+        "stage_status": {
+          "type": "object",
+          "properties": {
+            "STRUCTURE_PREPARATION": {
+              "const": "DECLARED_JSON_SOURCES_READ_ONLY"
+            },
+            "PRE": {
+              "const": "NOT_EXECUTED_APPLICABILITY_UNVERIFIED"
+            },
+            "POST": {
+              "const": "NOT_EXECUTED_APPLICABILITY_UNVERIFIED"
+            }
+          },
+          "required": [
+            "STRUCTURE_PREPARATION",
+            "PRE",
+            "POST"
+          ],
+          "additionalProperties": false
+        },
+        "applicability": {
+          "const": "UNVERIFIED_FOR_REAL_EXECUTION"
+        },
+        "not_applicable_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "identity",
+        "fields",
+        "prd_sources",
+        "stage_status",
+        "applicability",
+        "not_applicable_verified"
+      ],
+      "additionalProperties": false
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "photo_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "check": {
+            "enum": [
+              "PRODUCT_FIDELITY",
+              "PHOTOGRAPHY_QUALITY",
+              "facts",
+              "reference_roles",
+              "copy_separation",
+              "image_geometry"
+            ]
+          },
+          "task_ref": {
+            "type": "object",
+            "properties": {
+              "root": {
+                "enum": [
+                  "B031_PUBLIC",
+                  "B031_ORIGINAL",
+                  "B032_DATA",
+                  "TEMPLATES",
+                  "B032_CONTRACT"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "root",
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "template_ref": {
+            "type": "object",
+            "properties": {
+              "root": {
+                "enum": [
+                  "B031_PUBLIC",
+                  "B031_ORIGINAL",
+                  "B032_DATA",
+                  "TEMPLATES",
+                  "B032_CONTRACT"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "root",
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "const": "PENDING_NEW_REAL_TASK_EVIDENCE"
+          },
+          "evidence_ref": {
+            "type": "null"
+          },
+          "reviewer": {
+            "type": "null"
+          },
+          "output_image_sha256": {
+            "type": "null"
+          },
+          "scope": {
+            "const": "PREPARATION_ONLY"
+          }
+        },
+        "required": [
+          "photo_id",
+          "check",
+          "task_ref",
+          "template_ref",
+          "status",
+          "evidence_ref",
+          "reviewer",
+          "output_image_sha256",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 18,
+      "maxItems": 18
+    }
+  },
+  "required": [
+    "task",
+    "binding",
+    "manifest",
+    "projections",
+    "lineage",
+    "reviews"
+  ],
+  "additionalProperties": false
+}
