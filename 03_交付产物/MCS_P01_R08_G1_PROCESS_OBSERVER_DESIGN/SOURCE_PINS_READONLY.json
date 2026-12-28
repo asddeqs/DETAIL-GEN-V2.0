@@ -1,0 +1,205 @@
+{
+  "recorded_at": "2026-12-11T16:22:08.364539+08:00",
+  "scope": "Targeted read only; not a new full-project baseline; working bytes and Git blob identity are separately recorded",
+  "candidate_commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+  "design_parent_commit": "406b0d8da88485109bc9e70b32d45e2b5272fe1b",
+  "profile_field_count": 36,
+  "files": [
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/api.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/functions.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/template_io.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/image_fill.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/text_fill.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/composition.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "a319c174bcbd72819c40d2de61c15a1ab26d762b1dc62e04294db70b1d38ca5f",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "a319c174bcbd72819c40d2de61c15a1ab26d762b1dc62e04294db70b1d38ca5f",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/modules/png_output.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/profile.json",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/engines/main_gen_edge61_c01/compatibility_manifest.json",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_state.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389",
+      "worktree_equals_git_blob": true,
+      "difference": "NONE"
+    },
+    {
+      "ref": "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "ed09bf36058b3e4fd9294cafe8ca81d214c058794a1b9061c3e03278b330fac9",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "60e7dcc6909d5a486b08eff8052747a880cea6d040d716f43e144cfba50adcd7",
+      "worktree_equals_git_blob": false,
+      "difference": "LINE_ENDINGS_ONLY_NO_FILE_CHANGE_PERFORMED"
+    },
+    {
+      "ref": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/runtime_binding.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "b5eb72776229d8f600db233a5a478bca1be10381ef38facd951c4698b76ec613",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "919714f0e69a30896bf71d6f95c3c57660d29f1f259453d4fa6a4056b2d9bd9f",
+      "worktree_equals_git_blob": false,
+      "difference": "LINE_ENDINGS_ONLY_NO_FILE_CHANGE_PERFORMED"
+    },
+    {
+      "ref": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/postprocess_bridge.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "2698b5cbce575d1a939971c633cb8634bf03415eba5ec5a195fa6077d8e13f8b",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "7487c866e5e2727ca68c3b327f5711d4333b5e63b4ff0e4be23acf2ab6721f9a",
+      "worktree_equals_git_blob": false,
+      "difference": "LINE_ENDINGS_ONLY_NO_FILE_CHANGE_PERFORMED"
+    },
+    {
+      "ref": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/source_pins.py",
+      "commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+      "sha256": "8166a1c977adbe16899aac2a3c8c83fe35e349721cfdf54f56425dbfae93efa2",
+      "sha256_scope": "OBSERVED_WORKTREE_BYTES",
+      "commit_blob_sha256": "9cc72c3d3eb954c4fa47da860b2fb63ff7d5ada7e48155febc7dc430d8e87614",
+      "worktree_equals_git_blob": false,
+      "difference": "LINE_ENDINGS_ONLY_NO_FILE_CHANGE_PERFORMED"
+    }
+  ],
+  "original_engine": [
+    {
+      "ref": "R06_READ_ONLY_CANDIDATE/MAIN-GEN/api.py",
+      "sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee"
+    },
+    {
+      "ref": "R06_READ_ONLY_CANDIDATE/MAIN-GEN/functions.py",
+      "sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30"
+    },
+    {
+      "ref": "R06_READ_ONLY_CANDIDATE/MAIN-GEN/modules/template_io.py",
+      "sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba"
+    },
+    {
+      "ref": "R06_READ_ONLY_CANDIDATE/MAIN-GEN/modules/image_fill.py",
+      "sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b"
+    },
+    {
+      "ref": "R06_READ_ONLY_CANDIDATE/MAIN-GEN/modules/text_fill.py",
+      "sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309"
+    },
+    {
+      "ref": "R06_READ_ONLY_CANDIDATE/MAIN-GEN/modules/composition.py",
+      "sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57"
+    },
+    {
+      "ref": "R06_READ_ONLY_CANDIDATE/MAIN-GEN/modules/browser_render.py",
+      "sha256": "2b0aaf75314c808bea812790aba0723e020ba380021d14a4c047497a2d77dc1d"
+    },
+    {
+      "ref": "R06_READ_ONLY_CANDIDATE/MAIN-GEN/modules/png_output.py",
+      "sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d"
+    }
+  ]
+}

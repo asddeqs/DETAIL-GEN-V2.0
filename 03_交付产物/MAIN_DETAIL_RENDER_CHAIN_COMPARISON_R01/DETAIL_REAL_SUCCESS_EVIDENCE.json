@@ -1,0 +1,51 @@
+{
+  "source": "ACTUAL_ARCHIVED_COMMAND_COMPLETION_NOT_FIXTURE",
+  "session_ref": "LOCAL_CODEX_SESSION_TS28",
+  "thread_id": "01a23f22-b476-7cb0-9c2a-b3521af377a5",
+  "turn_id": "01a23fac-fc1a-7fd2-b23e-edaa508773e7",
+  "item_id": "exec-808b63f6-963e-405a-aff0-305f1803451f",
+  "raw_session_filename": "rollout-2026-12-04T11-39-28-01a23f22-b476-7cb0-9c2a-b3521af377a5.jsonl",
+  "raw_session_sha256": "3e947ebe6ae0da277c1befe0cb7302ecb74391396024f387cea9f11406507270",
+  "record_line": 1991,
+  "record_sha256": "93faa20139dc320d5e713115010f09766c3d7d5bff62bb8998e8892ba893e156",
+  "completed_at_utc": "2026-12-04T06:27:14.366Z",
+  "completed_at_local": "2026-12-04T14:27:14.366+08:00",
+  "exit_code": 0,
+  "duration_ms": 28214,
+  "output": {
+    "text": "01_M01-A.svg\r\n02_M01-B.svg\r\n03_M02_T01.svg\r\n04_M03_T01.svg\r\n05_M04_T01.svg\r\n06_M04_T02.svg\r\n07_M09_产品参数.svg\r\nDONE\r\n",
+    "truncated": false
+  },
+  "exact_command_text_sha256": "b02280efb211ec8cda4b96e61725f7c190f5c07da5052a491bbf5b1b3125dd4c",
+  "detail_run_root": "D:\\新品独立生产\\黑色加绒护膝\\详情页\\V2_R01_DRAFT",
+  "recorded_source_commit": null,
+  "commit_evidence": "Session metadata has no git field; command executed inline Python; delivered directory has no Git owner.",
+  "formal_release": "NOT_VERIFIED_PRODUCT_DRAFT",
+  "historical_edge_runtime_version_receipt": null,
+  "historical_edge_exe_sha256": null,
+  "configured_edge_executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "associated_profile_version": "158.0.4370.45",
+  "associated_profile_marker_sha256": "3d331fd4cbf23990beb351655bad39f7985be8046be1b3ea1bbfdae9185578cd",
+  "associated_last_browser_sha256": "9c70f766d3b84fc2bb298efa37cc9191f28bec336329cc11468cfadbc3b137f4",
+  "profile_metadata_is_not_same_run_signed_binary_or_cdp_receipt": true,
+  "edge_launch_arguments": [
+    "--headless=new",
+    "--disable-gpu",
+    "--hide-scrollbars",
+    "--no-first-run",
+    "--user-data-dir=<TASK>/生产记录/edge",
+    "--screenshot=<TASK>/模块PNG/<module>.png",
+    "--window-size=<SVG viewBox w,h>",
+    "--force-device-scale-factor=1",
+    "--virtual-time-budget=2500",
+    "<SVG file URI>"
+  ],
+  "edge_wait_timeout_seconds": 60,
+  "powershell_cim_in_renderer": false,
+  "playwright_in_this_call_chain": false,
+  "limitations": [
+    "No per-Edge-child returncode recorded; outer command exit 0 plus PNG size assertions and DONE.",
+    "Assert checks in original inline code disappear under Python -O; do not inherit as MAIN QA.",
+    "Handoff re-export script was written later and syntax-checked; not used as retrospective execution proof."
+  ]
+}

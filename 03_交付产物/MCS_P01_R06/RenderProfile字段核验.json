@@ -1,0 +1,191 @@
+{
+  "field_count": 36,
+  "missing": [],
+  "extra": [],
+  "matches_actual_source_literal": true,
+  "field_checks": [
+    {
+      "name": "profile_id",
+      "original_value": "G2-06-A-R02",
+      "present": true
+    },
+    {
+      "name": "driver_name",
+      "original_value": "playwright-python",
+      "present": true
+    },
+    {
+      "name": "driver_version",
+      "original_value": "1.65.3",
+      "present": true
+    },
+    {
+      "name": "browser_channel",
+      "original_value": "msedge",
+      "present": true
+    },
+    {
+      "name": "browser_executable",
+      "original_value": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "present": true
+    },
+    {
+      "name": "browser_version",
+      "original_value": "158.0.4370.45",
+      "present": true
+    },
+    {
+      "name": "browser_sha256",
+      "original_value": "7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f",
+      "present": true
+    },
+    {
+      "name": "width",
+      "original_value": 800,
+      "present": true
+    },
+    {
+      "name": "height",
+      "original_value": 800,
+      "present": true
+    },
+    {
+      "name": "device_scale_factor",
+      "original_value": 1,
+      "present": true
+    },
+    {
+      "name": "zoom",
+      "original_value": 1,
+      "present": true
+    },
+    {
+      "name": "locale",
+      "original_value": "zh-CN",
+      "present": true
+    },
+    {
+      "name": "timezone_id",
+      "original_value": "Asia/Shanghai",
+      "present": true
+    },
+    {
+      "name": "color_scheme",
+      "original_value": "light",
+      "present": true
+    },
+    {
+      "name": "reduced_motion",
+      "original_value": "reduce",
+      "present": true
+    },
+    {
+      "name": "headless",
+      "original_value": true,
+      "present": true
+    },
+    {
+      "name": "sandbox",
+      "original_value": true,
+      "present": true
+    },
+    {
+      "name": "network_policy",
+      "original_value": "DENY_EXTERNAL",
+      "present": true
+    },
+    {
+      "name": "resource_policy",
+      "original_value": "EMBEDDED_APPROVED_ONLY",
+      "present": true
+    },
+    {
+      "name": "background_policy",
+      "original_value": "PRESERVE_ALPHA",
+      "present": true
+    },
+    {
+      "name": "pixel_format",
+      "original_value": "PNG",
+      "present": true
+    },
+    {
+      "name": "boundary_policy",
+      "original_value": "G2_03_T_EXACT_CONTAINMENT",
+      "present": true
+    },
+    {
+      "name": "collision_policy",
+      "original_value": "POSITIVE_AREA_OVERLAP",
+      "present": true
+    },
+    {
+      "name": "uncertainty_policy",
+      "original_value": "FAIL_CLOSED",
+      "present": true
+    },
+    {
+      "name": "stable_epsilon_svg",
+      "original_value": 0.0,
+      "present": true
+    },
+    {
+      "name": "stable_consecutive_frames",
+      "original_value": 2,
+      "present": true
+    },
+    {
+      "name": "pre_post_epsilon_svg",
+      "original_value": 0.0,
+      "present": true
+    },
+    {
+      "name": "launch_timeout_ms",
+      "original_value": 15000,
+      "present": true
+    },
+    {
+      "name": "document_timeout_ms",
+      "original_value": 10000,
+      "present": true
+    },
+    {
+      "name": "resource_timeout_ms",
+      "original_value": 15000,
+      "present": true
+    },
+    {
+      "name": "stability_timeout_ms",
+      "original_value": 5000,
+      "present": true
+    },
+    {
+      "name": "screenshot_timeout_ms",
+      "original_value": 10000,
+      "present": true
+    },
+    {
+      "name": "postcheck_timeout_ms",
+      "original_value": 5000,
+      "present": true
+    },
+    {
+      "name": "total_timeout_ms",
+      "original_value": 60000,
+      "present": true
+    },
+    {
+      "name": "cleanup_timeout_ms",
+      "original_value": 5000,
+      "present": true
+    },
+    {
+      "name": "retry_count",
+      "original_value": 0,
+      "present": true
+    }
+  ],
+  "structural_pass": true,
+  "approved_runtime_configuration": false,
+  "note": "Independent AST comparison only, no defaults added and no code executed."
+}

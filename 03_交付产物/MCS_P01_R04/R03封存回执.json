@@ -1,0 +1,47 @@
+{
+  "original_commit": "3e68a7bbd33f6f0f55ba52e140bd5eceee0c9c54",
+  "original_manifest_checked": 6,
+  "archive_files": [
+    {
+      "file": "GitHub历史源码核验.json",
+      "sha256": "2b2a372365e8446ce1fd3ec48a6654d812d5af78aa74d853a4de50a384de36d0",
+      "bytes": 1275
+    },
+    {
+      "file": "P01_R03恢复绑定及集成报告.md",
+      "sha256": "e507a71ce526555f975df15523b32a4860f1051e7ce34a74afd481d91e4b668f",
+      "bytes": 5036
+    },
+    {
+      "file": "RenderProfile状态.json",
+      "sha256": "540a214669962939a798a22ddaf5101b73a457cbc0e34e3f3acaf61b301b5d1d",
+      "bytes": 197
+    },
+    {
+      "file": "SHA256.json",
+      "sha256": "ac07c1edb97ce11746f4483e4566c9f87fe91e652eff1b81f1eb4f11004fa652",
+      "bytes": 1275
+    },
+    {
+      "file": "原始运行件来源及八项SHA.json",
+      "sha256": "428d9f7ed1a7c905bab17d998df4b8b3ba3a01e8088c902f74a4757f6e9fca0b",
+      "bytes": 4107
+    },
+    {
+      "file": "定向搜索记录.json",
+      "sha256": "354e9afe05d2a8b5edc776aca69a6b40a0491f3eb0c8ab2c95c01c74f9620804",
+      "bytes": 23059
+    },
+    {
+      "file": "环境绑定记录.json",
+      "sha256": "fee7f5f82880718d3912247017b446e7c00f5ede12bd897807372606d86d09c9",
+      "bytes": 1079
+    }
+  ],
+  "archive_sha256": "7375f40a68ee7f0da8aeedc2994fd861730d9c0345931def1b7b9ee2e7c746cd",
+  "verification": "PASS_EVIDENCE_INTEGRITY_ONLY",
+  "search_repeated": false,
+  "B1_FINAL": "BLOCKED",
+  "P01_FINAL": "BLOCKED",
+  "P02": "NOT_STARTED"
+}

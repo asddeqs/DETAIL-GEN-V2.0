@@ -1,0 +1,23 @@
+{
+  "test": "new environment probe rejects unapproved text",
+  "command": [
+    "<R07_LOCAL>\\MAIN_ENV_R01\\python.exe",
+    "-I",
+    "-B",
+    "<R07_WORKTREE>\\02_代码骨架\\tools\\mcs_p01_probe_environment.py",
+    "--config",
+    "<R07_LOCAL>\\negative_text_config.local.json",
+    "--output",
+    "<R07_LOCAL>\\negative_result_should_not_exist.json"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\r\n  File \"<R07_WORKTREE>\\02_\\xb4\\xfa\\xc2\\xeb\\xb9Ǽ\\xdc\\tools\\mcs_p01_probe_environment.py\", line 73, in <module>\r\n    a=p.parse_args();print(json.dumps(probe(a.config,a.output),ensure_ascii=True))\r\n                                      ~~~~~^^^^^^^^^^^^^^^^^^^\r\n  File \"<R07_WORKTREE>\\02_\\xb4\\xfa\\xc2\\xeb\\xb9Ǽ\\xdc\\tools\\mcs_p01_probe_environment.py\", line 25, in probe\r\n    raise ValueError(\"APPROVED_TEXT_MISMATCH\")\r\nValueError: APPROVED_TEXT_MISMATCH\r\n",
+  "expected_error": "APPROVED_TEXT_MISMATCH",
+  "passed": true,
+  "result_file_absent": true,
+  "engine_called": false,
+  "browser_launched": false,
+  "original_approved_config_changed": false,
+  "harness_note": "Initial parent harness assumed UTF-8 for Windows traceback and failed decoding. Raw bytes now retained; no runtime package/config was changed."
+}

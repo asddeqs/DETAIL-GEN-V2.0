@@ -1,0 +1,475 @@
+{
+  "fixed_commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+  "head": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+  "tree": "3bd743d51e60c7b6bc6a631424e2013cb6a776a5",
+  "worktree_clean": true,
+  "status": "",
+  "original_eight_and_candidate": [
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/api.py",
+      "e3_sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "e1_blob_sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "original_sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "original_manifest_sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "original_matches": true,
+      "e3_matches_source_pin": true,
+      "e3_same_as_e1": true
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/functions.py",
+      "e3_sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "e1_blob_sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "original_sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "original_manifest_sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "original_matches": true,
+      "e3_matches_source_pin": true,
+      "e3_same_as_e1": true
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/template_io.py",
+      "e3_sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "e1_blob_sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "original_sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "original_manifest_sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "original_matches": true,
+      "e3_matches_source_pin": true,
+      "e3_same_as_e1": true
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/image_fill.py",
+      "e3_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "e1_blob_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "original_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "original_manifest_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "original_matches": true,
+      "e3_matches_source_pin": true,
+      "e3_same_as_e1": true
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/text_fill.py",
+      "e3_sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "e1_blob_sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "original_sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "original_manifest_sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "original_matches": true,
+      "e3_matches_source_pin": true,
+      "e3_same_as_e1": true
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/composition.py",
+      "e3_sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "e1_blob_sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "original_sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "original_manifest_sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "original_matches": true,
+      "e3_matches_source_pin": true,
+      "e3_same_as_e1": true
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/browser_render.py",
+      "e3_sha256": "a319c174bcbd72819c40d2de61c15a1ab26d762b1dc62e04294db70b1d38ca5f",
+      "e1_blob_sha256": "a319c174bcbd72819c40d2de61c15a1ab26d762b1dc62e04294db70b1d38ca5f",
+      "original_sha256": "2b0aaf75314c808bea812790aba0723e020ba380021d14a4c047497a2d77dc1d",
+      "original_manifest_sha256": "2b0aaf75314c808bea812790aba0723e020ba380021d14a4c047497a2d77dc1d",
+      "original_matches": true,
+      "e3_matches_source_pin": true,
+      "e3_same_as_e1": true
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/modules/png_output.py",
+      "e3_sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "e1_blob_sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "original_sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "original_manifest_sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "original_matches": true,
+      "e3_matches_source_pin": true,
+      "e3_same_as_e1": true
+    }
+  ],
+  "protected": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/runtime_binding.py",
+      "working_sha256": "b5eb72776229d8f600db233a5a478bca1be10381ef38facd951c4698b76ec613",
+      "e1_blob_sha256": "919714f0e69a30896bf71d6f95c3c57660d29f1f259453d4fa6a4056b2d9bd9f",
+      "e3_blob_sha256": "919714f0e69a30896bf71d6f95c3c57660d29f1f259453d4fa6a4056b2d9bd9f",
+      "git_blobs_equal": true,
+      "checkout_equals_blob_or_eol_only": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/postprocess_bridge.py",
+      "working_sha256": "2698b5cbce575d1a939971c633cb8634bf03415eba5ec5a195fa6077d8e13f8b",
+      "e1_blob_sha256": "7487c866e5e2727ca68c3b327f5711d4333b5e63b4ff0e4be23acf2ab6721f9a",
+      "e3_blob_sha256": "7487c866e5e2727ca68c3b327f5711d4333b5e63b4ff0e4be23acf2ab6721f9a",
+      "git_blobs_equal": true,
+      "checkout_equals_blob_or_eol_only": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/source_pins.py",
+      "working_sha256": "8166a1c977adbe16899aac2a3c8c83fe35e349721cfdf54f56425dbfae93efa2",
+      "e1_blob_sha256": "9cc72c3d3eb954c4fa47da860b2fb63ff7d5ada7e48155febc7dc430d8e87614",
+      "e3_blob_sha256": "9cc72c3d3eb954c4fa47da860b2fb63ff7d5ada7e48155febc7dc430d8e87614",
+      "git_blobs_equal": true,
+      "checkout_equals_blob_or_eol_only": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/mcs_identity.py",
+      "working_sha256": "ed09bf36058b3e4fd9294cafe8ca81d214c058794a1b9061c3e03278b330fac9",
+      "e1_blob_sha256": "60e7dcc6909d5a486b08eff8052747a880cea6d040d716f43e144cfba50adcd7",
+      "e3_blob_sha256": "60e7dcc6909d5a486b08eff8052747a880cea6d040d716f43e144cfba50adcd7",
+      "git_blobs_equal": true,
+      "checkout_equals_blob_or_eol_only": true
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/profile.json",
+      "working_sha256": "9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2",
+      "e1_blob_sha256": "9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2",
+      "e3_blob_sha256": "9b9a336874237fbdb9b87196d6bc7615c32ca1cba7ca7c85eb712564003335e2",
+      "git_blobs_equal": true,
+      "checkout_equals_blob_or_eol_only": true
+    }
+  ],
+  "adapter_pin_checks": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py",
+      "sha256": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+      "manifest_sha256": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+      "matches": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+      "sha256": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+      "manifest_sha256": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+      "matches": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+      "sha256": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+      "manifest_sha256": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+      "matches": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_state.py",
+      "sha256": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389",
+      "manifest_sha256": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389",
+      "matches": true
+    }
+  ],
+  "changed_paths_vs_e2": [
+    ".gitattributes",
+    "02_代码骨架/engines/main_gen_edge61_c01/compatibility_manifest.json",
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py",
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_state.py",
+    "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+    "02_代码骨架/tests/adapter/test_main_edge61_p1p2.py",
+    "03_交付产物/MCS_P01_R08_E3_FIX/GitHub版本说明.md",
+    "03_交付产物/MCS_P01_R08_E3_FIX/JOB_CLEANUP_SAMPLES.json",
+    "03_交付产物/MCS_P01_R08_E3_FIX/Job审计与异常语义.md",
+    "03_交付产物/MCS_P01_R08_E3_FIX/MODIFIED_FILES_SHA256.json",
+    "03_交付产物/MCS_P01_R08_E3_FIX/OWNER_REPAIR_AUTHORIZATION.json",
+    "03_交付产物/MCS_P01_R08_E3_FIX/P1_P2根因及修复报告.md",
+    "03_交付产物/MCS_P01_R08_E3_FIX/README.md",
+    "03_交付产物/MCS_P01_R08_E3_FIX/SHA256SUMS.txt",
+    "03_交付产物/MCS_P01_R08_E3_FIX/SOURCE_PROTECTION.json",
+    "03_交付产物/MCS_P01_R08_E3_FIX/normal_final.log",
+    "03_交付产物/MCS_P01_R08_E3_FIX/normal_final_summary.json",
+    "03_交付产物/MCS_P01_R08_E3_FIX/normal_p1p2_final.log",
+    "03_交付产物/MCS_P01_R08_E3_FIX/normal_p1p2_final_summary.json",
+    "03_交付产物/MCS_P01_R08_E3_FIX/optimized_final.log",
+    "03_交付产物/MCS_P01_R08_E3_FIX/optimized_final_summary.json",
+    "03_交付产物/MCS_P01_R08_E3_FIX/optimized_p1p2_final.log",
+    "03_交付产物/MCS_P01_R08_E3_FIX/optimized_p1p2_final_summary.json",
+    "03_交付产物/MCS_P01_R08_E3_FIX/repair_tracked.diff",
+    "03_交付产物/MCS_P01_R08_E3_FIX/run_e3_boundaries.py",
+    "03_交付产物/MCS_P01_R08_E3_FIX/持久化状态与人工对账.md",
+    "03_交付产物/MCS_P01_R08_E3_FIX/测试报告.md",
+    "03_交付产物/MCS_P01_R08_E3_FIX/独立复审申请.md"
+  ],
+  "only_allowed_diff": true,
+  "delivery_checksums": [
+    {
+      "path": ".gitattributes",
+      "expected_sha256": "72ed765ab9d986df4e9f7f828c10c7c508ec8b2a87c63bd982296e63524b569d",
+      "actual_sha256": "72ed765ab9d986df4e9f7f828c10c7c508ec8b2a87c63bd982296e63524b569d",
+      "matches": true
+    },
+    {
+      "path": "02_代码骨架/engines/main_gen_edge61_c01/compatibility_manifest.json",
+      "expected_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+      "actual_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+      "matches": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_bridge.py",
+      "expected_sha256": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+      "actual_sha256": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+      "matches": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_contract.py",
+      "expected_sha256": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+      "actual_sha256": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+      "matches": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_state.py",
+      "expected_sha256": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389",
+      "actual_sha256": "434925a9f6261e5126e0b32c62478cb2e2dbf0a57f96f9a9235a08cd59f03389",
+      "matches": true
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/production/candidates/main_edge61_supervisor.py",
+      "expected_sha256": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+      "actual_sha256": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+      "matches": true
+    },
+    {
+      "path": "02_代码骨架/tests/adapter/test_main_edge61_p1p2.py",
+      "expected_sha256": "c111b1e3f6ef41c4fd91ba29b600c78853fd9bd8579097d4b1b0adfd055ae210",
+      "actual_sha256": "c111b1e3f6ef41c4fd91ba29b600c78853fd9bd8579097d4b1b0adfd055ae210",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/GitHub版本说明.md",
+      "expected_sha256": "26d5d81796235c7725e3e80bbb1e3a5a9fe4f4c3c06baa438c84100e1b429da9",
+      "actual_sha256": "26d5d81796235c7725e3e80bbb1e3a5a9fe4f4c3c06baa438c84100e1b429da9",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/JOB_CLEANUP_SAMPLES.json",
+      "expected_sha256": "ee1012f3ad43910bed9f0c116312af1250d385fb9e18a79d545c0ca8929d80d3",
+      "actual_sha256": "ee1012f3ad43910bed9f0c116312af1250d385fb9e18a79d545c0ca8929d80d3",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/Job审计与异常语义.md",
+      "expected_sha256": "b92fc06fe1fccd2d4462afe1c013a5124a67ad99fceef231ef2e7684399c4831",
+      "actual_sha256": "b92fc06fe1fccd2d4462afe1c013a5124a67ad99fceef231ef2e7684399c4831",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/MODIFIED_FILES_SHA256.json",
+      "expected_sha256": "668b669841490e2050d000c3040a27ddecf873b742cfa38f7737935549c4a9c1",
+      "actual_sha256": "668b669841490e2050d000c3040a27ddecf873b742cfa38f7737935549c4a9c1",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/OWNER_REPAIR_AUTHORIZATION.json",
+      "expected_sha256": "6fdc50f1a8d9e353fd633a0421cded9671082c013914816a07fc69c344a04c25",
+      "actual_sha256": "6fdc50f1a8d9e353fd633a0421cded9671082c013914816a07fc69c344a04c25",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/P1_P2根因及修复报告.md",
+      "expected_sha256": "72189d85a999ae40e5bf2856f9a0ce7c8b388c8ca361531fcf5483cc3b4c04fe",
+      "actual_sha256": "72189d85a999ae40e5bf2856f9a0ce7c8b388c8ca361531fcf5483cc3b4c04fe",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/README.md",
+      "expected_sha256": "e6f4ef785d01c5249698a0f9572a85cef3ab4e5897d92a42e754b9a46383119b",
+      "actual_sha256": "e6f4ef785d01c5249698a0f9572a85cef3ab4e5897d92a42e754b9a46383119b",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/SOURCE_PROTECTION.json",
+      "expected_sha256": "23e1b73f86c7592aee0b87fedd710ca2b64ffed8b69b5a2a1db7a38d054827d9",
+      "actual_sha256": "23e1b73f86c7592aee0b87fedd710ca2b64ffed8b69b5a2a1db7a38d054827d9",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/normal_final.log",
+      "expected_sha256": "64fd082d6cf3ad63c2d4381bc7078bc2ed68c0e824b79a7970e5ceaeda681aee",
+      "actual_sha256": "64fd082d6cf3ad63c2d4381bc7078bc2ed68c0e824b79a7970e5ceaeda681aee",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/normal_final_summary.json",
+      "expected_sha256": "4a4de4d9255320053e715878879a9a960ed66e02f76cb059f780e0d20e9684d5",
+      "actual_sha256": "4a4de4d9255320053e715878879a9a960ed66e02f76cb059f780e0d20e9684d5",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/normal_p1p2_final.log",
+      "expected_sha256": "0164f7d17d04a96d9576c4c508e321c2c83b9bb64b9263c8a836969e5d19d2f4",
+      "actual_sha256": "0164f7d17d04a96d9576c4c508e321c2c83b9bb64b9263c8a836969e5d19d2f4",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/normal_p1p2_final_summary.json",
+      "expected_sha256": "8580d5b8f7bb18c1179ea6c0c27c2320003dae54666d2ea976b9fd11ff99c930",
+      "actual_sha256": "8580d5b8f7bb18c1179ea6c0c27c2320003dae54666d2ea976b9fd11ff99c930",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/optimized_final.log",
+      "expected_sha256": "b443dfd8c96bad26a37f13699558df48d271664d0f1c1e7a4d533cf1bfb9fe62",
+      "actual_sha256": "b443dfd8c96bad26a37f13699558df48d271664d0f1c1e7a4d533cf1bfb9fe62",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/optimized_final_summary.json",
+      "expected_sha256": "e37d84dce0dfd98392dcf23d32b2ec635ef3c3b5a2fb8fcd45bfcd05e86aac38",
+      "actual_sha256": "e37d84dce0dfd98392dcf23d32b2ec635ef3c3b5a2fb8fcd45bfcd05e86aac38",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/optimized_p1p2_final.log",
+      "expected_sha256": "e57b4ca4bbf005128e2245048d1d7ad6de181f299c80e02a8a9151bb4f4c061b",
+      "actual_sha256": "e57b4ca4bbf005128e2245048d1d7ad6de181f299c80e02a8a9151bb4f4c061b",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/optimized_p1p2_final_summary.json",
+      "expected_sha256": "aa9a2c751dc2af1bae9f9fff052c33e7c7b4eb1fb7f888e623890033f9061ee0",
+      "actual_sha256": "aa9a2c751dc2af1bae9f9fff052c33e7c7b4eb1fb7f888e623890033f9061ee0",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/repair_tracked.diff",
+      "expected_sha256": "4236d6ecf3658cc4899c5e21c7d40d92c504786ac47757cb7ecdbf3c0cad3ee7",
+      "actual_sha256": "4236d6ecf3658cc4899c5e21c7d40d92c504786ac47757cb7ecdbf3c0cad3ee7",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/run_e3_boundaries.py",
+      "expected_sha256": "d9d39405f79c39085f30beaea5ed1f35954dbbd3d5376130fe212199e5db65a5",
+      "actual_sha256": "d9d39405f79c39085f30beaea5ed1f35954dbbd3d5376130fe212199e5db65a5",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/持久化状态与人工对账.md",
+      "expected_sha256": "8e8082966cd13bb81bd836b06020f3af68dccb9526d199ebe0d19c241a170271",
+      "actual_sha256": "8e8082966cd13bb81bd836b06020f3af68dccb9526d199ebe0d19c241a170271",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/测试报告.md",
+      "expected_sha256": "0041615a3d5e880e22daee7603c1269313dc9b43fc18423dcf9eba6f4b6349ce",
+      "actual_sha256": "0041615a3d5e880e22daee7603c1269313dc9b43fc18423dcf9eba6f4b6349ce",
+      "matches": true
+    },
+    {
+      "path": "03_交付产物/MCS_P01_R08_E3_FIX/独立复审申请.md",
+      "expected_sha256": "c8bec493bc9cfe2d6bd5c9cb113350c333f50048fe7f627f878d822a626aa570",
+      "actual_sha256": "c8bec493bc9cfe2d6bd5c9cb113350c333f50048fe7f627f878d822a626aa570",
+      "matches": true
+    }
+  ],
+  "historical_test_evidence": [
+    {
+      "resource_ref": "E3_DELIVERY/normal_final",
+      "summary": {
+        "mode": "normal_final",
+        "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+        "suites": {
+          "p1p2_targeted": {
+            "tests_run": 44,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "success": true,
+            "elapsed_seconds": 7.49061840000104
+          },
+          "e1_dependency_regression": {
+            "tests_run": 53,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "success": true,
+            "elapsed_seconds": 7.4724286000000575
+          }
+        },
+        "success": true,
+        "scope": "BOUNDARY_ONLY_NO_BROWSER_NO_ENGINE_NO_PNG"
+      },
+      "logged_test_count": 97,
+      "logged_ok_count": 97,
+      "reported_count": 97,
+      "counts_match": true,
+      "sha256": "64fd082d6cf3ad63c2d4381bc7078bc2ed68c0e824b79a7970e5ceaeda681aee"
+    },
+    {
+      "resource_ref": "E3_DELIVERY/optimized_final",
+      "summary": {
+        "mode": "optimized_final",
+        "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+        "suites": {
+          "p1p2_targeted": {
+            "tests_run": 44,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "success": true,
+            "elapsed_seconds": 8.16575439999906
+          },
+          "e1_dependency_regression": {
+            "tests_run": 53,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "success": true,
+            "elapsed_seconds": 7.667649600000004
+          }
+        },
+        "success": true,
+        "scope": "BOUNDARY_ONLY_NO_BROWSER_NO_ENGINE_NO_PNG"
+      },
+      "logged_test_count": 97,
+      "logged_ok_count": 97,
+      "reported_count": 97,
+      "counts_match": true,
+      "sha256": "b443dfd8c96bad26a37f13699558df48d271664d0f1c1e7a4d533cf1bfb9fe62"
+    },
+    {
+      "resource_ref": "E3_DELIVERY/normal_p1p2_final",
+      "summary": {
+        "mode": "normal_p1p2_final",
+        "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+        "suites": {
+          "p1p2_targeted": {
+            "tests_run": 47,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "success": true,
+            "elapsed_seconds": 8.479921599999216
+          }
+        },
+        "success": true,
+        "scope": "BOUNDARY_ONLY_NO_BROWSER_NO_ENGINE_NO_PNG"
+      },
+      "logged_test_count": 47,
+      "logged_ok_count": 47,
+      "reported_count": 47,
+      "counts_match": true,
+      "sha256": "0164f7d17d04a96d9576c4c508e321c2c83b9bb64b9263c8a836969e5d19d2f4"
+    },
+    {
+      "resource_ref": "E3_DELIVERY/optimized_p1p2_final",
+      "summary": {
+        "mode": "optimized_p1p2_final",
+        "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+        "suites": {
+          "p1p2_targeted": {
+            "tests_run": 47,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "success": true,
+            "elapsed_seconds": 8.186784200001057
+          }
+        },
+        "success": true,
+        "scope": "BOUNDARY_ONLY_NO_BROWSER_NO_ENGINE_NO_PNG"
+      },
+      "logged_test_count": 47,
+      "logged_ok_count": 47,
+      "reported_count": 47,
+      "counts_match": true,
+      "sha256": "e57b4ca4bbf005128e2245048d1d7ad6de181f299c80e02a8a9151bb4f4c061b"
+    }
+  ],
+  "manifest_sha256": "64e85293d398c1fa358cd5abad5ae4200d009b9e0c04d35d19934e1326a77821",
+  "success": true
+}

@@ -1,0 +1,7 @@
+{
+  "status": "NOT_EXECUTED",
+  "outputs": [],
+  "memory_sha256": null,
+  "disk_sha256": null,
+  "reason": "No real engine run; do not substitute existing input image as new output"
+}

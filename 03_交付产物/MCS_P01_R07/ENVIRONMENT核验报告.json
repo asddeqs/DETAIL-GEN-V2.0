@@ -1,0 +1,8 @@
+{
+  "python_dependency_probe": "PASS",
+  "font_load": "PASS",
+  "driver_connect": "PASS",
+  "runtime_rebuild": "PASS",
+  "browser_compatibility": "NOT_EXECUTED",
+  "ENVIRONMENT_PASS": "BLOCKED_BROWSER_RUNTIME_COMPATIBILITY"
+}

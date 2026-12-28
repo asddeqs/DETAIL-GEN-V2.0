@@ -1,0 +1,51 @@
+{
+  "archive": "08_迁移包_R01.zip",
+  "source_member": "assets/V1_DATA/05-Prompt引擎/阶段A候选/scripts/baseline_verification.py",
+  "source_sha256": "97b859f3f99b284dff4116eec74f2d61a6b78a3c32365aa639696c8889190cd3",
+  "symbols": [
+    {
+      "symbol": "digest",
+      "start_line": 16,
+      "end_line": 17,
+      "text_sha256": "0fd5788ab0e6d31e38dca130200b3258c878547ea5548b71186bf4810433c821"
+    },
+    {
+      "symbol": "relative_name",
+      "start_line": 20,
+      "end_line": 26,
+      "text_sha256": "1bae3ea76d76a5e3555bab973d9a15ef0492ef822725ff1c2ef89007a849a21c"
+    },
+    {
+      "symbol": "verify_tree",
+      "start_line": 62,
+      "end_line": 79,
+      "text_sha256": "d5f271ea0d082a918501d14a1a3d89988db61f48fff4f89a191da8a070f74f99"
+    }
+  ],
+  "manifest_row": {
+    "source_root": "V1_DATA",
+    "relative_path": "05-Prompt引擎/阶段A候选/scripts/baseline_verification.py",
+    "bytes": "4158",
+    "sha256": "97b859f3f99b284dff4116eec74f2d61a6b78a3c32365aa639696c8889190cd3",
+    "authority_basis": "原整理副本V1；Registry/商品current指针优先，历史及候选不升级",
+    "runtime_required": "NO_HISTORICAL_OR_CANDIDATE",
+    "migration_allowed": "YES_COPY_ONLY",
+    "classification": "DATA_MIGRATION",
+    "company_takeover": "复制到同名逻辑根；使用权限保持原记录",
+    "package_relative_path": "assets/V1_DATA/05-Prompt引擎/阶段A候选/scripts/baseline_verification.py",
+    "package_bytes": "4158",
+    "package_sha256": "97b859f3f99b284dff4116eec74f2d61a6b78a3c32365aa639696c8889190cd3",
+    "copy_status": "EXACT_COPY",
+    "section": "04"
+  },
+  "permission_scope": "User authorized candidate reuse; no production/asset-use approval",
+  "zip_adapter_source_lines": [
+    42,
+    55
+  ],
+  "zip_adapter_changes": "Extract exact-list/casefold/symlink/per-member SHA algorithm into parameterized ZIP helper; add CRC, byte-size and order checks; remove baseline-lock and fixed production-path coupling",
+  "reference_only": [
+    "portable_review/VISUAL_RULES/finalize_delivery.py (sanitized review derivative, not runtime authority)",
+    "DETAIL verify_delivery and M01 lifecycle: project-specific, not imported"
+  ]
+}

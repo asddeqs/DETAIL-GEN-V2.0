@@ -1,0 +1,53 @@
+test_completion_write_failure_never_returns_success (test_main_edge61_p1p2.DurableRunGateTests.test_completion_write_failure_never_returns_success) ... ok
+test_concurrent_submit_only_one_running (test_main_edge61_p1p2.DurableRunGateTests.test_concurrent_submit_only_one_running) ... ok
+test_database_replacement_is_blocked (test_main_edge61_p1p2.DurableRunGateTests.test_database_replacement_is_blocked) ... ok
+test_enrollment_never_overwrites_existing_store (test_main_edge61_p1p2.DurableRunGateTests.test_enrollment_never_overwrites_existing_store) ... ok
+test_existing_artifact_blocks_first_execution (test_main_edge61_p1p2.DurableRunGateTests.test_existing_artifact_blocks_first_execution) ... ok
+test_existing_artifact_forbids_human_retry (test_main_edge61_p1p2.DurableRunGateTests.test_existing_artifact_forbids_human_retry) ... ok
+test_human_reconciliation_allows_same_payload_retry (test_main_edge61_p1p2.DurableRunGateTests.test_human_reconciliation_allows_same_payload_retry) ... ok
+test_independent_processes_share_one_atomic_reservation (test_main_edge61_p1p2.DurableRunGateTests.test_independent_processes_share_one_atomic_reservation) ... ok
+test_job_audit_survives_reopen (test_main_edge61_p1p2.DurableRunGateTests.test_job_audit_survives_reopen) ... ok
+test_new_run_cannot_bypass_unresolved_task (test_main_edge61_p1p2.DurableRunGateTests.test_new_run_cannot_bypass_unresolved_task) ... ok
+test_reconciled_retry_cannot_change_request (test_main_edge61_p1p2.DurableRunGateTests.test_reconciled_retry_cannot_change_request) ... ok
+test_reconciliation_record_must_match_fixed_sha (test_main_edge61_p1p2.DurableRunGateTests.test_reconciliation_record_must_match_fixed_sha) ... ok
+test_renamed_output_cannot_bypass_unknown (test_main_edge61_p1p2.DurableRunGateTests.test_renamed_output_cannot_bypass_unknown) ... ok
+test_run_cannot_move_to_another_task (test_main_edge61_p1p2.DurableRunGateTests.test_run_cannot_move_to_another_task) ... ok
+test_running_from_crash_is_not_auto_reset (test_main_edge61_p1p2.DurableRunGateTests.test_running_from_crash_is_not_auto_reset) ... ok
+test_running_is_committed_before_operation (test_main_edge61_p1p2.DurableRunGateTests.test_running_is_committed_before_operation) ... ok
+test_runtime_grant_must_pin_store_anchor (test_main_edge61_p1p2.DurableRunGateTests.test_runtime_grant_must_pin_store_anchor) ... ok
+test_same_run_cannot_retry (test_main_edge61_p1p2.DurableRunGateTests.test_same_run_cannot_retry) ... ok
+test_sql_delete_does_not_clear_history (test_main_edge61_p1p2.DurableRunGateTests.test_sql_delete_does_not_clear_history) ... ok
+test_state_database_deletion_is_not_reinitialized (test_main_edge61_p1p2.DurableRunGateTests.test_state_database_deletion_is_not_reinitialized) ... ok
+test_task_cannot_move_to_another_product (test_main_edge61_p1p2.DurableRunGateTests.test_task_cannot_move_to_another_product) ... ok
+test_unknown_is_persistent (test_main_edge61_p1p2.DurableRunGateTests.test_unknown_is_persistent) ... ok
+test_unknown_survives_a_fresh_python_process (test_main_edge61_p1p2.DurableRunGateTests.test_unknown_survives_a_fresh_python_process) ... ok
+test_unknown_write_failure_keeps_running_and_original_error (test_main_edge61_p1p2.DurableRunGateTests.test_unknown_write_failure_keeps_running_and_original_error) ... ok
+test_unverified_cleanup_blocks_reconciliation (test_main_edge61_p1p2.DurableRunGateTests.test_unverified_cleanup_blocks_reconciliation) ... ok
+test_write_failure_blocks_operation (test_main_edge61_p1p2.DurableRunGateTests.test_write_failure_blocks_operation) ... ok
+test_wrong_artifact_sha_blocks_reconciliation (test_main_edge61_p1p2.DurableRunGateTests.test_wrong_artifact_sha_blocks_reconciliation) ... ok
+test_wrong_receipt_identity_blocks_reconciliation (test_main_edge61_p1p2.DurableRunGateTests.test_wrong_receipt_identity_blocks_reconciliation) ... ok
+test_audit_write_failure_before_resume_blocks_worker (test_main_edge61_p1p2.StructuredJobAuditTests.test_audit_write_failure_before_resume_blocks_worker) ... ok
+test_browser_launch_error_envelope_keeps_audit_without_browser (test_main_edge61_p1p2.StructuredJobAuditTests.test_browser_launch_error_envelope_keeps_audit_without_browser) ... ok
+test_cleanup_error_never_returns_success (test_main_edge61_p1p2.StructuredJobAuditTests.test_cleanup_error_never_returns_success) ... ok
+test_cleanup_exception_does_not_mask_primary_failure (test_main_edge61_p1p2.StructuredJobAuditTests.test_cleanup_exception_does_not_mask_primary_failure) ... ok
+test_final_audit_persistence_failure_returns_failed_evidence (test_main_edge61_p1p2.StructuredJobAuditTests.test_final_audit_persistence_failure_returns_failed_evidence) ... ok
+test_hard_timeout_cleans_only_owned_descendants (test_main_edge61_p1p2.StructuredJobAuditTests.test_hard_timeout_cleans_only_owned_descendants) ... ok
+test_job_assignment_failure_blocks_resume_and_preserves_identity (test_main_edge61_p1p2.StructuredJobAuditTests.test_job_assignment_failure_blocks_resume_and_preserves_identity) ... ok
+test_job_creation_failure_has_not_started_audit (test_main_edge61_p1p2.StructuredJobAuditTests.test_job_creation_failure_has_not_started_audit) ... ok
+test_job_member_query_failure_retains_cleanup_audit (test_main_edge61_p1p2.StructuredJobAuditTests.test_job_member_query_failure_retains_cleanup_audit) ... ok
+test_missing_worker_receipt_keeps_audit (test_main_edge61_p1p2.StructuredJobAuditTests.test_missing_worker_receipt_keeps_audit) ... ok
+test_normal_exit_has_complete_audit (test_main_edge61_p1p2.StructuredJobAuditTests.test_normal_exit_has_complete_audit) ... ok
+test_owned_child_abnormal_exit_is_recorded (test_main_edge61_p1p2.StructuredJobAuditTests.test_owned_child_abnormal_exit_is_recorded) ... ok
+test_pipe_preparation_failure_has_structured_evidence (test_main_edge61_p1p2.StructuredJobAuditTests.test_pipe_preparation_failure_has_structured_evidence) ... ok
+test_postcondition_error_keeps_audit_and_primary (test_main_edge61_p1p2.StructuredJobAuditTests.test_postcondition_error_keeps_audit_and_primary) ... ok
+test_protocol_encoding_error_retains_job_audit_and_raw_bytes (test_main_edge61_p1p2.StructuredJobAuditTests.test_protocol_encoding_error_retains_job_audit_and_raw_bytes) ... ok
+test_protocol_json_error_keeps_audit (test_main_edge61_p1p2.StructuredJobAuditTests.test_protocol_json_error_keeps_audit) ... ok
+test_soft_timeout_has_structured_receipt (test_main_edge61_p1p2.StructuredJobAuditTests.test_soft_timeout_has_structured_receipt) ... ok
+test_unknown_receipt_is_persisted_with_job_evidence (test_main_edge61_p1p2.StructuredJobAuditTests.test_unknown_receipt_is_persisted_with_job_evidence) ... ok
+test_worker_error_preserves_exit_status_and_cleanup (test_main_edge61_p1p2.StructuredJobAuditTests.test_worker_error_preserves_exit_status_and_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 8.479s
+
+OK
+{"mode": "normal_p1p2_final", "suites": {"p1p2_targeted": {"tests_run": 47, "failures": 0, "errors": 0, "skipped": 0, "success": true, "elapsed_seconds": 8.479921599999216}}, "success": true}

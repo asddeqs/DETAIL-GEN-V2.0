@@ -1,0 +1,181 @@
+{
+  "scope": "Only new delivery core, synthetic tests with scoped Git attributes, and this review packet",
+  "base_commit": "33858772b85f026f53a53f59e6b954d3d884114c",
+  "existing_files_modified": 0,
+  "files": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/.gitattributes",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "delivery implementation / generic V1 utility adaptation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/__init__.py",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "delivery implementation / generic V1 utility adaptation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/archive_tools.py",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "delivery implementation / generic V1 utility adaptation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/core.py",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "delivery implementation / generic V1 utility adaptation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/legacy_files.py",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "delivery implementation / generic V1 utility adaptation"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/profiles.py",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "delivery implementation / generic V1 utility adaptation"
+    },
+    {
+      "path": "02_代码骨架/tests/service/.gitattributes",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "synthetic delivery tests / scoped byte preservation"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_auto_delivery_r01.py",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "synthetic delivery tests / scoped byte preservation"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/.gitattributes",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/01_REUSE_MAPPING.md",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/02_DIRECTORY_AND_NAMING.md",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/03_API_AND_RECOVERY_CONTRACT.md",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/04_TEST_COVERAGE.md",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/API_SYMBOLS.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/FILE_LIST.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/GIT_DIFF.patch",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/GIT_REVIEW.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/MIGRATION_INVENTORY.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/PROTECTED_BEFORE.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/PROTECTION_REPORT.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/README.md",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/REUSE_PROVENANCE.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/SENSITIVE_INFORMATION_CHECK.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/SHA256_MANIFEST.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/SOURCE_INTEGRITY.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/TEST_NORMAL.log",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/TEST_OPTIMIZED.log",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/TEST_RESULTS.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/ZIP_TEST_REPORT.json",
+      "change": "ADD",
+      "before": "ABSENT",
+      "purpose": "review documents and evidence"
+    }
+  ]
+}

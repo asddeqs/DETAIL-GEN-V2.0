@@ -1,0 +1,44 @@
+[
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/runtime_binding.py",
+    "before": "ABSENT",
+    "after_sha256": "b5eb72776229d8f600db233a5a478bca1be10381ef38facd951c4698b76ec613",
+    "bytes": 3908
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/postprocess_bridge.py",
+    "before": "ABSENT",
+    "after_sha256": "2698b5cbce575d1a939971c633cb8634bf03415eba5ec5a195fa6077d8e13f8b",
+    "bytes": 8960
+  },
+  {
+    "path": "02_代码骨架/tests/adapter/test_main_postprocess_bridge.py",
+    "before": "ABSENT",
+    "after_sha256": "9c2bfee46c3874bfc569fd9f4a7bd39f12e625e7fb282af38a988cbed44176ec",
+    "bytes": 9150
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R01/component-normal.txt",
+    "before": "ABSENT",
+    "after_sha256": "fd0bdad6aca993051bf43c480c56f18a7fc2e95af2a42d71480af6a275abeb0c",
+    "bytes": 2238
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R01/component-optimized.txt",
+    "before": "ABSENT",
+    "after_sha256": "e87bd7850fad20c5175388e9e563eca48750a43e4af11eccbf913aac403911e6",
+    "bytes": 2238
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R01/P01开发与测试报告.md",
+    "before": "ABSENT",
+    "after_sha256": "0865e6ad15aa56e16a2a3eee2c75641d8d71fc74eb2048c0c5ad3f21d3f2e18d",
+    "bytes": 5719
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R01/环境绑定记录.json",
+    "before": "ABSENT",
+    "after_sha256": "e09a036d659c8e9201bad98a37698638f6c45dccdaae12689f69a0a38694483b",
+    "bytes": 872
+  }
+]

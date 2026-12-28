@@ -1,0 +1,56 @@
+[
+  {
+    "path": "03_交付产物/MCS_P01_R02/GitHub核验回执.json",
+    "sha256": "da11bee782f84d91e76f82a503ed1b5fdae59fa0ba66a39357c2fcad983c7196",
+    "bytes": 436,
+    "scope": "new_R02_evidence"
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R02/P01_R02集成收尾报告.md",
+    "sha256": "b94500554c836ba7fb8f515f0da4b4288bff9522ea005c3583074a582e9fa47e",
+    "bytes": 4391,
+    "scope": "new_R02_evidence"
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R02/原始运行件绑定记录.json",
+    "sha256": "325a1cb8254276123928570c01d4e264348988ed0f1907d09c71872d26997813",
+    "bytes": 3424,
+    "scope": "new_R02_evidence"
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R02/环境版本记录.json",
+    "sha256": "384b5cf3593a39cd88bdcec1791aa024e56668fafbfac779173b22444f95caaf",
+    "bytes": 738,
+    "scope": "new_R02_evidence"
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/runtime_binding.py",
+    "sha256": "b5eb72776229d8f600db233a5a478bca1be10381ef38facd951c4698b76ec613",
+    "bytes": 3908,
+    "scope": "unchanged_R01_reference"
+  },
+  {
+    "path": "02_代码骨架/src/ecommerce_visual/adapters/legacy/main/postprocess_bridge.py",
+    "sha256": "2698b5cbce575d1a939971c633cb8634bf03415eba5ec5a195fa6077d8e13f8b",
+    "bytes": 8960,
+    "scope": "unchanged_R01_reference"
+  },
+  {
+    "path": "02_代码骨架/tests/adapter/test_main_postprocess_bridge.py",
+    "sha256": "9c2bfee46c3874bfc569fd9f4a7bd39f12e625e7fb282af38a988cbed44176ec",
+    "bytes": 9150,
+    "scope": "unchanged_R01_reference"
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R01/component-normal.txt",
+    "sha256": "fd0bdad6aca993051bf43c480c56f18a7fc2e95af2a42d71480af6a275abeb0c",
+    "bytes": 2238,
+    "scope": "unchanged_R01_reference"
+  },
+  {
+    "path": "03_交付产物/MCS_P01_R01/component-optimized.txt",
+    "sha256": "e87bd7850fad20c5175388e9e563eca48750a43e4af11eccbf913aac403911e6",
+    "bytes": 2238,
+    "scope": "unchanged_R01_reference"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "branch": "codex/v2-auto-delivery-r01",
+  "head": "33858772b85f026f53a53f59e6b954d3d884114c",
+  "base_commit": "33858772b85f026f53a53f59e6b954d3d884114c",
+  "origin": "https://github.com/asddeqs/DETAIL-GEN-V2.0.git",
+  "independent_clone": true,
+  "object_alternates_present": false,
+  "allowed_paths": [
+    "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/",
+    "02_代码骨架/tests/service/test_auto_delivery_r01.py",
+    "02_代码骨架/tests/service/.gitattributes",
+    "03_交付产物/V2_AUTO_DELIVERY_R01/"
+  ],
+  "expected_file_count": 29,
+  "existing_tracked_files_modified": 0,
+  "source_workspace_write_operations": 0,
+  "qa_module_modified": false,
+  "commit_created": false,
+  "push_performed": false,
+  "patch_scope": "All new source/test/docs/evidence except self GIT_DIFF.patch and final SHA256_MANIFEST.json; both are in ZIP",
+  "status": "DIFF_AND_PATCH_CHECKS_VERIFIED",
+  "patch_check": "git apply --cached --check against separate baseline index, exit 0",
+  "whitespace_check": "git diff --cached --check with preserved CRLF logs and cr-at-eol, exit 0",
+  "line_endings": "Only new scoped .gitattributes; staged raw bytes equal tested and packaged bytes"
+}

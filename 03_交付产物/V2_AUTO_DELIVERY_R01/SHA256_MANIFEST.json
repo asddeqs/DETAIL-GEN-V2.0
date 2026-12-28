@@ -1,0 +1,174 @@
+{
+  "algorithm": "SHA256",
+  "scope": "All delivered additions except this self-referencing manifest; before is ABSENT for new files",
+  "files": [
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/.gitattributes",
+      "bytes": 8,
+      "before": "ABSENT",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/__init__.py",
+      "bytes": 233,
+      "before": "ABSENT",
+      "sha256": "eea7e529a7abe9f7bce72059be2b4901053db9c3df37c1557e2f62afcc98427a"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/archive_tools.py",
+      "bytes": 1883,
+      "before": "ABSENT",
+      "sha256": "dbf00d2ac1e14cc6dc4bbe7c976366b7f32999335d5234d768bdace6a7ee6990"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/core.py",
+      "bytes": 33883,
+      "before": "ABSENT",
+      "sha256": "a8459add26b9bc034ca6afe5ec28fa01108272161a792ad65795fabeb5d6810b"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/legacy_files.py",
+      "bytes": 1440,
+      "before": "ABSENT",
+      "sha256": "9e73550936be98219e4c6e636acfd61d7ec39d8f8207a5e33c4398576d98436d"
+    },
+    {
+      "path": "02_代码骨架/src/ecommerce_visual/delivery/engine_r01/profiles.py",
+      "bytes": 1540,
+      "before": "ABSENT",
+      "sha256": "8563641540fa07b9cb1a48a223794c7c8246c67c9086edd3ef03376f924ac410"
+    },
+    {
+      "path": "02_代码骨架/tests/service/.gitattributes",
+      "bytes": 53,
+      "before": "ABSENT",
+      "sha256": "5d518ac63ff9066bdf8374af3e7a5c0554cc1d6d2ec152dfe38cd2a262aa56ea"
+    },
+    {
+      "path": "02_代码骨架/tests/service/test_auto_delivery_r01.py",
+      "bytes": 29664,
+      "before": "ABSENT",
+      "sha256": "9d06cec5ccb4608b6d1717c9951592bcad8a35a996835b16bcef6777a1752a56"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/.gitattributes",
+      "bytes": 8,
+      "before": "ABSENT",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/01_REUSE_MAPPING.md",
+      "bytes": 4644,
+      "before": "ABSENT",
+      "sha256": "098aace10c022bbfa3d0f7a5b10a3d0e75b50e1ec6591a974b7df13e72e07bba"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/02_DIRECTORY_AND_NAMING.md",
+      "bytes": 3720,
+      "before": "ABSENT",
+      "sha256": "4e2eab54ff13f0ed88158c825b592b276a0d21a343c02412c8ac253ca48ee99b"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/03_API_AND_RECOVERY_CONTRACT.md",
+      "bytes": 8969,
+      "before": "ABSENT",
+      "sha256": "f8f47d78e95d3b4bb86a94bc510254a9b1fc6da00081f8c4a36d6710735a81e6"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/04_TEST_COVERAGE.md",
+      "bytes": 3760,
+      "before": "ABSENT",
+      "sha256": "d477f453600b69e4800a9156269e533cc7bff4dfc5c99e6ac71d3b4aec87e40c"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/API_SYMBOLS.json",
+      "bytes": 14558,
+      "before": "ABSENT",
+      "sha256": "f3dd677bccd8cab45b589de30abd58dcfa38715da4011875016b99829a275332"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/FILE_LIST.json",
+      "bytes": 6040,
+      "before": "ABSENT",
+      "sha256": "ea1ea0385db609f18c82026acdaeeb27cd9721ee27b28288cce452d1fa01f597"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/GIT_DIFF.patch",
+      "bytes": 1848518,
+      "before": "ABSENT",
+      "sha256": "56bb193a040a9354a7159d14d430a5a55ecf0e93600cf4e5694a2771257e0313"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/GIT_REVIEW.json",
+      "bytes": 1222,
+      "before": "ABSENT",
+      "sha256": "257a9a6509368f8c2f18b6231a1f15eee3ab136d94fdf120ece2ecba6bb50908"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/MIGRATION_INVENTORY.json",
+      "bytes": 1176541,
+      "before": "ABSENT",
+      "sha256": "23fd93a39c9a5621a19bcd59f0e8112ac4cf057b9c3e796a919b9d7a2f38699f"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/PROTECTED_BEFORE.json",
+      "bytes": 170106,
+      "before": "ABSENT",
+      "sha256": "a95786fa116c0f01fc17fa32bf6dfbdb2c0648f56d98c4b63babf1bf053e3693"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/PROTECTION_REPORT.json",
+      "bytes": 310243,
+      "before": "ABSENT",
+      "sha256": "3298a16014860314e9fd7ec083e941c811473c05190b360ea6da41ad4d81c795"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/README.md",
+      "bytes": 5510,
+      "before": "ABSENT",
+      "sha256": "9f7f0b4e597624697f9f4dee5531d497f129f263323ae89deacdb9beaeb19c69"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/REUSE_PROVENANCE.json",
+      "bytes": 2253,
+      "before": "ABSENT",
+      "sha256": "4c36a4542ea6ae0ccc2a32fffdf3851e45ea104d46991a7c9cc04896be272a85"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/SENSITIVE_INFORMATION_CHECK.json",
+      "bytes": 5086,
+      "before": "ABSENT",
+      "sha256": "96e0032cf96e129f6242c4226a37f3e9a0320638e4f9a191965f6ed0e6ca3a87"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/SOURCE_INTEGRITY.json",
+      "bytes": 905,
+      "before": "ABSENT",
+      "sha256": "231e53962cdc5927d7f9870280ad454d5480e6fb237355c04d5bdd83a666b46a"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/TEST_NORMAL.log",
+      "bytes": 5074,
+      "before": "ABSENT",
+      "sha256": "d83fe29a58e0d4128780939d8712361d033016191e233c31a36e0fe469ced6a2"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/TEST_OPTIMIZED.log",
+      "bytes": 5074,
+      "before": "ABSENT",
+      "sha256": "a266f3f8d6d3f4c2a16fe52cb8330715f67a8c4b61341a65af3b6e4195cdedfd"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/TEST_RESULTS.json",
+      "bytes": 4333,
+      "before": "ABSENT",
+      "sha256": "b6058118ef27fa74ce349db12552c404df231ce75a0667def2394d117ea45b8d"
+    },
+    {
+      "path": "03_交付产物/V2_AUTO_DELIVERY_R01/ZIP_TEST_REPORT.json",
+      "bytes": 3045,
+      "before": "ABSENT",
+      "sha256": "0acbd7337566effca4fc19e4ff8d77e2d6798970ae43c42d50d54bc2d8bc82a5"
+    }
+  ]
+}

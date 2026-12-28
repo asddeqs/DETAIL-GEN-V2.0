@@ -1,0 +1,8 @@
+{
+  "id": "MCS-P01-R08-E-GITATTRIBUTES-SUPPLEMENT-R01",
+  "recorded_at": "2026-12-11T11:47:40.787680+08:00",
+  "source": "当前用户对具体补充授权问题的回复",
+  "verbatim_answer": "批准增加本批限定的 .gitattributes",
+  "scope": "Preserve SHA-pinned candidate files, this batch delivery directory and the authorized metadata file bytes. Existing DETAIL rule unchanged.",
+  "runtime_scope_expanded": false
+}

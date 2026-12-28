@@ -1,0 +1,52 @@
+{
+  "job_id": "d7438d6e-16df-4cab-bdc9-4edb24ff04ec",
+  "worker_pid": 4952,
+  "worker_create_time": 134414465976862599,
+  "descendant_processes": [
+    {
+      "pid": 1916,
+      "create_time": 134414466080434092
+    },
+    {
+      "pid": 6408,
+      "create_time": 134414466080385952
+    },
+    {
+      "pid": 16424,
+      "create_time": 134414466059910496
+    },
+    {
+      "pid": 17044,
+      "create_time": 134414465977290949
+    },
+    {
+      "pid": 17640,
+      "create_time": 134414466042504934
+    },
+    {
+      "pid": 20308,
+      "create_time": 134414466059661651
+    }
+  ],
+  "job_members": [],
+  "exit_status": {
+    "state": "NORMAL",
+    "worker_returncode": 0
+  },
+  "cleanup_started_at": "2026-12-11T07:10:09.642197+00:00",
+  "cleanup_finished_at": "2026-12-11T07:10:09.643234+00:00",
+  "cleanup_result": "VERIFIED_EMPTY",
+  "cleanup_errors": [],
+  "manual_reconciliation_required": true,
+  "job_created": true,
+  "job_assigned": true,
+  "worker_exit_verified": true,
+  "worker_transport_exit_is_not_engine_success": true,
+  "engine_internal_cleanup_errors": [
+    "'profile/process cleanup: TimeoutExpired([\\'powershell.exe\\', \\'-NoProfile\\', \\'-NonInteractive\\', \\'-Command\\', \\'@(Get-CimInstance Win32_Process -Filter \"Name=\\\\\\'msedge.exe\\\\\\' OR Name=\\\\\\'node.exe\\\\\\'\" | ForEach-Object { [pscustomobject]@{pid=$_.ProcessId; parent=$_.ParentProcessId; created=$_.CreationDate.ToString(\\\\\\'o\\\\\\'); command=$_.CommandLine} }) | ConvertTo-Json -Compress\\'], 1.5)'",
+    "'Unverified profile path: F_LOCAL\\\\RUNTIME_CANDIDATE\\\\TEMP\\\\main-gen-render-5rgidcss'",
+    "'Process state unknown; known identities: []'"
+  ],
+  "stdout_bytes_sha256": "84056a2363cacd439329fb89ab800fc7759ed6652e3287e3adb59b2ed0502bf3",
+  "stderr_bytes_sha256": "8ec8a1db865fa9c550b4b0ea5e8f9ba0204ee5bbf6177244d7fa9e9b12c84d49"
+}

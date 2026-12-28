@@ -1,2 +1,3 @@
 test_qa_engine_r01.py -text
+test_auto_delivery_r01.py -text
 .gitattributes -text

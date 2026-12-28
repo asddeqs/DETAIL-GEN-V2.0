@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED",
+  "R06_source_identity": "PASS_RETAINED",
+  "runtime_binding_verify": "NOT_EXECUTED",
+  "reason": "browser fixed-location/version/SHA prerequisites not met; installation separately reviewed"
+}

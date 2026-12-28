@@ -1,0 +1,26 @@
+{
+  "configured_executable_path_same": true,
+  "executable_path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "detail": {
+    "playwright": "NOT_USED_BY_LOCATED_SUCCESS_CHAIN",
+    "associated_profile_last_version": "158.0.4370.45",
+    "same_run_edge_version_api_receipt": "MISSING",
+    "same_run_exe_sha256": "MISSING",
+    "source_commit": null
+  },
+  "main": {
+    "playwright_version": "1.65.3",
+    "profile_browser_version": "158.0.4370.61",
+    "current_file_observation": {
+      "actual_running_version": "NOT_RUN_THIS_TASK",
+      "file_version": "158.0.4370.61",
+      "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "recorded_at": "2026-12-11T15:51:57.7715911+08:00",
+      "sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+      "signature": "Valid",
+      "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    "r08f_actual_browser_version": "NOT_OBSERVED_BEFORE_PRELAUNCH_FAILURE"
+  },
+  "same_historical_binary_proven": false
+}

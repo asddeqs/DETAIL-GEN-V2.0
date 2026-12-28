@@ -1,0 +1,31 @@
+{
+  "binding_status": "BLOCKED",
+  "original_runtime_root": null,
+  "original_source_sha256": null,
+  "browser": null,
+  "render_profile": null,
+  "required": {
+    "python": "3.14.7",
+    "pillow": "12.3.0",
+    "freetype": "2.14.3",
+    "raqm": false
+  },
+  "observed_component_runtime": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "pillow": "13.0.0",
+    "freetype": "2.14.3",
+    "raqm": false
+  },
+  "reason": [
+    "ORIGINAL_RUNTIME_NOT_LOCATED",
+    "ORIGINAL_BROWSER_RENDER_AND_PNG_OUTPUT_UNAVAILABLE",
+    "COMPONENT_PYTHON_NOT_ENGINE_PYTHON"
+  ],
+  "checked_paths": [
+    "company device config has placeholders",
+    "Desktop/MAIN-GEN absent",
+    "D:/MAIN-GEN absent",
+    "D:/DETAIL-GEN_V2.0_WORKSPACE/MAIN-GEN absent"
+  ],
+  "migration_derivatives_executed": false
+}

@@ -1,0 +1,114 @@
+{
+  "recorded_at": "2026-12-11T15:56:00.565161+08:00",
+  "main_candidate_commit": "ce0596c2f0b8c3b38b48e2d145a7d412afe8825e",
+  "main_failure_commit": "1903bf48c749f9ee2fa9753eccbb0455149c449d",
+  "sources": [
+    {
+      "ref": "MAIN_ORIGINAL_RENDERER",
+      "sha256": "2b0aaf75314c808bea812790aba0723e020ba380021d14a4c047497a2d77dc1d",
+      "size": 30313,
+      "kind": "ORIGINAL_FROZEN_SOURCE",
+      "mtime": "2026-12-10T17:35:52.464060+08:00"
+    },
+    {
+      "ref": "MAIN_EDGE61_RENDERER",
+      "sha256": "a319c174bcbd72819c40d2de61c15a1ab26d762b1dc62e04294db70b1d38ca5f",
+      "size": 30320,
+      "kind": "E3_FIXED_CANDIDATE",
+      "mtime": "2026-12-11T13:18:27.317343+08:00"
+    },
+    {
+      "ref": "MAIN_BRIDGE",
+      "sha256": "bf9de8967ed1ffa93af22cb345423ddd13e5a69645ce0617a16b88dea05ee93c",
+      "size": 22991,
+      "kind": "E3_FIXED_CANDIDATE",
+      "mtime": "2026-12-11T13:52:13.070371+08:00"
+    },
+    {
+      "ref": "MAIN_SUPERVISOR",
+      "sha256": "4e7532db6b865f45989239e6f24fb3d25449e9ca7394f7301b65dbb00a25c5b3",
+      "size": 25983,
+      "kind": "E3_FIXED_CANDIDATE",
+      "mtime": "2026-12-11T13:52:13.069374+08:00"
+    },
+    {
+      "ref": "MAIN_CONTRACT",
+      "sha256": "b9cc960b5a1f5bd6f0239282d10435c6f1a616631199cbabb8fc2381af2d383b",
+      "size": 16596,
+      "kind": "E3_FIXED_CANDIDATE",
+      "mtime": "2026-12-11T13:52:13.071370+08:00"
+    },
+    {
+      "ref": "DETAIL_HANDOFF_REEXPORT",
+      "sha256": "568a61d338d0c16971187b56d3f948f1ecbc4ca89477773804df186676c85bee",
+      "size": 1354,
+      "kind": "LATER_HANDOFF_SYNTAX_CHECKED_ONLY_NOT_THE_SUCCESS_COMMAND",
+      "mtime": "2026-12-04T15:52:23.556082+08:00"
+    },
+    {
+      "ref": "DETAIL_SKIN_COMPOSER",
+      "sha256": "8b110d642962548c9f2547f6a78d0d4f716d45950e5060fb22cb8117ee8d9704",
+      "size": 6286,
+      "kind": "EXISTING_DETAIL_COMPOSER_COPY",
+      "mtime": "2026-12-04T13:36:36.274437+08:00"
+    },
+    {
+      "ref": "DETAIL_QA",
+      "sha256": "ccd31484e68cd72b36aeb863778a59f18bb675ed5a482cd72899e00f9c4421fd",
+      "size": 478,
+      "kind": "ACTUAL_PRODUCT_DRAFT_QA",
+      "mtime": "2026-12-04T14:27:14.300246+08:00"
+    },
+    {
+      "ref": "DETAIL_PROFILE_LAST_VERSION",
+      "sha256": "3d331fd4cbf23990beb351655bad39f7985be8046be1b3ea1bbfdae9185578cd",
+      "size": 13,
+      "kind": "ASSOCIATED_TASK_PROFILE_METADATA_NOT_CDP",
+      "mtime": "2026-12-04T14:27:10.551430+08:00"
+    },
+    {
+      "ref": "DETAIL_PROFILE_LAST_BROWSER",
+      "sha256": "9c70f766d3b84fc2bb298efa37cc9191f28bec336329cc11468cfadbc3b137f4",
+      "size": 120,
+      "kind": "ASSOCIATED_TASK_PROFILE_METADATA",
+      "mtime": "2026-12-04T14:27:09.681918+08:00"
+    }
+  ],
+  "selected_zip_members": [
+    {
+      "relative_path": "03-商品生产任务/02-模块内容策划/M04_DIRECT_ASSET_REUSE_R01/执行环境记录.json",
+      "sha256": "bcef0e5d07a3e7c428d6ff238bd95216f2b5b832f4e953afb891591df4a5af5b",
+      "package_relative_path": "assets/DETAIL_V1/03-商品生产任务/02-模块内容策划/M04_DIRECT_ASSET_REUSE_R01/执行环境记录.json",
+      "package_sha256": "bcef0e5d07a3e7c428d6ff238bd95216f2b5b832f4e953afb891591df4a5af5b",
+      "copy_status": "EXACT_COPY",
+      "company_takeover": "复制到同名逻辑根；使用权限保持原记录"
+    },
+    {
+      "relative_path": "03-商品生产任务/02-模块内容策划/M04_DIRECT_ASSET_REUSE_R01/商业摄影纠正_R01/render_current.py",
+      "sha256": "14261aa11e1aafe6c61919a50aa3c0a19dec26e0b520d2fec554b16d276c1ed4",
+      "package_relative_path": "assets/DETAIL_V1/03-商品生产任务/02-模块内容策划/M04_DIRECT_ASSET_REUSE_R01/商业摄影纠正_R01/render_current.py",
+      "package_sha256": "14261aa11e1aafe6c61919a50aa3c0a19dec26e0b520d2fec554b16d276c1ed4",
+      "copy_status": "EXACT_COPY",
+      "company_takeover": "复制到同名逻辑根；使用权限保持原记录"
+    },
+    {
+      "relative_path": "03-商品生产任务/02-模块内容策划/M04_M10_PAGE_ASSET_RESTRUCTURE_R01/render_check.py",
+      "sha256": "5697edd4e101987196047db39493b8721e4e73d88f169dc5a36ed2320002de79",
+      "package_relative_path": "portable_review/DETAIL_V1/03-商品生产任务/02-模块内容策划/M04_M10_PAGE_ASSET_RESTRUCTURE_R01/render_check.py",
+      "package_sha256": "ced787adc372685e39719646a3e9e0d33610026322730b443b3cc05365b0b41b",
+      "copy_status": "SANITIZED_DERIVATIVE",
+      "company_takeover": "仅作脱敏审阅副本；不是原SHA运行文件；公司机另建本地overlay并重算引用SHA，禁止覆盖历史基线"
+    },
+    {
+      "relative_path": "05-Codex生成执行文档/03-图片填充执行说明/M01模板填充工具/fill_svg.py",
+      "sha256": "b1365517c9501f830908aaff0d21f75bb2cea0be10bc08acb8cb4164a0137859",
+      "package_relative_path": "assets/DETAIL_V1/05-Codex生成执行文档/03-图片填充执行说明/M01模板填充工具/fill_svg.py",
+      "package_sha256": "b1365517c9501f830908aaff0d21f75bb2cea0be10bc08acb8cb4164a0137859",
+      "copy_status": "EXACT_COPY",
+      "company_takeover": "复制到同名逻辑根；使用权限保持原记录"
+    }
+  ],
+  "candidate_renderer_only_three_profile_literals_differ_from_original": true,
+  "no_zip_code_executed_or_migrated": true,
+  "portable_review_not_runtime_source": true
+}

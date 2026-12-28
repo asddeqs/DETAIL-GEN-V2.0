@@ -1,0 +1,55 @@
+{
+  "batch": "MCS-P01-R08-E2",
+  "version": "R01",
+  "reviewed_commit": "3be27dfdc057b73b15e40bd438677919409daf8e",
+  "recorded_at": "2026-12-11T12:10:00.329390+08:00",
+  "reviewer_provenance": "本聊天曾参与候选开发；本次为重新取证的自审/复核，不冒称另一名独立审核人",
+  "independent_personnel_signoff": "NOT_OBTAINED",
+  "decision": "REVIEW_BLOCKED",
+  "results": {
+    "SOURCE_INTEGRITY": {
+      "decision": "PASS",
+      "scope": "15实施文件符合授权；额外根属性已单独授权；原8项SHA、7项同一及3字面量唯一差异通过"
+    },
+    "PROFILE_CONSISTENCY": {
+      "decision": "PASS",
+      "scope": "36字段与候选常量同值同类型，33字段与原件一致，Profile/Manifest SHA匹配"
+    },
+    "MANIFEST_TRUST": {
+      "decision": "PASS",
+      "scope": "仅开发授权和固定Git提交SHA链；八源+三适配模块+Profile/批准摘要已核，不授予真实运行/独立人签署"
+    },
+    "BRIDGE_ISOLATION": {
+      "decision": "PASS",
+      "scope": "只指导入隔离、RuntimeBinding复用及SHA/Profile/版本检查；UNKNOWN执行门禁另列E2-F01阻断"
+    },
+    "JOB_SUPERVISION": {
+      "decision": "BLOCKED",
+      "scope": "静态归属边界和已有正常/超时证据支持仅管理本Job；异常清理证据缺口E2-F02未满足"
+    },
+    "TEST_EVIDENCE": {
+      "decision": "PASS",
+      "scope": "现有Normal73/O73日志、用例名集合、摘要、原始留存SHA一致；不是全覆盖证明，本轮未重跑全部套件"
+    },
+    "GITHUB_INTEGRITY": {
+      "decision": "PASS",
+      "scope": "GitHub固定commit/tree/35个blob与本地一致，34项交付SHA及autocrlf=true选定路径检出通过"
+    }
+  },
+  "UNKNOWN_EXECUTION_GATE": "BLOCKED",
+  "blocking_findings": [
+    "E2-F01",
+    "E2-F02"
+  ],
+  "historical_73_plus_73_pass_preserved": true,
+  "full_test_rerun": false,
+  "targeted_boundary_checks_only": true,
+  "candidate_code_modified": false,
+  "browser_started": false,
+  "create_png_pipeline_called": false,
+  "png_generated": false,
+  "EDGE_DOWNGRADE": "CANCELLED",
+  "EDGE_COMPATIBILITY": "UNDETERMINED",
+  "P01_FINAL": "BLOCKED",
+  "runtime_authorization": "NOT_GRANTED"
+}

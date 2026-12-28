@@ -1,0 +1,79 @@
+{
+  "status": "BLOCKED",
+  "reason": "ORIGINAL_RUNTIME_NOT_LOCATED",
+  "runtime_root": null,
+  "source_files": [
+    {
+      "relative_path": "api.py",
+      "expected_sha256": "e0c630c2624b2bc682c42457af7c942b8e331a37750812a099fddaf6040684ee",
+      "trusted_reference": "B1 source_pins.py SOURCE_PINS (existing accepted evidence)",
+      "exact_package_members_verified": [
+        "assets/MAIN_V1/MAIN-GEN/api.py"
+      ],
+      "runtime_file_bound": false
+    },
+    {
+      "relative_path": "functions.py",
+      "expected_sha256": "bd8378b67914d35f45f6a50879d48f71436a86e4da6accba318be085defd0b30",
+      "trusted_reference": "B1 source_pins.py SOURCE_PINS (existing accepted evidence)",
+      "exact_package_members_verified": [
+        "assets/MAIN_V1/MAIN-GEN/functions.py"
+      ],
+      "runtime_file_bound": false
+    },
+    {
+      "relative_path": "modules/template_io.py",
+      "expected_sha256": "c0f1e4fd3b9b29df1fe417e4b27c4988c1b20d08d4341a9b3d767bf252727bba",
+      "trusted_reference": "B1 source_pins.py SOURCE_PINS (existing accepted evidence)",
+      "exact_package_members_verified": [
+        "assets/MAIN_V1/MAIN-GEN/modules/template_io.py"
+      ],
+      "runtime_file_bound": false
+    },
+    {
+      "relative_path": "modules/image_fill.py",
+      "expected_sha256": "47d124a4726ff42c14bc3229bbeff15daf408f68f572be1947cf4bc1e673297b",
+      "trusted_reference": "B1 source_pins.py SOURCE_PINS (existing accepted evidence)",
+      "exact_package_members_verified": [
+        "assets/MAIN_V1/MAIN-GEN/modules/image_fill.py"
+      ],
+      "runtime_file_bound": false
+    },
+    {
+      "relative_path": "modules/text_fill.py",
+      "expected_sha256": "abd732501cf1e498eff897ecfe5cd712320d2278ee82bd6037b16abfa207b309",
+      "trusted_reference": "B1 source_pins.py SOURCE_PINS (existing accepted evidence)",
+      "exact_package_members_verified": [
+        "assets/MAIN_V1/MAIN-GEN/modules/text_fill.py"
+      ],
+      "runtime_file_bound": false
+    },
+    {
+      "relative_path": "modules/composition.py",
+      "expected_sha256": "d97b3ce0f76eeaab00ac86c2c087830e8f97d1524f3810b4917795fce52e8b57",
+      "trusted_reference": "B1 source_pins.py SOURCE_PINS (existing accepted evidence)",
+      "exact_package_members_verified": [
+        "assets/MAIN_V1/MAIN-GEN/modules/composition.py"
+      ],
+      "runtime_file_bound": false
+    },
+    {
+      "relative_path": "modules/browser_render.py",
+      "expected_sha256": "2b0aaf75314c808bea812790aba0723e020ba380021d14a4c047497a2d77dc1d",
+      "trusted_reference": "B1 source_pins.py SOURCE_PINS (existing accepted evidence)",
+      "exact_package_members_verified": [],
+      "runtime_file_bound": false
+    },
+    {
+      "relative_path": "modules/png_output.py",
+      "expected_sha256": "e6398e03714190a480ecf4f0268da6f8c9c2320e5ecb0a26b63921a10fead30d",
+      "trusted_reference": "B1 source_pins.py SOURCE_PINS (existing accepted evidence)",
+      "exact_package_members_verified": [],
+      "runtime_file_bound": false
+    }
+  ],
+  "company_device_config": "only example placeholders; device.company.json absent",
+  "render_profile": null,
+  "derivatives_executed": false,
+  "scope": "Targeted current configuration, migration package index and existing execution/environment records only; no broad disk scan; absence only established in checked scope."
+}

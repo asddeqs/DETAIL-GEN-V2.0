@@ -1,0 +1,39 @@
+{
+  "batch": "MCS-P01-R08-E",
+  "version": "R01",
+  "recorded_at": "2026-12-11T10:51:47.493834+08:00",
+  "authority": "负责人当前聊天正式决定",
+  "EDGE_DOWNGRADE": "CANCELLED",
+  "EDGE_TARGET_VERSION": "158.0.4370.61",
+  "EDGE_COMPATIBILITY": "UNDETERMINED",
+  "P01_FINAL": "BLOCKED",
+  "R08_E_DESIGN": "READY_FOR_OWNER_REVIEW",
+  "implementation_authorized": false,
+  "development_started": false,
+  "runtime_test_authorized_this_batch": false,
+  "historical_install_plan_execution_authorized": false,
+  "supersedes": "A/B/C/D中任何后续安装或恢复.45的计划性指示；保留其历史事实与SHA记录",
+  "preserve": [
+    "当前Edge .61",
+    "R08-A备份和所有MSI/安装/回退资料",
+    "原始MAIN-GEN八项源码和原始36字段RenderProfile",
+    "P01既有适配器",
+    "所有历史报告和提交"
+  ],
+  "prohibited": [
+    "安装或降级Edge",
+    "修改/覆盖原始源码和原始Profile",
+    "绕过SHA或Profile验证",
+    "sys.modules替换",
+    "模拟renderer冒充真实集成",
+    "本轮启动浏览器/真实引擎或生成PNG"
+  ],
+  "local_observation": {
+    "file_version": "158.0.4370.61",
+    "browser_started": false,
+    "sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+    "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "signature": "Valid",
+    "captured_at": "2026-12-11T10:51:47.3394004+08:00"
+  }
+}

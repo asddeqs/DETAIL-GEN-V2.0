@@ -1,0 +1,21 @@
+test_correct_runtime_binding_with_mocked_environment_only (test_main_postprocess_bridge.P01BoundaryTests.test_correct_runtime_binding_with_mocked_environment_only) ... ok
+test_dimension_mismatch_and_duplicate_bindings (test_main_postprocess_bridge.P01BoundaryTests.test_dimension_mismatch_and_duplicate_bindings) ... ok
+test_environment_mismatch (test_main_postprocess_bridge.P01BoundaryTests.test_environment_mismatch) ... ok
+test_image_sha_mismatch (test_main_postprocess_bridge.P01BoundaryTests.test_image_sha_mismatch) ... ok
+test_import_isolation_and_complete_parameter_transfer (test_main_postprocess_bridge.P01BoundaryTests.test_import_isolation_and_complete_parameter_transfer) ... ok
+test_original_exception_type_message_and_traceback (test_main_postprocess_bridge.P01BoundaryTests.test_original_exception_type_message_and_traceback) ... ok
+test_output_not_overwritten (test_main_postprocess_bridge.P01BoundaryTests.test_output_not_overwritten) ... ok
+test_product_mismatch (test_main_postprocess_bridge.P01BoundaryTests.test_product_mismatch) ... ok
+test_real_png_dimensions_and_disk_hash (test_main_postprocess_bridge.P01BoundaryTests.test_real_png_dimensions_and_disk_hash) ... ok
+test_source_tamper_and_derivative_rejected (test_main_postprocess_bridge.P01BoundaryTests.test_source_tamper_and_derivative_rejected) ... ok
+test_subprocess_failure_leaves_no_bridge_temp_resources (test_main_postprocess_bridge.P01BoundaryTests.test_subprocess_failure_leaves_no_bridge_temp_resources) ... ok
+test_timeout_returns_failure_and_no_adapter_temporaries (test_main_postprocess_bridge.P01BoundaryTests.test_timeout_returns_failure_and_no_adapter_temporaries) ... ok
+test_worker_rechecks_pins_before_import (test_main_postprocess_bridge.P01BoundaryTests.test_worker_rechecks_pins_before_import) ... ok
+test_wrong_runtime_directory (test_main_postprocess_bridge.P01BoundaryTests.test_wrong_runtime_directory) ... ok
+test_wrong_task_slot (test_main_postprocess_bridge.P01BoundaryTests.test_wrong_task_slot) ... ok
+test_wrong_template_slot (test_main_postprocess_bridge.P01BoundaryTests.test_wrong_template_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.623s
+
+OK

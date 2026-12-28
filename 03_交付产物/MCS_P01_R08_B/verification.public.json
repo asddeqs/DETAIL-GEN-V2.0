@@ -1,0 +1,159 @@
+{
+  "batch": "MCS-P01-R08-B-20261211-R01",
+  "version": "R01",
+  "preparation_state": {
+    "captured_at": "2026-12-11T09:35:57.3964731+08:00",
+    "purpose": "PREPARATION_SNAPSHOT_NOT_FINAL_WINDOW_CLEARANCE",
+    "file_version": "158.0.4370.61",
+    "exe_sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+    "signature": "Valid",
+    "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "is_elevated": false,
+    "edge_process_count": 14,
+    "webview2_process_count": 19,
+    "cbs_reboot_pending": true,
+    "wu_reboot_pending": true,
+    "msiexec_process_count": 0,
+    "backup_recreated": false,
+    "installer_executed": false,
+    "browser_started": false,
+    "processes_stopped": false,
+    "reboot_executed": false,
+    "engine_executed": false,
+    "png_generated": false
+  },
+  "backup_reuse": {
+    "existing_backup_reused": true,
+    "backup_recreated": false,
+    "existing_backup_pass": "PASS",
+    "a_evidence_records_checked": 21,
+    "a_evidence_sha_errors": [],
+    "backup_exe_sha256": "a650903e4105d1524e5e71aa19a38879699a803e9393bb60be5a5238c5ed85bd",
+    "backup_exe_sha_matches": true,
+    "registry_records": 14,
+    "registry_errors": 0,
+    "registry_matches_a": false,
+    "scope": "Existing metadata hashes plus backup executable rechecked; full 932-file content verification inherited from R08-A, not repeated."
+  },
+  "packages": [
+    {
+      "name": "Edge45",
+      "bytes": 294813696,
+      "sha256": "8bfccaf626627e37b72e3e57108530b1479fac5710f939e528866cc1095ca172",
+      "expected_sha256": "8bfccaf626627e37b72e3e57108530b1479fac5710f939e528866cc1095ca172",
+      "signature": "Valid",
+      "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "pass": true
+    },
+    {
+      "name": "Edge61Rollback",
+      "bytes": 295178240,
+      "sha256": "e6f4cba7a03701b795195fc4b8b95fc9658f71cf421e1b01580dd6abe609c09e",
+      "expected_sha256": "e6f4cba7a03701b795195fc4b8b95fc9658f71cf421e1b01580dd6abe609c09e",
+      "signature": "Valid",
+      "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "pass": true
+    }
+  ],
+  "registry_changed_fields": [
+    {
+      "field_path": [
+        "HKLM",
+        "32",
+        "SOFTWARE\\Microsoft\\EdgeUpdate\\ClientState\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}",
+        "data",
+        "values",
+        "DayOfLastRollCall",
+        "value"
+      ],
+      "policy_key": false
+    },
+    {
+      "field_path": [
+        "HKLM",
+        "32",
+        "SOFTWARE\\Microsoft\\EdgeUpdate\\ClientState\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}",
+        "data",
+        "values",
+        "LastCheckSuccess",
+        "value"
+      ],
+      "policy_key": false
+    },
+    {
+      "field_path": [
+        "HKLM",
+        "32",
+        "SOFTWARE\\Microsoft\\EdgeUpdate\\ClientState\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}",
+        "data",
+        "values",
+        "RollCallDayStartSec",
+        "value"
+      ],
+      "policy_key": false
+    },
+    {
+      "field_path": [
+        "HKLM",
+        "32",
+        "SOFTWARE\\Microsoft\\EdgeUpdate\\ClientState\\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}",
+        "data",
+        "values",
+        "ping_freshness",
+        "value"
+      ],
+      "policy_key": false
+    }
+  ],
+  "policy_fields_changed": false,
+  "R08_B_PREPARATION": "COMPLETE",
+  "INSTALL_GO": "NO_GO",
+  "window": "AWAITING_ADMIN_CONFIRMATION",
+  "BROWSER_INSTALL_PASS": "NOT_EXECUTED",
+  "BROWSER_RUNTIME_PASS": "NOT_EXECUTED",
+  "P01_INTEGRATION_PASS": "NOT_EXECUTED",
+  "ROLLBACK_PASS": "NOT_EXECUTED",
+  "P01_FINAL": "BLOCKED",
+  "local_evidence_sha256": [
+    {
+      "path": "backup_reuse_and_policy_check.json",
+      "bytes": 528,
+      "sha256": "9b94c021dcddab76df51883126c447c1c6556e8bc182fb29a922a7ee84e24ef6"
+    },
+    {
+      "path": "edge_processes.local.json",
+      "bytes": 2207,
+      "sha256": "a1669dda3c191a9912eec4f0a00c25ba824ca2f61bf784977c349560ee49a0e6"
+    },
+    {
+      "path": "github_a_retry.json",
+      "bytes": 426,
+      "sha256": "15e3aa4b7ae4ae969c198d155c798685998db6192dd203d1f865f5d06e78808c"
+    },
+    {
+      "path": "package_recheck.local.json",
+      "bytes": 1232,
+      "sha256": "6e6570e8eb9858bbc8eb26d74efa3498ae51c2266f8b197610bef2c22bb7ffa9"
+    },
+    {
+      "path": "preparation_state.local.json",
+      "bytes": 754,
+      "sha256": "6daca650c058a2bbbbe954709a745b3a013ecb4613d9708d045f3a1c4f90349f"
+    },
+    {
+      "path": "registry_differences.local.json",
+      "bytes": 1209,
+      "sha256": "497122e65f348f6e2f1503d0bd690d3105725270beb2185fbb75ed79e6996fb3"
+    },
+    {
+      "path": "registry_differences.public.json",
+      "bytes": 1053,
+      "sha256": "2e27b6ff120844b0ad34e67dfdad98d46b236309ab5919ac9b58fa6efa156e47"
+    },
+    {
+      "path": "registry_preparation.local.json",
+      "bytes": 15478,
+      "sha256": "4390f10aeab4233b6606d68630ebfca66677b77cea3ba3eb5b62a8ac48303478"
+    }
+  ]
+}

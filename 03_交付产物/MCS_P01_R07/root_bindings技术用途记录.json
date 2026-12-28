@@ -1,0 +1,16 @@
+{
+  "status": "APPROVED_TECH_SCOPE_ONLY",
+  "root_bindings": {
+    "MAIN_PROJECT_ROOT": "<R06_LOCAL>\\READ_ONLY_CANDIDATE\\01_原始源码\\MAIN-GEN",
+    "DETAIL_FONT_ROOT": "<R06_LOCAL>\\READ_ONLY_CANDIDATE\\04_字体与许可证",
+    "MAIN_IMAGE_ROOT": "<R07_LOCAL>\\OWNER_REVIEW\\INPUTS",
+    "MAIN_OUTPUT_ROOT": "<R07_LOCAL>\\TECH_OUTPUT_R01"
+  },
+  "output_root": "<R07_LOCAL>\\TECH_OUTPUT_R01",
+  "approval_ref": {
+    "path": "<R07_LOCAL>\\OWNER_REVIEW\\负责人技术联调批准记录_R07.json",
+    "sha256": "f49557f6efb402690d1a11d2471fd4cd4834e571a6ab312c6dc18cc424059be4",
+    "version": "MCS-P01-R07-OWNER-GRANT-R01",
+    "source": "explicit current user reply"
+  }
+}

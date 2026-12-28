@@ -1,0 +1,421 @@
+{
+  "origin": "actual Windows native Job boundary runs; harmless Python workers only",
+  "not_browser_integration": true,
+  "samples": [
+    {
+      "job_id": "f57be681-cf66-4bb0-95c0-bcec882ea57c",
+      "worker_pid": 19896,
+      "worker_create_time": 134414423012881465,
+      "descendant_processes": [],
+      "job_members": [],
+      "exit_status": {
+        "state": "STATE_STORAGE_FAILURE",
+        "worker_returncode": 126
+      },
+      "cleanup_started_at": "2026-12-11T05:58:21.295818+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:21.297552+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "persist_final_job_audit",
+          "error": "STATE_STORAGE_FAILURE: TEST_ONLY_DB_WRITE_FAILURE"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "test_only": true,
+      "original_error_type": "Edge61Error",
+      "original_error_code": "STATE_STORAGE_FAILURE"
+    },
+    {
+      "job_id": "baa59ff3-8349-4305-89e7-3e2330edf2bc",
+      "worker_pid": 6316,
+      "worker_create_time": 134414423013030892,
+      "descendant_processes": [
+        {
+          "pid": 19620,
+          "create_time": 134414423013123274
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:21.365678+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:21.386635+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true
+    },
+    {
+      "job_id": "78d6dfe5-4a71-4110-b343-97b89b659334",
+      "worker_pid": 6756,
+      "worker_create_time": 134414423013882926,
+      "descendant_processes": [
+        {
+          "pid": 13508,
+          "create_time": 134414423013974529
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:21.451865+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:21.473763+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "TerminateJobObject",
+          "error": "[WinError 5] 拒绝访问。"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "test_only": true
+    },
+    {
+      "job_id": "6b649260-2f60-4b89-b584-6ea2b61952ad",
+      "worker_pid": 13524,
+      "worker_create_time": 134414423014749856,
+      "descendant_processes": [
+        {
+          "pid": 17336,
+          "create_time": 134414423014828275
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "JOB_OPERATION_FAILED",
+        "worker_returncode": 127
+      },
+      "cleanup_started_at": "2026-12-11T05:58:21.915196+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:21.917715+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "TerminateJobObject",
+          "error": "TEST_ONLY_CLEANUP_EXCEPTION"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "test_only": true,
+      "original_error_type": "Edge61Error",
+      "original_error_code": "JOB_OPERATION_FAILED"
+    },
+    {
+      "job_id": "2a2fc0b5-d6c5-4633-98e7-0992969b4860",
+      "worker_pid": 4604,
+      "worker_create_time": 134414423019199282,
+      "descendant_processes": [
+        {
+          "pid": 4248,
+          "create_time": 134414423019249690
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:21.973470+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:21.995848+00:00",
+      "cleanup_result": "FAILED_OR_UNVERIFIED",
+      "cleanup_errors": [
+        {
+          "step": "persist_final_job_audit",
+          "error": "STATE_STORAGE_FAILURE: TEST_ONLY_FINAL_SINK_FAILURE"
+        }
+      ],
+      "manual_reconciliation_required": true,
+      "test_only": true,
+      "original_error_type": "Edge61Error",
+      "original_error_code": "STATE_STORAGE_FAILURE"
+    },
+    {
+      "job_id": "5371f86d-86b2-4802-806f-49ce018e01fa",
+      "worker_pid": 11216,
+      "worker_create_time": 134414423020303871,
+      "descendant_processes": [
+        {
+          "pid": 6116,
+          "create_time": 134414423021356325
+        },
+        {
+          "pid": 19556,
+          "create_time": 134414423020478214
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "TIMEOUT",
+        "worker_returncode": 124
+      },
+      "cleanup_started_at": "2026-12-11T05:58:22.505503+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:22.507355+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true
+    },
+    {
+      "job_id": "001cd26a-8944-4336-a13c-de028b59d025",
+      "worker_pid": 7984,
+      "worker_create_time": 134414423040844372,
+      "descendant_processes": [],
+      "job_members": [],
+      "exit_status": {
+        "state": "JOB_OPERATION_FAILED",
+        "worker_returncode": 126
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.089072+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.089891+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true,
+      "original_error_type": "Edge61Error",
+      "original_error_code": "JOB_OPERATION_FAILED"
+    },
+    {
+      "job_id": "829756bf-225c-4594-b74f-6e0dfba5cc23",
+      "worker_pid": null,
+      "worker_create_time": null,
+      "descendant_processes": [],
+      "job_members": [],
+      "exit_status": {
+        "state": "JOB_OPERATION_FAILED",
+        "worker_returncode": null
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.091510+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.091526+00:00",
+      "cleanup_result": "NOT_STARTED",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true,
+      "original_error_type": "Edge61Error",
+      "original_error_code": "JOB_OPERATION_FAILED"
+    },
+    {
+      "job_id": "1add7353-f1b3-46fe-8bbd-56011e1cb822",
+      "worker_pid": 19576,
+      "worker_create_time": 134414423040954779,
+      "descendant_processes": [],
+      "job_members": [],
+      "exit_status": {
+        "state": "JOB_OPERATION_FAILED",
+        "worker_returncode": 127
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.103021+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.103683+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true,
+      "original_error_type": "Edge61Error",
+      "original_error_code": "JOB_OPERATION_FAILED"
+    },
+    {
+      "job_id": "c11838ee-fd6c-48f9-ae6b-1e42e0dab89a",
+      "worker_pid": 4440,
+      "worker_create_time": 134414423041066589,
+      "descendant_processes": [
+        {
+          "pid": 3564,
+          "create_time": 134414423041151785
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.186834+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.208105+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true
+    },
+    {
+      "job_id": "6e3a8b8d-cb5f-44d1-91e7-fdf33c37d76f",
+      "worker_pid": 12376,
+      "worker_create_time": 134414423042097106,
+      "descendant_processes": [
+        {
+          "pid": 6564,
+          "create_time": 134414423042149595
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.267300+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.288243+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": false,
+      "test_only": true
+    },
+    {
+      "job_id": "0c13a074-aa18-402b-8793-f9300232cac0",
+      "worker_pid": 1112,
+      "worker_create_time": 134414423042893795,
+      "descendant_processes": [
+        {
+          "pid": 6588,
+          "create_time": 134414423042984109
+        },
+        {
+          "pid": 19940,
+          "create_time": 134414423043719943
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.687347+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.709230+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": false,
+      "test_only": true
+    },
+    {
+      "job_id": "23c780ce-1650-4373-ba03-9c217331750e",
+      "worker_pid": null,
+      "worker_create_time": null,
+      "descendant_processes": [],
+      "job_members": [],
+      "exit_status": {
+        "state": "JOB_OPERATION_FAILED",
+        "worker_returncode": null
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.710480+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.710621+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true,
+      "original_error_type": "Edge61Error",
+      "original_error_code": "JOB_OPERATION_FAILED"
+    },
+    {
+      "job_id": "2ad0a42c-93d1-4481-a7fa-b225e290dd33",
+      "worker_pid": 2084,
+      "worker_create_time": 134414423047138643,
+      "descendant_processes": [
+        {
+          "pid": 1732,
+          "create_time": 134414423047188321
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.786284+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.807337+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true
+    },
+    {
+      "job_id": "6bc42a37-51f0-4ba9-94e1-8e9a583abd9d",
+      "worker_pid": 7308,
+      "worker_create_time": 134414423048100462,
+      "descendant_processes": [
+        {
+          "pid": 1968,
+          "create_time": 134414423048188022
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "UnicodeDecodeError",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.865264+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.886673+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true,
+      "original_error_type": "UnicodeDecodeError",
+      "original_error_code": null
+    },
+    {
+      "job_id": "def98a7a-aa35-496a-8fb3-7972c78a13c8",
+      "worker_pid": 2500,
+      "worker_create_time": 134414423048885435,
+      "descendant_processes": [
+        {
+          "pid": 8512,
+          "create_time": 134414423049006452
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:24.963721+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:24.985273+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true
+    },
+    {
+      "job_id": "5379c65b-12d7-43c4-b9ab-dbf4e493f336",
+      "worker_pid": 8616,
+      "worker_create_time": 134414423049883429,
+      "descendant_processes": [
+        {
+          "pid": 15548,
+          "create_time": 134414423050030304
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "TIMEOUT",
+        "worker_returncode": 0
+      },
+      "cleanup_started_at": "2026-12-11T05:58:25.222624+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:25.246320+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true
+    },
+    {
+      "job_id": "b2e2fcf7-d246-4015-aa0b-df070677f73c",
+      "worker_pid": 17956,
+      "worker_create_time": 134414423058002812,
+      "descendant_processes": [
+        {
+          "pid": 19868,
+          "create_time": 134414423058078228
+        }
+      ],
+      "job_members": [],
+      "exit_status": {
+        "state": "NORMAL",
+        "worker_returncode": 7
+      },
+      "cleanup_started_at": "2026-12-11T05:58:25.849490+00:00",
+      "cleanup_finished_at": "2026-12-11T05:58:25.870692+00:00",
+      "cleanup_result": "VERIFIED_EMPTY",
+      "cleanup_errors": [],
+      "manual_reconciliation_required": true,
+      "test_only": true
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "status": "NOT_EXECUTED",
+  "reason": "Browser installation not authorized; original fixed browser path/version/SHA not satisfied",
+  "cases": [
+    {
+      "id": 1,
+      "case": "原始模板加载",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 2,
+      "case": "图片填充",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 3,
+      "case": "图片SHA校验",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 4,
+      "case": "文字填充",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 5,
+      "case": "SVG字体实际加载",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 6,
+      "case": "SVG合成",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 7,
+      "case": "浏览器真实渲染",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 8,
+      "case": "PNG保存",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 9,
+      "case": "PNG磁盘回读",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 10,
+      "case": "内存磁盘SHA一致",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 11,
+      "case": "输出尺寸",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 12,
+      "case": "PNG CRC",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 13,
+      "case": "重复输出防覆盖",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 14,
+      "case": "错误模板阻断",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 15,
+      "case": "错误图片SHA阻断",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 16,
+      "case": "错误字体阻断",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 17,
+      "case": "子进程异常传递",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 18,
+      "case": "超时处理",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 19,
+      "case": "浏览器后代进程清理",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": 20,
+      "case": "输出及临时资源清理",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "existing_32_synthetic_tests_rerun": false,
+  "main_gen_engine_called": false,
+  "browser_launched": false,
+  "PNG_outputs": [],
+  "output_sha256": null
+}

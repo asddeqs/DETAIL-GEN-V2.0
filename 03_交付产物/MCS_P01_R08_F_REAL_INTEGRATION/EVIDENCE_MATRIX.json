@@ -1,0 +1,85 @@
+{
+  "items": [
+    {
+      "requirement": "Edge实际运行版本",
+      "status": "NOT_OBSERVED",
+      "evidence": "失败发生在launch_persistent_context调用前"
+    },
+    {
+      "requirement": "Edge文件SHA/微软签名",
+      "status": "STATIC_MATCH_BEFORE_AFTER",
+      "evidence": "文件版本.61不冒充实际启动版本"
+    },
+    {
+      "requirement": "Playwright/CDP",
+      "status": "DRIVER_START_REACHED_NO_CDP",
+      "evidence": "async_playwright.start已返回，随后进程扫描超时，CDP未建立"
+    },
+    {
+      "requirement": "八项源码实际来源",
+      "status": "PARTIAL_RUNTIME_EVIDENCE",
+      "evidence": "固定source pins前后相同，实际栈为候选api/functions/browser_render；成功后导入明细回执未取得"
+    },
+    {
+      "requirement": "字体真实加载",
+      "status": "NOT_EXECUTED",
+      "evidence": "只保留固定字体/许可证SHA，不冒称浏览器加载通过"
+    },
+    {
+      "requirement": "SVG稳定帧/SHA",
+      "status": "NOT_CAPTURED",
+      "evidence": "真实调用已到render_composition，失败前未返回SVG SHA或稳定帧"
+    },
+    {
+      "requirement": "图片/文字绑定",
+      "status": "APPROVED_INPUTS_MATCH_RENDER_REACHED",
+      "evidence": "固定R07技术输入绑定通过，不能等同视觉通过"
+    },
+    {
+      "requirement": "PNG解码/尺寸",
+      "status": "NOT_PRODUCED",
+      "evidence": "输出路径不存在"
+    },
+    {
+      "requirement": "PNG磁盘SHA",
+      "status": "NOT_PRODUCED",
+      "evidence": null
+    },
+    {
+      "requirement": "PNG防覆盖",
+      "status": "NOT_EXECUTED_NO_OUTPUT",
+      "evidence": "没有创建夹具PNG来制造测试通过"
+    },
+    {
+      "requirement": "清理",
+      "status": "JOB_PASS_ENGINE_CLEANUP_BLOCKED",
+      "evidence": "自有Job已空；原引擎内部清理报错，空目录保留，不整体报PASS"
+    },
+    {
+      "requirement": "Task/Run持久化",
+      "status": "UNKNOWN_EXECUTION_LOCKED",
+      "evidence": "1个Run/13个事件；只读check_available实际拒绝，未再次提交"
+    },
+    {
+      "requirement": "版本漂移",
+      "status": "NO_DETECTED_DRIFT",
+      "evidence": "Contract后核验通过，浏览器签名/文件身份、解释器和lock SHA保持冻结值"
+    }
+  ],
+  "residual_temp_resources": [
+    {
+      "relative_ref": "F_LOCAL_TEMP/main-gen-render-5rgidcss",
+      "directory": true,
+      "entry_count": 0,
+      "retained_not_deleted": true
+    }
+  ],
+  "system_pending_records": {
+    "printer_driver_rename_entries": 20,
+    "registry_modified": false,
+    "cbs": false,
+    "windows_update": false,
+    "installer_inprogress": false,
+    "not_claimed_as_failure_cause": true
+  }
+}

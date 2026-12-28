@@ -1,0 +1,17 @@
+{
+  "id": "MCS-P01-R08-E-OWNER-DEVELOPMENT-R01",
+  "source": "当前聊天负责人正式开发授权决议",
+  "engine_id": "MAIN-GEN-EDGE61-C01",
+  "version": "0.1.0-candidate",
+  "contract_id": "MAIN-EDGE61-CONTRACT-C01",
+  "profile_id": "G2-06-A-EDGE61-C01",
+  "scope": "CANDIDATE_DEVELOPMENT_ONLY",
+  "allow_snapshots": true,
+  "allow_boundary_tests": true,
+  "allow_browser": false,
+  "allow_real_engine": false,
+  "allow_png": false,
+  "allow_production": false,
+  "edge_downgrade": "CANCELLED",
+  "recorded_at": "2026-12-11T11:14:51.143985+08:00"
+}
