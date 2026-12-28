@@ -1,0 +1,151 @@
+{
+  "edges": [
+    {
+      "owner": "fixtures/task_data.json",
+      "target": "templates/M02_T01_TEST_TEMPLATE.svg",
+      "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+    },
+    {
+      "owner": "fixtures/text_mapping.json",
+      "target": "templates/M02_T01_TEST_TEMPLATE.svg",
+      "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+    },
+    {
+      "owner": "fixtures/text_mapping.json",
+      "target": "fixtures/task_data.json",
+      "sha256": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095"
+    },
+    {
+      "owner": "fixtures/requests/projection.json",
+      "target": "fixtures/requests/slots.json",
+      "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+    },
+    {
+      "owner": "fixtures/requests/projection.json",
+      "target": "fixtures/task_data.json",
+      "sha256": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095"
+    },
+    {
+      "owner": "fixtures/requests/projection.json",
+      "target": "fixtures/text_mapping.json",
+      "sha256": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde"
+    },
+    {
+      "owner": "fixtures/reviews/semantic_review.json",
+      "target": "fixtures/product_master.json",
+      "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+    },
+    {
+      "owner": "fixtures/reviews/semantic_review.json",
+      "target": "fixtures/selector.json",
+      "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+    },
+    {
+      "owner": "fixtures/reviews/semantic_review.json",
+      "target": "fixtures/reviews/evidence/facts.json",
+      "sha256": "6cbafc89117dde89d97aeca68607c27b7952ffbe5f4a01907cda0171d16e7989"
+    },
+    {
+      "owner": "fixtures/reviews/semantic_review.json",
+      "target": "fixtures/reviews/evidence/reference_roles.json",
+      "sha256": "213c03ed0ab513a33c013364afad0d91d9d131ede4bf0059d5561f5520e5ca7a"
+    },
+    {
+      "owner": "fixtures/reviews/semantic_review.json",
+      "target": "fixtures/reviews/evidence/copy_separation.json",
+      "sha256": "fa8d157dd2c76cd0d1d7229e6b0d2c2e29039ab54e3e3e0868625f254a8f5e60"
+    },
+    {
+      "owner": "fixtures/reviews/semantic_review.json",
+      "target": "fixtures/reviews/evidence/image_geometry.json",
+      "sha256": "9b8604652240fb4e9c76eca8f8b4e03a91e71ea487b8b6cd17f0e5b8a5d47634"
+    },
+    {
+      "owner": "fixtures/reviews/semantic_review.json",
+      "target": "fixtures/requests/projection.json",
+      "sha256": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "fixtures/product_master.json",
+      "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "fixtures/selector.json",
+      "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "sources/test_source_refs.B015.json",
+      "sha256": "5453a8fe787c70b1846a7396e0f22cbfb7b2d8110f41e9401705f3df35ca414c"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "registry/test_registry.v1.json",
+      "sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "fixtures/task.json",
+      "sha256": "8e7b56770dffc688f5d31563184d1c94158c0d4448a5a0957235d92ce6ed90c6"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "fixtures/requests/slots.json",
+      "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "fixtures/requests/projection.json",
+      "sha256": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "fixtures/requests/scene_input.json",
+      "sha256": "22cf6a99a1bd8acaee61890b76ffba941a223a1a9faf0980fbe20ce0f0530965"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "fixtures/requests/scene_snapshot.json",
+      "sha256": "901a38ba9d450fb7eddd273b709cf9a48eff3849f71a049903f1a98bf419795e"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "fixtures/request.json",
+      "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "fixtures/reviews/semantic_review.json",
+      "sha256": "839a618531f60ebf8d6b0c1f6059fcab28e4a5a782bcbc4a4b07aed86a431fc7"
+    },
+    {
+      "owner": "fixtures/binding.json",
+      "target": "engine/scene_gate.py",
+      "sha256": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4"
+    },
+    {
+      "owner": "fixtures/manifest.json",
+      "target": "fixtures/binding.json",
+      "sha256": "3d048c3d6255ecc5970407acaf4f89aa96199fc9ce2700d57c7f117a192fedae"
+    },
+    {
+      "owner": "fixtures/manifest.json",
+      "target": "templates/M02_T01_TEST_TEMPLATE.svg",
+      "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+    },
+    {
+      "owner": "fixtures/manifest.json",
+      "target": "fixtures/task_data.json",
+      "sha256": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095"
+    },
+    {
+      "owner": "fixtures/manifest.json",
+      "target": "fixtures/text_mapping.json",
+      "sha256": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde"
+    }
+  ],
+  "verified": 29,
+  "scope": "all generated JSON path/SHA references"
+}

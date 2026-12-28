@@ -1,0 +1,65 @@
+{
+  "final_trial": "local/trial_R04",
+  "command": "python314 -X utf8 -B tools/b021_receipt_trial.py --project <WORKSPACE> --output <BATCH>/local/trial_R04 --powershell <CURRENT_PWSH>",
+  "exit_code": 0,
+  "receipts": [
+    {
+      "kind": "output",
+      "raw_file_sha256": "57846b7c503e97fff73154049943cfedb26d2e9cf16c1e8df3d5520b78f64037",
+      "canonical_document_sha256": "526d1e2d647f9edf10edfc0b4dee16249f97dada53a0c935ea95b85e53aba78f",
+      "raw_path": "local/trial_R04/local/output.raw.json",
+      "audit_sha256": "267f61e1c759aae01591e4d2f55a23356946728bb13406fda886d6c29dd0da49"
+    },
+    {
+      "kind": "prdprefill",
+      "raw_file_sha256": "ddb567bb3de8a61ad061af407f77054d4d47a4678d9d39df71eee2a31d7f8e9f",
+      "canonical_document_sha256": "f7187c17f44deaec7024eb4d1675b788e536c81cbdba948f6e8e4868c1a9346b",
+      "raw_path": "local/trial_R04/local/prdprefill.raw.json",
+      "audit_sha256": "155f382a35b77ded945ac678f0d1f629b7eff0bd01797460e23abf3d65e73efc"
+    },
+    {
+      "kind": "registry",
+      "raw_file_sha256": "b13c7c37a72486f4a3d769c5df6aba8cf7da4d0594291f80185bbbc97c767f89",
+      "canonical_document_sha256": "54a938f567df580086e9ba8b45beca3e8d5d0fda243f765a17f5261356a10340",
+      "raw_path": "local/trial_R04/local/registry.raw.json",
+      "audit_sha256": "2eccad737ce1b972348c291bd64781e652ae6279457f524ece4c02e091d3c257"
+    },
+    {
+      "kind": "scene",
+      "raw_file_sha256": "ff1cc2505efb43507b82edeb0f18303434184bd7eb4ecb1ff0c77505e1d152bf",
+      "canonical_document_sha256": "329c335594c7b9fee4a2cfb56915572e584363facc7087efc747c1c848659f73",
+      "raw_path": "local/trial_R04/local/scene.raw.json",
+      "audit_sha256": "ff49f0b97a3b459aad9d5e6fe4dfe3d96a453cf72734ee0d15e80085a3e5e1f4"
+    },
+    {
+      "kind": "task_contract",
+      "raw_file_sha256": "ff19208ffc317581ec543b832e08faac201d28b0663b9715653274c10146affe",
+      "canonical_document_sha256": "4d2bb2e5d8d9bc16330e7146ce7a51bbab79b075f1f8caca39a066b80866c120",
+      "raw_path": "local/trial_R04/local/task_contract.raw.json",
+      "audit_sha256": "8d477e82ba2ca08d6ad7c3f2ff55b02a2a43bde50b07fc990c620252cffffaf6"
+    }
+  ],
+  "attempts": [
+    {
+      "trial": "trial_R01",
+      "status": "TEST_HARNESS_FAILURE",
+      "reason": "Production flag replace rejected with TypeError; harness originally only caught ValueError; protection worked"
+    },
+    {
+      "trial": "trial_R02",
+      "status": "TEST_HARNESS_FAILURE",
+      "reason": "Cannot deepcopy nested MappingProxy; use native original Manifest JSON for negative context"
+    },
+    {
+      "trial": "trial_R03",
+      "status": "25_OF_25_EXPECTED",
+      "scope": "Before source-stability and execute-time recheck additions"
+    },
+    {
+      "trial": "trial_R04",
+      "status": "27_OF_27_EXPECTED"
+    }
+  ],
+  "expired_receipts": "Audits only; never import as live; rerun validators in a fresh session",
+  "model_calls": 0
+}

@@ -1,0 +1,12 @@
+{
+  "final_run": "local/run_R02",
+  "exit_code": 0,
+  "earlier_run": "local/run_R01",
+  "reason_for_second_run": "Bind newly inspected config/version/mother-review documents into Profile core pins; no change to old R01 or validators",
+  "R01_negative_suite_rerun": false,
+  "independent_probe_suite_rerun": false,
+  "new_sources_bound_to_live_receipt_Profile": true,
+  "raw_receipts": "local/run_R02/local/raw_receipts",
+  "device_config": "local/run_R02/local/runtime_overlay/device.B022.json",
+  "production_authorized": false
+}

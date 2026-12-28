@@ -1,0 +1,170 @@
+{
+  "batch": "B01.1-M02",
+  "branch": "codex/b01-1-m02-dependencies",
+  "scope": "3/10 dependencies restored; pinned portable environment; PRE/POST blocked",
+  "self_review": "completed for search/environment tooling only; not formal native contract or production approval",
+  "tests_per_mode": 192,
+  "findings": [],
+  "files": [
+    {
+      "file": ".gitignore",
+      "bytes": 574,
+      "index_sha256": "ae50eff0e75c0088123b0078d79028e6057aa6c3c9d2896bd9584f656ee2b9f2"
+    },
+    {
+      "file": "02_代码骨架/tests/service/test_b011_m02_dependencies.py",
+      "bytes": 4177,
+      "index_sha256": "5de56a22df0e77c8fb944d7dab43df6e9c1ce7b33cb03566b66c654f385fb6a0"
+    },
+    {
+      "file": "02_代码骨架/tools/b011_m02_environment.py",
+      "bytes": 3703,
+      "index_sha256": "11ac76e9dc14c011996f9c3ce9e7c15e5b9c6dcaface5e032886e16c5c0b37f0"
+    },
+    {
+      "file": "02_代码骨架/tools/b011_m02_find_exact.py",
+      "bytes": 4614,
+      "index_sha256": "647178535deb02f4bec3beead2a5514510da0d0bd02afc5b6d479fce6e2b6da9"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/DETAIL-GEN_V2.0_M02精确依赖恢复报告_B01.1.md",
+      "bytes": 14418,
+      "index_sha256": "df6913263f3c6ebdb0e971fc2c605498372497f55d0c4e1b6911a7aeabf6e712"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/authority_sources.json",
+      "bytes": 1978,
+      "index_sha256": "de249e933c5877c3c34c5527e38c108bdcc4654dd0a9362e23323239b76b8d3d"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/download_sources.json",
+      "bytes": 672,
+      "index_sha256": "db9ee788ec98bebc025ca778370fda176ba2e9484d723b501830c4715af2612e"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/environment.actual.json",
+      "bytes": 467,
+      "index_sha256": "7ecd722e0524209536e95d52f8d6ec9f06113a4d2b7daed2efc07ad1ffcd2190"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/exact_dependency_ledger.json",
+      "bytes": 16811,
+      "index_sha256": "fece66e2a9fa92517a5c1d31317ffd75a05e027e0896c20fe665e58ef6cd80ee"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/gate.actual.json",
+      "bytes": 14465,
+      "index_sha256": "7eb69e6bb2349a293d5eeeaa651d48bbb221ae9962575d8e76a63cd469b6e302"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/native_read.actual.json",
+      "bytes": 455,
+      "index_sha256": "b6318b35d40f4c5cf75e8ee134b349f3ccf0b9653bfddc6da14ee9b222c3be17"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/rar_coverage.json",
+      "bytes": 409,
+      "index_sha256": "02c33a8508ac52b3a446b057064b5ec678a2305d82e4f8f9235a486e8dd1ceb5"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/reference_graph.json",
+      "bytes": 897,
+      "index_sha256": "feb7028e3837724998104036ff289dd8d3fb6878b899bc71acb4241b5f508885"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/renamed_json_coverage.json",
+      "bytes": 212,
+      "index_sha256": "7893e9169c8b6fe1477128e1ea0991114820e24c252a6fd4c5d2540d7fe1faba"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/runtime_file_sha256.json",
+      "bytes": 35063,
+      "index_sha256": "e5cee74b1f56a654901f646756283d79c6acbd045818473cc1c03d9429063c85"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/search_coverage.json",
+      "bytes": 4075,
+      "index_sha256": "dbde506a99d3051143c4ea9b59fd0c8b2a1d0276da756d1b5ee5b03c99c6c0b2"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_b011_m02_dependencies.normal.txt",
+      "bytes": 1486,
+      "index_sha256": "47dcfcc85df494632dafecc0a87506af9cdfc8bdee5df887c68c36f0fe315b6f"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_b011_m02_dependencies.optimized.txt",
+      "bytes": 1486,
+      "index_sha256": "73c114122ead437d39cdd0702fa471c98444afe00521021f9d1bac8f05d3b162"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_detail_adapter.normal.txt",
+      "bytes": 6773,
+      "index_sha256": "89e60b5e669b423cc6fe1454671d25e25cafa4edab0df1c19b23af41eb59aac5"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_detail_adapter.optimized.txt",
+      "bytes": 6773,
+      "index_sha256": "89e60b5e669b423cc6fe1454671d25e25cafa4edab0df1c19b23af41eb59aac5"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_detail_api.normal.txt",
+      "bytes": 8969,
+      "index_sha256": "9e161727854814942db8359a3de89fcfe2cdd864e3438f2ca3df55a813e6b738"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_detail_api.optimized.txt",
+      "bytes": 8969,
+      "index_sha256": "820f2f99c032db4186da9d78122353d9bff109e05f31378e2d915797323fc71e"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_detail_functions.normal.txt",
+      "bytes": 6883,
+      "index_sha256": "3a03707e34e791e8a9485c84b22c93a46541a2919adb29b557645d5f8bed8670"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_detail_functions.optimized.txt",
+      "bytes": 6883,
+      "index_sha256": "0885f48c96b63a6e9a03431c14a74feb938377d0e7b47fbb15f5f05251b4ed65"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_detail_read_model.normal.txt",
+      "bytes": 3536,
+      "index_sha256": "75b2406b78a8a65287eea29de70550ace80eb120e78d561d72bf7ff3d3cbca8b"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_detail_read_model.optimized.txt",
+      "bytes": 3536,
+      "index_sha256": "79beb9cc5664e92f22eed8325b04a1618a09eab07b17afc2e7100e5d7a23dee9"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_m02_recovery.normal.txt",
+      "bytes": 578,
+      "index_sha256": "51436279635ce7c6c4bec62b66ceb9240b902ba49f56664061a432cf559685a6"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_m02_recovery.optimized.txt",
+      "bytes": 578,
+      "index_sha256": "66e0f9087888d3518a3692bbd4dc05b0403567b2aa1dfa732244dca37d4945ec"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_m02_test_gate.normal.txt",
+      "bytes": 1052,
+      "index_sha256": "6462657cd5d4d781701ca0440b6b1e59cd6f4ac8eb43e820090c50f5be2c48e2"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/test_m02_test_gate.optimized.txt",
+      "bytes": 1052,
+      "index_sha256": "86e898a266467abc4ecbc34a9e394b74652ac6dccc909af960bc23b59051371e"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/tests.normal.json",
+      "bytes": 753,
+      "index_sha256": "69ac260e6906705a676bd1ad4453c472bc5dc2caeb59fcdd916510112afe0c4d"
+    },
+    {
+      "file": "03_交付产物/B01_1_M02/tests.optimized.json",
+      "bytes": 753,
+      "index_sha256": "69ac260e6906705a676bd1ad4453c472bc5dc2caeb59fcdd916510112afe0c4d"
+    }
+  ]
+}

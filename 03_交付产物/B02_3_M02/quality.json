@@ -1,0 +1,122 @@
+[
+  {
+    "role": "PRODUCT_FIDELITY",
+    "task_identity": {
+      "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+      "sku_id": null,
+      "group_id": "B02_GROUP",
+      "task_id": "GENERATED_TEST_ONLY_B02_SLOT_1",
+      "run_id": "B023_SYNTHETIC_RUN_1",
+      "photo_object_id": "scene-photo-1",
+      "template_id": "M02_T01"
+    },
+    "image": {
+      "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\post\\1\\synthetic.png",
+      "sha256": "d48739a8c7b38eeab5a4d5debd999e76dd1df15a2bac8bea7a59041b643ba881"
+    },
+    "machine_test": true,
+    "result": "PASS_MOCK_ONLY",
+    "scope": "SYNTHETIC_PATTERN_IDENTITY_AND_FILE_QUALITY_ONLY",
+    "production_authorized": false
+  },
+  {
+    "role": "PHOTOGRAPHY_QUALITY",
+    "task_identity": {
+      "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+      "sku_id": null,
+      "group_id": "B02_GROUP",
+      "task_id": "GENERATED_TEST_ONLY_B02_SLOT_1",
+      "run_id": "B023_SYNTHETIC_RUN_1",
+      "photo_object_id": "scene-photo-1",
+      "template_id": "M02_T01"
+    },
+    "image": {
+      "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\post\\1\\synthetic.png",
+      "sha256": "d48739a8c7b38eeab5a4d5debd999e76dd1df15a2bac8bea7a59041b643ba881"
+    },
+    "machine_test": true,
+    "result": "PASS_MOCK_ONLY",
+    "scope": "SYNTHETIC_PATTERN_IDENTITY_AND_FILE_QUALITY_ONLY",
+    "production_authorized": false
+  },
+  {
+    "role": "PRODUCT_FIDELITY",
+    "task_identity": {
+      "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+      "sku_id": null,
+      "group_id": "B02_GROUP",
+      "task_id": "GENERATED_TEST_ONLY_B02_SLOT_2",
+      "run_id": "B023_SYNTHETIC_RUN_2",
+      "photo_object_id": "scene-photo-2",
+      "template_id": "M02_T01"
+    },
+    "image": {
+      "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\post\\2\\synthetic.png",
+      "sha256": "20463fd58647da15b6bcef89237ca6a7b3b83d0fd39ab4283fcff90e2eb7590f"
+    },
+    "machine_test": true,
+    "result": "PASS_MOCK_ONLY",
+    "scope": "SYNTHETIC_PATTERN_IDENTITY_AND_FILE_QUALITY_ONLY",
+    "production_authorized": false
+  },
+  {
+    "role": "PHOTOGRAPHY_QUALITY",
+    "task_identity": {
+      "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+      "sku_id": null,
+      "group_id": "B02_GROUP",
+      "task_id": "GENERATED_TEST_ONLY_B02_SLOT_2",
+      "run_id": "B023_SYNTHETIC_RUN_2",
+      "photo_object_id": "scene-photo-2",
+      "template_id": "M02_T01"
+    },
+    "image": {
+      "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\post\\2\\synthetic.png",
+      "sha256": "20463fd58647da15b6bcef89237ca6a7b3b83d0fd39ab4283fcff90e2eb7590f"
+    },
+    "machine_test": true,
+    "result": "PASS_MOCK_ONLY",
+    "scope": "SYNTHETIC_PATTERN_IDENTITY_AND_FILE_QUALITY_ONLY",
+    "production_authorized": false
+  },
+  {
+    "role": "PRODUCT_FIDELITY",
+    "task_identity": {
+      "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+      "sku_id": null,
+      "group_id": "B02_GROUP",
+      "task_id": "GENERATED_TEST_ONLY_B02_SLOT_3",
+      "run_id": "B023_SYNTHETIC_RUN_3",
+      "photo_object_id": "scene-photo-3",
+      "template_id": "M02_T01"
+    },
+    "image": {
+      "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\post\\3\\synthetic.png",
+      "sha256": "80a2d082585f24c5e843d92fe615632c04f914d2beb226fb81eb9ed42743bf83"
+    },
+    "machine_test": true,
+    "result": "PASS_MOCK_ONLY",
+    "scope": "SYNTHETIC_PATTERN_IDENTITY_AND_FILE_QUALITY_ONLY",
+    "production_authorized": false
+  },
+  {
+    "role": "PHOTOGRAPHY_QUALITY",
+    "task_identity": {
+      "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+      "sku_id": null,
+      "group_id": "B02_GROUP",
+      "task_id": "GENERATED_TEST_ONLY_B02_SLOT_3",
+      "run_id": "B023_SYNTHETIC_RUN_3",
+      "photo_object_id": "scene-photo-3",
+      "template_id": "M02_T01"
+    },
+    "image": {
+      "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\post\\3\\synthetic.png",
+      "sha256": "80a2d082585f24c5e843d92fe615632c04f914d2beb226fb81eb9ed42743bf83"
+    },
+    "machine_test": true,
+    "result": "PASS_MOCK_ONLY",
+    "scope": "SYNTHETIC_PATTERN_IDENTITY_AND_FILE_QUALITY_ONLY",
+    "production_authorized": false
+  }
+]

@@ -1,0 +1,221 @@
+[
+  {
+    "input_sha256": "11632ad617ca306809e6ce19f0fea7c11e3db5faa4cc4359b6f489aa4d2f5558",
+    "receipt": {
+      "module": "M02_T01",
+      "stage": "PRE_PHOTOGRAPHY_NOT_SENT",
+      "task": {
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_1",
+        "run_id": "B023_SYNTHETIC_RUN_1",
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-1",
+        "is_mock": true,
+        "depends_on_photo_index": null,
+        "actual_references": [],
+        "product_visible": false
+      },
+      "product_source": {
+        "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\product.json",
+        "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+      },
+      "template": {
+        "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\templates\\M02_T01_TEST_TEMPLATE.svg",
+        "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+        "version": "R04"
+      },
+      "request": {
+        "prompt": "STYLE\nGENERATED_TEST_ONLY: STYLE machine-test-only; no production instructions\n\nVISUAL\nGENERATED_TEST_ONLY: VISUAL machine-test-only; no production instructions\n\nPRODUCT\nGENERATED_TEST_ONLY_B015_M02_R02\n\nCHARACTER\nGENERATED_TEST_ONLY: CHARACTER machine-test-only; no production instructions\n\nCOPY\nTEST_ONLY layout metadata; no photographed commercial copy\n\nIMAGE\nGENERATED_TEST_ONLY: IMAGE machine-test-only; no production instructions\n\nTEXT\nTEST_ONLY text layer; no rendering requested\n\nFINAL\nTEST_ONLY output condition metadata; do not generate or release\n\n[全局场景约束 1.0.0]\n除目标产品、人物、所穿服装及墙面地面门窗等建筑基础外，家具、道具、装饰物合计最多4件；无需凑满4件。目标产品明确不占这4件名额。\n至少1件场景标志物，能够结合活动说明本图目标用户的身份；标志物计入4件清单，不另加名额。\n地点、活动、物品、人物动作及产品使用方式必须与描述的场景一致。\n每件物品必须有说明身份、支持活动或必要构图的用途；不用无意义装饰填空。\n标志物可辨识但不抢主体；物品不得遮挡商品关键结构、穿戴位置及人物关键动作。\n尺寸、摆放、透视、接触关系符合生活常识，不悬浮、穿插、异常复制或不合理使用。\n标志物依据已确定人群与活动选择，不凭道具擅自添加职业、孕产身份或产品功效。\n本图人群：Synthetic test audience, not a commercial targeting decision；地点：Synthetic room；活动：Synthetic sitting scenario。\n允许的场景物品仅有（合计1件）：Synthetic chair×1（Support sitting，Under the synthetic seated position）。\n场景标志物：Synthetic chair；身份关联：Test chair supports the declared sitting scenario; no inferred occupation。不得自行增加清单外家具、道具或装饰物。",
+        "referenced_image_paths": []
+      },
+      "request_check": {
+        "slot_source": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\1\\slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        "projection": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\1\\projection.json",
+          "sha256": "9491034f87ba951e922958cc2ed67d98959da912326a56fca0411dfdf1313dc0"
+        },
+        "scene_input": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\1\\scene_input.json",
+          "sha256": "73f8bd03512ef8bb3893927aa47e139e013015fe9cd0cb8b4ef8f746931b7b71"
+        },
+        "scene_snapshot": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\1\\scene_snapshot.json",
+          "sha256": "1233b0c6c4587bfe9eabcf4251a1fc1967a001cb3f84c5f912f5f1d0bb1e9b8c"
+        },
+        "actual_request": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\1\\request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        "slot_names": [
+          "STYLE",
+          "VISUAL",
+          "PRODUCT",
+          "CHARACTER",
+          "COPY",
+          "IMAGE",
+          "TEXT",
+          "FINAL"
+        ],
+        "sent": false
+      },
+      "registry_observed_sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d",
+      "model_calls": 0,
+      "photos": {},
+      "png": null,
+      "technical_only": true,
+      "status": "PASS_PREFLIGHT_NOT_SENT"
+    },
+    "receipt_sha256": "c5509c017fbe2247196aa6d4a52d1669092c022550e145ea77436c551157efc7"
+  },
+  {
+    "input_sha256": "33b4b1512ae568b2dca49d143a260119c1ebb4eda6d9a0c3fbecb119380c158e",
+    "receipt": {
+      "module": "M02_T01",
+      "stage": "PRE_PHOTOGRAPHY_NOT_SENT",
+      "task": {
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_2",
+        "run_id": "B023_SYNTHETIC_RUN_2",
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-2",
+        "is_mock": true,
+        "depends_on_photo_index": null,
+        "actual_references": [],
+        "product_visible": false
+      },
+      "product_source": {
+        "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\product.json",
+        "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+      },
+      "template": {
+        "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\templates\\M02_T01_TEST_TEMPLATE.svg",
+        "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+        "version": "R04"
+      },
+      "request": {
+        "prompt": "STYLE\nGENERATED_TEST_ONLY: STYLE machine-test-only; no production instructions\n\nVISUAL\nGENERATED_TEST_ONLY: VISUAL machine-test-only; no production instructions\n\nPRODUCT\nGENERATED_TEST_ONLY_B015_M02_R02\n\nCHARACTER\nGENERATED_TEST_ONLY: CHARACTER machine-test-only; no production instructions\n\nCOPY\nTEST_ONLY layout metadata; no photographed commercial copy\n\nIMAGE\nGENERATED_TEST_ONLY: IMAGE machine-test-only; no production instructions\n\nTEXT\nTEST_ONLY text layer; no rendering requested\n\nFINAL\nTEST_ONLY output condition metadata; do not generate or release\n\n[全局场景约束 1.0.0]\n除目标产品、人物、所穿服装及墙面地面门窗等建筑基础外，家具、道具、装饰物合计最多4件；无需凑满4件。目标产品明确不占这4件名额。\n至少1件场景标志物，能够结合活动说明本图目标用户的身份；标志物计入4件清单，不另加名额。\n地点、活动、物品、人物动作及产品使用方式必须与描述的场景一致。\n每件物品必须有说明身份、支持活动或必要构图的用途；不用无意义装饰填空。\n标志物可辨识但不抢主体；物品不得遮挡商品关键结构、穿戴位置及人物关键动作。\n尺寸、摆放、透视、接触关系符合生活常识，不悬浮、穿插、异常复制或不合理使用。\n标志物依据已确定人群与活动选择，不凭道具擅自添加职业、孕产身份或产品功效。\n本图人群：Synthetic test audience, not a commercial targeting decision；地点：Synthetic room；活动：Synthetic sitting scenario。\n允许的场景物品仅有（合计1件）：Synthetic chair×1（Support sitting，Under the synthetic seated position）。\n场景标志物：Synthetic chair；身份关联：Test chair supports the declared sitting scenario; no inferred occupation。不得自行增加清单外家具、道具或装饰物。",
+        "referenced_image_paths": []
+      },
+      "request_check": {
+        "slot_source": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\2\\slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        "projection": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\2\\projection.json",
+          "sha256": "9d7859c4e95a3f7e8cbaab905d3ec591e73889beae6569431b05b6955ac058ea"
+        },
+        "scene_input": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\2\\scene_input.json",
+          "sha256": "28285ae9c90bd9f8915958fdb6e996f480e3e1d8e9dad22d814e8509fd0c9597"
+        },
+        "scene_snapshot": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\2\\scene_snapshot.json",
+          "sha256": "a5d68c9e46100d494edc15aa82a152a6bd5223162eb356c8fa7613ec5f4de707"
+        },
+        "actual_request": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\2\\request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        "slot_names": [
+          "STYLE",
+          "VISUAL",
+          "PRODUCT",
+          "CHARACTER",
+          "COPY",
+          "IMAGE",
+          "TEXT",
+          "FINAL"
+        ],
+        "sent": false
+      },
+      "registry_observed_sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d",
+      "model_calls": 0,
+      "photos": {},
+      "png": null,
+      "technical_only": true,
+      "status": "PASS_PREFLIGHT_NOT_SENT"
+    },
+    "receipt_sha256": "5dfdf89c9bc2c69feb018eae93aa445d5380b680b3d1bd0a0e7c75de18dfc024"
+  },
+  {
+    "input_sha256": "4050f13833e101592d72275cf541c9226d27e7c9c4ac766ac315ebfb6f7bccd3",
+    "receipt": {
+      "module": "M02_T01",
+      "stage": "PRE_PHOTOGRAPHY_NOT_SENT",
+      "task": {
+        "group_id": "B02_GROUP",
+        "task_id": "GENERATED_TEST_ONLY_B02_SLOT_3",
+        "run_id": "B023_SYNTHETIC_RUN_3",
+        "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+        "sku_id": null,
+        "module_id": "M02_T01",
+        "photo_object_id": "scene-photo-3",
+        "is_mock": true,
+        "depends_on_photo_index": null,
+        "actual_references": [],
+        "product_visible": false
+      },
+      "product_source": {
+        "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\product.json",
+        "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+      },
+      "template": {
+        "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\templates\\M02_T01_TEST_TEMPLATE.svg",
+        "sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+        "version": "R04"
+      },
+      "request": {
+        "prompt": "STYLE\nGENERATED_TEST_ONLY: STYLE machine-test-only; no production instructions\n\nVISUAL\nGENERATED_TEST_ONLY: VISUAL machine-test-only; no production instructions\n\nPRODUCT\nGENERATED_TEST_ONLY_B015_M02_R02\n\nCHARACTER\nGENERATED_TEST_ONLY: CHARACTER machine-test-only; no production instructions\n\nCOPY\nTEST_ONLY layout metadata; no photographed commercial copy\n\nIMAGE\nGENERATED_TEST_ONLY: IMAGE machine-test-only; no production instructions\n\nTEXT\nTEST_ONLY text layer; no rendering requested\n\nFINAL\nTEST_ONLY output condition metadata; do not generate or release\n\n[全局场景约束 1.0.0]\n除目标产品、人物、所穿服装及墙面地面门窗等建筑基础外，家具、道具、装饰物合计最多4件；无需凑满4件。目标产品明确不占这4件名额。\n至少1件场景标志物，能够结合活动说明本图目标用户的身份；标志物计入4件清单，不另加名额。\n地点、活动、物品、人物动作及产品使用方式必须与描述的场景一致。\n每件物品必须有说明身份、支持活动或必要构图的用途；不用无意义装饰填空。\n标志物可辨识但不抢主体；物品不得遮挡商品关键结构、穿戴位置及人物关键动作。\n尺寸、摆放、透视、接触关系符合生活常识，不悬浮、穿插、异常复制或不合理使用。\n标志物依据已确定人群与活动选择，不凭道具擅自添加职业、孕产身份或产品功效。\n本图人群：Synthetic test audience, not a commercial targeting decision；地点：Synthetic room；活动：Synthetic sitting scenario。\n允许的场景物品仅有（合计1件）：Synthetic chair×1（Support sitting，Under the synthetic seated position）。\n场景标志物：Synthetic chair；身份关联：Test chair supports the declared sitting scenario; no inferred occupation。不得自行增加清单外家具、道具或装饰物。",
+        "referenced_image_paths": []
+      },
+      "request_check": {
+        "slot_source": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\3\\slots.json",
+          "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6"
+        },
+        "projection": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\3\\projection.json",
+          "sha256": "477fbf222f3d7b028f993e1159158041945057e809f4d77fc203325a15094f3c"
+        },
+        "scene_input": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\3\\scene_input.json",
+          "sha256": "c576b32eb333aa155c8498ad14f448484dc76d619715c301cf24a562f17b7fa3"
+        },
+        "scene_snapshot": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\3\\scene_snapshot.json",
+          "sha256": "d3fd02cb0bc4e792f9549e28b2f2dbe3031d0d869d2b92c4a0770f7eb0ba5373"
+        },
+        "actual_request": {
+          "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\slots\\3\\request.json",
+          "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93"
+        },
+        "slot_names": [
+          "STYLE",
+          "VISUAL",
+          "PRODUCT",
+          "CHARACTER",
+          "COPY",
+          "IMAGE",
+          "TEXT",
+          "FINAL"
+        ],
+        "sent": false
+      },
+      "registry_observed_sha256": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d",
+      "model_calls": 0,
+      "photos": {},
+      "png": null,
+      "technical_only": true,
+      "status": "PASS_PREFLIGHT_NOT_SENT"
+    },
+    "receipt_sha256": "636ad40fddac8a7d9c0686e4bc1b8ecb040d3a3b2f4293fdb289b4964b310118"
+  }
+]

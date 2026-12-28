@@ -1,0 +1,20 @@
+{
+  "stages": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "BLOCKED",
+    "D": "NOT_EXECUTED",
+    "E": "NOT_EXECUTED",
+    "F": "NOT_EXECUTED",
+    "G": "NOT_EXECUTED",
+    "H": "PASS_SYNTHETIC_SCOPE_ONLY",
+    "I": "PARTIAL_ONLY_DOWNSTREAM_NOT_EXECUTED"
+  },
+  "PRE_calls": 0,
+  "POST_calls": 0,
+  "SVG": null,
+  "PNG": null,
+  "production_authorized": false,
+  "model_calls": 0,
+  "stop_reason": "ACTUAL_TASKPLAN_BLOCKED"
+}

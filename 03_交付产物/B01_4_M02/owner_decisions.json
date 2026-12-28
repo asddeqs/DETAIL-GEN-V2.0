@@ -1,0 +1,86 @@
+[
+  {
+    "id": "T01",
+    "contract": "Task",
+    "confirmation_required": "确认用于 GENERATED_TEST_ONLY R02 的完整权威合同/验证入口及版本SHA；是否将哪些既有原生函数明确指定为该合同的执行依据。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "T02",
+    "contract": "Task",
+    "confirmation_required": "明确必填/可选/缺失与null及递归未知字段规则；包含group_id、task/run/module/photo身份、sku_id、is_mock、依赖索引，不从函数.get推断全局默认。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "B01",
+    "contract": "Binding",
+    "confirmation_required": "确认Task引用与request_refs的允许键、对象数量、asset_records/asset_uses/photo_uses及source_refs在纯合成任务的合法最小形状与权限范围。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "B02",
+    "contract": "Binding",
+    "confirmation_required": "确认路径别名/绝对路径的适用边界及引用元数据规则；不得把现有路径/SHA自洽等同于批准。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "M01",
+    "contract": "Manifest",
+    "confirmation_required": "确认M02 R04模板与scene-photo-1/2/3是否必须全覆盖，或允许最小单图位；明确实例和引用唯一性。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "M02",
+    "contract": "Manifest",
+    "confirmation_required": "确认templates/task_data/text_mapping/binding_ref的完整规则和可选扩展；不继承M04 calls/直接复用或M09专用机制。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "P01",
+    "contract": "Projection",
+    "confirmation_required": "确认完整Projection结构、八槽值类型及COPY/TEXT/FINAL投影边界；明确缺失和未知字段处理。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "P02",
+    "contract": "Projection",
+    "confirmation_required": "确认geometry、摄影对象、参考角色/顺序、TaskData/TextMapping与scene快照绑定；保持现有精确一致检查，不自行增加容差。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "S01",
+    "contract": "Semantic Review",
+    "confirmation_required": "明确GENERATED_TEST_ONLY的合法reviewer主体、evidence类型/路径与SHA/任务范围要求；是否允许确定性合成检查器出具四项检查结论。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "S02",
+    "contract": "Semantic Review",
+    "confirmation_required": "明确facts/reference_roles/copy_separation/image_geometry各PASS所需证据、当前有效性及变更失效规则；不自动增加签名系统或将其塞入ApprovalStore其他类别。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "PR01",
+    "contract": "PrdPrefill",
+    "confirmation_required": "确认e2d9c30c… Common、prd_field_reader及77字段母模板的权威版本组合和M02适用调用链；已有字段审批专用范围不能直接公共化。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  },
+  {
+    "id": "PR02",
+    "contract": "PrdPrefill",
+    "confirmation_required": "决定无prd_field消费的M02 TEST_ONLY任务中，此依赖是仍必需、条件必需还是有依据的不适用；确认前保持RuntimeProfile现有BLOCKED，任何变更需独立版本/兼容性测试。",
+    "status": "PENDING_OWNER_CONFIRMATION",
+    "decision": null
+  }
+]

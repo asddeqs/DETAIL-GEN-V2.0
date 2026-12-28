@@ -1,0 +1,38 @@
+[
+  {
+    "check": "TEST_ONLY_PATH_OVERLAY",
+    "status": "BLOCKED_NOT_EXECUTED",
+    "reason": "Seven exact originals unavailable; no redacted substitution",
+    "production_authorized": false
+  },
+  {
+    "check": "TASK_BINDING_MANIFEST_PROJECTION_REFERENCES",
+    "status": "BLOCKED_NOT_EXECUTED",
+    "reason": "Exact Binding/Manifest/Projection unavailable",
+    "production_authorized": false
+  },
+  {
+    "check": "TASKPLAN_CONSTRUCTION",
+    "status": "BLOCKED_NOT_EXECUTED",
+    "reason": "No complete exact input/reference graph",
+    "production_authorized": false
+  },
+  {
+    "check": "V1_REGISTRY_NATIVE_VALIDATOR",
+    "status": "BLOCKED_NOT_EXECUTED",
+    "reason": "Current task Registry input/contract not complete",
+    "production_authorized": false
+  },
+  {
+    "check": "SCENE_GATE_TASK_ADAPTATION",
+    "status": "BLOCKED_NOT_EXECUTED",
+    "reason": "Current exact Binding and Projection unavailable",
+    "production_authorized": false
+  },
+  {
+    "check": "PRDPREFILL_AUTHORITY_CONTRACT",
+    "status": "BLOCKED_NOT_EXECUTED",
+    "reason": "No new authoritative current-task contract found; B01.1 unverified status retained",
+    "production_authorized": false
+  }
+]

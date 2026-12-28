@@ -1,0 +1,218 @@
+{
+  "version": "B02_THREE_SLOT_R01",
+  "runtime_config": "local/three_slot/device.json",
+  "files": [
+    {
+      "path": "fixtures/b02/product.json",
+      "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8",
+      "bytes": 157
+    },
+    {
+      "path": "fixtures/b02/selector.json",
+      "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6",
+      "bytes": 73
+    },
+    {
+      "path": "fixtures/b02/tasks/1.json",
+      "sha256": "2b410b947254cb7707ba51d366765b22568f274e174473f000a1fa3eeef282d9",
+      "bytes": 342
+    },
+    {
+      "path": "fixtures/b02/tasks/2.json",
+      "sha256": "c80137ac019d08e2d5fa621178b3804c0dbedfd7e3695a04c917e10bfe19f5ff",
+      "bytes": 342
+    },
+    {
+      "path": "fixtures/b02/tasks/3.json",
+      "sha256": "6a778be33a4716cde0e798677f7b13611f48546f50e4af6b438a192e01a83f5c",
+      "bytes": 342
+    },
+    {
+      "path": "fixtures/b02/task_data.json",
+      "sha256": "dac08e5418ad91098d35987b7964451111e88fa802ef51abd9f5bb234a4e5cf2",
+      "bytes": 2171
+    },
+    {
+      "path": "fixtures/b02/text_mapping.json",
+      "sha256": "3b921da5d4ae038ff7d29c11ac1b847351f1bcc329b31551bb591273e3e370da",
+      "bytes": 891
+    },
+    {
+      "path": "fixtures/b02/slots/1/slots.json",
+      "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+      "bytes": 618
+    },
+    {
+      "path": "fixtures/b02/slots/1/scene_input.json",
+      "sha256": "73f8bd03512ef8bb3893927aa47e139e013015fe9cd0cb8b4ef8f746931b7b71",
+      "bytes": 1676
+    },
+    {
+      "path": "fixtures/b02/slots/1/scene_snapshot.json",
+      "sha256": "1233b0c6c4587bfe9eabcf4251a1fc1967a001cb3f84c5f912f5f1d0bb1e9b8c",
+      "bytes": 5378
+    },
+    {
+      "path": "fixtures/b02/slots/1/request.json",
+      "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+      "bytes": 1980
+    },
+    {
+      "path": "fixtures/b02/slots/1/projection.json",
+      "sha256": "ce9227bceedf4ec7c885675fd1606f01c634119308c5a02dcbee36ef89d8b10a",
+      "bytes": 1661
+    },
+    {
+      "path": "fixtures/b02/slots/1/evidence/facts.json",
+      "sha256": "88ef1cf0ee4c4dee660c9a872590ed500882afdc499c2222c22a16ae2284d4f8",
+      "bytes": 2394
+    },
+    {
+      "path": "fixtures/b02/slots/1/evidence/reference_roles.json",
+      "sha256": "ac19c2f587570a63d7a87680e16a042af549048ecae6a402f72aca1b0d6df52e",
+      "bytes": 2404
+    },
+    {
+      "path": "fixtures/b02/slots/1/evidence/copy_separation.json",
+      "sha256": "8a1b22289ac99ee7f14af11c2a430492658145fa05346259862fbae27b564da1",
+      "bytes": 2404
+    },
+    {
+      "path": "fixtures/b02/slots/1/evidence/image_geometry.json",
+      "sha256": "7651cb816403eb588c1ed31afee03503abe99492d7a6e3368d03cfc222867041",
+      "bytes": 2403
+    },
+    {
+      "path": "fixtures/b02/slots/1/review.json",
+      "sha256": "ac87b5ab9941748176438f603c7a5d33c675b209e27bccad89616a7fbe108cdb",
+      "bytes": 2284
+    },
+    {
+      "path": "fixtures/b02/slots/2/slots.json",
+      "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+      "bytes": 618
+    },
+    {
+      "path": "fixtures/b02/slots/2/scene_input.json",
+      "sha256": "28285ae9c90bd9f8915958fdb6e996f480e3e1d8e9dad22d814e8509fd0c9597",
+      "bytes": 1676
+    },
+    {
+      "path": "fixtures/b02/slots/2/scene_snapshot.json",
+      "sha256": "a5d68c9e46100d494edc15aa82a152a6bd5223162eb356c8fa7613ec5f4de707",
+      "bytes": 5378
+    },
+    {
+      "path": "fixtures/b02/slots/2/request.json",
+      "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+      "bytes": 1980
+    },
+    {
+      "path": "fixtures/b02/slots/2/projection.json",
+      "sha256": "80862ef77d9f24322acffd6672867bd36976d387a86f4e0c5fa5ed8bfcc79d1e",
+      "bytes": 1663
+    },
+    {
+      "path": "fixtures/b02/slots/2/evidence/facts.json",
+      "sha256": "678bc8ef6ebac5e309718f5c106b8300b2fd3ad0dc2e48ce7e2f858c76963ed2",
+      "bytes": 2394
+    },
+    {
+      "path": "fixtures/b02/slots/2/evidence/reference_roles.json",
+      "sha256": "567660fa78d6d46713a104dc5bb24dd4cfb3633ab39a61218acbcecb23084ce0",
+      "bytes": 2404
+    },
+    {
+      "path": "fixtures/b02/slots/2/evidence/copy_separation.json",
+      "sha256": "b2b715911550c780c6cd7b353394df80db87882f8927674c563a668de1db5dc4",
+      "bytes": 2404
+    },
+    {
+      "path": "fixtures/b02/slots/2/evidence/image_geometry.json",
+      "sha256": "12c2172b699d70892cd911ddda8c75cf0df67474ed0d98b926fb451c0354f6ff",
+      "bytes": 2403
+    },
+    {
+      "path": "fixtures/b02/slots/2/review.json",
+      "sha256": "3ca3cc2eb6897e16da8872f4c8fb9476ed5ab98bfbcfd215083e635c55138f65",
+      "bytes": 2284
+    },
+    {
+      "path": "fixtures/b02/slots/3/slots.json",
+      "sha256": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+      "bytes": 618
+    },
+    {
+      "path": "fixtures/b02/slots/3/scene_input.json",
+      "sha256": "c576b32eb333aa155c8498ad14f448484dc76d619715c301cf24a562f17b7fa3",
+      "bytes": 1676
+    },
+    {
+      "path": "fixtures/b02/slots/3/scene_snapshot.json",
+      "sha256": "d3fd02cb0bc4e792f9549e28b2f2dbe3031d0d869d2b92c4a0770f7eb0ba5373",
+      "bytes": 5378
+    },
+    {
+      "path": "fixtures/b02/slots/3/request.json",
+      "sha256": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+      "bytes": 1980
+    },
+    {
+      "path": "fixtures/b02/slots/3/projection.json",
+      "sha256": "23029b096b254b6049135e733f2dd7fc2dccb0f0e1c9e93f32c161cd8f5e0e68",
+      "bytes": 1663
+    },
+    {
+      "path": "fixtures/b02/slots/3/evidence/facts.json",
+      "sha256": "ef4a74ada550716ac7f623bba5f44dc0a25aa10f924657d2ff99b14362795719",
+      "bytes": 2394
+    },
+    {
+      "path": "fixtures/b02/slots/3/evidence/reference_roles.json",
+      "sha256": "c9665b78cb67556d1cdadd70d662ff11ca8e874b10430a6873742cd11dd674c8",
+      "bytes": 2404
+    },
+    {
+      "path": "fixtures/b02/slots/3/evidence/copy_separation.json",
+      "sha256": "a96aa16a5a44846ed5b5d8328bd29e03169983cacba19d45b13f7a7bd53ca4f6",
+      "bytes": 2404
+    },
+    {
+      "path": "fixtures/b02/slots/3/evidence/image_geometry.json",
+      "sha256": "28cfc52f433a5d7304e1996bf508430542940302a44d6f3e4e2578d57518ebc3",
+      "bytes": 2403
+    },
+    {
+      "path": "fixtures/b02/slots/3/review.json",
+      "sha256": "de310f44061caad2459bec3e62aa5794b5bf3b28b8c19f77385a454f6552170a",
+      "bytes": 2284
+    },
+    {
+      "path": "fixtures/b02/binding.json",
+      "sha256": "96d36022c1a55d369672fb5818bf134e84e9c5f69004accc22189d0726a27172",
+      "bytes": 8520
+    },
+    {
+      "path": "fixtures/b02/manifest.json",
+      "sha256": "0d0dfd9381e02d46269a814b1f24da2a0a64a36958de6e0771975238c2d912f0",
+      "bytes": 1127
+    },
+    {
+      "path": "fixtures/b02/inputs/1.json",
+      "sha256": "41d53a3723cbf68d9d8aa1f046853e5fde096975490dbde98e10295b678c5048",
+      "bytes": 2595
+    },
+    {
+      "path": "fixtures/b02/inputs/2.json",
+      "sha256": "66338965ca83d467f1354b8b3aabe816d5e57941ea3d32a45e2caf6b289d5e78",
+      "bytes": 2595
+    },
+    {
+      "path": "fixtures/b02/inputs/3.json",
+      "sha256": "7f34efb4fb88f4ec9ec90768775f6131325d36608a8ec5fc65ead26c35acc3ff",
+      "bytes": 2595
+    }
+  ],
+  "config_sha256": "c9a12c62f5837ad788f4b4c7b0c02ae0e1f6ca849c61b0864b5eeef6d4d59e9d",
+  "template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6"
+}

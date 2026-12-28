@@ -1,0 +1,39 @@
+{
+  "product_id": "TMT_WARM_KNEE",
+  "product_master_source_id": "S001",
+  "sku_id": null,
+  "master_status": "DRAFT",
+  "same_product_relationship": "UNCONFIRMED",
+  "primary_color": "黑色",
+  "specifications": {
+    "size": null,
+    "dimensions": null,
+    "material_composition": null,
+    "weight": null,
+    "model_number": null,
+    "status": "待补充与确认"
+  },
+  "function_claims": {
+    "warmth": "用户既有功能方向；本批图片未提供性能验证",
+    "anti_slip": "用户既有功能方向；本批图片未提供性能验证",
+    "elasticity": "用户既有功能方向；本批图片未提供性能验证",
+    "comfort": "用户既有功能方向；本批图片未提供性能验证"
+  },
+  "test_lock_source_id": "S002",
+  "test_lock_status": "USER_CONFIRMED_LOCKED",
+  "structure_rules": [
+    "肤色实拍确定结构、轮廓、织纹；黑色实拍仅确定颜色",
+    "中央椭圆为连续细密针织区域，不能生成为独立垫片、粗孔或硬边圆盘",
+    "弯膝侧视按肤色佩戴及侧面实拍透视，不把整个正面椭圆搬到侧面",
+    "硅胶点仅在靠大腿的上收口贴肤内侧；不在下口、中央或正常外表面",
+    "生成图仅可作为已批准结果复用，不能替代实拍结构证据",
+    "黑色局部实拍不再补结构；新生成需适用肤色结构证据，硅胶上收口位置约束保持不变，未见细节不猜画"
+  ],
+  "override_source_id": "S004",
+  "prd": {
+    "status": "UNVERIFIED_FOR_REAL_M02",
+    "source_ref": null,
+    "reason": "No real M02 PRD field/source mapping in assessed master, fixed lock or historical simplified input. No no-PRD exemption issued. Historical MCS PRDs are not DETAIL approval."
+  },
+  "production_authorized": false
+}

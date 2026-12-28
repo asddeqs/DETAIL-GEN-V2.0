@@ -1,0 +1,113 @@
+{
+  "self_excluded": true,
+  "files": [
+    {
+      "file": ".gitattributes",
+      "index_sha256": "f49975b3cc804176a0e4200a35bc85c4f0927a527548211c5965715a5ee98d62",
+      "working_sha256": "f49975b3cc804176a0e4200a35bc85c4f0927a527548211c5965715a5ee98d62",
+      "index_bytes": 1122
+    },
+    {
+      "file": ".gitignore",
+      "index_sha256": "8f12f3bb828876372bdd2dfbb6957b5b6d3023668f1679a899e6e28540fd1dee",
+      "working_sha256": "695bbf9268184b4abc765cb76f1e6d23318c4c7bafe4fbe4ec65615f2a67864f",
+      "index_bytes": 770
+    },
+    {
+      "file": "02_代码骨架/src/ecommerce_visual/production/detail/receipt_integration_r01.py",
+      "index_sha256": "f69e8bf87b711feca5b0c2a7fbfa2392283fe88e78d9f959dc3fa2595c31ee94",
+      "working_sha256": "f69e8bf87b711feca5b0c2a7fbfa2392283fe88e78d9f959dc3fa2595c31ee94",
+      "index_bytes": 14156
+    },
+    {
+      "file": "02_代码骨架/tools/b021_receipt_trial.py",
+      "index_sha256": "45106195cb2dd0951c7ae7259f9dea53b0a7d93cb0bcbd9f0f182053726e2bf9",
+      "working_sha256": "45106195cb2dd0951c7ae7259f9dea53b0a7d93cb0bcbd9f0f182053726e2bf9",
+      "index_bytes": 11439
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/DETAIL-GEN_V2.0_M02验证回执接入与门禁集成报告_B02.1.md",
+      "index_sha256": "6d7fc2419be1d3ec63c76e9218f1151b098c71ae855bc3e1002e8639a90c93b4",
+      "working_sha256": "6d7fc2419be1d3ec63c76e9218f1151b098c71ae855bc3e1002e8639a90c93b4",
+      "index_bytes": 10189
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/code_trace.json",
+      "index_sha256": "c8e3e2af0af4534e7c11d4f84975246716779936fc97792b451c452eebced88e",
+      "working_sha256": "c8e3e2af0af4534e7c11d4f84975246716779936fc97792b451c452eebced88e",
+      "index_bytes": 2101
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/execution_log.json",
+      "index_sha256": "0a95e17d46539bc1a94aec74a4a6ec3b7f276c91f624103bfcb53a99a639ff5c",
+      "working_sha256": "0a95e17d46539bc1a94aec74a4a6ec3b7f276c91f624103bfcb53a99a639ff5c",
+      "index_bytes": 2921
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/history_protection.json",
+      "index_sha256": "548bc66a609d33c882b4d45b6aceaa8d422bb1f70c1a26626f21b1bccbb4a848",
+      "working_sha256": "548bc66a609d33c882b4d45b6aceaa8d422bb1f70c1a26626f21b1bccbb4a848",
+      "index_bytes": 746
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/integration.json",
+      "index_sha256": "6bc7782e2adc4ca646b72b5fd5c1a8db860fcc7e9a6fe4e503858d4325c6e266",
+      "working_sha256": "6bc7782e2adc4ca646b72b5fd5c1a8db860fcc7e9a6fe4e503858d4325c6e266",
+      "index_bytes": 1506
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/protection.json",
+      "index_sha256": "862642d257c2092baf3fe5182f920cf4aa53111bca4b8451983100e3a8b3764c",
+      "working_sha256": "862642d257c2092baf3fe5182f920cf4aa53111bca4b8451983100e3a8b3764c",
+      "index_bytes": 263
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/receipts/output.audit.json",
+      "index_sha256": "267f61e1c759aae01591e4d2f55a23356946728bb13406fda886d6c29dd0da49",
+      "working_sha256": "267f61e1c759aae01591e4d2f55a23356946728bb13406fda886d6c29dd0da49",
+      "index_bytes": 18472
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/receipts/prdprefill.audit.json",
+      "index_sha256": "155f382a35b77ded945ac678f0d1f629b7eff0bd01797460e23abf3d65e73efc",
+      "working_sha256": "155f382a35b77ded945ac678f0d1f629b7eff0bd01797460e23abf3d65e73efc",
+      "index_bytes": 18351
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/receipts/registry.audit.json",
+      "index_sha256": "2eccad737ce1b972348c291bd64781e652ae6279457f524ece4c02e091d3c257",
+      "working_sha256": "2eccad737ce1b972348c291bd64781e652ae6279457f524ece4c02e091d3c257",
+      "index_bytes": 18799
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/receipts/scene.audit.json",
+      "index_sha256": "ff49f0b97a3b459aad9d5e6fe4dfe3d96a453cf72734ee0d15e80085a3e5e1f4",
+      "working_sha256": "ff49f0b97a3b459aad9d5e6fe4dfe3d96a453cf72734ee0d15e80085a3e5e1f4",
+      "index_bytes": 18921
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/receipts/task_contract.audit.json",
+      "index_sha256": "8d477e82ba2ca08d6ad7c3f2ff55b02a2a43bde50b07fc990c620252cffffaf6",
+      "working_sha256": "8d477e82ba2ca08d6ad7c3f2ff55b02a2a43bde50b07fc990c620252cffffaf6",
+      "index_bytes": 18338
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/review.json",
+      "index_sha256": "334fa54395cdaa0fe7c5b61b307b2021a5bf0f9c04e694f3d9d22b37e5a7a728",
+      "working_sha256": "334fa54395cdaa0fe7c5b61b307b2021a5bf0f9c04e694f3d9d22b37e5a7a728",
+      "index_bytes": 1115
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/tests.json",
+      "index_sha256": "339f63c38298a6ca039693fa4931dd60369c2da6dfb471d1d425c47d115f3d2d",
+      "working_sha256": "339f63c38298a6ca039693fa4931dd60369c2da6dfb471d1d425c47d115f3d2d",
+      "index_bytes": 5868
+    },
+    {
+      "file": "03_交付产物/B02_1_M02/接入方案_R01.md",
+      "index_sha256": "f4bafd5c5d0069ee751fcfef93a4fd88c32c25317c16a59da533dcf4c456259b",
+      "working_sha256": "f4bafd5c5d0069ee751fcfef93a4fd88c32c25317c16a59da533dcf4c456259b",
+      "index_bytes": 3843
+    }
+  ]
+}

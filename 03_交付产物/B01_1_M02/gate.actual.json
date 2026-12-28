@@ -1,0 +1,279 @@
+{
+  "batch": "B01-M02",
+  "module": "M02_T01",
+  "status": "BLOCKED",
+  "test_only": true,
+  "production_authorized": false,
+  "native_execution": false,
+  "model_calls": 0,
+  "pre": "NOT_EXECUTED",
+  "post": "NOT_EXECUTED",
+  "svg": null,
+  "png": null,
+  "checks": {
+    "migrated_source": {
+      "status": "RETURNED",
+      "value": {
+        "status": "SOURCE_BYTES_AND_AST_ONLY",
+        "sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+        "functions": {
+          "reference_decision": "ctx, asset, use",
+          "selected_records": "registry, root, references",
+          "select_task_dependencies": "registry, root, inputs, photo_uses=None",
+          "consumed": "ctx, references",
+          "task_context": "manifest, technical",
+          "prompt_slots": "prompt",
+          "check_request": "module, request, task, ctx, nodes, manifest",
+          "effective": "record, mock=False",
+          "review_catalog": "here=None",
+          "validate_reference_source": "ctx, asset, use, decision",
+          "scoped_approval": "section, context, *, here=None",
+          "approval_context": "ctx, module, obj, task",
+          "approved_parent": "approval, image, context",
+          "check_responsibility": "ctx, a, use",
+          "check_reference": "ctx, r, technical, module=None, task=None",
+          "photo_authorization": "context, use, receipt, ctx",
+          "check_commercial_photos": "module, photos, ctx, task, technical, anchor=None",
+          "check_reuse": "manifest, module, photos, nodes, technical",
+          "pointer": "obj, p",
+          "resolve": "ref",
+          "registry_metadata": "registry",
+          "bound_photo_task": "ctx, module, obj",
+          "photo_environment": "ctx, module",
+          "check_task_prerequisites": "module, request, task, ctx, nodes, manifest, tasks, technical, anchor=None",
+          "check_current_photo_request": "module, obj, use, receipt, ctx, page_task, technical, anchor=None",
+          "prepare": "module, photos, request=None, task=None, anchor=None, *, manifest_path=None, data_override=None, mapping_override=None, technical=False, omit_optional=False, stage='post'",
+          "selection_cli": "args"
+        },
+        "native_execution": false,
+        "authority_status": "BLOCKED_AUTHORITY_UNVERIFIED"
+      }
+    },
+    "runtime_profile": {
+      "status": "RETURNED",
+      "value": {
+        "profile_sha256": "4bb448208613db6c6c03d3d34335779959bfae1df3c48a9cfcb49ef2a1b53a7e",
+        "config_status": "BLOCKED",
+        "issues": [
+          {
+            "code": "FileNotFoundError",
+            "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\binding.json",
+            "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\binding.json'"
+          },
+          {
+            "code": "FileNotFoundError",
+            "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\input.json",
+            "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\input.json'"
+          },
+          {
+            "code": "FileNotFoundError",
+            "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\manifest.json",
+            "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\manifest.json'"
+          },
+          {
+            "code": "FileNotFoundError",
+            "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\requests\\projection.json",
+            "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\requests\\\\projection.json'"
+          },
+          {
+            "code": "FileNotFoundError",
+            "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\reviews\\semantic_review.json",
+            "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\reviews\\\\semantic_review.json'"
+          },
+          {
+            "code": "FileNotFoundError",
+            "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\task_data.json",
+            "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\task_data.json'"
+          },
+          {
+            "code": "FileNotFoundError",
+            "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\text_mapping.json",
+            "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\text_mapping.json'"
+          },
+          {
+            "code": "PRDPREFILL_UNVERIFIED",
+            "location": "prdprefill",
+            "message": "Authoritative dependency not validated; test stubs are not authority"
+          },
+          {
+            "code": "SCENE_GATE_UNVERIFIED",
+            "location": "scene_gate",
+            "message": "Authoritative dependency not validated; test stubs are not authority"
+          },
+          {
+            "code": "V1_REGISTRY_CONTRACT_UNVERIFIED",
+            "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\registry\\test_asset_registry.json",
+            "message": "V2 Schema is not the missing V1 contract; no native validator executed"
+          },
+          {
+            "code": "OUTPUT_WRITABILITY_UNVERIFIED",
+            "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\work",
+            "message": "Directory checked without writing; production write ability not proven"
+          }
+        ]
+      }
+    },
+    "task_plan": {
+      "status": "ERROR",
+      "check": "task_plan",
+      "type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\binding.json'"
+    },
+    "native_bridge": {
+      "status": "RETURNED",
+      "value": {
+        "status": "READY_FOR_IMPORT",
+        "eligible_for_native_execution": true,
+        "scope": "PINNED_NATIVE_READER_ONLY_NOT_PRODUCTION_AUTHORIZATION",
+        "authority_status": "BLOCKED_AUTHORITY_UNVERIFIED",
+        "sources": [
+          {
+            "name": "m01_data_R02.py",
+            "expected_sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+            "path": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\engine\\m01_data_R02.py",
+            "observed_sha256": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+            "status": "MATCH_RECORDED_SHA_STATIC_ONLY",
+            "top_level_imports": [
+              "import argparse, base64, contextlib, hashlib, json, os, re, shutil, tempfile, uuid, subprocess, functools",
+              "from pathlib import Path",
+              "from datetime import datetime, timezone",
+              "import xml.etree.ElementTree as ET",
+              "from PIL import Image",
+              "import m01_photography_R02 as photo"
+            ]
+          },
+          {
+            "name": "m01_photography_R02.py",
+            "expected_sha256": "f1ca218beaa7598133c7d0977a24d1491c1a92065ec4cf843d83d3b36a760d6e",
+            "path": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\engine\\m01_photography_R02.py",
+            "observed_sha256": "f1ca218beaa7598133c7d0977a24d1491c1a92065ec4cf843d83d3b36a760d6e",
+            "status": "MATCH_RECORDED_SHA_STATIC_ONLY",
+            "top_level_imports": [
+              "import argparse, copy, hashlib, importlib.util, json, math, shutil",
+              "from pathlib import Path",
+              "import xml.etree.ElementTree as ET",
+              "from PIL import Image",
+              "import m01_photography as legacy"
+            ]
+          },
+          {
+            "name": "m01_photography.py",
+            "expected_sha256": "95212a12b1d1c063c1a622b4d237b34b6abed66907d3d5f22828383aac5b5a03",
+            "path": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\engine\\m01_photography.py",
+            "observed_sha256": "95212a12b1d1c063c1a622b4d237b34b6abed66907d3d5f22828383aac5b5a03",
+            "status": "MATCH_RECORDED_SHA_STATIC_ONLY",
+            "top_level_imports": [
+              "import argparse, base64, hashlib, importlib.util, json, shutil, subprocess, tempfile",
+              "from pathlib import Path",
+              "import xml.etree.ElementTree as ET",
+              "from PIL import Image"
+            ]
+          }
+        ],
+        "pillow": {
+          "version": "12.3.0",
+          "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\python314_R01\\Lib\\site-packages\\PIL",
+          "status": "METADATA_ONLY_NOT_IMPORTED"
+        },
+        "runtime": {
+          "executable": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\python314_R01\\python.exe",
+          "version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+          "stdlib": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\python314_R01\\Lib",
+          "bytecode_disabled": true
+        },
+        "blockers": [],
+        "native_imported": false,
+        "native_read_calls": 0,
+        "strict_json_equivalence": "NOT_TESTED"
+      }
+    },
+    "task_inspection": {
+      "status": "ERROR",
+      "check": "task_inspection",
+      "type": "FileNotFoundError",
+      "message": "[WinError 2] 系统找不到指定的文件。: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\input.json'"
+    }
+  },
+  "blockers": [
+    {
+      "check": "runtime_profile",
+      "code": "FileNotFoundError",
+      "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\binding.json",
+      "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\binding.json'"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "FileNotFoundError",
+      "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\input.json",
+      "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\input.json'"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "FileNotFoundError",
+      "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\manifest.json",
+      "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\manifest.json'"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "FileNotFoundError",
+      "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\requests\\projection.json",
+      "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\requests\\\\projection.json'"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "FileNotFoundError",
+      "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\reviews\\semantic_review.json",
+      "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\reviews\\\\semantic_review.json'"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "FileNotFoundError",
+      "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\task_data.json",
+      "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\task_data.json'"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "FileNotFoundError",
+      "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\fixtures\\text_mapping.json",
+      "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\text_mapping.json'"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "PRDPREFILL_UNVERIFIED",
+      "location": "prdprefill",
+      "message": "Authoritative dependency not validated; test stubs are not authority"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "SCENE_GATE_UNVERIFIED",
+      "location": "scene_gate",
+      "message": "Authoritative dependency not validated; test stubs are not authority"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "V1_REGISTRY_CONTRACT_UNVERIFIED",
+      "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\registry\\test_asset_registry.json",
+      "message": "V2 Schema is not the missing V1 contract; no native validator executed"
+    },
+    {
+      "check": "runtime_profile",
+      "code": "OUTPUT_WRITABILITY_UNVERIFIED",
+      "location": "<WORKSPACE>\\03_交付产物\\B01_1_M02\\local\\runtime_R01\\runtime_v1\\work",
+      "message": "Directory checked without writing; production write ability not proven"
+    },
+    {
+      "check": "task_plan",
+      "type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\binding.json'"
+    },
+    {
+      "check": "task_inspection",
+      "type": "FileNotFoundError",
+      "message": "[WinError 2] 系统找不到指定的文件。: '<WORKSPACE>\\\\03_交付产物\\\\B01_1_M02\\\\local\\\\runtime_R01\\\\runtime_v1\\\\fixtures\\\\input.json'"
+    },
+    {
+      "check": "execution",
+      "message": "NATIVE_PRE_POST_INTEGRATION_NOT_VERIFIED"
+    }
+  ]
+}

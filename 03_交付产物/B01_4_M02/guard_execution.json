@@ -1,0 +1,24 @@
+{
+  "helper_sha256": "743b88fad693a6a77f8261702d9d92e419b5b8546eff9cd87b727a4fe1480dd6",
+  "tests": [
+    {
+      "case": "wrong_common_sha",
+      "returncode": 1,
+      "expected_error": "PRDPREFILL_SOURCE_SHA_MISMATCH",
+      "output_before_sha256": null,
+      "output_after_sha256": null,
+      "passed": true,
+      "actual_diagnostic": "Exception: <WORKSPACE>\\02_代码骨架\\tools\\b014_prdprefill_probe.ps1:6\nLine |\n   6 |  … werInvariant() -ne $expected){throw 'PRDPREFILL_SOURCE_SHA_MISMATCH'}\n     |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n     | PRDPREFILL_SOURCE_SHA_MISMATCH\n"
+    },
+    {
+      "case": "existing_output",
+      "returncode": 1,
+      "expected_error": "NEW_OUTPUT_REQUIRED",
+      "output_before_sha256": "81f0cc95509201b314e1e68b74f5562e2c247c5b14dfc0b73d2e588c0fa87ddc",
+      "output_after_sha256": "81f0cc95509201b314e1e68b74f5562e2c247c5b14dfc0b73d2e588c0fa87ddc",
+      "passed": true,
+      "actual_diagnostic": "Exception: <WORKSPACE>\\02_代码骨架\\tools\\b014_prdprefill_probe.ps1:7\nLine |\n   7 |  if(Test-Path -LiteralPath $OutputPath){throw 'NEW_OUTPUT_REQUIRED'}\n     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~\n     | NEW_OUTPUT_REQUIRED\n"
+    }
+  ],
+  "scope": "TOOL_GUARDS_ONLY_NOT_NATIVE_TASK_CONTRACT"
+}

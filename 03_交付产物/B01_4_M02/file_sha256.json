@@ -1,0 +1,145 @@
+{
+  "scope": "Pre-commit index and working byte identity; excludes this ledger and review.json to avoid self-reference",
+  "files": [
+    {
+      "file": ".gitignore",
+      "working_bytes": 711,
+      "working_sha256": "415fbe96a2445b7ece6686024948e999ca22e9053c4decfc7fd7e8248564b4b8",
+      "index_bytes": 673,
+      "index_sha256": "d19f0d8766cdd0608a9fbfd2157f440a908e13b35e6fb74b19fe5da50db19dd0"
+    },
+    {
+      "file": "02_代码骨架/tools/b014_prdprefill_probe.ps1",
+      "working_bytes": 2382,
+      "working_sha256": "743b88fad693a6a77f8261702d9d92e419b5b8546eff9cd87b727a4fe1480dd6",
+      "index_bytes": 2382,
+      "index_sha256": "743b88fad693a6a77f8261702d9d92e419b5b8546eff9cd87b727a4fe1480dd6"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/DETAIL-GEN_V2.0_M02原生合同核验报告_B01.4.md",
+      "working_bytes": 16955,
+      "working_sha256": "f3614d40ab9e7be80790272d55ee2d1302ce6b5dd3607fe2372ebad869477bc8",
+      "index_bytes": 16955,
+      "index_sha256": "f3614d40ab9e7be80790272d55ee2d1302ce6b5dd3607fe2372ebad869477bc8"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/contract_matrix.json",
+      "working_bytes": 2289,
+      "working_sha256": "8e02a589c07e1e03d5e272a7d050f113b1ff739988201273bec2395d4a417689",
+      "index_bytes": 2228,
+      "index_sha256": "6306a2b7e224b5e54945f09021e0f6ab2312916d6780826f674c7443b579097f"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/environment.json",
+      "working_bytes": 383,
+      "working_sha256": "7a297771c12373ee4e3e9a2a8d99a2e7a4631f98be0b306566f457ae2ec72b7a",
+      "index_bytes": 372,
+      "index_sha256": "1861b8f5958c6971ab80023fdc6e2757ecb9186072395c38b65deecb25ebd7fb"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/guard_execution.json",
+      "working_bytes": 1354,
+      "working_sha256": "639d7f975a0879ec74c753cb9b5b12bc9c64a20dc0ad5de6763b34db87788bbc",
+      "index_bytes": 1330,
+      "index_sha256": "e47db7536ed463cbd39963e90e14032665c1fe13f4dad989805bf60a0b957fce"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/guard_tests.json",
+      "working_bytes": 142,
+      "working_sha256": "f12078f829291748312734291db05b3f9f40a9a48d3a23124ed6469f95ee1162",
+      "index_bytes": 136,
+      "index_sha256": "2bde4bc52f0fbac47735d64a0353e12b0d3dacf4e44ffb1ba7ccf45d5a998475"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/historical_route_check.json",
+      "working_bytes": 310,
+      "working_sha256": "72bcef681218d91c52fa4f80807956951b4e2c0b482791b0025d5358c90caa8f",
+      "index_bytes": 303,
+      "index_sha256": "de76dfce2d41db0b34a3926a721598deed96a8a467657ff8e0a7ba85cf15a73e"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/history_protection.json",
+      "working_bytes": 2947,
+      "working_sha256": "b61e35657f77900ad0fadc7655c5188e6076fa11141df66c947f9bf2d580d6bf",
+      "index_bytes": 2886,
+      "index_sha256": "60deeaa1130eecd764ca7c548293157f03bd9363547320b8b1c4e2964f29e2ee"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/integration_gate.json",
+      "working_bytes": 770,
+      "working_sha256": "302e9fed8b198f845fba46d692f1628888ee9b5e5fbf12ba420331006b88c886",
+      "index_bytes": 739,
+      "index_sha256": "3afc15b2ce71dc39c463e492e1ef4b81f7361fde96766ba0943df9303557ce1e"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/owner_decisions.json",
+      "working_bytes": 3806,
+      "working_sha256": "c0922471a9d2592ab3a22c34a276eabafd2fc9ecb723105fcdfbfecf2b10eb28",
+      "index_bytes": 3721,
+      "index_sha256": "fc76ebca7bc86de9025a0b0dd519ee9506b39e3da64238d59571cf40f43adb47"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/powershell_parse.json",
+      "working_bytes": 111,
+      "working_sha256": "625f8c3fdfe11fe22464cb47f727eb7ca4dcc26010ba3f440d34122f1a26f638",
+      "index_bytes": 106,
+      "index_sha256": "30a17e5f66c92a4fbd434aba8b7dbb9374bf581345e121b62832d94febffd16d"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/prdprefill_identity.json",
+      "working_bytes": 1065,
+      "working_sha256": "e990d5156bbf65733fe20922a44de15fd859de73f87724052295775d3cd726c2",
+      "index_bytes": 1050,
+      "index_sha256": "dd86a4a2204f2c20cda1101730df46702466abdb75ee7d1c31a02c3cc2a71caa"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/prdprefill_native_probes.json",
+      "working_bytes": 976,
+      "working_sha256": "ab758d944c64665ab655614e7d8e8ee798c22e2a069b5a092ce6f435c3ad5e53",
+      "index_bytes": 936,
+      "index_sha256": "39f7bfcf7fc83b52a8f67351a1de362ad14d2dadb13df9b9c1d30b3c9475a90a"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/scope_and_sources.json",
+      "working_bytes": 2070,
+      "working_sha256": "ebf46c5ee6e8309cd0462fd90cccaefa718682de65b995376b67524dd844b377",
+      "index_bytes": 1998,
+      "index_sha256": "f17dc120b4985a8e7a198b1cf8e3ce68e3beb61660448b894c961801ceeca95e"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/semantic_review_boundary.json",
+      "working_bytes": 970,
+      "working_sha256": "b46b206ccc73ca6b3dc1a0f7eff7be8b338178cf6c8aa9f19c0f05fbde84af5b",
+      "index_bytes": 941,
+      "index_sha256": "1a6a30ee387f568849c4a7415367d0f463c554b7202b4733d7158e7db95618bc"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/source_evidence.json",
+      "working_bytes": 5413,
+      "working_sha256": "ffd58a97ec242517af480b289928e5f68c75cef5a23042d3cc86e81abd45c66b",
+      "index_bytes": 5304,
+      "index_sha256": "35113d2d3f9db22a0f3dc847e1de8364201750d3acf959bfa125edd53294d50d"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/traceability.json",
+      "working_bytes": 2445,
+      "working_sha256": "599188c46cabf0e8d14f6068b65bb2f898cfff3e7f7016f409ba7ae3479f24e6",
+      "index_bytes": 2327,
+      "index_sha256": "a6d917177d8cc9de2455e7bf735f69e5fa600a44d40c0dd57c1e9166848c8934"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/verification.json",
+      "working_bytes": 415,
+      "working_sha256": "c944e577cc0c448048500cb8fbd000869b31d279361674c2a011fd9cdbfca4ff",
+      "index_bytes": 402,
+      "index_sha256": "b026ec72be0c403fc59c3849de2465dd6a7850dc857d41bf09972b63126fe3c6"
+    },
+    {
+      "file": "03_交付产物/B01_4_M02/负责人待确认事项_B01.4.md",
+      "working_bytes": 3010,
+      "working_sha256": "58bd704a4c67150a765f497f9bd3552005755fd41af23204bc352a10ae663e25",
+      "index_bytes": 2990,
+      "index_sha256": "650bef644e6ee082da22525e5530e92c12ed31efd5a45c362cdf0471c1b6d548"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "identity": {
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "task_id": "TMT_M02_B033_READINESS_R02",
+    "run_id": "B033_READ_ONLY_RUN_R02",
+    "group_id": "TMT_M02_B033_GROUP_R02",
+    "module_id": "M02_T01"
+  },
+  "photo_id": "scene-photo-2",
+  "task_ref": {
+    "root": "B033_DATA",
+    "path": "task.json",
+    "sha256": "be211f2e234e4478ff118b29eb1a0f18c3984b60db1afd11c5d9b4c615de84be"
+  },
+  "template_ref": {
+    "root": "B032_TEMPLATES",
+    "path": "R06.svg",
+    "sha256": "d2a473a245205032fe453128fd8187d9f264125aa6e262565fde95f44b5bd623"
+  },
+  "geometry": {
+    "image_box": [
+      568.0,
+      536.0,
+      556.0,
+      808.0
+    ],
+    "clip_id": "scene-photo-2-clip",
+    "clip_box": [
+      568.0,
+      536.0,
+      556.0,
+      808.0
+    ],
+    "preserve_aspect_ratio": "xMidYMid slice",
+    "text_exclusion": [
+      1006.7,
+      1292.7,
+      90.6,
+      29.6
+    ],
+    "safe_region": [
+      568.0,
+      536.0,
+      556.0,
+      808.0
+    ],
+    "safe_region_excludes": [
+      [
+        1006.7,
+        1292.7,
+        90.6,
+        29.6
+      ]
+    ],
+    "text_metrics_status": "REMEASURED_EDGE_DOM",
+    "safe_area_status": "UNVERIFIED_NO_NEW_TASK_IMAGE",
+    "text_bbox_source": {
+      "root": "B033_DATA",
+      "path": "text_bbox_R01.json",
+      "sha256": "284edd861ba0567e65d21a138d1db34260c2488f850b30f7d63947c86d83e2ad"
+    },
+    "reference_crop_status": "Full original reference bytes retained; no new request preprocessing or new POST output exists"
+  }
+}

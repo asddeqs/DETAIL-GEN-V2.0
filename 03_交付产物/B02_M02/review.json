@@ -1,0 +1,25 @@
+{
+  "batch": "B02-M02",
+  "review_type": "SELF_REVIEW_NOT_COMPLETE_INTEGRATION_ACCEPTANCE",
+  "base": "b423fadacfe80837c7ab7cca82f0ec9a71493217",
+  "scope": "Stage1 three-slot preparation and evidence only; downstream stopped",
+  "findings": [],
+  "files_sensitive_scanned": 17,
+  "checks": [
+    "B01.5 remote recovery SHA matched",
+    "22 historical inputs and 26 exact external dependencies checked twice",
+    "29 original reference edges verified",
+    "Three ordered actual TaskPlan steps, still BLOCKED/NOT_AUTHORIZED",
+    "12 separate machine results, bounded synthetic criteria and input SHA",
+    "4 stale-input and 3 shared-source invalidations verified",
+    "No native PRE/POST calls, no SVG/PNG or model output",
+    "Protected old sources and reports unchanged",
+    "Original empty references and non-visible product scope explicitly retained"
+  ],
+  "complete_B02_accepted": false,
+  "remaining": [
+    "Five original TaskPlan blockers and receipt integration",
+    "Complete native contract acceptance",
+    "PRE/POST and output tests not executed"
+  ]
+}

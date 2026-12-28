@@ -1,0 +1,35 @@
+{
+  "batch": "B03.3",
+  "review_type": "Self code review + new delta tests; not production/product approval",
+  "result": "PASS_FOR_BLOCKED_READINESS_REPORT_DELIVERY",
+  "files_sensitive_scanned": 54,
+  "sensitive_matches": 0,
+  "raw_authority_registry_route_template_photos_not_uploaded": true,
+  "scope": "New M02 tools/tests/data/report only; existing modules/M09/main/native algorithms unchanged",
+  "findings": [
+    "Native Registry exit code zero must not mean valid",
+    "Use original registry_metadata and consumed fields; full SHA is provenance, preserve current schema failure",
+    "Refresh evidence after checker-source changes; old source/evidence preserved by initial commit",
+    "New JSON LF and DAG hashes reconciled",
+    "No image quality PASS without a new task output",
+    "No original or historical SHA changed"
+  ],
+  "native_registry": {
+    "valid": false,
+    "errors": 74,
+    "invalid_records": 32
+  },
+  "bbox": {
+    "remeasured_objects": 6,
+    "semantic_safe_area": "UNVERIFIED"
+  },
+  "independent_evidence": {
+    "records": 18,
+    "full_pass": 0,
+    "approved": 0
+  },
+  "new_delta_tests": 9,
+  "old_tests_rerun": false,
+  "production_authorized": false,
+  "native_PRE_POST_executed": false
+}

@@ -1,0 +1,16 @@
+{
+  "common_sha256": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+  "identity_status": "EXACT_SOURCE_IDENTITY_AND_HISTORICAL_ROUTE_REFERENCE_CONFIRMED",
+  "historical_original_route_sha256": "4c64c1e3470553ec8544b89b7013c15daed975b494b8aae8544667b109a63e5d",
+  "historical_route_version": "R09 isolated native copy, not asserted identical to latest route",
+  "latest_migration_route_copy": "source S10 (SANITIZED_DERIVATIVE), same original_common SHA",
+  "entry_chain": [
+    "New-PRDTask.ps1 -> dot-source Common for PRD initialization",
+    "prd_field_reader.ps1 -> Get-PrdTaskFields/Get-PrdHash/Test-PrdApproval/Test-PrdMaterialSources",
+    "product_field_approval.prd_source -> field_authorization.original_common -> reader",
+    "product_field_approval.check_grant -> explicit module_id M09 field-approval scope"
+  ],
+  "M02_applicability": "UNVERIFIED_NO_SCOPE_TRANSFER",
+  "M09_modified_or_executed": false,
+  "common_is_unreferenced_claim": "CORRECTED: candidate folder name alone does not imply unused/unbound code"
+}

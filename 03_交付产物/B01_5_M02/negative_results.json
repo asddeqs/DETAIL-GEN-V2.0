@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "case": "wrong_binding",
+      "expected": "PRODUCT_ID_MISMATCH",
+      "actual": "PRODUCT_ID_MISMATCH",
+      "passed": true
+    },
+    {
+      "case": "missing_task_id",
+      "expected": "IDENTITY_INVALID",
+      "actual": "IDENTITY_INVALID",
+      "passed": true
+    },
+    {
+      "case": "wrong_template",
+      "expected": "TEMPLATE_REFERENCE_MISMATCH",
+      "actual": "TEMPLATE_REFERENCE_MISMATCH",
+      "passed": true
+    },
+    {
+      "case": "unauthorized_real_task",
+      "expected": "TASK_NOT_TEST_ONLY",
+      "actual": "TASK_NOT_TEST_ONLY",
+      "passed": true
+    },
+    {
+      "case": "forbidden_M09",
+      "expected": "MODULE_NOT_DETAIL",
+      "actual": "MODULE_NOT_DETAIL",
+      "passed": true
+    },
+    {
+      "case": "strict_geometry",
+      "actual": "IMAGE geometry/object mismatch",
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

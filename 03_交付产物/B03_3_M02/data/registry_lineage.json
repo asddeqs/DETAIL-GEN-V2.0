@@ -1,0 +1,44 @@
+{
+  "historical_registry_ref": {
+    "root": "ROUTE_REGISTRY_SNAPSHOT",
+    "path": "asset_registry.json",
+    "sha256": "b204430b7434edf5052888bf6415119bb5eefba1b1cbc2e6ee7a325b72c6942e"
+  },
+  "current_registry_ref": {
+    "root": "V1_ORIGINAL",
+    "path": "02-全局资产与数据/02-统一资产索引/asset_registry.json",
+    "sha256": "61ecf5213da3112b6348846b4a6234b09218597c5ec6dd05145a2bae6d5725c0"
+  },
+  "native_metadata_function": "m02_m04_prepare.registry_metadata",
+  "native_dependency_fields": [
+    "asset_id",
+    "relative_path",
+    "sha256",
+    "product_id",
+    "sku_id",
+    "applicable_product_ids",
+    "status",
+    "usage_permission",
+    "usage_scope",
+    "usage_restrictions",
+    "asset_type",
+    "evidence_level",
+    "revoked",
+    "is_mock"
+  ],
+  "permission_rule_metadata_equal": true,
+  "known_consumed_identities": [
+    "AST-1060702d-4fd0-5e45-8dd8-a3c220e6df87",
+    "AST-14f80cc6-b9ed-4280-acd7-a237f36eb117",
+    "AST-275b8eb5-415f-4a0e-8065-ac06b4ccdaa6",
+    "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+    "AST-929bee13-183c-478a-b168-d6e372138382",
+    "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+    "AST-bf18eb6a-c7d2-48f6-8ad5-8f05a335b2ae",
+    "AST-e9395902-a2cd-5b4c-bd42-a16ca3a7309c"
+  ],
+  "known_consumed_record_fields_equal": true,
+  "decision": "PROVENANCE_SHA_CHANGED_M02_DEPENDENCIES_UNCHANGED",
+  "does_not_override_invalid_current_registry": true,
+  "native_basis": "m02_m04_prepare.py:174-193,593-595; m01_data_R02.py:92-100"
+}

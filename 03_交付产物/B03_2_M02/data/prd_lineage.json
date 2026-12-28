@@ -1,0 +1,95 @@
+{
+  "identity": {
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "task_id": "TMT_M02_B032_CANDIDATE_R01",
+    "run_id": "B032_READ_ONLY_RUN_R01",
+    "group_id": "TMT_M02_B032_READ_ONLY_GROUP_R01",
+    "module_id": "M02_T01"
+  },
+  "fields": [
+    {
+      "target": "identity.product_id",
+      "source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/01_商品主档/product.json",
+        "sha256": "ab317d187b5346a0f662f7126914676149a068cc9ffc58836553ca13adcf12c3"
+      },
+      "json_pointer": "/product_id",
+      "source_type": "JSON_MASTER",
+      "stages": [
+        "STRUCTURE_PREPARATION",
+        "PRE_PLANNED",
+        "POST_PLANNED"
+      ]
+    },
+    {
+      "target": "identity.sku_id",
+      "source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/01_商品主档/product.json",
+        "sha256": "ab317d187b5346a0f662f7126914676149a068cc9ffc58836553ca13adcf12c3"
+      },
+      "json_pointer": "/sku_id",
+      "source_type": "JSON_MASTER",
+      "stages": [
+        "STRUCTURE_PREPARATION",
+        "PRE_PLANNED",
+        "POST_PLANNED"
+      ]
+    },
+    {
+      "target": "primary_color",
+      "source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/01_商品主档/product.json",
+        "sha256": "ab317d187b5346a0f662f7126914676149a068cc9ffc58836553ca13adcf12c3"
+      },
+      "json_pointer": "/primary_color",
+      "source_type": "JSON_MASTER",
+      "stages": [
+        "STRUCTURE_PREPARATION",
+        "PRE_PLANNED",
+        "POST_PLANNED"
+      ]
+    },
+    {
+      "target": "structure_rules",
+      "source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/06_产品视觉约束/current/TMT_DETAIL_STRUCTURE_R01.json",
+        "sha256": "8c7c787f4027a060b1e4f9b8c4ecae05476088ed9825ff04337e2c706399f8c6"
+      },
+      "json_pointer": "/rules",
+      "source_type": "JSON_STRUCTURE",
+      "stages": [
+        "STRUCTURE_PREPARATION",
+        "PRE_PLANNED",
+        "POST_PLANNED"
+      ]
+    },
+    {
+      "target": "silicone_location",
+      "source": {
+        "root": "B031_ORIGINAL",
+        "path": "PRIORITY/assets/V1_DATA/03-商品资料/TMT保暖护膝/06_产品视觉约束/overrides/SILICONE_UPPER_CUFF_R01.json",
+        "sha256": "59736faeb3e272e17447ce20aed098d6643be3b4e99d909f0d66366201f971d5"
+      },
+      "json_pointer": "/rule",
+      "source_type": "OWNER_OVERRIDE",
+      "stages": [
+        "STRUCTURE_PREPARATION",
+        "PRE_PLANNED",
+        "POST_PLANNED"
+      ]
+    }
+  ],
+  "prd_sources": [],
+  "stage_status": {
+    "STRUCTURE_PREPARATION": "DECLARED_JSON_SOURCES_READ_ONLY",
+    "PRE": "NOT_EXECUTED_APPLICABILITY_UNVERIFIED",
+    "POST": "NOT_EXECUTED_APPLICABILITY_UNVERIFIED"
+  },
+  "applicability": "UNVERIFIED_FOR_REAL_EXECUTION",
+  "not_applicable_verified": false
+}

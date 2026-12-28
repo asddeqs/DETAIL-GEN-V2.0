@@ -1,0 +1,143 @@
+[
+  {
+    "roots": [
+      "<USER_HOME>\\Documents",
+      "<USER_HOME>\\Downloads",
+      "<USER_HOME>\\Desktop",
+      "D:\\Users\\Administrator",
+      "D:\\作图"
+    ],
+    "files_hashed": 375,
+    "archives_opened": 112,
+    "archive_members_hashed": 256,
+    "recovered_count": 3,
+    "search_complete": false,
+    "rg_stderr": "rg: D:\\作图: 系统找不到指定的文件。 (os error 2)\nrg: D:\\Users\\Administrator: 拒绝访问。 (os error 5)\n",
+    "errors": []
+  },
+  {
+    "roots": [
+      "C:\\Backup",
+      "C:\\.temp",
+      "C:\\~Temp",
+      "D:\\temp",
+      "D:\\新品独立生产",
+      "<USER_HOME>\\OneDrive"
+    ],
+    "files_hashed": 0,
+    "archives_opened": 5,
+    "archive_members_hashed": 0,
+    "recovered_count": 0,
+    "search_complete": false,
+    "rg_stderr": "",
+    "errors": [
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\93_1_51.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      },
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\90_1_180.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      },
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\71_1_17.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      },
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\38_1_245.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      },
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\27_2_2572.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      }
+    ]
+  },
+  {
+    "roots": [
+      "<USER_HOME>\\.codex",
+      "C:\\Users\\Public"
+    ],
+    "files_hashed": 4,
+    "archives_opened": 1,
+    "archive_members_hashed": 0,
+    "recovered_count": 1,
+    "search_complete": true,
+    "rg_stderr": "",
+    "errors": []
+  },
+  {
+    "roots": [
+      "<USER_HOME>\\AppData\\Local\\Temp",
+      "<USER_HOME>\\.workbuddy"
+    ],
+    "files_hashed": 3,
+    "archives_opened": 4,
+    "archive_members_hashed": 0,
+    "recovered_count": 0,
+    "search_complete": true,
+    "rg_stderr": "",
+    "errors": []
+  },
+  {
+    "roots": [
+      "<USER_HOME>\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0"
+    ],
+    "files_hashed": 28,
+    "archives_opened": 0,
+    "archive_members_hashed": 0,
+    "recovered_count": 0,
+    "search_complete": true,
+    "rg_stderr": "",
+    "errors": []
+  },
+  {
+    "roots": [
+      "<USER_HOME>\\Desktop",
+      "<USER_HOME>\\Documents",
+      "<USER_HOME>\\Downloads",
+      "C:\\Backup",
+      "<USER_HOME>\\.codex\\attachments",
+      "<USER_HOME>\\.workbuddy\\file-history",
+      "<USER_HOME>\\.workbuddy\\blobs"
+    ],
+    "files_hashed": 396,
+    "archives_opened": 117,
+    "archive_members_hashed": 256,
+    "recovered_count": 3,
+    "search_complete": false,
+    "rg_stderr": "",
+    "errors": [
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\93_1_51.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      },
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\90_1_180.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      },
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\71_1_17.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      },
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\38_1_245.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      },
+      {
+        "file": "C:\\Backup\\我的文档\\WeChat Files\\<REDACTED_CHAT_ID>\\ResUpdateV2\\27_2_2572.zip",
+        "type": "BadZipFile",
+        "message": "File is not a zip file"
+      }
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "file": "02_代码骨架/src/ecommerce_visual/production/detail/receipt_integration_r01.py",
+    "sha256": "f69e8bf87b711feca5b0c2a7fbfa2392283fe88e78d9f959dc3fa2595c31ee94",
+    "functions": {
+      "ReceiptRejected": [
+        40,
+        40
+      ],
+      "require": [
+        43,
+        44
+      ],
+      "sha": [
+        47,
+        47
+      ],
+      "digest": [
+        48,
+        50
+      ],
+      "load_module": [
+        56,
+        59
+      ],
+      "context": [
+        62,
+        87
+      ],
+      "LiveReceipt": [
+        91,
+        96
+      ],
+      "ReceiptSession": [
+        99,
+        207
+      ],
+      "ReceiptProfileR01": [
+        211,
+        216
+      ],
+      "ReceiptTaskPlanR01": [
+        220,
+        226
+      ],
+      "integrate_m02_receipts": [
+        229,
+        244
+      ],
+      "require_m02_test_execution": [
+        247,
+        251
+      ],
+      "export": [
+        96,
+        96
+      ],
+      "__init__": [
+        100,
+        107
+      ],
+      "_source": [
+        109,
+        113
+      ],
+      "_execute": [
+        115,
+        164
+      ],
+      "issue": [
+        166,
+        190
+      ],
+      "accept": [
+        192,
+        207
+      ]
+    }
+  },
+  {
+    "file": "02_代码骨架/tools/b021_receipt_trial.py",
+    "sha256": "45106195cb2dd0951c7ae7259f9dea53b0a7d93cb0bcbd9f0f182053726e2bf9",
+    "functions": {
+      "sha": [
+        13,
+        13
+      ],
+      "raw": [
+        14,
+        14
+      ],
+      "read": [
+        15,
+        15
+      ],
+      "save": [
+        16,
+        18
+      ],
+      "overlay": [
+        21,
+        54
+      ],
+      "run": [
+        57,
+        160
+      ],
+      "materialize": [
+        25,
+        43
+      ],
+      "load": [
+        70,
+        72
+      ],
+      "test": [
+        80,
+        83
+      ],
+      "rejected": [
+        84,
+        87
+      ],
+      "ensure": [
+        91,
+        92
+      ],
+      "changed_task": [
+        102,
+        104
+      ],
+      "clean": [
+        142,
+        146
+      ],
+      "transform": [
+        30,
+        41
+      ]
+    }
+  }
+]

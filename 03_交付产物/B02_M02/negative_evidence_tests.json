@@ -1,0 +1,22 @@
+[
+  {
+    "check": "facts",
+    "stale_rejected": true,
+    "recheck_result": "BLOCKED"
+  },
+  {
+    "check": "reference_roles",
+    "stale_rejected": true,
+    "recheck_result": "BLOCKED"
+  },
+  {
+    "check": "copy_separation",
+    "stale_rejected": true,
+    "recheck_result": "BLOCKED"
+  },
+  {
+    "check": "image_geometry",
+    "stale_rejected": true,
+    "recheck_result": "BLOCKED"
+  }
+]

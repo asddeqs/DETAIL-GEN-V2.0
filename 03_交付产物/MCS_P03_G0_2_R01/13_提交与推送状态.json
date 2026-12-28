@@ -1,0 +1,38 @@
+{
+  "batch": "MCS-P03-G0.2-R01",
+  "date": "2026-12-11",
+  "branch": "codex/mcs-p03-g0-2",
+  "base_head": "385d08a949726d9754ae62258f1a3eab9eca69a4",
+  "payload_commit": "cc4a1ba4457145580ba40a6d5ab2f459e5f7414d",
+  "DOCUMENT_COMPLETE": true,
+  "SYNTHETIC_SPEC_COMPLETE": true,
+  "GIT_PUSH_VERIFIED": "NOT_VERIFIED",
+  "OWNER_APPROVAL_PENDING": true,
+  "cli_push": {
+    "status": "FAILED_NETWORK",
+    "attempts": 2,
+    "error": "Failed to connect to github.com:443 after about 21 seconds; Could not connect to server"
+  },
+  "connector_fallback": {
+    "status": "FAILED_FORBIDDEN",
+    "error": "403 Resource not accessible by integration",
+    "operation": "create_blob",
+    "blobs_created": 0,
+    "branch_created": false,
+    "remote_commit_created": false
+  },
+  "remote_commit_sha": null,
+  "g01_remote_sha_verified": "fd87282f36342bca007690aa2267c39be3c97e72",
+  "resume_requirement": "Restore company GitHub CLI connectivity or grant repository write access to the connector, then push this existing local branch and verify exact remote Commit SHA. No new authorization needed for the already requested push.",
+  "R03": "INTERFACE_UNRESOLVED",
+  "R03_evidence": "EVIDENCE_MISSING",
+  "G1": "NOT_STARTED",
+  "G2": "NOT_STARTED",
+  "G3": "NOT_STARTED",
+  "P01_FINAL": "BLOCKED",
+  "production_changed": false,
+  "real_generation": false,
+  "spec_scenarios_executed": false,
+  "static_checks": 50,
+  "appendix": "11 is the pre-first-commit payload diff snapshot. This follow-up changes README/status/audit/hash only; final file scope is still this G0.2 directory. Commit hashes of this record cannot embed themselves."
+}

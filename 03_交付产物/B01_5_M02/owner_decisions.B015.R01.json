@@ -1,0 +1,81 @@
+{
+  "source": "Current chat user reply; no separate historical document",
+  "status": "PRELIMINARY_TEST_ONLY_DECISION_DRAFT_NOT_PRODUCTION_AUTHORIZATION",
+  "decisions": [
+    {
+      "id": "T01",
+      "choice": "A",
+      "text": "复用现有 M02 原生编译、准备和检查代码，建立独立 TEST_ONLY 合同验证。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "T02",
+      "choice": "A",
+      "text": "必填字段不得缺失；区分缺失与 null；未知字段默认拒绝；递归字段规则明确。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "B01",
+      "choice": "A",
+      "text": "所有任务、商品和素材引用必须明确身份、可追溯 SHA；测试与生产资料隔离。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "B02",
+      "choice": "A",
+      "text": "优先工程相对路径和受控路径别名；绝对路径仅允许在隔离配置中映射。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "M01",
+      "choice": "A",
+      "text": "测试阶段允许单图位验证；完整任务验收必须覆盖三个摄影图位。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "M02",
+      "choice": "A",
+      "text": "Manifest 所有引用必须明确、版本一致，不允许未经定义的扩展。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "P01",
+      "choice": "A",
+      "text": "八个槽位必须完整，字段类型和用途明确。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "S01",
+      "choice": "A",
+      "text": "允许确定性自动检查器审核合成测试数据，但必须标记机器测试结果，不得冒充人工审核或生产批准。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "PR01",
+      "choice": "A",
+      "text": "保留 PrdPrefill 原始 SHA 和版本，核验 M02 适用范围，不扩大 M09 专用审批范围。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    },
+    {
+      "id": "PR02",
+      "choice": "B",
+      "text": "如果权威合同和实际调用链证明 M02 TEST_ONLY 任务不消费 PRD 字段，可以有依据地判定 PrdPrefill 不适用，不得直接删除依赖检查。",
+      "status": "IMPLEMENTED_IN_TEST_ONLY_DRAFT"
+    }
+  ],
+  "pending": [
+    {
+      "id": "P02",
+      "tentative": "B",
+      "status": "BLOCKED",
+      "text": "具体容差数值、单位、适用范围和阻断标准未定；继续使用现有严格检查。"
+    },
+    {
+      "id": "S02",
+      "tentative": "B",
+      "status": "BLOCKED",
+      "text": "是否可由整体测试结果统一认定未定；四项独立证据保留，不自动生成四项PASS。"
+    }
+  ],
+  "production_authorized": false
+}

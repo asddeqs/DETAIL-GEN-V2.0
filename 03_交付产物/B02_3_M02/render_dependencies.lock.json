@@ -1,0 +1,18 @@
+[
+  {
+    "name": "@resvg/resvg-js",
+    "version": "2.6.2",
+    "registry": "https://registry.npmjs.org/%40resvg%2Fresvg-js/latest",
+    "tarball": "https://registry.npmjs.org/@resvg/resvg-js/-/resvg-js-2.6.2.tgz",
+    "integrity": "sha512-xBaJish5OeGmniDj9cW5PRa/PtmuVU3ziqrbr5xJj901ZDN4TosrVaNZpEiLZAxdfnhAe7uQ7QFWfjPe9d9K2Q==",
+    "sha256": "5b4c67c32d593a42bca6d97320b57465cf340bee441f4cb6bf250b1086872a43"
+  },
+  {
+    "name": "@resvg/resvg-js-win32-x64-msvc",
+    "version": "2.6.2",
+    "registry": "https://registry.npmjs.org/%40resvg%2Fresvg-js-win32-x64-msvc/2.6.2",
+    "tarball": "https://registry.npmjs.org/@resvg/resvg-js-win32-x64-msvc/-/resvg-js-win32-x64-msvc-2.6.2.tgz",
+    "integrity": "sha512-ZXtYhtUr5SSaBrUDq7DiyjOFJqBVL/dOBN7N/qmi/pO0IgiWW/f/ue3nbvu9joWE5aAKDoIzy/CxsY0suwGosQ==",
+    "sha256": "fe36f57bcf0654f5cac5a3af4d860a00b3a03404d107b05283bd76bbb4a0eeeb"
+  }
+]

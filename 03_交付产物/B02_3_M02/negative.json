@@ -1,0 +1,60 @@
+[
+  {
+    "case": "unknown",
+    "blocked": true
+  },
+  {
+    "case": "missing",
+    "blocked": true
+  },
+  {
+    "case": "null",
+    "blocked": true
+  },
+  {
+    "case": "type",
+    "blocked": true
+  },
+  {
+    "case": "authorization",
+    "blocked": true
+  },
+  {
+    "case": "production",
+    "blocked": true
+  },
+  {
+    "case": "PRD",
+    "blocked": true
+  },
+  {
+    "case": "native_missing_photo",
+    "blocked": true,
+    "reason": "Photography object set mismatch"
+  },
+  {
+    "case": "native_wrong_binding",
+    "blocked": true,
+    "reason": "Output differs from task-bound image"
+  },
+  {
+    "case": "native_stale_receipt",
+    "blocked": true,
+    "reason": "Unbound photography receipt"
+  },
+  {
+    "case": "native_wrong_template",
+    "blocked": true,
+    "reason": "Template metadata/version mismatch"
+  },
+  {
+    "case": "native_quality_failed",
+    "blocked": true,
+    "reason": "Review lacks positive decision"
+  },
+  {
+    "case": "expired_live_receipt",
+    "blocked": true,
+    "reason": "RECEIPT_EXPIRED"
+  }
+]

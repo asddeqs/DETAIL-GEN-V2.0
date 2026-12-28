@@ -1,0 +1,43 @@
+{
+  "product_source": {
+    "path": "fixtures/product_master.json",
+    "sha256": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8"
+  },
+  "selector_source": {
+    "path": "fixtures/selector.json",
+    "sha256": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6"
+  },
+  "reviewer": "DETERMINISTIC_MACHINE_TEST_B015",
+  "evidence": [
+    {
+      "check": "facts",
+      "path": "fixtures/reviews/evidence/facts.json",
+      "sha256": "6cbafc89117dde89d97aeca68607c27b7952ffbe5f4a01907cda0171d16e7989"
+    },
+    {
+      "check": "reference_roles",
+      "path": "fixtures/reviews/evidence/reference_roles.json",
+      "sha256": "213c03ed0ab513a33c013364afad0d91d9d131ede4bf0059d5561f5520e5ca7a"
+    },
+    {
+      "check": "copy_separation",
+      "path": "fixtures/reviews/evidence/copy_separation.json",
+      "sha256": "fa8d157dd2c76cd0d1d7229e6b0d2c2e29039ab54e3e3e0868625f254a8f5e60"
+    },
+    {
+      "check": "image_geometry",
+      "path": "fixtures/reviews/evidence/image_geometry.json",
+      "sha256": "9b8604652240fb4e9c76eca8f8b4e03a91e71ea487b8b6cd17f0e5b8a5d47634"
+    }
+  ],
+  "projection_ref": {
+    "path": "fixtures/requests/projection.json",
+    "sha256": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5"
+  },
+  "checks": {
+    "facts": "BLOCKED_PENDING_S02",
+    "reference_roles": "BLOCKED_PENDING_S02",
+    "copy_separation": "BLOCKED_PENDING_S02",
+    "image_geometry": "BLOCKED_PENDING_S02"
+  }
+}

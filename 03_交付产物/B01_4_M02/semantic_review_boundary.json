@@ -1,0 +1,30 @@
+{
+  "consumer": "02_代码骨架/src/ecommerce_visual/adapters/legacy/detail/native/m02_m04_prepare.py",
+  "lines": [
+    222,
+    223,
+    224
+  ],
+  "source_sha256": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+  "existing_checks": [
+    "product_source and selector_source equal binding refs",
+    "reviewer and evidence truthy",
+    "projection_ref equal selected frozen projection",
+    "four named checks exactly PASS"
+  ],
+  "not_proven": [
+    "complete reviewer/evidence field types",
+    "who may issue a GENERATED_TEST_ONLY review",
+    "evidence authority/current scope/expiry semantics",
+    "global unknown-field policy"
+  ],
+  "ApprovalStore_existing_sections": [
+    "module_image_approvals",
+    "parent_uses",
+    "photo_approvals",
+    "product_field_approvals",
+    "reference_decisions"
+  ],
+  "semantic_review_is_ApprovalStore_section": false,
+  "new_signature_or_approval_rules_created": false
+}

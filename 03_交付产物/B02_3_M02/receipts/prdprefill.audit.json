@@ -1,0 +1,269 @@
+{
+  "audit_only": true,
+  "not_importable": true,
+  "policy": "Owner R02 / M02_THREE_SLOT_TEST_ONLY_CONTRACT_R01",
+  "raw_file_sha256": "5c83866223cdb43a9b1b66183614c516b8dd77695a31ec6fad430850d7200e80",
+  "canonical_document_sha256": "5d501497b0e3cde5f1b5d6ba67716fe0250b5926a8696301b39ddb6df64c51a4",
+  "document": {
+    "receipt_version": "M02_RECEIPT_R01_CANDIDATE",
+    "module": "M02_T01",
+    "scope": "GENERATED_TEST_ONLY_B02_THREE_SLOT",
+    "kind": "prdprefill",
+    "issue_code": "PRDPREFILL_UNVERIFIED",
+    "verifier": {
+      "identity": "Owner R02 closed three-slot contract verifier R01",
+      "version": "SOURCE_SHA256:3afb0f5b3196972c38aab6ba1f229e5e2194ea488c361784de4f3632d5caf507",
+      "path": "<WORKSPACE>\\02_代码骨架\\tools\\b023_execution.py",
+      "sha256": "3afb0f5b3196972c38aab6ba1f229e5e2194ea488c361784de4f3632d5caf507",
+      "adapter_sha256": "f69e8bf87b711feca5b0c2a7fbfa2392283fe88e78d9f959dc3fa2595c31ee94"
+    },
+    "context": {
+      "profile_sha256": "30db8e825a768f995fb76007020a21b21a7803e628be83794b446e83d9c7b600",
+      "plan_sha256": "faab1edc18c74a29c7c7615f326c2381907af052352b9f10fabfae242bf08cd4",
+      "profile_config_sha256": "1762170bc42a92e6b5851dc471c57f3cf1155ee90823494832edc197c502810a",
+      "profile_identity": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\device.B023.json",
+      "runtime_root": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1",
+      "tasks": [
+        {
+          "identity": {
+            "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+            "sku_id": null,
+            "group_id": "B02_GROUP",
+            "task_id": "GENERATED_TEST_ONLY_B02_SLOT_1",
+            "run_id": "B023_SYNTHETIC_RUN_1",
+            "module_id": "M02_T01",
+            "photo_object_id": "scene-photo-1"
+          },
+          "input": {
+            "path": "fixtures/b02/inputs/1.json",
+            "sha256": "11632ad617ca306809e6ce19f0fea7c11e3db5faa4cc4359b6f489aa4d2f5558"
+          },
+          "task_ref": {
+            "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\tasks\\1.json",
+            "sha256": "5f850bfe0e1c6056e7286c34f130d065d9a73b337e3c5fa809c72aa961310894"
+          },
+          "binding_ref": {
+            "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\binding.json",
+            "sha256": "7ac694e0c2e7d65009c707ed3f6f39f1d4b1bdf086e404eebea260d98ca67e5e"
+          },
+          "manifest_path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\manifest.json",
+          "manifest_sha256": "3d075a29c3511786626ee4e0d29b3299b6f155543d1d7d544d5cba723e6f82ff",
+          "template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+          "template_version": "R04"
+        },
+        {
+          "identity": {
+            "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+            "sku_id": null,
+            "group_id": "B02_GROUP",
+            "task_id": "GENERATED_TEST_ONLY_B02_SLOT_2",
+            "run_id": "B023_SYNTHETIC_RUN_2",
+            "module_id": "M02_T01",
+            "photo_object_id": "scene-photo-2"
+          },
+          "input": {
+            "path": "fixtures/b02/inputs/2.json",
+            "sha256": "33b4b1512ae568b2dca49d143a260119c1ebb4eda6d9a0c3fbecb119380c158e"
+          },
+          "task_ref": {
+            "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\tasks\\2.json",
+            "sha256": "6676b47400a46307fdf9fb4fc2a43de457441546cf5a96553a041bcb85e0f830"
+          },
+          "binding_ref": {
+            "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\binding.json",
+            "sha256": "7ac694e0c2e7d65009c707ed3f6f39f1d4b1bdf086e404eebea260d98ca67e5e"
+          },
+          "manifest_path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\manifest.json",
+          "manifest_sha256": "3d075a29c3511786626ee4e0d29b3299b6f155543d1d7d544d5cba723e6f82ff",
+          "template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+          "template_version": "R04"
+        },
+        {
+          "identity": {
+            "product_id": "GENERATED_TEST_ONLY_B015_M02_R02",
+            "sku_id": null,
+            "group_id": "B02_GROUP",
+            "task_id": "GENERATED_TEST_ONLY_B02_SLOT_3",
+            "run_id": "B023_SYNTHETIC_RUN_3",
+            "module_id": "M02_T01",
+            "photo_object_id": "scene-photo-3"
+          },
+          "input": {
+            "path": "fixtures/b02/inputs/3.json",
+            "sha256": "4050f13833e101592d72275cf541c9226d27e7c9c4ac766ac315ebfb6f7bccd3"
+          },
+          "task_ref": {
+            "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\tasks\\3.json",
+            "sha256": "ccbbd8dc3dd1684b45104181d4b1e2ad677974228b0ae7f65c35fefc00a51da3"
+          },
+          "binding_ref": {
+            "path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\binding.json",
+            "sha256": "7ac694e0c2e7d65009c707ed3f6f39f1d4b1bdf086e404eebea260d98ca67e5e"
+          },
+          "manifest_path": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\fixtures\\b02\\manifest.json",
+          "manifest_sha256": "3d075a29c3511786626ee4e0d29b3299b6f155543d1d7d544d5cba723e6f82ff",
+          "template_sha256": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+          "template_version": "R04"
+        }
+      ],
+      "inputs_dependencies": {
+        "engine/compile_task.py": "34da061b281e874e0007818ee108d9fcad880777e7a4f6e0055465ab19ad6897",
+        "engine/m02_m04_prepare.py": "b7c3d3aed62c088c393b985679df6f6027a4c70b8fe69d0e538d4f87d9a24cc0",
+        "engine/m01_data_R02.py": "9a8b111ff7f2d45f975e7d376cc15f6e35020849628e927218b2ca49da222296",
+        "engine/m01_handoff.py": "f9ce480a603a3579565fe70d96d30965acf8bd3df4c543a4ff1b08c13b8d9292",
+        "engine/m01_photography.py": "95212a12b1d1c063c1a622b4d237b34b6abed66907d3d5f22828383aac5b5a03",
+        "engine/m01_photography_R02.py": "f1ca218beaa7598133c7d0977a24d1491c1a92065ec4cf843d83d3b36a760d6e",
+        "engine/approval_store.py": "9ca1e24eda88a9753f4ce0c0847863b068a5a270d7eb0c089b85845cf6d071e6",
+        "engine/approval_crypto.py": "0d46c0fb1de5637a4453b26eba66379e62b4844baa6ab92bd9cf46bc276f9528",
+        "engine/product_field_approval.py": "6819c9b7bdb2db651fb08dd36bb7bc9dd22f7ad23dd1d411653a54ccd3ebb54a",
+        "engine/module_image_approval.py": "ead4e97ece282609dfeb55536f5cfe3132c4abfb1156d423236d92deba5ccd8c",
+        "engine/registry_schema_check.ps1": "9394bd9b0c67259e782ea8ff71fa4f831517fd63dc81d181ef79e7ef4026cc61",
+        "engine/prd_field_reader.ps1": "54dcd15e6f06bc6cc784a6fcb01575fe6cc3374ef0ee15449e5f802d3852cdf9",
+        "engine/素材职责与摄影审核来源.json": "32db4b1572d1e41f8a039e61dcc9410f6093b543aaf72c95fbf0e2a4468718ab",
+        "engine/审批管理合同实施说明.md": "f37fde136d0ad9b4c5f7067b86beeb5a569255bc9cf5a1a9656dfd2561646220",
+        "templates/M02_T01_TEST_TEMPLATE.svg": "e52ee186bfb1078ef6c4bfed231177f4742030fba65f99e002f8721e0e0581c6",
+        "schema/registry.v2.schema.json": "d0f64ec17e4e910eebcd4207b2ce2343f559ddba3d0037b04f357c7c2d240bc7",
+        "registry/test_asset_registry.json": "072bea9e7e57074f75e40c7e5a8c3e43cf0f371abd566e2cdb609793e2d746d4",
+        "sources/test_source_refs.json": "5d834df4440895c4379b40030cb77bf2bdbad5947385bd86ce0ae2b696084e0d",
+        "engine/审批权限策略.json": "78e0a9ec6c20a8bf203178fd2a26b26f5e382f545316f7a19cedc36ebc2de815",
+        "engine/审批当前状态.json": "8d5d51c11dc0d93df61ee0827798461a66b72e4358d0fb32bd9359824e3d784c",
+        "engine/scene_gate.py": "d32361051731e052dd29afdd173dfb644c8a655abb3abe726e879415b04842e4",
+        "engine/PrdPrefill.Common.ps1": "e2d9c30c6538bb4f09a58347a9242537d5a90ab5b2029fefbc7b69b613d2ef06",
+        "schema/asset_registry_schema.v1.json": "07c9bbe55f97f9a47e3ba518c49025736f3c452609af8c554be019bca3fe9d25",
+        "schema/scene_binding.schema.json": "f1b161ae4dc3d0f0c66d4aac44a6e2261c0fef8035c7236eded0ccc025810f6b",
+        "11-全局前置约束/11_全局场景约束.json": "41785ce5e021bbcdff3ae9be18984c22a8bf250ccd95963b3038d0e33161683a",
+        "11-全局前置约束/模块索引.json": "402b2342f5633274d890001623fe399dd5ea86004d52f97ec3c051fbaf707f6f",
+        "contract/owner_R02.md": "0f1f79993698c248cc7557c84ac69aab7b1d77c979113f7b72ccc0cc623f38a6",
+        "contract/M02_THREE_SLOT_TEST_ONLY_CONTRACT_R01.schema.json": "a37c9e0516fb7a53d67f207c0e0960d772dc34b9f7af9070c9f05c9711d49338",
+        "fixtures/binding.json": "3d048c3d6255ecc5970407acaf4f89aa96199fc9ce2700d57c7f117a192fedae",
+        "fixtures/input.json": "e370575afab607e15052b89f63b9067e3ec1877ab3126dc724d3da7f58e4d3be",
+        "fixtures/manifest.json": "8bb0f6c883042aa95c77de4c3adb8c42bc8a0072fbfb74af17a5fda3a2226c0b",
+        "fixtures/product_master.json": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8",
+        "fixtures/request.json": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+        "fixtures/selector.json": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6",
+        "fixtures/task.json": "8e7b56770dffc688f5d31563184d1c94158c0d4448a5a0957235d92ce6ed90c6",
+        "fixtures/task_data.json": "c933d1bdb98ff99d09ee9dbbbe1f60ac566fad271c795ef55fa01c1e773ba095",
+        "fixtures/text_mapping.json": "9f76f850a00d706583294ddc6114069b6dd0478f1861f6c237351b2cadfa4dde",
+        "registry/asset_hash_index.B015.json": "1901bf3cd5ff7f2d97fc8ce13c7729b3769cba05074859bb06c26c84ef0e5898",
+        "registry/test_registry.v1.json": "c9e5c0ee575ffd95a784c7dc6714d0f919660cd15ca3f329ac7488d656a3450d",
+        "registry/test_registry.v2.json": "f76a8070177202df25d1405f45206bc63a220023dd5a0f6a0f238caceefdda53",
+        "sources/test_source_refs.B015.json": "5453a8fe787c70b1846a7396e0f22cbfb7b2d8110f41e9401705f3df35ca414c",
+        "fixtures/b02/binding.json": "7ac694e0c2e7d65009c707ed3f6f39f1d4b1bdf086e404eebea260d98ca67e5e",
+        "fixtures/b02/manifest.json": "3d075a29c3511786626ee4e0d29b3299b6f155543d1d7d544d5cba723e6f82ff",
+        "fixtures/b02/product.json": "83959227a32a89e2197e513240aedb2e2e25e4bb75446de7fa22c442a11c81c8",
+        "fixtures/b02/selector.json": "2bdae8c149a83d48545b861836269b5abc29254188e756379e91c22cb27224a6",
+        "fixtures/b02/task_data.json": "d38382b910e24afc215090cb82f8893de4857e6c27969c787994c8b4957e9f55",
+        "fixtures/b02/text_mapping.json": "485397036706decf8fa46a113c2bc125ab4a5a37d7e6ee1517542acb28f2eee4",
+        "fixtures/requests/projection.json": "3d53f1961791812053ffbe2b602170c73925703be003394f35ffa8e671fa32a5",
+        "fixtures/requests/scene_input.json": "22cf6a99a1bd8acaee61890b76ffba941a223a1a9faf0980fbe20ce0f0530965",
+        "fixtures/requests/scene_snapshot.json": "901a38ba9d450fb7eddd273b709cf9a48eff3849f71a049903f1a98bf419795e",
+        "fixtures/requests/slots.json": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+        "fixtures/reviews/semantic_review.json": "839a618531f60ebf8d6b0c1f6059fcab28e4a5a782bcbc4a4b07aed86a431fc7",
+        "fixtures/reviews/evidence/copy_separation.json": "fa8d157dd2c76cd0d1d7229e6b0d2c2e29039ab54e3e3e0868625f254a8f5e60",
+        "fixtures/reviews/evidence/facts.json": "6cbafc89117dde89d97aeca68607c27b7952ffbe5f4a01907cda0171d16e7989",
+        "fixtures/reviews/evidence/image_geometry.json": "9b8604652240fb4e9c76eca8f8b4e03a91e71ea487b8b6cd17f0e5b8a5d47634",
+        "fixtures/reviews/evidence/reference_roles.json": "213c03ed0ab513a33c013364afad0d91d9d131ede4bf0059d5561f5520e5ca7a",
+        "fixtures/b02/inputs/1.json": "11632ad617ca306809e6ce19f0fea7c11e3db5faa4cc4359b6f489aa4d2f5558",
+        "fixtures/b02/inputs/2.json": "33b4b1512ae568b2dca49d143a260119c1ebb4eda6d9a0c3fbecb119380c158e",
+        "fixtures/b02/inputs/3.json": "4050f13833e101592d72275cf541c9226d27e7c9c4ac766ac315ebfb6f7bccd3",
+        "fixtures/b02/tasks/1.json": "5f850bfe0e1c6056e7286c34f130d065d9a73b337e3c5fa809c72aa961310894",
+        "fixtures/b02/tasks/2.json": "6676b47400a46307fdf9fb4fc2a43de457441546cf5a96553a041bcb85e0f830",
+        "fixtures/b02/tasks/3.json": "ccbbd8dc3dd1684b45104181d4b1e2ad677974228b0ae7f65c35fefc00a51da3",
+        "fixtures/b02/slots/1/projection.json": "9491034f87ba951e922958cc2ed67d98959da912326a56fca0411dfdf1313dc0",
+        "fixtures/b02/slots/1/request.json": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+        "fixtures/b02/slots/1/review.json": "eb2c13e1cf01ed7cf95cccda3e92916d2eed5b4e204d86c51faefa379f23dfa7",
+        "fixtures/b02/slots/1/scene_input.json": "73f8bd03512ef8bb3893927aa47e139e013015fe9cd0cb8b4ef8f746931b7b71",
+        "fixtures/b02/slots/1/scene_snapshot.json": "1233b0c6c4587bfe9eabcf4251a1fc1967a001cb3f84c5f912f5f1d0bb1e9b8c",
+        "fixtures/b02/slots/1/slots.json": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+        "fixtures/b02/slots/2/projection.json": "9d7859c4e95a3f7e8cbaab905d3ec591e73889beae6569431b05b6955ac058ea",
+        "fixtures/b02/slots/2/request.json": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+        "fixtures/b02/slots/2/review.json": "8a9e975fd8475739023bbbffec73fa8d5d7373b60fb45996d8770b9f47394f55",
+        "fixtures/b02/slots/2/scene_input.json": "28285ae9c90bd9f8915958fdb6e996f480e3e1d8e9dad22d814e8509fd0c9597",
+        "fixtures/b02/slots/2/scene_snapshot.json": "a5d68c9e46100d494edc15aa82a152a6bd5223162eb356c8fa7613ec5f4de707",
+        "fixtures/b02/slots/2/slots.json": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+        "fixtures/b02/slots/3/projection.json": "477fbf222f3d7b028f993e1159158041945057e809f4d77fc203325a15094f3c",
+        "fixtures/b02/slots/3/request.json": "335ce228dcb3476ac47a4df329a4f2e152cd3d4a9cd78c7244df0c4b83e79f93",
+        "fixtures/b02/slots/3/review.json": "cf185dc4f9b6a545b0ee939dcf592b69928187ea7b895c742bc0df09bcf98999",
+        "fixtures/b02/slots/3/scene_input.json": "c576b32eb333aa155c8498ad14f448484dc76d619715c301cf24a562f17b7fa3",
+        "fixtures/b02/slots/3/scene_snapshot.json": "d3fd02cb0bc4e792f9549e28b2f2dbe3031d0d869d2b92c4a0770f7eb0ba5373",
+        "fixtures/b02/slots/3/slots.json": "3da13e5d47a7778201ead8cee5822cd1fcb9bb7853d566a0dc708b8790ff85a6",
+        "fixtures/b02/slots/3/evidence/copy_separation.json": "2cf73f398d237b3dce57fb81403bb7cd669a5cdffa28f9e831f487f8ab4b3514",
+        "fixtures/b02/slots/3/evidence/facts.json": "ec84bf8dc99c5e61c8fca8a07b7de05ec696e22b72f89cf39f6e5cf2ef5a55a2",
+        "fixtures/b02/slots/3/evidence/image_geometry.json": "65843dd98fb24557a2500ddedcd51a3517925c7a4579eaee2a2c82ce7e461f21",
+        "fixtures/b02/slots/3/evidence/reference_roles.json": "1ea83379ad7be236ba035aa9352e0b10db7792b7fe71c04108a46951854eab8e",
+        "fixtures/b02/slots/2/evidence/copy_separation.json": "346add494df9ed1d3d32063f99ccb73e1d14b3b03028b119256c9c8f2867f31a",
+        "fixtures/b02/slots/2/evidence/facts.json": "f1c1a738a57a2295a41d7d4386660a8c2e715cea5aa79af5d5927fce002aec95",
+        "fixtures/b02/slots/2/evidence/image_geometry.json": "6f517f30867a0e20bb567dd582b26a136d72127505bd693ad4794844d90ffb38",
+        "fixtures/b02/slots/2/evidence/reference_roles.json": "59138a82024a4a5bb4cebc1018ad5bbf08fc66252ce3c02774b36cea35d9f466",
+        "fixtures/b02/slots/1/evidence/copy_separation.json": "f8f5ccf6e7892a20f814b5f7f7563d65a175f92e4852654b72a523975f50a6e8",
+        "fixtures/b02/slots/1/evidence/facts.json": "7dc1dfc26430ecd97e094f793c92eb0347d153e996c43b47f153ad968dffcbc4",
+        "fixtures/b02/slots/1/evidence/image_geometry.json": "0865f2e3d068f3a53f2007c795338b41b3e2e3e5a0d4c5b1698fa46a1e056097",
+        "fixtures/b02/slots/1/evidence/reference_roles.json": "3934725b32d3a428dd418d6398cbbbe7b5292c67926622cc3c732730aad07964",
+        "fixtures/b02/post/1/execution.json": "5fefdca4483bcaec6c0b8a1c1dbcb3f347229c7f3c8fb503677fd7f6ff53b161",
+        "fixtures/b02/post/1/PHOTOGRAPHY_QUALITY.json": "44dac5550d3b24d2a267bd9fc87f6cf0f6922cf2f48799ea0fda4318401c68d2",
+        "fixtures/b02/post/1/PRODUCT_FIDELITY.json": "c446701e01169cbbc5e313a0d9b0fb048786343783f521d005578653739b7edb",
+        "fixtures/b02/post/1/quality.json": "4d11584f311d3814edd93f8461058c7d2ef185781e0b9b067458f6da83ed3d5a",
+        "fixtures/b02/post/1/synthetic.png": "d48739a8c7b38eeab5a4d5debd999e76dd1df15a2bac8bea7a59041b643ba881",
+        "fixtures/b02/post/2/execution.json": "e05d96b04f2200fb06940f4d12980b714091fb92a8bf10b8aa2a41d68f986f93",
+        "fixtures/b02/post/2/PHOTOGRAPHY_QUALITY.json": "e8cb0f231a69ce12fc0c11087b340493f0b5061b953d234efb85929e732c0b9f",
+        "fixtures/b02/post/2/PRODUCT_FIDELITY.json": "eea2951ae322b4a3f7fce743b8c544cdaedde6914f887b0a1498f6ab635d83af",
+        "fixtures/b02/post/2/quality.json": "682da66bc0e34c0b9a79257dcb48c868901bd8b0d12a886427fad100b99874e8",
+        "fixtures/b02/post/2/synthetic.png": "20463fd58647da15b6bcef89237ca6a7b3b83d0fd39ab4283fcff90e2eb7590f",
+        "fixtures/b02/post/3/execution.json": "5850dbebbbe265b96d199328b514fa43ae4d71f86b2816ee8a047b47ebfe418e",
+        "fixtures/b02/post/3/PHOTOGRAPHY_QUALITY.json": "177ac098489ea79937e29c55cfcb7c512a3180032ff53bfc0081e688e524788a",
+        "fixtures/b02/post/3/PRODUCT_FIDELITY.json": "8d77210b2b8b0f2fe777d1426ce8f6cdff9f022e362cbf5f5f7bfac39207a0e5",
+        "fixtures/b02/post/3/quality.json": "4db7f727aeedb6aebb1a100af3a1366d7ab38162c546702d31192eb9de8655d9",
+        "fixtures/b02/post/3/synthetic.png": "80a2d082585f24c5e843d92fe615632c04f914d2beb226fb81eb9ed42743bf83",
+        "fixtures/b02/POST_input.json": "1f457cd52b1df8e53dca13abd5143b783338cfc1d54df93e00b51587534586b9"
+      },
+      "routing_sha256": "1572e1eb6aadb27ac8deb0fe8bc2a101146c21c2ae8b983e3315cd0f57045120",
+      "fixture_evidence_sha256": "9106c6f87001e9a3eb1db42176293592a728d797eb0f44a25e4aa4e4b5759365",
+      "base_blockers": [
+        {
+          "code": "PRDPREFILL_UNVERIFIED",
+          "location": "prdprefill",
+          "message": "Authoritative dependency not validated; test stubs are not authority"
+        },
+        {
+          "code": "SCENE_GATE_UNVERIFIED",
+          "location": "scene_gate",
+          "message": "Authoritative dependency not validated; test stubs are not authority"
+        },
+        {
+          "code": "V1_REGISTRY_CONTRACT_UNVERIFIED",
+          "location": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\registry\\test_registry.v2.json",
+          "message": "V2 Schema is not the missing V1 contract; no native validator executed"
+        },
+        {
+          "code": "OUTPUT_WRITABILITY_UNVERIFIED",
+          "location": "<WORKSPACE>\\03_交付产物\\B02_3_M02\\local\\run_R07\\local\\runtime\\runtime_v1\\work",
+          "message": "Directory checked without writing; production write ability not proven"
+        },
+        {
+          "code": "TASKPLAN_NATIVE_CONTRACT_UNVERIFIED",
+          "location": "Task/Binding/Manifest",
+          "message": "No authoritative native TaskPlan Schema/Validator supplied or executed"
+        }
+      ]
+    },
+    "native_result": "NOT_APPLICABLE_VERIFIED",
+    "details": {
+      "contract_sha256": "a37c9e0516fb7a53d67f207c0e0960d772dc34b9f7af9070c9f05c9711d49338",
+      "owner_sha256": "0f1f79993698c248cc7557c84ac69aab7b1d77c979113f7b72ccc0cc623f38a6",
+      "scope": "M02_T01/MOCK_TEST/no_PRD/three_slots_only"
+    },
+    "started_utc": "2026-12-11T02:53:41.208252+00:00",
+    "finished_utc": "2026-12-11T02:53:43.208635+00:00",
+    "ttl_seconds": 300,
+    "environment": {
+      "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "executable_sha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "powershell": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1208-852-0_26.1208.852.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+      "powershell_sha256": "f2833e07a5a7d59153ffc63db83bd6b62f6c63ffd8b5b5099a2feadf6b605336",
+      "pillow": "12.3.0"
+    },
+    "test_only": true,
+    "production_authorized": false
+  }
+}

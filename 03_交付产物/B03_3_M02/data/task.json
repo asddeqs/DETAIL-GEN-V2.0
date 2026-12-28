@@ -1,0 +1,292 @@
+{
+  "contract_id": "M02_REAL_TASK_READINESS_R02_CANDIDATE",
+  "identity": {
+    "product_id": "TMT_WARM_KNEE",
+    "sku_id": null,
+    "task_id": "TMT_M02_B033_READINESS_R02",
+    "run_id": "B033_READ_ONLY_RUN_R02",
+    "group_id": "TMT_M02_B033_GROUP_R02",
+    "module_id": "M02_T01"
+  },
+  "mode": "REAL_TASK",
+  "scope": "READ_ONLY_READINESS",
+  "specification_fields": {},
+  "approval_instructions": [],
+  "production_authorized": false,
+  "execution_allowed": false,
+  "photos": [
+    {
+      "photo_id": "scene-photo-1",
+      "sequence": 1,
+      "scene_id": "HOME_MORNING_WARDROBE",
+      "activity": "Natural walking step per image5, near leg forward and far leg distinctly behind left. One garment held near upper-right wardrobe edge, not covering sleeve. Local body only, ordinary adult woman in ivory knit and warm grey shorts, neutral skin. No exaggerated catwalk crossing, heels or stretched proportions.",
+      "history_input": {
+        "root": "B031_ORIGINAL",
+        "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/输入.json",
+        "sha256": "5432ea67c3f806039fefce524b26a689425a37056b6b5143eb416c8ad4b94087"
+      },
+      "history_review": {
+        "root": "B031_ORIGINAL",
+        "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/最终初审.json",
+        "sha256": "8189423eb1fbc47a148feefae4c6e55cfa1f22b373b64ea20049fe084713a835"
+      },
+      "references": [
+        {
+          "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/04_离腿整体与手提结构参考/肤色_正面.png",
+            "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e"
+          },
+          "role": "正面可见结构",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+            "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+          },
+          "role": "仅黑色颜色",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": null,
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/A_摄影取景参考.png",
+            "sha256": "20c93a8ab1b980d340302e21fff39b119ec4ff07ecb552e4f764cf2d60461484"
+          },
+          "role": "设计景别及主体关系，不取商品",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": null,
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M04-T01_保暖双图测试_R01/TEST03_全局摄影镜头语言实测/TEST03_居家办公场景摄影.png",
+            "sha256": "7e623747c6868af09a82d06ffa809a33728991bc1a62f792cc35042cd26940f9"
+          },
+          "role": "TMT品牌光色",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": "AST-14f80cc6-b9ed-4280-acd7-a237f36eb117",
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/行走动作.jpg",
+            "sha256": "9896d658b8a924288b31b8eeab003c5ac271ddb9119aed5358c579717715e49d"
+          },
+          "role": "动作几何ONLY，不取人物身份/衣着/背景/商品事实；本轮用户授权候选测试，注册状态不升级",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        }
+      ],
+      "slots_ref": {
+        "root": "B033_DATA",
+        "path": "slots_scene-photo-1.json",
+        "sha256": "f3eb243b90a3f527433e067e83758ac56cb9fed98e3549effa96f978c38fa332"
+      },
+      "scene_input_ref": {
+        "root": "B033_DATA",
+        "path": "scene_input_scene-photo-1.json",
+        "sha256": "186cb7db7d3b21acd131f0b03469cbd40e9084d0fd6fc6b32ab7d9423f6beae2"
+      },
+      "scene_snapshot_ref": {
+        "root": "B033_DATA",
+        "path": "scene_snapshot_scene-photo-1.json",
+        "sha256": "a059f12cc70214b28f2c31d4f0cb81d60b043be6f843bc56cd87e72ff0e376fe"
+      },
+      "request_ref": null,
+      "output_image": null,
+      "execution_records": null
+    },
+    {
+      "photo_id": "scene-photo-2",
+      "sequence": 2,
+      "scene_id": "HOME_OPEN_WINDOW",
+      "activity": "Use image5 only for stationary support plus other-leg flexion. Near sleeved leg upright supports weight; far bare knee bends laterally right, toes touch floor behind. Small natural lean toward window jamb, hand on handle at top-right. Do not copy reference full-body pose, identity, clothing or high heels. No walking, no crossing over product.",
+      "history_input": {
+        "root": "B031_ORIGINAL",
+        "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/B/输入.json",
+        "sha256": "7014459e4806b15ddeda76a69350520078805a70ba9f84ecfca85fce8265d81f"
+      },
+      "history_review": {
+        "root": "B031_ORIGINAL",
+        "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/B/最终初审.json",
+        "sha256": "b137ec5d2c998dea65217926808cf03732c8cb0913b301303ff4035ca889de65"
+      },
+      "references": [
+        {
+          "asset_id": "AST-5ac58bed-568c-5906-b389-a2ec0a4574a9",
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/04_离腿整体与手提结构参考/肤色_正面.png",
+            "sha256": "417c405553a7c64766f0bbd5a2ae53ca865669d5be666404515f0430b4d5905e"
+          },
+          "role": "对应可见结构",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+            "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+          },
+          "role": "仅黑色颜色",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": null,
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/B_摄影取景参考.png",
+            "sha256": "08d5a3c90b1a10c17cc868c3427e6e76f029af640ef65d6597709ccb1228daba"
+          },
+          "role": "设计镜头/主体关系",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": null,
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/摄影A.png",
+            "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6"
+          },
+          "role": "本组A仅肤色衣物光色；不含结构、姿态、尺度、机位",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": "AST-275b8eb5-415f-4a0e-8065-ac06b4ccdaa6",
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/居家动作.webp",
+            "sha256": "27a3b1cf66ce92a2e5bb33cdd5269c131c851d2354dc9f9720273c6d2ba09338"
+          },
+          "role": "动作几何ONLY，不取人物身份/衣着/背景/商品事实；本轮用户授权候选测试，注册状态不升级",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        }
+      ],
+      "slots_ref": {
+        "root": "B033_DATA",
+        "path": "slots_scene-photo-2.json",
+        "sha256": "3bc2c7766aff4ab1994012b38c4e37a9bb7bb3ebbbb8fdc10db037808b1c29d1"
+      },
+      "scene_input_ref": {
+        "root": "B033_DATA",
+        "path": "scene_input_scene-photo-2.json",
+        "sha256": "d8255af662dc4b17fdcce997328d81489005da1d41e42026bcafd7930d9fddd3"
+      },
+      "scene_snapshot_ref": {
+        "root": "B033_DATA",
+        "path": "scene_snapshot_scene-photo-2.json",
+        "sha256": "a3770ad356aef3d045e69abe3817b94351fe513ff89de98b26e10f835614c820"
+      },
+      "request_ref": null,
+      "output_image": null,
+      "execution_records": null
+    },
+    {
+      "photo_id": "scene-photo-3",
+      "sequence": 3,
+      "scene_id": "HOME_LOW_STORAGE",
+      "activity": "Use image5 hip-hinge and reaching-arm relationship. Knees softly unlocked rather than deep bend, no squat. Near sleeve leg almost straight, torso largely outside crop; place one folded textile in low shelf with hands right of product. Natural adult home attire; no copied body identity or fashion accessories.",
+      "history_input": {
+        "root": "B031_ORIGINAL",
+        "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/C/输入.json",
+        "sha256": "15e568a80ab2d2734e9082658721836852ccb85829bcce78df3efa676b04293b"
+      },
+      "history_review": {
+        "root": "B031_ORIGINAL",
+        "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/C/最终初审.json",
+        "sha256": "8328fb4dbfbadda8f1d498b76cb9fdc143c09a86c125499845fe8d8f00e43fc1"
+      },
+      "references": [
+        {
+          "asset_id": "AST-1060702d-4fd0-5e45-8dd8-a3c220e6df87",
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/03_辅助细节样式参考/05_弯曲腿模侧面参考/03_肤色_膝尖朝右_侧前全腿.png",
+            "sha256": "13e8ae6b948a446275f8d53f0d41e8ff48a533b02d4a5d5bc484f04c6ab182bd"
+          },
+          "role": "对应可见结构",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": "AST-b53fdb4a-a2e5-4d2a-b0b6-8527e7c3aeb7",
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/V1_DATA/03-商品资料/TMT保暖护膝/02_商品事实素材/01_正面图/正面 (2).png",
+            "sha256": "f304f3d1b69ec3c88dc1fb1afa78dd555039f72dc98ab6613443a97242630773"
+          },
+          "role": "仅黑色颜色",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": null,
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R03/参考/C_摄影取景参考.png",
+            "sha256": "e19b1b06516b1583d85d63caf666308b12effd798fda7ebc2d94a534009c4984"
+          },
+          "role": "设计镜头/主体关系",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": null,
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/DETAIL_V1/04-排版布局组合/01-白底布局模板/M02-M03-M04_四套模板联合交付/M02-T01_三场景测试_R06/A/摄影A.png",
+            "sha256": "2475fd71e8d16cddd1f46c68e80a6bccad01df3c989bc9a29d97325889ad18b6"
+          },
+          "role": "本组A仅肤色衣物光色；不含结构、姿态、尺度、机位",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        },
+        {
+          "asset_id": "AST-bf18eb6a-c7d2-48f6-8ad5-8f05a335b2ae",
+          "source": {
+            "root": "B031_ORIGINAL",
+            "path": "HISTORY/assets/V1_DATA/02-全局资产与数据/05-全局素材库/01-原始素材/03_人物动作与姿态参考/弯腰动作.webp",
+            "sha256": "13a544c43feb32effb23ff8868d1ed042ff6a34dbdcea656dde5f84a3012d1f0"
+          },
+          "role": "动作几何ONLY，不取人物身份/衣着/背景/商品事实；本轮用户授权候选测试，注册状态不升级",
+          "allowed_use": "HISTORICAL_SCOPE_EVALUATION_ONLY",
+          "permission_for_new_execution": "UNVERIFIED_NOT_TRANSFERRED"
+        }
+      ],
+      "slots_ref": {
+        "root": "B033_DATA",
+        "path": "slots_scene-photo-3.json",
+        "sha256": "132b2060554bdea6a8c90528577e2eedd5cbd5c71545cfdf39d7b003685331f5"
+      },
+      "scene_input_ref": {
+        "root": "B033_DATA",
+        "path": "scene_input_scene-photo-3.json",
+        "sha256": "be98a5ce0367cdf66739fe013e206baace3f6375e38acc08b71dd535d04e2bba"
+      },
+      "scene_snapshot_ref": {
+        "root": "B033_DATA",
+        "path": "scene_snapshot_scene-photo-3.json",
+        "sha256": "f5935501db8145f12dc1d922e6f5bc6e80bd7f40163fae6f3d600fe6c533aba1"
+      },
+      "request_ref": null,
+      "output_image": null,
+      "execution_records": null
+    }
+  ]
+}

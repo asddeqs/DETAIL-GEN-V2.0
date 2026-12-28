@@ -1,0 +1,18 @@
+{
+  "source": "Current user instruction",
+  "P02": "Native exact image_box equality; no tolerance",
+  "S02": {
+    "checks": [
+      "facts",
+      "reference_roles",
+      "copy_separation",
+      "image_geometry"
+    ],
+    "independent_evidence": true,
+    "independent_status": true,
+    "revalidate_changed_inputs": true,
+    "aggregate_only_after_all_four_PASS": true
+  },
+  "scope": "Machine-generated TEST_ONLY evidence; never human or production approval",
+  "production_authorized": false
+}

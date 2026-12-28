@@ -1,0 +1,39 @@
+{
+  "status": "BLOCKED",
+  "structure_valid": true,
+  "steps": [
+    "scene-photo-1",
+    "scene-photo-2",
+    "scene-photo-3"
+  ],
+  "plan_sha256": "45d7fe7c72db009427d1c7d3a784584851fc78e9e3a6ffbf51615df54a530bb4",
+  "approval_status": "NOT_AUTHORIZED",
+  "production_authorized": false,
+  "blockers": [
+    {
+      "code": "PRDPREFILL_UNVERIFIED",
+      "location": "prdprefill",
+      "message": "Authoritative dependency not validated; test stubs are not authority"
+    },
+    {
+      "code": "SCENE_GATE_UNVERIFIED",
+      "location": "scene_gate",
+      "message": "Authoritative dependency not validated; test stubs are not authority"
+    },
+    {
+      "code": "V1_REGISTRY_CONTRACT_UNVERIFIED",
+      "location": "@B02_RUNTIME\\registry\\test_registry.v2.json",
+      "message": "V2 Schema is not the missing V1 contract; no native validator executed"
+    },
+    {
+      "code": "OUTPUT_WRITABILITY_UNVERIFIED",
+      "location": "@B02_RUNTIME\\work",
+      "message": "Directory checked without writing; production write ability not proven"
+    },
+    {
+      "code": "TASKPLAN_NATIVE_CONTRACT_UNVERIFIED",
+      "location": "Task/Binding/Manifest",
+      "message": "No authoritative native TaskPlan Schema/Validator supplied or executed"
+    }
+  ]
+}
