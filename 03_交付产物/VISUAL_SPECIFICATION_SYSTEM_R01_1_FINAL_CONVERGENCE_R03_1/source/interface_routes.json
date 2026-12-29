@@ -1,0 +1,805 @@
+{
+  "status": "DESIGN_ONLY",
+  "native_slot": "SLOT-VISUAL_PARAMETER",
+  "required_fields": [
+    "lighting_system",
+    "light_direction",
+    "light_intensity",
+    "shadow_character",
+    "color_system",
+    "primary_colors",
+    "secondary_colors",
+    "exposure",
+    "contrast",
+    "camera_angle",
+    "lens_language",
+    "depth_of_field",
+    "composition",
+    "material_rendering",
+    "environment_mood"
+  ],
+  "registry_sha256": "5dd8b1e1c923ef731168b85cd36fafe5e9a555ca6c1cbc82551426764296972c",
+  "existing_evc_options_enabled": false,
+  "bindings": {
+    "camera.lens_type": {
+      "carrier": "lens_language",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.focal_length": {
+      "carrier": "lens_language",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": "focal_length",
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.camera_angle": {
+      "carrier": "camera_angle",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.camera_distance": {
+      "carrier": "lens_language",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": "distance",
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.camera_height": {
+      "carrier": "camera_angle",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.aperture": {
+      "carrier": "exposure",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": "aperture",
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.shutter_speed": {
+      "carrier": "exposure",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": "shutter",
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.iso": {
+      "carrier": "exposure",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": "iso",
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.exposure_compensation": {
+      "carrier": "exposure",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.depth_of_field": {
+      "carrier": "depth_of_field",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.focus_target": {
+      "carrier": "depth_of_field",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "camera.perspective": {
+      "carrier": "lens_language",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.light_source_type": {
+      "carrier": "lighting_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.key_light_direction": {
+      "carrier": "light_direction",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.key_light_intensity": {
+      "carrier": "light_intensity",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.fill_light_direction": {
+      "carrier": "light_direction",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.fill_light_intensity": {
+      "carrier": "light_intensity",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.rim_light_enabled": {
+      "carrier": "lighting_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.rim_light_direction": {
+      "carrier": "light_direction",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.light_quality": {
+      "carrier": "lighting_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.shadow_direction": {
+      "carrier": "shadow_character",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.shadow_softness": {
+      "carrier": "shadow_character",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.highlight_intensity": {
+      "carrier": "light_intensity",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.color_temperature": {
+      "carrier": "lighting_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "lighting.ambient_light": {
+      "carrier": "environment_mood",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.aspect_ratio": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.subject_count": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.subject_position": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.subject_occupancy": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.visual_center": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.shot_scale": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.camera_perspective": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.foreground": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.midground": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.background": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.negative_space": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.crop_boundary": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.product_occupancy": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.text_safe_area": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "composition.visual_hierarchy": {
+      "carrier": "composition",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.primary_color": {
+      "carrier": "primary_colors",
+      "role": "VISUAL",
+      "element": "ordered_array",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.secondary_color": {
+      "carrier": "secondary_colors",
+      "role": "VISUAL",
+      "element": "ordered_array",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.background_color": {
+      "carrier": "color_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.accent_color": {
+      "carrier": "color_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.color_temperature": {
+      "carrier": "color_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.saturation_level": {
+      "carrier": "color_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.contrast_level": {
+      "carrier": "contrast",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.brightness_level": {
+      "carrier": "color_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.highlight_tone": {
+      "carrier": "color_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.shadow_tone": {
+      "carrier": "color_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.white_balance": {
+      "carrier": "color_system",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "color.color_protection": {
+      "carrier": null,
+      "role": "READ_ONLY_FACT_GUARD",
+      "element": null,
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "NO_RENDER"
+    },
+    "material_presentation.material_type": {
+      "carrier": null,
+      "role": "READ_ONLY_FACT_GUARD",
+      "element": null,
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "NO_RENDER"
+    },
+    "material_presentation.surface_reflection": {
+      "carrier": "material_rendering",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "material_presentation.texture_visibility": {
+      "carrier": "material_rendering",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "material_presentation.highlight_behavior": {
+      "carrier": "material_rendering",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "material_presentation.shadow_behavior": {
+      "carrier": "material_rendering",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "material_presentation.transparency": {
+      "carrier": "material_rendering",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "material_presentation.translucency": {
+      "carrier": "material_rendering",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    },
+    "material_presentation.detail_visibility": {
+      "carrier": "material_rendering",
+      "role": "VISUAL",
+      "element": "targeted_value",
+      "carousel_option_if_declared": null,
+      "lines": [
+        "MAIN",
+        "CAROUSEL",
+        "SKU",
+        "DETAIL"
+      ],
+      "condition": "SYNTHETIC_EXPLICIT_TEMPLATE_BINDING_ONLY"
+    }
+  }
+}

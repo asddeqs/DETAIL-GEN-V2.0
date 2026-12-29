@@ -113,7 +113,7 @@ def _register_photos(root, product_id, paths, device):
 
 def register_intake(request, workspace):
     """Merge submissions into one intake, then bind the native order once SKU facts exist."""
-    if type(request) is not dict or set(request) - {"product_id", "intent_id", "product_name", "photos", "sku"}:
+    if type(request) is not dict or set(request) - {"product_id", "intent_id", "product_name", "photos", "sku", "presentation"}:
         raise TaskError("LOCAL_INTAKE_REQUEST_INVALID", "Expected product_id, optional product_name, intent_id, photos and sku")
     product_id = _text(request.get("product_id"), "product_id")
     if not re.fullmatch(r"[A-Za-z0-9]{1,48}", product_id):
@@ -137,6 +137,9 @@ def register_intake(request, workspace):
     with _exclusive_run(folder):
         latest_path = folder / "current.json"
         previous = strict_json(latest_path.read_bytes()) if latest_path.exists() else {}
+        presentation = request.get("presentation", previous.get("presentation", "product_only"))
+        if presentation not in ("product_only", "worn"):
+            raise TaskError("LOCAL_INTAKE_FIELD_INVALID", "presentation")
         sku = dict(previous.get("sku_input", {}))
         for key, value in supplied.items():
             if key == "piece_count":
@@ -189,6 +192,25 @@ def register_intake(request, workspace):
             intent_id=intent_id, product_name=name, sku_input=sku, product_catalog=product_catalog,
             photos=photos, photo_catalog=photo_catalog, order=order_ref, tasks=slots, blockers=blockers,
             generation_authorized=False, production_authorized=False)
+        record["presentation"] = presentation
+        if order_ref:
+            from ecommerce_visual.entrypoints.local_asset_lookup import lookup_assets
+            lookup = lookup_assets(record, root, folder)
+            record["asset_lookup"] = lookup
+            record["blockers"] = [dict(slot=row["identity"]["slot"], **issue)
+                for row in lookup["slots"] for issue in row.get("missing", [])]
+            for row in lookup["slots"]:
+                if "code" in row:
+                    record["blockers"].append(dict(slot=row["identity"]["slot"], code=row["code"], detail=row["detail"]))
+            if "code" in lookup:
+                record["blockers"].append(dict(code=lookup["code"], detail=lookup["detail"], path=lookup["config"]))
+            else:
+                from ecommerce_visual.entrypoints.local_prompt import draft_order
+                record["prompt_drafts"] = draft_order(record, folder)
+                for item in record["prompt_drafts"]["slots"]:
+                    if item["status"] == "BLOCKED":
+                        record["blockers"].append(dict(slot=item["slot"], role="PROMPT", code=item["code"],
+                                                       detail=item["detail"]))
         ref = _reference(folder / ("intake-" + digest(record) + ".json"), record)
         _replace_current(latest_path, record)
         return dict(record, receipt=ref)

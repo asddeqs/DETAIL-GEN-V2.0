@@ -1,0 +1,2994 @@
+{
+  "spec_version": "R01.1",
+  "status": "DESIGN_CANDIDATE",
+  "scope": "synthetic_examples_are_not_defaults",
+  "type_vocabulary": [
+    "STRING",
+    "NUMBER",
+    "INTEGER",
+    "BOOLEAN",
+    "ENUM",
+    "ARRAY",
+    "OBJECT",
+    "DESCRIPTIVE",
+    "REFERENCE",
+    "N/A"
+  ],
+  "parameters": [
+    {
+      "parameter_path": "camera.lens_type",
+      "parameter_id": "lens_type",
+      "parameter_name": "镜头类型",
+      "category": "camera",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "定焦镜头",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "camera.focal_length",
+      "parameter_id": "focal_length",
+      "parameter_name": "焦段",
+      "category": "camera",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "decimal",
+        "measurement": "镜头实际焦距。等效焦距需单独获得解释，不能当作实焦距",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "mm"
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "exclusive_minimum": 0
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "35",
+        "unit": "mm"
+      }
+    },
+    {
+      "parameter_path": "camera.camera_angle",
+      "parameter_id": "camera_angle",
+      "parameter_name": "拍摄角度",
+      "category": "camera",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "angle",
+        "measurement": "角度以水平视轴为零，俯拍为正。无单位时只接收方位描述",
+        "unitless_type": "DESCRIPTIVE",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "deg",
+        "°",
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "15",
+        "unit": "deg"
+      }
+    },
+    {
+      "parameter_path": "camera.camera_distance",
+      "parameter_id": "camera_distance",
+      "parameter_name": "拍摄距离",
+      "category": "camera",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "decimal",
+        "measurement": "传感器平面中心至目标锚点的直线距离，须大于零",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "m",
+        "cm",
+        "mm"
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "exclusive_minimum": 0
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "1.0",
+        "unit": "m"
+      }
+    },
+    {
+      "parameter_path": "camera.camera_height",
+      "parameter_id": "camera_height",
+      "parameter_name": "相机高度",
+      "category": "camera",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "decimal",
+        "measurement": "传感器中心相对任务标注水平面的有向高度，向上为正",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "m",
+        "cm",
+        "mm"
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "1.5",
+        "unit": "m"
+      }
+    },
+    {
+      "parameter_path": "camera.aperture",
+      "parameter_id": "aperture",
+      "parameter_name": "光圈",
+      "category": "camera",
+      "data_type": "STRING",
+      "value_schema": {
+        "rule": "f_stop",
+        "measurement": "镜头光圈值，f/ 后为正十进制数"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "exclusive_minimum": 0
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "f/2.8",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "camera.shutter_speed",
+      "parameter_id": "shutter_speed",
+      "parameter_name": "快门时间",
+      "category": "camera",
+      "data_type": "STRING",
+      "value_schema": {
+        "rule": "shutter",
+        "measurement": "曝光时长，正十进制秒文本或正整数分数文本",
+        "denominator": "positive integer"
+      },
+      "unit": [
+        "s"
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "exclusive_minimum": 0
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "1/125",
+        "unit": "s"
+      }
+    },
+    {
+      "parameter_path": "camera.iso",
+      "parameter_id": "iso",
+      "parameter_name": "感光度",
+      "category": "camera",
+      "data_type": "INTEGER",
+      "value_schema": {
+        "rule": "integer",
+        "measurement": "拍摄感光度，不能仅从图像观察反推"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "exclusive_minimum": 0
+      },
+      "precision": "整数",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": 100,
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "camera.exposure_compensation",
+      "parameter_id": "exposure_compensation",
+      "parameter_name": "曝光补偿",
+      "category": "camera",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "signed",
+        "measurement": "补偿量 EV，正负方向不可合并",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "EV"
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "+1",
+        "unit": "EV"
+      }
+    },
+    {
+      "parameter_path": "camera.depth_of_field",
+      "parameter_id": "depth_of_field",
+      "parameter_name": "景深",
+      "category": "camera",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "浅景深",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "camera.focus_target",
+      "parameter_id": "focus_target",
+      "parameter_name": "对焦目标",
+      "category": "camera",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "商品正面",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "camera.perspective",
+      "parameter_id": "perspective",
+      "parameter_name": "镜头透视",
+      "category": "camera",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "近大远小",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "lighting.light_source_type",
+      "parameter_id": "light_source_type",
+      "parameter_name": "光源类型",
+      "category": "lighting",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "柔光箱",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "lighting.key_light_direction",
+      "parameter_id": "key_light_direction",
+      "parameter_name": "主光方向",
+      "category": "lighting",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "目标至主光方位，左右以相机画面为准，前方为相机一侧"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "画面左前方",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "lighting.key_light_intensity",
+      "parameter_id": "key_light_intensity",
+      "parameter_name": "主光强度",
+      "category": "lighting",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "intensity",
+        "measurement": "有单位非负十进制或无单位定性描述。百分比指指定基准的相对强度，lx 绑定受光测点",
+        "unitless_type": "DESCRIPTIVE",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "%",
+        "lx",
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "minimum": 0
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "80",
+        "unit": "%"
+      }
+    },
+    {
+      "parameter_path": "lighting.fill_light_direction",
+      "parameter_id": "fill_light_direction",
+      "parameter_name": "补光方向",
+      "category": "lighting",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "目标至辅光方位，左右以相机画面为准，前方为相机一侧"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "画面右侧",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "lighting.fill_light_intensity",
+      "parameter_id": "fill_light_intensity",
+      "parameter_name": "补光强度",
+      "category": "lighting",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "intensity",
+        "measurement": "有单位非负十进制或无单位定性描述。百分比指指定基准的相对强度，lx 绑定受光测点",
+        "unitless_type": "DESCRIPTIVE",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "%",
+        "lx",
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "minimum": 0
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "30",
+        "unit": "%"
+      }
+    },
+    {
+      "parameter_path": "lighting.rim_light_enabled",
+      "parameter_id": "rim_light_enabled",
+      "parameter_name": "是否启用轮廓光",
+      "category": "lighting",
+      "data_type": "BOOLEAN",
+      "value_schema": {
+        "rule": "boolean",
+        "measurement": "布尔开关，关闭时拒绝生效方向"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": [
+        true,
+        false
+      ],
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": true,
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "lighting.rim_light_direction",
+      "parameter_id": "rim_light_direction",
+      "parameter_name": "轮廓光方向",
+      "category": "lighting",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "目标至已开启的轮廓光方向，画面基准"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": "rim disabled"
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "右后方",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "lighting.light_quality",
+      "parameter_id": "light_quality",
+      "parameter_name": "光质",
+      "category": "lighting",
+      "data_type": "ENUM",
+      "value_schema": {
+        "rule": "quality",
+        "measurement": "仅定义光质，另以独立方向字段指明光向"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": [
+        "SOFT",
+        "HARD",
+        "MIXED",
+        "DIFFUSED",
+        "柔光",
+        "硬光",
+        "混合光",
+        "漫射光"
+      ],
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "柔光",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "lighting.shadow_direction",
+      "parameter_id": "shadow_direction",
+      "parameter_name": "阴影方向",
+      "category": "lighting",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "目标投影延伸方向，以画面为基准，另核对投影面"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "右下方",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "lighting.shadow_softness",
+      "parameter_id": "shadow_softness",
+      "parameter_name": "阴影柔度",
+      "category": "lighting",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "柔和",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "lighting.highlight_intensity",
+      "parameter_id": "highlight_intensity",
+      "parameter_name": "高光强度",
+      "category": "lighting",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "intensity",
+        "measurement": "有单位非负十进制或无单位定性描述。百分比指指定基准的相对强度，lx 绑定受光测点",
+        "unitless_type": "DESCRIPTIVE",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "%",
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "minimum": 0
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "25",
+        "unit": "%"
+      }
+    },
+    {
+      "parameter_path": "lighting.color_temperature",
+      "parameter_id": "color_temperature",
+      "parameter_name": "光源色温",
+      "category": "lighting",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "decimal",
+        "measurement": "指定光源的色温或画面目标色温，按完整路径分开，使用正开尔文值",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "K"
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "exclusive_minimum": 0
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "5100",
+        "unit": "K"
+      }
+    },
+    {
+      "parameter_path": "lighting.ambient_light",
+      "parameter_id": "ambient_light",
+      "parameter_name": "环境光",
+      "category": "lighting",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": true,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "窗边散射光",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.aspect_ratio",
+      "parameter_id": "aspect_ratio",
+      "parameter_name": "画幅比例",
+      "category": "composition",
+      "data_type": "STRING",
+      "value_schema": {
+        "rule": "ratio",
+        "measurement": "有效裁切区宽高比，两个正整数以半角冒号分隔",
+        "syntax": "[1-9][0-9]*:[1-9][0-9]*"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "整数",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "4:5",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.subject_count",
+      "parameter_id": "subject_count",
+      "parameter_name": "主体数量",
+      "category": "composition",
+      "data_type": "INTEGER",
+      "value_schema": {
+        "rule": "integer",
+        "measurement": "指定类别的在场主体个数，缺席不冒充零件装。包装数归权威商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "exclusive_minimum": 0
+      },
+      "precision": "整数",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": 1,
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.subject_position",
+      "parameter_id": "subject_position",
+      "parameter_name": "主体位置",
+      "category": "composition",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "裁切后可见轮廓位置，以画面为基准"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "左侧",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.subject_occupancy",
+      "parameter_id": "subject_occupancy",
+      "parameter_name": "主体占比",
+      "category": "composition",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "decimal",
+        "measurement": "目标在裁切后可见轮廓并集的面积占裁切面积百分比",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "%"
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "minimum": 0,
+        "maximum": 100
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "40",
+        "unit": "%"
+      }
+    },
+    {
+      "parameter_path": "composition.visual_center",
+      "parameter_id": "visual_center",
+      "parameter_name": "视觉中心",
+      "category": "composition",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "商品正面",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.shot_scale",
+      "parameter_id": "shot_scale",
+      "parameter_name": "景别",
+      "category": "composition",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "中景",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.camera_perspective",
+      "parameter_id": "camera_perspective",
+      "parameter_name": "画面视角",
+      "category": "composition",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "正视",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.foreground",
+      "parameter_id": "foreground",
+      "parameter_name": "前景",
+      "category": "composition",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "前景虚化",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.midground",
+      "parameter_id": "midground",
+      "parameter_name": "中景",
+      "category": "composition",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "人物站立",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.background",
+      "parameter_id": "background",
+      "parameter_name": "背景",
+      "category": "composition",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "无缝灰纸",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.negative_space",
+      "parameter_id": "negative_space",
+      "parameter_name": "留白",
+      "category": "composition",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "右侧留白",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.crop_boundary",
+      "parameter_id": "crop_boundary",
+      "parameter_name": "裁切边界",
+      "category": "composition",
+      "data_type": "OBJECT",
+      "value_schema": {
+        "rule": "rectangle",
+        "measurement": "原始画布左上角为原点，整数像素，向右向下为正。宽高为正，右下为开区间",
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "整数",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": {
+          "x": 0,
+          "y": 0,
+          "width": 800,
+          "height": 1000
+        },
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.product_occupancy",
+      "parameter_id": "product_occupancy",
+      "parameter_name": "商品占比",
+      "category": "composition",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "decimal",
+        "measurement": "商品在裁切后可见轮廓并集的面积占裁切面积百分比，各目标不可简单相加",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "%"
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "minimum": 0,
+        "maximum": 100
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "30",
+        "unit": "%"
+      }
+    },
+    {
+      "parameter_path": "composition.text_safe_area",
+      "parameter_id": "text_safe_area",
+      "parameter_name": "文字安全区",
+      "category": "composition",
+      "data_type": "OBJECT",
+      "value_schema": {
+        "rule": "rectangle",
+        "measurement": "原始画布左上角为原点，整数像素，向右向下为正。宽高为正，右下为开区间",
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "整数",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": {
+          "x": 20,
+          "y": 10,
+          "width": 480,
+          "height": 100
+        },
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "composition.visual_hierarchy",
+      "parameter_id": "visual_hierarchy",
+      "parameter_name": "视觉层级",
+      "category": "composition",
+      "data_type": "ARRAY",
+      "value_schema": {
+        "rule": "order",
+        "measurement": "非空的唯一目标引用列表，前项优先",
+        "minItems": 1,
+        "items": "target_id",
+        "uniqueItems": true
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": [
+          "PRODUCT",
+          "PERSON"
+        ],
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "color.primary_color",
+      "parameter_id": "primary_color",
+      "parameter_name": "画面主色",
+      "category": "color",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "灰色",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "color.secondary_color",
+      "parameter_id": "secondary_color",
+      "parameter_name": "画面辅色",
+      "category": "color",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "浅蓝",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "color.background_color",
+      "parameter_id": "background_color",
+      "parameter_name": "背景颜色",
+      "category": "color",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "浅灰",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "color.accent_color",
+      "parameter_id": "accent_color",
+      "parameter_name": "点缀色",
+      "category": "color",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "橙色",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "color.color_temperature",
+      "parameter_id": "color_temperature",
+      "parameter_name": "画面色温",
+      "category": "color",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "decimal",
+        "measurement": "指定光源的色温或画面目标色温，按完整路径分开，使用正开尔文值",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "K"
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "exclusive_minimum": 0
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "5200",
+        "unit": "K"
+      }
+    },
+    {
+      "parameter_path": "color.saturation_level",
+      "parameter_id": "saturation_level",
+      "parameter_name": "饱和度",
+      "category": "color",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "level",
+        "measurement": "有单位时为该画面调整量在声明标尺上的绝对百分比，无单位时给出定性要求",
+        "unitless_type": "DESCRIPTIVE",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "%",
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "minimum": 0,
+        "maximum": 100
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "65",
+        "unit": "%"
+      }
+    },
+    {
+      "parameter_path": "color.contrast_level",
+      "parameter_id": "contrast_level",
+      "parameter_name": "对比度",
+      "category": "color",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "level",
+        "measurement": "有单位时为该画面调整量在声明标尺上的绝对百分比，无单位时给出定性要求",
+        "unitless_type": "DESCRIPTIVE",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "%",
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "minimum": 0,
+        "maximum": 100
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "55",
+        "unit": "%"
+      }
+    },
+    {
+      "parameter_path": "color.brightness_level",
+      "parameter_id": "brightness_level",
+      "parameter_name": "明度",
+      "category": "color",
+      "data_type": "NUMBER",
+      "value_schema": {
+        "rule": "level",
+        "measurement": "有单位时为该画面调整量在声明标尺上的绝对百分比，无单位时给出定性要求",
+        "unitless_type": "DESCRIPTIVE",
+        "numeric_representation": "integer | finite decimal number | plain decimal string"
+      },
+      "unit": [
+        "%",
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": {
+        "minimum": 0,
+        "maximum": 100
+      },
+      "precision": "保留十进制字面精度，不舍入。精度敏感时使用字符串",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "50",
+        "unit": "%"
+      }
+    },
+    {
+      "parameter_path": "color.highlight_tone",
+      "parameter_id": "highlight_tone",
+      "parameter_name": "高光色调",
+      "category": "color",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "暖白",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "color.shadow_tone",
+      "parameter_id": "shadow_tone",
+      "parameter_name": "阴影色调",
+      "category": "color",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "冷灰",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "color.white_balance",
+      "parameter_id": "white_balance",
+      "parameter_name": "白平衡",
+      "category": "color",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "中性灰",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "color.color_protection",
+      "parameter_id": "color_protection",
+      "parameter_name": "商品色保护要求",
+      "category": "color",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "保护权威商品色。要求及其关联的商品色事实引用不可由视觉层改写，仅接受明确的保护要求"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROHIBITED",
+      "constraint_level": [
+        "HARD"
+      ],
+      "evidence_status": [
+        "DECLARED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "READ_ONLY_FACT",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "保护权威商品色",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "material_presentation.material_type",
+      "parameter_id": "material_type",
+      "parameter_name": "商品真实材质引用",
+      "category": "material_presentation",
+      "data_type": "REFERENCE",
+      "value_schema": {
+        "rule": "reference",
+        "measurement": "不可更改的材质事实引用，须由前置层按商品与部件绑定"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROHIBITED",
+      "constraint_level": [
+        "HARD"
+      ],
+      "evidence_status": [
+        "DECLARED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "READ_ONLY_FACT",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "SIM-FACT-P1",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "material_presentation.surface_reflection",
+      "parameter_id": "surface_reflection",
+      "parameter_name": "表面反射表现",
+      "category": "material_presentation",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "弱反光",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "material_presentation.texture_visibility",
+      "parameter_id": "texture_visibility",
+      "parameter_name": "纹理可见性",
+      "category": "material_presentation",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "可清晰辨认",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "material_presentation.highlight_behavior",
+      "parameter_id": "highlight_behavior",
+      "parameter_name": "高光表现",
+      "category": "material_presentation",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "边缘提亮",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "material_presentation.shadow_behavior",
+      "parameter_id": "shadow_behavior",
+      "parameter_name": "阴影表现",
+      "category": "material_presentation",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "柔和渐变",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "material_presentation.transparency",
+      "parameter_id": "transparency",
+      "parameter_name": "透明呈现",
+      "category": "material_presentation",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "可见透光",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "material_presentation.translucency",
+      "parameter_id": "translucency",
+      "parameter_name": "半透明呈现",
+      "category": "material_presentation",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "漫透射",
+        "unit": null
+      }
+    },
+    {
+      "parameter_path": "material_presentation.detail_visibility",
+      "parameter_id": "detail_visibility",
+      "parameter_name": "细节可见性",
+      "category": "material_presentation",
+      "data_type": "DESCRIPTIVE",
+      "value_schema": {
+        "rule": "description",
+        "measurement": "限定单一任务及目标，仅呈现可见要求，不授权改写商品事实"
+      },
+      "unit": [
+        null
+      ],
+      "allowed_values": null,
+      "allowed_range": null,
+      "precision": "N/A",
+      "null_policy": "UNSPECIFIED only, never effective",
+      "empty_policy": "REJECT",
+      "default_policy": "PROFILE_OPTIONAL_ONLY",
+      "constraint_level": [
+        "HARD",
+        "SOFT",
+        "VARIABLE"
+      ],
+      "evidence_status": [
+        "OBSERVED",
+        "DECLARED",
+        "INFERRED",
+        "UNSPECIFIED"
+      ],
+      "applicability": {
+        "scope": "line context + registered visual target",
+        "light_id": false,
+        "not_applicable_if": null
+      },
+      "validation_rule": "param_rules.validate + validate_scope",
+      "modification_permission": "HARD reauthorize | SOFT justify | VARIABLE task edit",
+      "profile_mapping": [
+        "MAIN_VISUAL_PROFILE",
+        "CAROUSEL_VISUAL_PROFILE",
+        "SKU_VISUAL_PROFILE",
+        "DETAIL_VISUAL_PROFILE"
+      ],
+      "synthetic_example": {
+        "value": "可见真实细节",
+        "unit": null
+      }
+    }
+  ]
+}

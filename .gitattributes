@@ -67,3 +67,5 @@
 
 # Preserve SHA-pinned prompt compiler runtime bytes.
 03_交付产物/V2_PROMPT_COMPILER_R04_2_2/source/** -text
+03_交付产物/V2_PROMPT_COMPILER_R04_2_2_FREEZE_R01/source_files.sha256 -text
+03_交付产物/VISUAL_SPECIFICATION_SYSTEM_R01_1_FINAL_CONVERGENCE_R03_1/source/** -text

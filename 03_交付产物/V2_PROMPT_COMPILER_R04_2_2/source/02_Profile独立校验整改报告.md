@@ -1,0 +1,11 @@
+# Profile先独立校验
+
+对应R041-IR-002。顺序严格为：读取原Schema/Registry→validate_profile独立校验完整Profile→校验任务及任务/Profile身份匹配→校验/选择任务compile_slots→映射/展开。无论任务是否提供合法顺序，都先拒绝非法Profile。
+
+contracts.validate_profile接收已有slots快照；公开加载器未传slots时读取原合同，以同一检查避免只校验字典形状。检查原有template_id/version、production_line/language、SHA、default_values、配置字段/规则/变量声明；再检查八槽身份、Profile默认顺序重复/未知、required_slots身份和覆盖、变量端点/重复/跨槽传递、上下文及身份绑定目标、required_variables在Profile默认模板内可消费、必填槽位原字段已映射。没有改原Profile格式、Schema必填或槽名。
+
+合法Profile才进入_compilation_order；合法任务顺序可以覆盖合法Profile默认顺序，范围为其slot_mapping允许的原八槽，并要求无重复/未知及必填覆盖。范围不擅自收缩为默认前六槽，保留原合同按任务消费可选环节的能力。Profile的required_slots/消费规则不等于修改原八槽必填属性。
+
+Profile BAD、重复、遗漏必填、变量/模板合同错误均在任务覆盖前FAIL或沿原完整性门BLOCKED；compiled_prompt为空，不再降成OPTIONAL_MISSING/WARNING。保留原错误别名以兼容173项。order_trace.profile_validated_independently仅在完整预检实际通过后输出。直接co.validate_profile、以及mock确认_compilation_order未调用的专项均实际执行。
+
+原始WARNING→当前FAIL完整输入/结果在evidence/profile_preflight_case.json及finding_before_after.json。逆序/自定义最终Prompt逐字或标题位置核对，不只检查返回order数组。

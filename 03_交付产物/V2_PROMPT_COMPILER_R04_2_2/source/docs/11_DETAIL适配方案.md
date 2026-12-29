@@ -1,0 +1,5 @@
+# DETAIL适配
+
+保留module_id/screen_id，compile_detail是对统一入口的薄适配，不把任务改成MAIN，不修改任何详情页原生生产接口/代码。可使用DETAIL专属slot_mapping及上下文变量。R01旧形状适配时若缺screen_id必须显式补充，不能用module_id编造屏幕身份。
+
+当前仅合成任务编译验证，尚未接入原生生产线；原生接口/模块SHA由保护基线证明未改。

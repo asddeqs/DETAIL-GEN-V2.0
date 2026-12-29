@@ -1,0 +1,5 @@
+# CAROUSEL适配
+
+compile_carousel支持每张完整请求列表，或tasks/slot_inputs/共同Profile的轻量旧形状。每张独立task_id/image_slot_id、卖点与构图，允许共享商品事实。单图失败保留该图错误与其他成功结果；重复身份/完全相同的成功Prompt不被当成独立轮播图接受。批次长度等顶层合同错误明确抛InputError，不伪造成员成功。
+
+当前仅合成任务编译验证，尚未接入原生生产线；原生接口/模块SHA由保护基线证明未改。

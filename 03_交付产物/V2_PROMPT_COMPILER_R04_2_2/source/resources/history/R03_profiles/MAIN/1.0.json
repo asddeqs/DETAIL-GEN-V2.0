@@ -1,0 +1,34 @@
+{
+  "profile_id": "R03-MAIN",
+  "profile_version": "1.0",
+  "production_line": "MAIN",
+  "required_fact_kinds": [
+    "material",
+    "structure",
+    "color",
+    "size",
+    "packaging_quantity",
+    "function",
+    "detail"
+  ],
+  "required_visual_categories": [
+    "audience",
+    "model",
+    "action",
+    "scene",
+    "lighting",
+    "composition",
+    "color_system",
+    "style",
+    "camera",
+    "visual_reference"
+  ],
+  "native_route": "MAIN",
+  "identity_fields": [
+    "task_id",
+    "image_slot_id"
+  ],
+  "projection_consumer": "IMAGE",
+  "approval_status": "CANDIDATE_ONLY",
+  "batch_independence": false
+}
