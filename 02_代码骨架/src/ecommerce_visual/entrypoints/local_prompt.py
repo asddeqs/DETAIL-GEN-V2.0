@@ -56,10 +56,15 @@ def _sources(record, row):
     if not photos:
         # User submissions may be listed in a proposal, never promoted to a SKU grant.
         if identity["module"] == "SKU":
-            raise TaskError("SKU_PHOTO_REQUIRED", "缺少该规格的实拍或共用授权")
-        if row["roles"]["PHOTO"]["status"] != "REVIEW_REQUIRED":
+            # Exact sample for a text proposal only. This does not change library grants.
+            samples = [p for p in record["photos"] if p["sha256"] == record.get("sku_sample_sha256")]
+            if len(samples) != 1 or row["roles"]["PHOTO"]["status"] != "SKU_PHOTO_REQUIRED":
+                raise TaskError("SKU_PHOTO_REQUIRED", "缺少该规格的实拍或共用授权")
+            photos = samples
+        elif row["roles"]["PHOTO"]["status"] != "REVIEW_REQUIRED":
             raise TaskError("PROMPT_PHOTO_REQUIRED", "请核对实拍候选及使用范围")
-        photos = record["photos"]
+        else:
+            photos = record["photos"]
     if not photos:
         raise TaskError("PROMPT_PHOTO_REQUIRED", "缺少可核对的商品实拍")
     for photo in photos:

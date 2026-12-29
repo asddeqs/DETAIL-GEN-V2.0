@@ -69,6 +69,23 @@ def _text(value, name):
     return value.strip()
 
 
+def _still_suffix(image):
+    if image.format == "MPO" and image.n_frames == 2 and image.mode == "RGB":
+        # An iPhone HDR JPEG can carry a grayscale gain map alongside the primary.
+        width, height = image.size
+        image.seek(1)
+        gain = (image.mode == "L" and image.width <= width and image.height <= height
+                and b"urn:com:apple:photo:2020:aux:hdrgainmap" in image.info.get("xmp", b""))
+        image.seek(0)
+        if gain:
+            image.load()
+            return ".jpg"
+    if getattr(image, "n_frames", 1) != 1 or image.format not in FORMATS:
+        raise ValueError("Expected a still image")
+    image.verify()
+    return FORMATS[image.format]
+
+
 def _register_photos(root, product_id, paths, device):
     rows = {}
     for path in paths:
@@ -76,10 +93,7 @@ def _register_photos(root, product_id, paths, device):
         raw = source.read_bytes()
         try:
             with Image.open(BytesIO(raw), formats=list(FORMATS)) as image:
-                if getattr(image, "n_frames", 1) != 1:
-                    raise ValueError("Expected a still image")
-                suffix = FORMATS[image.format]
-                image.verify()
+                suffix = _still_suffix(image)
         except (OSError, ValueError, Image.DecompressionBombError) as error:
             raise TaskError("LOCAL_INTAKE_PHOTO_INVALID", str(source)) from error
         pin = sha256(raw).hexdigest()
@@ -113,7 +127,7 @@ def _register_photos(root, product_id, paths, device):
 
 def register_intake(request, workspace):
     """Merge submissions into one intake, then bind the native order once SKU facts exist."""
-    if type(request) is not dict or set(request) - {"product_id", "intent_id", "product_name", "photos", "sku", "presentation"}:
+    if type(request) is not dict or set(request) - {"product_id", "intent_id", "product_name", "photos", "sku", "presentation", "sku_sample_sha256"}:
         raise TaskError("LOCAL_INTAKE_REQUEST_INVALID", "Expected product_id, optional product_name, intent_id, photos and sku")
     product_id = _text(request.get("product_id"), "product_id")
     if not re.fullmatch(r"[A-Za-z0-9]{1,48}", product_id):
@@ -193,6 +207,11 @@ def register_intake(request, workspace):
             photos=photos, photo_catalog=photo_catalog, order=order_ref, tasks=slots, blockers=blockers,
             generation_authorized=False, production_authorized=False)
         record["presentation"] = presentation
+        sample = request.get("sku_sample_sha256", previous.get("sku_sample_sha256"))
+        if sample is not None:
+            if not order_ref or sample not in [photo["sha256"] for photo in photos]:
+                raise TaskError("SKU_SAMPLE_MISMATCH", "Specify a registered sample for the complete SKU")
+            record["sku_sample_sha256"] = sample
         if order_ref:
             from ecommerce_visual.entrypoints.local_asset_lookup import lookup_assets
             lookup = lookup_assets(record, root, folder)
