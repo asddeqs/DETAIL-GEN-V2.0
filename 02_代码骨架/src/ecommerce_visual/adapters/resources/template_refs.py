@@ -108,8 +108,9 @@ def validate_descriptor(value):
             else:
                 _need(_text(slot["font_dependency_id"]), "DESCRIPTOR_INVALID", "descriptor", field, "Bound font dependency required")
                 if "font_binding_mode" in slot:
-                    _need(slot["font_binding_mode"] == "MAIN_C03_RUNTIME" and slot["role"] == "COPY",
-                          "DESCRIPTOR_INVALID", "descriptor", field, "Explicit MAIN C03 copy binding required")
+                    _need(slot["font_binding_mode"] in ("MAIN_C03_RUNTIME", "CAROUSEL_LOCAL_REVIEW_RUNTIME")
+                          and slot["role"] == "COPY",
+                          "DESCRIPTOR_INVALID", "descriptor", field, "Explicit runtime copy binding required")
                     runtime_font_slots.append(slot)
     fonts = value["font_dependencies"]
     _need(type(fonts) is list, "DESCRIPTOR_INVALID", "descriptor", "font_dependencies", "Explicit font dependencies required")
@@ -139,11 +140,19 @@ def validate_descriptor(value):
           "DESCRIPTOR_INVALID", "descriptor", "compatibility", "Explicit line/module/native engine contract required")
     if runtime_font_slots:
         families_by_id = {font["dependency_id"]: font["family"] for font in fonts}
-        _need(value["production_line"] == "MAIN" and scope == ["MAIN-01"]
-              and compat["native_engine_version"] == "MAIN-GEN-C03"
-              and all(families_by_id[slot["font_dependency_id"]] == "HarmonyOS Sans SC"
-                      for slot in runtime_font_slots),
-              "DESCRIPTOR_INVALID", "descriptor", "font_binding_mode", "MAIN-01 C03 requires HarmonyOS Sans SC")
+        modes = {slot["font_binding_mode"] for slot in runtime_font_slots}
+        main_runtime = (modes == {"MAIN_C03_RUNTIME"} and value["production_line"] == "MAIN"
+                        and scope == ["MAIN-01"] and compat["native_engine_version"] == "MAIN-GEN-C03")
+        carousel_runtime = (modes == {"CAROUSEL_LOCAL_REVIEW_RUNTIME"}
+                            and value["production_line"] == "CAROUSEL" and len(scope) == 1
+                            and scope[0] in ("CAR-01", "CAR-02", "CAR-03", "CAR-04")
+                            and value["status"] in ("CANDIDATE", "TEST_ONLY")
+                            and compat["native_engine_version"] == "HX57_CAROUSEL_LOCAL_RENDER_R01")
+        _need((main_runtime or carousel_runtime) and
+              all(families_by_id[slot["font_dependency_id"]] == "HarmonyOS Sans SC"
+                  for slot in runtime_font_slots),
+              "DESCRIPTOR_INVALID", "descriptor", "font_binding_mode",
+              "Runtime font binding must match the declared line, slot and review engine")
     _need(type(value["permissions"]) is dict and set(value["permissions"]) == {"template_use", "commercial_use", "embedded_content"}
           and all(_text(x) for x in value["permissions"].values()),
           "DESCRIPTOR_INVALID", "descriptor", "permissions", "Separate declared permission states required")
@@ -327,13 +336,13 @@ class TemplateAdapter:
                               and slot["y"]+slot["height"]<=y+h,"INCOMPATIBLE","svg",slot["object_id"],"Untransformed image exceeds actual canvas")
                 else:
                     family=next(f["family"] for f in d["font_dependencies"] if f["dependency_id"]==slot["font_dependency_id"])
-                    if slot.get("font_binding_mode") == "MAIN_C03_RUNTIME":
+                    if slot.get("font_binding_mode") in ("MAIN_C03_RUNTIME", "CAROUSEL_LOCAL_REVIEW_RUNTIME"):
                         _need(not production, "TEMPLATE_USE_BLOCKED", "permission", slot["object_id"],
-                              "C03 runtime font placeholder is limited to technical inspection")
+                              "Runtime font placeholder is limited to technical inspection")
                         _need(element.get("font-family") == "sans-serif" and not len(element)
                               and not (element.text or "").strip(),
                               "FONT_REFERENCE_UNBOUND", "svg", slot["object_id"],
-                              "C03 requires an empty text node with an explicit sans-serif placeholder")
+                              "Runtime binding requires an empty text node with an explicit sans-serif placeholder")
                     else:
                         _need(family in families and node["font_family"]==family,"FONT_REFERENCE_UNBOUND","svg",slot["object_id"],"Per-object attribute/inherited font binding not proven; no CSS cascade guessed")
                 observations.append(dict(slot_id=slot["slot_id"],object_id=slot["object_id"],kind=kind,

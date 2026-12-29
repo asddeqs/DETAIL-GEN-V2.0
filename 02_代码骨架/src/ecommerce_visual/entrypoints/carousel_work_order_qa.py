@@ -16,6 +16,8 @@ def check_carousel_work_order(*, work_order, render_request, receipt, image_path
     """Check one image and carry its work-order brief into the shared QA report."""
     order = work_order.read()
     render = render_request.read()
+    if "constraint_manifest" in render["inputs"]:
+        raise TaskError("CAROUSEL_DAILY_QA_REQUIRED", "Use the daily manifest QA entry for this bound Run")
     identity = order["identity"]
     if (identity["module"] != "CAROUSEL" or render["identity"] != identity
             or render["inputs"].get("work_order_sha256") != work_order.sha256):
@@ -65,3 +67,24 @@ def check_carousel_work_order(*, work_order, render_request, receipt, image_path
         {slot: qa_profile}, delivery_profile,
     )
     return session.check([artifact])
+
+
+def submit_daily_carousel_work_order_to_qa(*, expected_identity, request_pin, receipt_pin,
+                                           manifest_dir, image_path, qa_profile, observation_pin=None, review_pin=None, formal_authority_pin=None,
+                                           badcase_root=None, badcase_batch_id=None, quality_root=None, qa_execution_id=None,
+                                           carousel_composite=None, anatomy_review_pin=None, text_region_pin=None,
+                                           product_catalog=None, structure_observer=None, structure_observation_pin=None,
+                                           structure_scope_pin=None):
+    """Daily CAROUSEL QA, with the same frozen slot and original PC03 evidence."""
+    from ecommerce_visual.entrypoints.pc04_qa_connection import submit_daily_manifest_to_qa
+
+    if expected_identity.module != "CAROUSEL":
+        raise TaskError("CAROUSEL_DAILY_QA_ORDER_MISMATCH", "Expected a CAROUSEL order")
+    return submit_daily_manifest_to_qa(expected_identity=expected_identity,request_pin=request_pin,
+        receipt_pin=receipt_pin,manifest_dir=manifest_dir,image_path=image_path,qa_profile=qa_profile,
+        observation_pin=observation_pin, review_pin=review_pin,formal_authority_pin=formal_authority_pin,badcase_root=badcase_root,badcase_batch_id=badcase_batch_id,quality_root=quality_root,qa_execution_id=qa_execution_id,
+        carousel_composite=carousel_composite, anatomy_review_pin=anatomy_review_pin, text_region_pin=text_region_pin,
+        carousel_product_catalog=product_catalog, carousel_structure_observer=structure_observer,
+        carousel_structure_observation_pin=structure_observation_pin, carousel_structure_scope_pin=structure_scope_pin)
+
+

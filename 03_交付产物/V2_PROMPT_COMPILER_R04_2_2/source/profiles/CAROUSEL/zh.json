@@ -1,0 +1,700 @@
+{
+  "template_id": "SIM-CAROUSEL-zh",
+  "template_version": "R04-light-1.0",
+  "production_line": "CAROUSEL",
+  "slot_mapping": {
+    "SLOT-STYLE_CONFIRMATION": "style_name: {{v1_style_name}}\nstyle_keywords: {{v1_style_keywords}}\nstyle_source: {{v1_style_source}}\nstyle_version: {{v1_style_version}}\nconfirmation_status: {{v1_confirmation_status}}",
+    "SLOT-VISUAL_PARAMETER": "lighting_system: {{v2_lighting_system}}\nlight_direction: {{v2_light_direction}}\nlight_intensity: {{v2_light_intensity}}\nshadow_character: {{v2_shadow_character}}\ncolor_system: {{v2_color_system}}\nprimary_colors: {{v2_primary_colors}}\nsecondary_colors: {{v2_secondary_colors}}\nexposure: {{v2_exposure}}\ncontrast: {{v2_contrast}}\ncamera_angle: {{v2_camera_angle}}\nlens_language: {{v2_lens_language}}\ndepth_of_field: {{v2_depth_of_field}}\ncomposition: {{v2_composition}}\nmaterial_rendering: {{v2_material_rendering}}\nenvironment_mood: {{v2_environment_mood}}\nTask image ratio: {{ctx_image_ratio}}",
+    "SLOT-PRODUCT_CONSTRAINT": "appearance: {{v3_appearance}}\nstructure: {{v3_structure}}\ncolor: {{v3_color}}\nproportion: {{v3_proportion}}\nlogo_position: {{v3_logo_position}}\nkey_structures: {{v3_key_structures}}\nproduct_evidence_asset_ids: {{v3_product_evidence_asset_ids}}\nimmutable_attributes: {{v3_immutable_attributes}}",
+    "SLOT-CHARACTER_ACTION_CONSTRAINT": "audience: {{v4_audience}}\npose: {{v4_pose}}\nlimb_action: {{v4_limb_action}}\nhand_structure: {{v4_hand_structure}}\nwearing_method: {{v4_wearing_method}}\nperson_product_relation: {{v4_person_product_relation}}\nanatomy_limits: {{v4_anatomy_limits}}",
+    "SLOT-COPY_LAYOUT_CONSTRAINT": "copy_content: {{v5_copy_content}}\nheadline: {{v5_headline}}\nsubheadline: {{v5_subheadline}}\nfont: {{v5_font}}\nfont_size: {{v5_font_size}}\ncolor: {{v5_color}}\nposition: {{v5_position}}\nalignment: {{v5_alignment}}\nline_spacing: {{v5_line_spacing}}\nlayer_requirements: {{v5_layer_requirements}}",
+    "SLOT-IMAGE_GENERATION": "task_id: {{v6_task_id}}\nproduct_id: {{v6_product_id}}\nimage_slot_id: {{v6_image_slot_id}}\nprompt_profile_id: {{v6_prompt_profile_id}}\nslot_interface_version: {{v6_slot_interface_version}}\ninput_snapshot_ref: {{v6_input_snapshot_ref}}\nsource_asset_ids: {{v6_source_asset_ids}}",
+    "SLOT-TEXT_LAYER_GENERATION": "approved_base_image_ref: {{v7_approved_base_image_ref}}\ncopy_layout_constraint_ref: {{v7_copy_layout_constraint_ref}}\nconfirmed_copy_ref: {{v7_confirmed_copy_ref}}\nfont_layout_config_ref: {{v7_font_layout_config_ref}}",
+    "SLOT-FINAL_IMAGE_OUTPUT": "image_id: {{v8_image_id}}\ntask_id: {{v8_task_id}}\nproduct_id: {{v8_product_id}}\nimage_slot_id: {{v8_image_slot_id}}\nprompt_profile_id: {{v8_prompt_profile_id}}\nprompt_version: {{v8_prompt_version}}\nsource_asset_ids: {{v8_source_asset_ids}}\nsource_hashes: {{v8_source_hashes}}\noutput_path: {{v8_output_path}}\noutput_sha256: {{v8_output_sha256}}\ngeneration_status: {{v8_generation_status}}\nreview_status: {{v8_review_status}}"
+  },
+  "variables": {
+    "v1_style_name": {
+      "slot_id": "SLOT-STYLE_CONFIRMATION",
+      "field": "style_name"
+    },
+    "v1_style_keywords": {
+      "slot_id": "SLOT-STYLE_CONFIRMATION",
+      "field": "style_keywords"
+    },
+    "v1_style_source": {
+      "slot_id": "SLOT-STYLE_CONFIRMATION",
+      "field": "style_source"
+    },
+    "v1_style_version": {
+      "slot_id": "SLOT-STYLE_CONFIRMATION",
+      "field": "style_version"
+    },
+    "v1_confirmation_status": {
+      "slot_id": "SLOT-STYLE_CONFIRMATION",
+      "field": "confirmation_status"
+    },
+    "v2_lighting_system": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "lighting_system"
+    },
+    "v2_light_direction": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "light_direction"
+    },
+    "v2_light_intensity": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "light_intensity"
+    },
+    "v2_shadow_character": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "shadow_character"
+    },
+    "v2_color_system": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "color_system"
+    },
+    "v2_primary_colors": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "primary_colors"
+    },
+    "v2_secondary_colors": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "secondary_colors"
+    },
+    "v2_exposure": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "exposure"
+    },
+    "v2_contrast": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "contrast"
+    },
+    "v2_camera_angle": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "camera_angle"
+    },
+    "v2_lens_language": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "lens_language"
+    },
+    "v2_depth_of_field": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "depth_of_field"
+    },
+    "v2_composition": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "composition"
+    },
+    "v2_material_rendering": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "material_rendering"
+    },
+    "v2_environment_mood": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "environment_mood"
+    },
+    "v3_appearance": {
+      "slot_id": "SLOT-PRODUCT_CONSTRAINT",
+      "field": "appearance"
+    },
+    "v3_structure": {
+      "slot_id": "SLOT-PRODUCT_CONSTRAINT",
+      "field": "structure"
+    },
+    "v3_color": {
+      "slot_id": "SLOT-PRODUCT_CONSTRAINT",
+      "field": "color"
+    },
+    "v3_proportion": {
+      "slot_id": "SLOT-PRODUCT_CONSTRAINT",
+      "field": "proportion"
+    },
+    "v3_logo_position": {
+      "slot_id": "SLOT-PRODUCT_CONSTRAINT",
+      "field": "logo_position"
+    },
+    "v3_key_structures": {
+      "slot_id": "SLOT-PRODUCT_CONSTRAINT",
+      "field": "key_structures"
+    },
+    "v3_product_evidence_asset_ids": {
+      "slot_id": "SLOT-PRODUCT_CONSTRAINT",
+      "field": "product_evidence_asset_ids"
+    },
+    "v3_immutable_attributes": {
+      "slot_id": "SLOT-PRODUCT_CONSTRAINT",
+      "field": "immutable_attributes"
+    },
+    "v4_audience": {
+      "slot_id": "SLOT-CHARACTER_ACTION_CONSTRAINT",
+      "field": "audience"
+    },
+    "v4_pose": {
+      "slot_id": "SLOT-CHARACTER_ACTION_CONSTRAINT",
+      "field": "pose"
+    },
+    "v4_limb_action": {
+      "slot_id": "SLOT-CHARACTER_ACTION_CONSTRAINT",
+      "field": "limb_action"
+    },
+    "v4_hand_structure": {
+      "slot_id": "SLOT-CHARACTER_ACTION_CONSTRAINT",
+      "field": "hand_structure"
+    },
+    "v4_wearing_method": {
+      "slot_id": "SLOT-CHARACTER_ACTION_CONSTRAINT",
+      "field": "wearing_method"
+    },
+    "v4_person_product_relation": {
+      "slot_id": "SLOT-CHARACTER_ACTION_CONSTRAINT",
+      "field": "person_product_relation"
+    },
+    "v4_anatomy_limits": {
+      "slot_id": "SLOT-CHARACTER_ACTION_CONSTRAINT",
+      "field": "anatomy_limits"
+    },
+    "v5_copy_content": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "copy_content"
+    },
+    "v5_headline": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "headline"
+    },
+    "v5_subheadline": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "subheadline"
+    },
+    "v5_font": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "font"
+    },
+    "v5_font_size": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "font_size"
+    },
+    "v5_color": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "color"
+    },
+    "v5_position": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "position"
+    },
+    "v5_alignment": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "alignment"
+    },
+    "v5_line_spacing": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "line_spacing"
+    },
+    "v5_layer_requirements": {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "field": "layer_requirements"
+    },
+    "v6_task_id": {
+      "slot_id": "SLOT-IMAGE_GENERATION",
+      "field": "task_id"
+    },
+    "v6_product_id": {
+      "slot_id": "SLOT-IMAGE_GENERATION",
+      "field": "product_id"
+    },
+    "v6_image_slot_id": {
+      "slot_id": "SLOT-IMAGE_GENERATION",
+      "field": "image_slot_id"
+    },
+    "v6_prompt_profile_id": {
+      "slot_id": "SLOT-IMAGE_GENERATION",
+      "field": "prompt_profile_id"
+    },
+    "v6_slot_interface_version": {
+      "slot_id": "SLOT-IMAGE_GENERATION",
+      "field": "slot_interface_version"
+    },
+    "v6_input_snapshot_ref": {
+      "slot_id": "SLOT-IMAGE_GENERATION",
+      "field": "input_snapshot_ref"
+    },
+    "v6_source_asset_ids": {
+      "slot_id": "SLOT-IMAGE_GENERATION",
+      "field": "source_asset_ids"
+    },
+    "v7_approved_base_image_ref": {
+      "slot_id": "SLOT-TEXT_LAYER_GENERATION",
+      "field": "approved_base_image_ref"
+    },
+    "v7_copy_layout_constraint_ref": {
+      "slot_id": "SLOT-TEXT_LAYER_GENERATION",
+      "field": "copy_layout_constraint_ref"
+    },
+    "v7_confirmed_copy_ref": {
+      "slot_id": "SLOT-TEXT_LAYER_GENERATION",
+      "field": "confirmed_copy_ref"
+    },
+    "v7_font_layout_config_ref": {
+      "slot_id": "SLOT-TEXT_LAYER_GENERATION",
+      "field": "font_layout_config_ref"
+    },
+    "v8_image_id": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "image_id"
+    },
+    "v8_task_id": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "task_id"
+    },
+    "v8_product_id": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "product_id"
+    },
+    "v8_image_slot_id": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "image_slot_id"
+    },
+    "v8_prompt_profile_id": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "prompt_profile_id"
+    },
+    "v8_prompt_version": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "prompt_version"
+    },
+    "v8_source_asset_ids": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "source_asset_ids"
+    },
+    "v8_source_hashes": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "source_hashes"
+    },
+    "v8_output_path": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "output_path"
+    },
+    "v8_output_sha256": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "output_sha256"
+    },
+    "v8_generation_status": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "generation_status"
+    },
+    "v8_review_status": {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "field": "review_status"
+    },
+    "ctx_image_ratio": {
+      "source": "task_context",
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "image_ratio"
+    }
+  },
+  "required_variables": [
+    "v1_style_name",
+    "v1_style_keywords",
+    "v1_style_source",
+    "v1_style_version",
+    "v1_confirmation_status",
+    "v2_lighting_system",
+    "v2_light_direction",
+    "v2_light_intensity",
+    "v2_shadow_character",
+    "v2_color_system",
+    "v2_primary_colors",
+    "v2_secondary_colors",
+    "v2_exposure",
+    "v2_contrast",
+    "v2_camera_angle",
+    "v2_lens_language",
+    "v2_depth_of_field",
+    "v2_composition",
+    "v2_material_rendering",
+    "v2_environment_mood",
+    "v3_appearance",
+    "v3_structure",
+    "v3_color",
+    "v3_proportion",
+    "v3_logo_position",
+    "v3_key_structures",
+    "v3_product_evidence_asset_ids",
+    "v3_immutable_attributes",
+    "v4_audience",
+    "v4_pose",
+    "v4_limb_action",
+    "v4_hand_structure",
+    "v4_wearing_method",
+    "v4_person_product_relation",
+    "v4_anatomy_limits",
+    "v5_copy_content",
+    "v5_headline",
+    "v5_subheadline",
+    "v5_font",
+    "v5_font_size",
+    "v5_color",
+    "v5_position",
+    "v5_alignment",
+    "v5_line_spacing",
+    "v5_layer_requirements",
+    "v6_task_id",
+    "v6_product_id",
+    "v6_image_slot_id",
+    "v6_prompt_profile_id",
+    "v6_slot_interface_version",
+    "v6_input_snapshot_ref",
+    "v6_source_asset_ids",
+    "ctx_image_ratio"
+  ],
+  "optional_variables": [
+    "v7_approved_base_image_ref",
+    "v7_copy_layout_constraint_ref",
+    "v7_confirmed_copy_ref",
+    "v7_font_layout_config_ref",
+    "v8_image_id",
+    "v8_task_id",
+    "v8_product_id",
+    "v8_image_slot_id",
+    "v8_prompt_profile_id",
+    "v8_prompt_version",
+    "v8_source_asset_ids",
+    "v8_source_hashes",
+    "v8_output_path",
+    "v8_output_sha256",
+    "v8_generation_status",
+    "v8_review_status"
+  ],
+  "default_values": {},
+  "source_refs": [
+    {
+      "path": "upstream/assets/V1_DATA/05-Prompt引擎/模块/B3-3最终Prompt模板_V1.0.md",
+      "sha256": "af4784fa322af09f9fd8add0aa00b7096a3824d5fd29aab0cea6ee74cede3c06"
+    },
+    {
+      "source_id": "R01-fixture-CAROUSEL-zh",
+      "version": "R01",
+      "sha256": "0024c88a84fd85fb9a1ec23be4cd5001793ba53fc4c94b5ff3ad3310ed84ba12"
+    },
+    {
+      "source_id": "R03_1-profile-CAROUSEL",
+      "version": "1.0",
+      "sha256": "deb266d8b57abf7a5553a0f59ae01f17518c04e1c2329395fef8beeb59b76321"
+    }
+  ],
+  "field_types": {
+    "SLOT-STYLE_CONFIRMATION": {
+      "style_name": {
+        "type": "string"
+      },
+      "style_keywords": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "style_source": {
+        "type": "string"
+      },
+      "style_version": {
+        "type": "string"
+      },
+      "confirmation_status": {
+        "type": "string"
+      }
+    },
+    "SLOT-VISUAL_PARAMETER": {
+      "lighting_system": {
+        "type": "string"
+      },
+      "light_direction": {
+        "type": "string"
+      },
+      "light_intensity": {
+        "type": "string"
+      },
+      "shadow_character": {
+        "type": "string"
+      },
+      "color_system": {
+        "type": "string"
+      },
+      "primary_colors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "secondary_colors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "exposure": {
+        "type": "string"
+      },
+      "contrast": {
+        "type": "string"
+      },
+      "camera_angle": {
+        "type": "string"
+      },
+      "lens_language": {
+        "type": "string"
+      },
+      "depth_of_field": {
+        "type": "string"
+      },
+      "composition": {
+        "type": "string"
+      },
+      "material_rendering": {
+        "type": "string"
+      },
+      "environment_mood": {
+        "type": "string"
+      }
+    },
+    "SLOT-PRODUCT_CONSTRAINT": {
+      "appearance": {
+        "type": "string"
+      },
+      "structure": {
+        "type": "string"
+      },
+      "color": {
+        "type": "string"
+      },
+      "proportion": {
+        "type": "string"
+      },
+      "logo_position": {
+        "type": "string"
+      },
+      "key_structures": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "product_evidence_asset_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "immutable_attributes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "SLOT-CHARACTER_ACTION_CONSTRAINT": {
+      "audience": {
+        "type": "string"
+      },
+      "pose": {
+        "type": "string"
+      },
+      "limb_action": {
+        "type": "string"
+      },
+      "hand_structure": {
+        "type": "string"
+      },
+      "wearing_method": {
+        "type": "string"
+      },
+      "person_product_relation": {
+        "type": "string"
+      },
+      "anatomy_limits": {
+        "type": "string"
+      }
+    },
+    "SLOT-COPY_LAYOUT_CONSTRAINT": {
+      "copy_content": {
+        "type": "string"
+      },
+      "headline": {
+        "type": "string"
+      },
+      "subheadline": {
+        "type": "string"
+      },
+      "font": {
+        "type": "string"
+      },
+      "font_size": {
+        "type": "string"
+      },
+      "color": {
+        "type": "string"
+      },
+      "position": {
+        "type": "string"
+      },
+      "alignment": {
+        "type": "string"
+      },
+      "line_spacing": {
+        "type": "string"
+      },
+      "layer_requirements": {
+        "type": "string"
+      }
+    },
+    "SLOT-IMAGE_GENERATION": {
+      "task_id": {
+        "type": "string"
+      },
+      "product_id": {
+        "type": "string"
+      },
+      "image_slot_id": {
+        "type": "string"
+      },
+      "prompt_profile_id": {
+        "type": "string"
+      },
+      "slot_interface_version": {
+        "type": "string"
+      },
+      "input_snapshot_ref": {
+        "type": "string"
+      },
+      "source_asset_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "SLOT-TEXT_LAYER_GENERATION": {
+      "approved_base_image_ref": {
+        "type": "string"
+      },
+      "copy_layout_constraint_ref": {
+        "type": "string"
+      },
+      "confirmed_copy_ref": {
+        "type": "string"
+      },
+      "font_layout_config_ref": {
+        "type": "string"
+      }
+    },
+    "SLOT-FINAL_IMAGE_OUTPUT": {
+      "image_id": {
+        "type": "string"
+      },
+      "task_id": {
+        "type": "string"
+      },
+      "product_id": {
+        "type": "string"
+      },
+      "image_slot_id": {
+        "type": "string"
+      },
+      "prompt_profile_id": {
+        "type": "string"
+      },
+      "prompt_version": {
+        "type": "string"
+      },
+      "source_asset_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "source_hashes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "output_path": {
+        "type": "string"
+      },
+      "output_sha256": {
+        "type": "string"
+      },
+      "generation_status": {
+        "type": "string"
+      },
+      "review_status": {
+        "type": "string"
+      }
+    }
+  },
+  "context_bindings": {
+    "composition": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "composition"
+    },
+    "audience": {
+      "slot_id": "SLOT-CHARACTER_ACTION_CONSTRAINT",
+      "field": "audience"
+    },
+    "scene": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "environment_mood"
+    },
+    "style_id": {
+      "slot_id": "SLOT-STYLE_CONFIRMATION",
+      "field": "style_source"
+    },
+    "style_version": {
+      "slot_id": "SLOT-STYLE_CONFIRMATION",
+      "field": "style_version"
+    },
+    "lighting": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "lighting_system"
+    },
+    "color_system": {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "field": "color_system"
+    },
+    "selling_point": {
+      "slot_id": "SLOT-IMAGE_GENERATION",
+      "field": "input_snapshot_ref"
+    }
+  },
+  "language": "zh",
+  "output_format": "structured_prompt",
+  "compile_slots": [
+    "SLOT-STYLE_CONFIRMATION",
+    "SLOT-VISUAL_PARAMETER",
+    "SLOT-PRODUCT_CONSTRAINT",
+    "SLOT-CHARACTER_ACTION_CONSTRAINT",
+    "SLOT-COPY_LAYOUT_CONSTRAINT",
+    "SLOT-IMAGE_GENERATION"
+  ],
+  "required_slots": [
+    "SLOT-STYLE_CONFIRMATION",
+    "SLOT-VISUAL_PARAMETER",
+    "SLOT-PRODUCT_CONSTRAINT",
+    "SLOT-CHARACTER_ACTION_CONSTRAINT",
+    "SLOT-COPY_LAYOUT_CONSTRAINT",
+    "SLOT-IMAGE_GENERATION"
+  ],
+  "template_sha256": "5a5fd1dbd28064d59792bde5ce68ced20dde5b457bfec6c78182bebaa85b7d8d",
+  "identity_fields": [
+    "task_id",
+    "image_slot_id",
+    "composition",
+    "selling_point"
+  ],
+  "slot_transfers": [],
+  "identity_bindings": [],
+  "context_types": {
+    "image_ratio": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"
+    }
+  }
+}

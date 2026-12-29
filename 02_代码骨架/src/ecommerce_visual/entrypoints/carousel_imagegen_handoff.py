@@ -5,6 +5,7 @@ from pathlib import Path
 
 from ecommerce_visual.production.candidates.carousel_batch import CAROUSEL_SLOTS, prepare_carousel_batch
 from ecommerce_visual.production.candidates.mcs_identity import TaskError
+from ecommerce_visual.product_constraints.carousel_wearing_facts import PHOTO_TASKS
 
 
 def _reference_file(files, key):
@@ -89,6 +90,10 @@ def build_carousel_imagegen_handoff(batch, *, slot, files, resolve_character=Non
     if slot not in CAROUSEL_SLOTS:
         raise TaskError("CAROUSEL_SLOT_INVALID", "Choose one of the four CAROUSEL slots")
     frozen = batch.tasks[CAROUSEL_SLOTS.index(slot)]
+    return _build_carousel_run_handoff(frozen, slot, files, resolve_character)
+
+
+def _build_carousel_run_handoff(frozen, slot, files, resolve_character):
     snapshot = frozen.read()
     inputs = snapshot["inputs"]
     if (snapshot["identity"]["slot"] != slot or snapshot["identity"]["module"] != "CAROUSEL"
@@ -105,7 +110,9 @@ def build_carousel_imagegen_handoff(batch, *, slot, files, resolve_character=Non
         if character_path not in paths:
             paths.append(character_path)
     prompt = inputs["prompt"]
-    if "color_style" in inputs:
+    # The bound daily prompt already contains the reviewed color instructions.
+    # The prefix belongs only to the older, unbound handoff.
+    if "color_style" in inputs and "constraint_manifest" not in inputs:
         palette = inputs["color_style"]["palette"]
         primary = "、".join(palette["primary_colors"])
         secondary = "、".join(palette["secondary_colors"])
@@ -124,3 +131,75 @@ def build_carousel_imagegen_handoff(batch, *, slot, files, resolve_character=Non
         },
         "receipt_identity": {"identity": snapshot["identity"], "frozen_sha256": frozen.sha256},
     }
+
+
+def prepare_daily_carousel_imagegen(batch, *, slot, files, pc03_host_path=None,
+                                   pc03_host_sha256=None, manifest_dir=None,
+                                   compiled_result=None, resolve_character=None, dispatcher=None, selection=None):
+    """Daily CAROUSEL entry: PC03 must clear the exact selected slot before host handoff."""
+    from ecommerce_visual.production.candidates.mcs_identity import TaskIdentity
+
+    if slot not in CAROUSEL_SLOTS:
+        raise TaskError("CAROUSEL_SLOT_INVALID", "Choose one of the four CAROUSEL slots")
+    frozen = batch.tasks[CAROUSEL_SLOTS.index(slot)]
+    snapshot = frozen.read()
+    identity = TaskIdentity(**snapshot["identity"])
+    if (identity.module, identity.slot, identity.product_id) != ("CAROUSEL", slot, batch.product_id):
+        raise TaskError("CAROUSEL_DAILY_ORDER_MISMATCH", "Frozen slot differs from the batch")
+    return prepare_daily_carousel_run(frozen, files=files, pc03_host_path=pc03_host_path,
+        pc03_host_sha256=pc03_host_sha256, manifest_dir=manifest_dir, compiled_result=compiled_result,
+        resolve_character=resolve_character, dispatcher=dispatcher, selection=selection)
+
+
+def prepare_daily_carousel_run(frozen, *, files, pc03_host_path, pc03_host_sha256,
+                              manifest_dir, compiled_result, resolve_character=None, dispatcher=None, selection=None):
+    """Check a single CAROUSEL Run without requiring sibling slots to be ready."""
+    from ecommerce_visual.entrypoints.daily_pc03 import check_daily_pc03, selected_roles, block_entry
+    from ecommerce_visual.production.candidates.mcs_identity import TaskIdentity
+
+    snapshot = frozen.read()
+    identity = TaskIdentity(**snapshot["identity"])
+    if identity.module != "CAROUSEL":
+        raise TaskError("CAROUSEL_DAILY_ORDER_MISMATCH", "Expected a CAROUSEL Run")
+    checked = check_daily_pc03(identity=identity, pc03_host_path=pc03_host_path,
+        pc03_host_sha256=pc03_host_sha256, manifest_dir=manifest_dir, compiled_result=compiled_result,
+        dispatcher=dispatcher,selection=selection)
+    roles = selected_roles(checked)
+    inputs = snapshot["inputs"]
+    reasons = []
+    expected = set()
+    for role in ("PHOTO", "STYLE", "ACTION"):
+        record = roles.get(role)
+        if record is not None:
+            refs = record["evidence"] if role == "PHOTO" else [record["reference"]]
+            expected.update((ref["asset_id"], ref["sha256"]) for ref in refs)
+    actual = {(ref["file_id"], ref["sha256"]) for ref in inputs.get("references", [])}
+    if (roles or checked["constraint_handoff_ready"]) and (actual != expected or "STYLE" not in roles or
+                  inputs.get("style_reference") != roles["STYLE"]["reference"]):
+        reasons.append("CAROUSEL_DAILY_REFERENCE_MISMATCH")
+    character = roles.get("CHARACTER")
+    if character is not None:
+        actual_character = inputs.get("character", {})
+        if (actual_character.get("reference") != character["reference"] or
+                inputs.get("image_set_id") != character["requested_context"].get("image_set_id")):
+            reasons.append("CAROUSEL_DAILY_CHARACTER_MISMATCH")
+    elif "character" in inputs:
+        reasons.append("CAROUSEL_DAILY_CHARACTER_MISMATCH")
+    checked = block_entry(checked,reasons)
+    if not checked["constraint_handoff_ready"]:
+        return checked
+    if checked["pc03"].get("dispatcher_selection_check", {}).get("status") != "PASS":
+        raise TaskError("CAROUSEL_DAILY_DISPATCHER_REQUIRED", "Daily preparation requires the new dispatcher evidence")
+    record = checked["pc03"]["constraint_manifest"]["manifest"]
+    if inputs.get("prompt") != record["requirements"]["compiled_prompt"]["text"]:
+        return block_entry(checked, ["CAROUSEL_DAILY_PROMPT_MISMATCH"])
+    from ecommerce_visual.entrypoints.daily_manifest_order import bind_daily_frozen_order
+    bound, receipt_identity = bind_daily_frozen_order(identity=identity, inputs=inputs, checked=checked)
+    handoff = _build_carousel_run_handoff(bound, identity.slot, files, resolve_character)
+    projection = (record.get("evidence", {}).get("prompt") or {}).get("base_image_prompt")
+    if projection is not None:
+        handoff["imagegen_args"]["prompt"] = projection["text"]
+    elif record["requirements"].get("product_plan", {}).get("task_type") in PHOTO_TASKS:
+        return block_entry(checked, ["CAROUSEL_BASE_IMAGE_PROMPT_REQUIRED"])
+    return dict(handoff, status="READY_FOR_HOST_HANDOFF", pc03=checked,
+                frozen=bound, receipt_identity=receipt_identity)

@@ -8,7 +8,9 @@ VISUAL = ("product_structure", "product_color", "product_material", "product_det
           "wear_position", "reference_consistency", "ocr", "copy_completeness", "typo",
           "logo_recognition", "logo_position", "text_region", "subject_occlusion", "blur", "deformation")
 PRODUCT_RULES = frozenset(VISUAL[:6])
-RULES = TECHNICAL + VISUAL + ("dpi", "declared_region_bounds", "quantity", "sequence", "asset_uniqueness", "report_persistence")
+VISUAL_EXTENSIONS = ("person_quality", "scene_quality", "lighting_quality",
+                     "copy_quality", "template_quality", "composition_quality")
+RULES = TECHNICAL + VISUAL + VISUAL_EXTENSIONS + ("dpi", "declared_region_bounds", "quantity", "sequence", "asset_uniqueness", "report_persistence")
 MODES = frozenset({"required", "optional", "warning", "blocking"})
 CRITICAL = frozenset({"identity", "exists", "sha256", "integrity", "input_unchanged", "report_persistence"})
 
@@ -45,6 +47,7 @@ class QAProfile:
     def rule_modes(self):
         result = {x: "required" for x in TECHNICAL}
         result.update({x: "optional" for x in VISUAL})
+        result.update({x: "optional" for x in VISUAL_EXTENSIONS if x in self.detectors or x in self.modes})
         result.update(product_structure="required", dpi="optional", declared_region_bounds="optional",
                       quantity="required", sequence="required", asset_uniqueness="required", report_persistence="required")
         if self.production_line == "DETAIL": result["aspect"] = "optional"

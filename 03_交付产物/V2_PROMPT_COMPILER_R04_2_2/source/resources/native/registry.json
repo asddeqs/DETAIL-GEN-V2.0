@@ -1,0 +1,367 @@
+{
+  "document_type": "PROMPT_SLOT_REGISTRY",
+  "schema_version": "1.0",
+  "slot_interface_version": "1.0",
+  "registry_id": "PSR-2f58105b-711f-4659-a49b-a7b23f59ce58",
+  "created_at": "2026-11-11T08:06:26.110Z",
+  "project_root": ".",
+  "source_structures": [
+    {
+      "relative_path": "00-全局数据管理/01-全局哈希基准/global_hash_manifest.json",
+      "source_object_id": "GHM-e444e1a9-6a04-4c7c-ad88-79a74cd7c9b2",
+      "source_version": "1.0"
+    },
+    {
+      "relative_path": "00-全局数据管理/02-统一资产索引/asset_registry.json",
+      "source_object_id": "REG-94d44e92-65a7-4e8b-a883-9f282735b6fc",
+      "source_version": "1.0"
+    },
+    {
+      "relative_path": "00-全局数据管理/03-活动商品范围/active_products.json",
+      "source_object_id": "APS-fb842dcb-51fa-4f07-ba61-2c70fc9c6e13",
+      "source_version": "1.0"
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "SLOT-STYLE_CONFIRMATION",
+      "slot_name": "STYLE_CONFIRMATION",
+      "slot_category": "STYLE",
+      "slot_order": 1,
+      "pipeline_stage": 1,
+      "slot_description": "确认风格身份及来源；风格词不等于完整视觉参数",
+      "input_schema_ref": "prompt_slot_interface_schema.json#/$defs/exchange",
+      "required_fields": [
+        "style_name",
+        "style_keywords",
+        "style_source",
+        "style_version",
+        "confirmation_status"
+      ],
+      "optional_fields": [
+        "style_reference_asset_ids"
+      ],
+      "data_source_refs": [
+        {
+          "relative_path": "00-全局数据管理/02-统一资产索引/asset_registry.json",
+          "source_object_id": null,
+          "source_version": null
+        }
+      ],
+      "inheritance_rule": "CONFIRMED_STRONG_FORWARD",
+      "output_contract": "已确认风格引用与版本，或PENDING",
+      "version": "1.0",
+      "status": "SPECIFIED_NOT_ACTIVE"
+    },
+    {
+      "slot_id": "SLOT-VISUAL_PARAMETER",
+      "slot_name": "VISUAL_PARAMETER",
+      "slot_category": "VISUAL",
+      "slot_order": 2,
+      "pipeline_stage": 2,
+      "slot_description": "在风格确认后拆解光影、颜色、曝光和摄影参数",
+      "input_schema_ref": "prompt_slot_interface_schema.json#/$defs/exchange",
+      "required_fields": [
+        "lighting_system",
+        "light_direction",
+        "light_intensity",
+        "shadow_character",
+        "color_system",
+        "primary_colors",
+        "secondary_colors",
+        "exposure",
+        "contrast",
+        "camera_angle",
+        "lens_language",
+        "depth_of_field",
+        "composition",
+        "material_rendering",
+        "environment_mood"
+      ],
+      "optional_fields": [
+        "visual_asset_ids",
+        "parameter_approval"
+      ],
+      "data_source_refs": [
+        {
+          "relative_path": "00-全局数据管理/02-统一资产索引/asset_registry.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "01-母模板/PRD_V1.1.md",
+          "source_object_id": null,
+          "source_version": null
+        }
+      ],
+      "inheritance_rule": "CONFIRMED_STRONG_FORWARD",
+      "output_contract": "各参数独立来源、确认状态与版本",
+      "version": "1.0",
+      "status": "SPECIFIED_NOT_ACTIVE"
+    },
+    {
+      "slot_id": "SLOT-PRODUCT_CONSTRAINT",
+      "slot_name": "PRODUCT_CONSTRAINT",
+      "slot_category": "CONSTRAINT",
+      "slot_order": 3,
+      "pipeline_stage": 3,
+      "slot_description": "Product级可见事实与保护项；SKU专属事实另行引用",
+      "input_schema_ref": "prompt_slot_interface_schema.json#/$defs/exchange",
+      "required_fields": [
+        "appearance",
+        "structure",
+        "color",
+        "proportion",
+        "logo_position",
+        "key_structures",
+        "product_evidence_asset_ids",
+        "immutable_attributes"
+      ],
+      "optional_fields": [
+        "sku_specific_constraints"
+      ],
+      "data_source_refs": [
+        {
+          "relative_path": "02-商品资料库/product.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "02-商品资料库/ANTA-原始确认规则.md",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "00-全局数据管理/02-统一资产索引/asset_registry.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "00-全局数据管理/03-活动商品范围/active_products.json",
+          "source_object_id": null,
+          "source_version": null
+        }
+      ],
+      "inheritance_rule": "CONFIRMED_STRONG_FORWARD",
+      "output_contract": "按商品身份及批准范围锁定的约束引用",
+      "version": "1.0",
+      "status": "SPECIFIED_NOT_ACTIVE"
+    },
+    {
+      "slot_id": "SLOT-CHARACTER_ACTION_CONSTRAINT",
+      "slot_name": "CHARACTER_ACTION_CONSTRAINT",
+      "slot_category": "CONSTRAINT",
+      "slot_order": 4,
+      "pipeline_stage": 3,
+      "slot_description": "人物身份、动作、穿戴和人体关系；纯商品SKU图可N/A并说明依据",
+      "input_schema_ref": "prompt_slot_interface_schema.json#/$defs/exchange",
+      "required_fields": [
+        "audience",
+        "pose",
+        "limb_action",
+        "hand_structure",
+        "wearing_method",
+        "person_product_relation",
+        "anatomy_limits"
+      ],
+      "optional_fields": [
+        "action_reference_asset_ids",
+        "not_applicable_reason"
+      ],
+      "data_source_refs": [
+        {
+          "relative_path": "03-任务/task.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "00-全局数据管理/02-统一资产索引/asset_registry.json",
+          "source_object_id": null,
+          "source_version": null
+        }
+      ],
+      "inheritance_rule": "CONFIRMED_STRONG_FORWARD",
+      "output_contract": "按图位确认的人物动作约束或有依据的N/A",
+      "version": "1.0",
+      "status": "SPECIFIED_NOT_ACTIVE"
+    },
+    {
+      "slot_id": "SLOT-COPY_LAYOUT_CONSTRAINT",
+      "slot_name": "COPY_LAYOUT_CONSTRAINT",
+      "slot_category": "CONSTRAINT",
+      "slot_order": 5,
+      "pipeline_stage": 3,
+      "slot_description": "文案与后期图层版式；无字底图只继承安全区和禁止项",
+      "input_schema_ref": "prompt_slot_interface_schema.json#/$defs/exchange",
+      "required_fields": [
+        "copy_content",
+        "headline",
+        "subheadline",
+        "font",
+        "font_size",
+        "color",
+        "position",
+        "alignment",
+        "line_spacing",
+        "layer_requirements"
+      ],
+      "optional_fields": [
+        "layout_asset_ids",
+        "post_composite_mode"
+      ],
+      "data_source_refs": [
+        {
+          "relative_path": "01-母模板/PRD.md",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "03-任务/task.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "00-全局数据管理/02-统一资产索引/asset_registry.json",
+          "source_object_id": null,
+          "source_version": null
+        }
+      ],
+      "inheritance_rule": "CONFIRMED_STRONG_FORWARD",
+      "output_contract": "已确认文案及排版约束，未知字段PENDING",
+      "version": "1.0",
+      "status": "SPECIFIED_NOT_ACTIVE"
+    },
+    {
+      "slot_id": "SLOT-IMAGE_GENERATION",
+      "slot_name": "IMAGE_GENERATION",
+      "slot_category": "PROCESS_INPUT",
+      "slot_order": 6,
+      "pipeline_stage": 4,
+      "slot_description": "主图、轮播、SKU与未来详情页无字底图输入合同；本步不调用模型",
+      "input_schema_ref": "prompt_slot_interface_schema.json#/$defs/exchange",
+      "required_fields": [
+        "task_id",
+        "product_id",
+        "image_slot_id",
+        "prompt_profile_id",
+        "slot_interface_version",
+        "input_snapshot_ref",
+        "source_asset_ids"
+      ],
+      "optional_fields": [
+        "sku_ids",
+        "badcase_ref"
+      ],
+      "data_source_refs": [
+        {
+          "relative_path": "03-任务/task.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "00-全局数据管理/02-统一资产索引/asset_registry.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "00-全局数据管理/03-活动商品范围/active_products.json",
+          "source_object_id": null,
+          "source_version": null
+        }
+      ],
+      "inheritance_rule": "CONSUME_CONFIRMED_ONLY",
+      "output_contract": "无字底图候选及生成状态；失败关联BadCase",
+      "version": "1.0",
+      "status": "SPECIFIED_NOT_ACTIVE"
+    },
+    {
+      "slot_id": "SLOT-TEXT_LAYER_GENERATION",
+      "slot_name": "TEXT_LAYER_GENERATION",
+      "slot_category": "PROCESS_INPUT",
+      "slot_order": 7,
+      "pipeline_stage": 5,
+      "slot_description": "仅从已通过的无字底图和已确认文案排版生成图层；本步不合成",
+      "input_schema_ref": "prompt_slot_interface_schema.json#/$defs/exchange",
+      "required_fields": [
+        "approved_base_image_ref",
+        "copy_layout_constraint_ref",
+        "confirmed_copy_ref",
+        "font_layout_config_ref"
+      ],
+      "optional_fields": [
+        "badcase_ref"
+      ],
+      "data_source_refs": [
+        {
+          "relative_path": "00-全局数据管理/02-统一资产索引/asset_registry.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "03-任务/task.json",
+          "source_object_id": null,
+          "source_version": null
+        }
+      ],
+      "inheritance_rule": "CONSUME_CONFIRMED_ONLY",
+      "output_contract": "文字图层候选及状态；失败关联BadCase",
+      "version": "1.0",
+      "status": "SPECIFIED_NOT_ACTIVE"
+    },
+    {
+      "slot_id": "SLOT-FINAL_IMAGE_OUTPUT",
+      "slot_name": "FINAL_IMAGE_OUTPUT",
+      "slot_category": "OUTPUT",
+      "slot_order": 8,
+      "pipeline_stage": 6,
+      "slot_description": "最终图片版本及来源、哈希、审核状态的记录合同；本步不交付",
+      "input_schema_ref": "prompt_slot_interface_schema.json#/$defs/exchange",
+      "required_fields": [
+        "image_id",
+        "task_id",
+        "product_id",
+        "image_slot_id",
+        "prompt_profile_id",
+        "prompt_version",
+        "source_asset_ids",
+        "source_hashes",
+        "output_path",
+        "output_sha256",
+        "generation_status",
+        "review_status"
+      ],
+      "optional_fields": [
+        "sku_ids",
+        "compiled_input_snapshot_ref",
+        "text_layer_ref",
+        "badcase_ref"
+      ],
+      "data_source_refs": [
+        {
+          "relative_path": "00-全局数据管理/01-全局哈希基准/global_hash_manifest.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "00-全局数据管理/02-统一资产索引/asset_registry.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "00-全局数据管理/03-活动商品范围/active_products.json",
+          "source_object_id": null,
+          "source_version": null
+        },
+        {
+          "relative_path": "03-任务/task.json",
+          "source_object_id": null,
+          "source_version": null
+        }
+      ],
+      "inheritance_rule": "CONSUME_CONFIRMED_ONLY",
+      "output_contract": "最终图片及审查状态；未通过不得标正式",
+      "version": "1.0",
+      "status": "SPECIFIED_NOT_ACTIVE"
+    }
+  ]
+}
