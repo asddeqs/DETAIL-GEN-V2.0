@@ -120,8 +120,14 @@ def register_intake(request, workspace):
         raise TaskError("LOCAL_INTAKE_FIELD_INVALID", "product_id must use 1–48 ASCII letters or digits")
     intent_id = _text(request.get("intent_id", product_id), "intent_id")
     supplied = request.get("sku", {})
-    if type(supplied) is not dict or set(supplied) - {*SKU_FIELDS, "sku_id", "display_name"}:
+    if type(supplied) is not dict or set(supplied) - {*SKU_FIELDS, "size_or_spec", "sku_id", "display_name"}:
         raise TaskError("LOCAL_INTAKE_FIELD_INVALID", "sku")
+    supplied = dict(supplied)
+    if "size_or_spec" in supplied:
+        specification = _text(supplied.pop("size_or_spec"), "sku.size_or_spec")
+        if "size" in supplied and _text(supplied["size"], "sku.size") != specification:
+            raise TaskError("LOCAL_INTAKE_FIELD_INVALID", "sku.size and sku.size_or_spec differ")
+        supplied["size"] = specification
     paths = request.get("photos", [])
     if type(paths) is not list:
         raise TaskError("LOCAL_INTAKE_FIELD_INVALID", "photos")
