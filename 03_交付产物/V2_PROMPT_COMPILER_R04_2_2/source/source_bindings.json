@@ -1,0 +1,10 @@
+{
+  "schema": {
+    "path": "resources/native/schema.json",
+    "sha256": "10a53ff5c4bd59983173681f370b3f138c27ad9e20a56e235e87bfba80b93e5e"
+  },
+  "registry": {
+    "path": "resources/native/registry.json",
+    "sha256": "5dd8b1e1c923ef731168b85cd36fafe5e9a555ca6c1cbc82551426764296972c"
+  }
+}

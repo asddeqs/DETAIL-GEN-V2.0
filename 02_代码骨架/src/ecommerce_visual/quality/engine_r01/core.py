@@ -15,7 +15,7 @@ import warnings
 from PIL import Image, ImageFile
 from . import VERSION
 from .legacy_image_details import _image_details
-from .profiles import QAProfile, TECHNICAL, VISUAL, PRODUCT_RULES, RULES, MODES, CRITICAL
+from .profiles import QAProfile, TECHNICAL, VISUAL, VISUAL_EXTENSIONS, PRODUCT_RULES, RULES, MODES, CRITICAL
 
 STATUSES = frozenset({"PASS", "WARNING", "FAIL", "BLOCKED", "NOT_CHECKED"})
 
@@ -45,7 +45,7 @@ def _validate_profile(p):
         raise QAConfigError("QAProfile and explicit production line required")
     if not p.name or not p.allowed_formats or not set(p.allowed_formats) <= {"PNG", "JPEG"}:
         raise QAConfigError("Current reused decoder supports PNG/JPEG only")
-    if set(p.modes) - set(RULES) or set(p.detectors) - set(VISUAL):
+    if set(p.modes) - set(RULES) or set(p.detectors) - set(VISUAL + VISUAL_EXTENSIONS):
         raise QAConfigError("Unknown rule or detector")
     modes = p.rule_modes()
     if any(x not in MODES for x in modes.values()) or any(modes[x] not in {"required", "blocking"} for x in CRITICAL):
@@ -269,10 +269,15 @@ def run_qa(task_context, image_assets, qa_profile):
             all(type(x.get("asset_id")) is str and x["asset_id"] for x in assets) and len({x["asset_id"] for x in assets}) == len(assets))
         group.append(_result(name, "PASS" if ok else "FAIL", "OK" if ok else name.upper() + "_MISMATCH", "Configured image-set contract", p))
     reports = []
+    active_extensions = tuple(rule for rule in VISUAL_EXTENSIONS if rule in p.rule_modes())
     for asset, snap in zip(assets, snaps):
         rules = [_technical(rule, ctx, asset, snap, p) for rule in TECHNICAL if rule != "input_unchanged"]
         rules += [_technical(rule, ctx, asset, snap, p) for rule in ("dpi", "declared_region_bounds")]
         rules += [_visual(rule, ctx, snap, p, detector_binding) for rule in VISUAL]
+        verified_input = all(row["status"] == "PASS" for row in rules if row["rule_id"] in ("identity", "sha256"))
+        rules += [(_visual(rule, ctx, snap, p, detector_binding) if verified_input else
+                   _result(rule, "BLOCKED", "VISUAL_INPUT_IDENTITY_REQUIRED", "Original image identity and SHA must pass", p, snap))
+                  for rule in active_extensions]
         raw, error, _ = _read(snap["image_path"], p.max_file_bytes)
         same = raw is not None and sha(raw) == snap["input_sha256"]
         rules.append(_result("input_unchanged", "PASS" if same else "FAIL", "OK" if same else "INPUT_CHANGED", "Readback before report publication", p, snap))

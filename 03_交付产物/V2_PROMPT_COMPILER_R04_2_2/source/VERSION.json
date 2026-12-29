@@ -1,0 +1,10 @@
+{
+  "version": "R04.1-sign-normalization-final",
+  "status": "CANDIDATE",
+  "application_status": "READY_FOR_REVIEW",
+  "entrypoint": "compile_prompt(task_context, slot_inputs, prompt_profile)",
+  "registry_status": "SPECIFIED_NOT_ACTIVE",
+  "scope": "input contract, mapping, substitution, trace only",
+  "base_commit": "3bc4467bdceb062c774ede007285a43004096960",
+  "base_r04_commit": "3c9a63a85fe5755527a91cd1de371fdf2e0c0cd9"
+}

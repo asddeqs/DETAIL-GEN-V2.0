@@ -7,18 +7,21 @@ from PIL import Image
 
 from ecommerce_visual.production.candidates.mcs_identity import (
     TaskError,
+    TaskIdentity,
     freeze_candidate,
     verify_return_identity,
 )
 from ecommerce_visual.production.candidates.sku_run_bindings import SkuRunBindings
-from ecommerce_visual.product_facts.task_facts import TaskFactRequirements
+from ecommerce_visual.product_facts import core, core_r09_5
+from ecommerce_visual.product_facts.task_facts import TaskFactRequirements as LegacyTaskFactRequirements
+from ecommerce_visual.product_facts.task_facts_r03 import TaskFactRequirements
 
 
 _RENDER_FACTS = ("size_or_spec", "color", "pieces_per_sales_unit")
 _STYLE_PERMISSIONS = {"APPROVED", "APPROVED_REFERENCE_USE", "USER_DESIGNATED_REFERENCE", "ALLOW_SCOPE"}
 
 
-def read_sku_style_reference(identity, templates, assignment):
+def read_sku_style_reference(identity, templates, assignment, *, checked_style=None):
     """Verify the exact shared style pin and its declared SKU reference scope."""
     reference = assignment.reference()
     result = templates.inspect_style_reference(**reference)
@@ -29,7 +32,17 @@ def read_sku_style_reference(identity, templates, assignment):
     if (record["product_id"] not in (None, identity.product_id)
             or record["sku_id"] not in (None, identity.sku_id)):
         raise TaskError("SKU_STYLE_IDENTITY_MISMATCH", "Style reference belongs to another product or SKU")
-    if record["usage_permission"] not in _STYLE_PERMISSIONS or "STYLE_REFERENCE" not in record["usage_scope"]:
+    registered_use = (record["usage_permission"] in _STYLE_PERMISSIONS
+                      and "STYLE_REFERENCE" in record["usage_scope"])
+    scoped_use = False
+    if checked_style is not None:
+        context = dict(product_id=identity.product_id, sku_id=identity.sku_id, production_line="SKU",
+                       image_slot_id=identity.slot, task_id=identity.task_id, run_id=identity.run_id)
+        scoped_use = (checked_style.get("role") == "STYLE" and checked_style.get("reference") == reference
+                      and checked_style.get("requested_context") == context
+                      and checked_style.get("use_status") in ("OFFLINE_SCOPE_MATCH", "MATERIAL_SCOPE_MATCH")
+                      and bool(checked_style.get("evidence", {}).get("approval_ref")))
+    if record["usage_permission"] == "DENY" or not (registered_use or scoped_use):
         raise TaskError("SKU_STYLE_SCOPE_REQUIRED", "Library asset must allow style reference use")
     if item["integrity"]["status"] != "MATCH":
         raise TaskError("SKU_STYLE_REFERENCE_BLOCKED", "Style reference bytes were not verified")
@@ -61,16 +74,31 @@ def select_sku_template(templates, *, slot, canvas_ratio, template_id=None, temp
     return selected
 
 
-def render_sku_trial(
-    *, bindings: SkuRunBindings, identity, fact_view, task_profile, review_pins, review_ref,
-    templates, canvas_ratio, render_fixture, template_id=None, template_version=None,
-):
-    """Submit checked synthetic inputs and issue a receipt for the correlated PNG."""
-    identity = bindings.resolve(identity)
+def check_sku_trial_facts(*, identity, fact_view, task_profile, review_pins, review_ref):
+    """Evaluate the factory-issued view with its exact versioned SKU rule engine."""
+    if type(identity) is not TaskIdentity or identity.module != "SKU":
+        raise TaskError("SKU_IDENTITY_REQUIRED", "Expected a SKU task identity")
     if task_profile not in ("SKU_SINGLE", "SKU_PAIR"):
         raise TaskError("SKU_PROFILE_REQUIRED", "Expected the single or pair SKU profile")
-
-    decision = TaskFactRequirements(review_pins).evaluate(
+    if type(fact_view) is core_r09_5.ProductFactView:
+        context = fact_view.source.to_dict()["context"]
+        scope = {"task_id": identity.task_id, "run_id": identity.run_id}
+        if (context["product_id"] != identity.product_id or context["sku_id"] != identity.sku_id
+                or context["task_scope"] != scope):
+            raise TaskError("SKU_FACT_IDENTITY_MISMATCH", "Current facts belong to a different product, SKU or Run")
+        gate = TaskFactRequirements(review_pins)
+    elif type(fact_view) is core.ProductFactView:
+        # Retain compatibility with a genuine legacy reader; its original
+        # dependency pins still apply. Never retry using another engine.
+        context = fact_view.source.to_dict()["context"]
+        if context["task_scope"] is not None and context["task_scope"] != {
+            "task_id": identity.task_id, "run_id": identity.run_id
+        }:
+            raise TaskError("SKU_FACT_IDENTITY_MISMATCH", "Legacy facts belong to a different Run")
+        gate = LegacyTaskFactRequirements(review_pins)
+    else:
+        raise TaskError("FACT_OBJECT_UNTRUSTED", "A factory-issued PC01 fact view is required")
+    decision = gate.evaluate(
         fact_view, task_profile, sku_id=identity.sku_id, review_ref=review_ref,
     )
     blockers = dict(decision["blockers"])
@@ -87,7 +115,17 @@ def render_sku_trial(
     }
     if facts["product_id"] != identity.product_id or facts["sku_id"] != identity.sku_id:
         raise TaskError("SKU_FACT_IDENTITY_MISMATCH", "Facts refer to a different product or SKU")
+    return decision, facts
 
+
+def render_sku_trial(
+    *, bindings: SkuRunBindings, identity, fact_view, task_profile, review_pins, review_ref,
+    templates, canvas_ratio, render_fixture, template_id=None, template_version=None,
+):
+    """Submit checked synthetic inputs and issue a receipt for the correlated PNG."""
+    identity = bindings.resolve(identity)
+    decision, facts = check_sku_trial_facts(identity=identity, fact_view=fact_view,
+        task_profile=task_profile, review_pins=review_pins, review_ref=review_ref)
     style = read_sku_style_reference(identity, templates, bindings.style_for(identity))
     selected = select_sku_template(
         templates, slot=identity.slot, canvas_ratio=canvas_ratio,

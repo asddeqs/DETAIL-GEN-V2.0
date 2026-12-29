@@ -2,15 +2,17 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from PIL import Image
 
 from ecommerce_visual.entrypoints.carousel_imagegen_handoff import (
     build_carousel_imagegen_handoff,
     freeze_carousel_imagegen_plan,
+    prepare_daily_carousel_imagegen,
 )
 from ecommerce_visual.production.candidates.carousel_batch import CAROUSEL_SLOTS
-from ecommerce_visual.production.candidates.mcs_identity import TaskError, TaskIdentity
+from ecommerce_visual.production.candidates.mcs_identity import TaskError, TaskIdentity, freeze_candidate
 
 
 class CarouselImagegenHandoffTests(unittest.TestCase):
@@ -66,3 +68,41 @@ class CarouselImagegenHandoffTests(unittest.TestCase):
         self.plan["CAR-01"]["reference_ids"] = ["unprovided-image"]
         with self.assertRaisesRegex(TaskError, "CAROUSEL_REFERENCE_UNKNOWN"):
             self.freeze()
+
+    def test_daily_handoff_keeps_exact_reviewed_prompt_with_a_color_lock(self):
+        color_style = dict(product_id="P", style_reference=self.style,
+                           palette=dict(color_system="中性", primary_colors=["灰"], secondary_colors=["白"]))
+        files = dict(self.files, **{self.style["asset_id"]: self.files["style"]})
+        batch = freeze_carousel_imagegen_plan(
+            product_id="P", identities=self.identities, plan=self.plan, files=files,
+            style_reference=self.style, style_file_id=self.style["asset_id"], color_style=color_style,
+        )
+        legacy = build_carousel_imagegen_handoff(batch, slot="CAR-01", files=files)
+        self.assertTrue(legacy["imagegen_args"]["prompt"].startswith("沿用主图配色"))
+        detail = dict(asset_id="detail", sha256=sha256(self.files["detail"].read_bytes()).hexdigest())
+        approved = dict(
+            constraint_handoff_ready=True, block_reasons=[],
+            pc03=dict(
+                dispatcher_selection_check={"status": "PASS"},
+                upstream=dict(prior=dict(visual=dict(roles={
+                    "PHOTO": {"evidence": [detail]},
+                    "STYLE": {"reference": self.style},
+                }))),
+                constraint_manifest=dict(manifest=dict(requirements={
+                    "compiled_prompt": {"text": self.plan["CAR-01"]["prompt"]},
+                })),
+            ),
+        )
+        def bind(*, identity, inputs, checked):
+            frozen = freeze_candidate(identity, dict(inputs, constraint_manifest={"fixture": True}))
+            return frozen, dict(identity=identity.to_dict(), frozen_sha256=frozen.sha256)
+
+        with patch("ecommerce_visual.entrypoints.daily_pc03.check_daily_pc03", return_value=approved), \
+             patch("ecommerce_visual.entrypoints.daily_manifest_order.bind_daily_frozen_order", side_effect=bind) as binder:
+            ready = prepare_daily_carousel_imagegen(batch, slot="CAR-01", files=files)
+            self.assertEqual(ready["status"], "READY_FOR_HOST_HANDOFF")
+            self.assertEqual(ready["imagegen_args"]["prompt"], self.plan["CAR-01"]["prompt"])
+            approved["pc03"]["constraint_manifest"]["manifest"]["requirements"]["compiled_prompt"]["text"] = "Changed"
+            blocked = prepare_daily_carousel_imagegen(batch, slot="CAR-01", files=files)
+            self.assertEqual(blocked["block_reasons"], ["CAROUSEL_DAILY_PROMPT_MISMATCH"])
+            binder.assert_called_once()

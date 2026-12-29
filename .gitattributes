@@ -64,3 +64,6 @@
 02_代码骨架/src/ecommerce_visual/repositories/product/sku_source.py -text
 02_代码骨架/src/ecommerce_visual/infrastructure/paths/path_resolver.py text eol=crlf
 02_代码骨架/src/ecommerce_visual/schemas/asset/registry.v2.schema.json text eol=crlf
+
+# Preserve SHA-pinned prompt compiler runtime bytes.
+03_交付产物/V2_PROMPT_COMPILER_R04_2_2/source/** -text
